@@ -117,6 +117,8 @@ export interface PhaseInfo {
   stepNumber: number;
   title: string;
   durationSec: number;
+  /** When provided, travel occupies this portion of the step instead of preceding the prescribed hold. */
+  movementSec?: number;
   relaxSec?: number;
   cue: string;
   breathingTip: string;

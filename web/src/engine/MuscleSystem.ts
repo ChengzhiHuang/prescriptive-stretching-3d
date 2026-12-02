@@ -18,6 +18,7 @@ interface FascicleRuntime {
 
 const RADIAL_SEGMENTS = 12;
 const TUBULAR_SEGMENTS = 28;
+const CONTRACTION_COLOR = new THREE.Color().setRGB(0.96, 0.58, 0.18);
 const IVORY_TENDON = new THREE.Color(0xf4efe6);
 const SYNERGIST_TENDON = new THREE.Color(0xcec4ba);
 const SYNERGIST_BELLY = new THREE.Color(0xa18c90);
@@ -165,7 +166,7 @@ export class MuscleSystem {
     isMistake: boolean,
     elapsedSec: number,
     poseChanged = true,
-    animateContraction = false
+    effort = 0
   ): { strainRatio: number; elongationPct: number } {
     let strainSum = 0;
     let primaryCount = 0;
@@ -199,21 +200,14 @@ export class MuscleSystem {
       } else if (isMistake) {
         // Slack / ineffective stretch color
         bellyCol.setHex(0x9b6464);
-      } else if (phase === 'resist') {
-        // Isometric PNF contraction: amber-crimson pulse + slight isometric belly thickening!
-        const pulse = animateContraction ? 0.5 + 0.5 * Math.sin(elapsedSec * 7.5) : 0.4;
-        bellyCol.setRGB(0.96, 0.24 + 0.34 * pulse, 0.14 + 0.04 * pulse);
-        bellyBulge = 1.06 + 0.08 * pulse;
       } else {
-        // Setup (coral) -> Stretch/Deepen (vivid crimson-scarlet proportional to strain)
-        const s = THREE.MathUtils.clamp(rawStrain, 0, 1);
-        bellyCol.setRGB(
-          0.55 + 0.14 * s,
-          0.095 - 0.052 * s,
-          0.063 - 0.032 * s
-        );
-        // Poisson thinning as muscle elongates
-        bellyBulge = 1.0 - 0.14 * s;
+        const strain = THREE.MathUtils.clamp(rawStrain, 0, 1);
+        bellyCol.setRGB(0.55 + 0.14 * strain, 0.095 - 0.052 * strain, 0.063 - 0.032 * strain);
+        bellyBulge = 1 - 0.14 * strain;
+        if (phase === 'resist') {
+          bellyCol.lerp(CONTRACTION_COLOR, effort);
+          bellyBulge += 0.22 * effort;
+        }
       }
 
       if (isSynergist) bellyCol.lerp(SYNERGIST_BELLY, 0.58);

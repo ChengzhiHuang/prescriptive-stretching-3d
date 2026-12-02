@@ -287,7 +287,7 @@ class Pure3DCompanionApp {
               </div>
 
               <div class="section-label-row">
-                <span class="desktop-only">PNF 四阶段步骤拆解（点击任一步骤定格观察）</span>
+                <span class="desktop-only">点击步骤演示动作，暂停时只演示所选一步</span>
                 <span class="mobile-only">PNF 四阶段 · 点开查看要领</span>
               </div>
 
@@ -307,7 +307,7 @@ class Pure3DCompanionApp {
                       <div class="v-step-cue"></div>
                       <div class="v-step-tip"></div>
                     </div>
-                    <button type="button" class="icon-btn mobile-step-view mobile-only" data-needs-stage>在 3D 中查看此步</button>
+                    <button type="button" class="icon-btn mobile-step-view mobile-only" data-needs-stage>演示此步</button>
                     <div class="v-step-progress"></div>
                   </div>`
                   )
@@ -512,12 +512,13 @@ class Pure3DCompanionApp {
     }
   }
 
-  private jumpToPhase(phase: PnfPhaseId, pause: boolean): void {
+  private jumpToPhase(phase: PnfPhaseId): void {
     this.phase = phase;
     this.telemetry = undefined;
-    if (pause) this.playing = false;
+    this.expandedPhase = phase;
     this.setMistakeMode(false, false);
-    this.stage3D?.setPhase(phase, pause);
+    this.stage3D?.setPhase(phase);
+    if (this.stage3D) this.playing = true;
     this.renderPlayback();
     this.syncUrlHash();
   }
@@ -638,7 +639,7 @@ class Pure3DCompanionApp {
       this.vStepTips.push(card.querySelector('.v-step-tip') as HTMLElement);
       this.vStepBars.push(card.querySelector('.v-step-progress') as HTMLElement);
       card.addEventListener('click', () => {
-        if (!this.mobileMedia.matches && this.bookIndex) this.jumpToPhase(PHASES[idx], true);
+        if (!this.mobileMedia.matches && this.bookIndex) this.jumpToPhase(PHASES[idx]);
       });
       header.addEventListener('click', () => {
         if (!this.mobileMedia.matches) return;
@@ -646,7 +647,7 @@ class Pure3DCompanionApp {
         this.renderPlayback();
       });
       card.querySelector('.mobile-step-view')!.addEventListener('click', () => {
-        this.jumpToPhase(PHASES[idx], true);
+        this.jumpToPhase(PHASES[idx]);
         this.closeMobilePanel();
       });
     });
@@ -657,7 +658,7 @@ class Pure3DCompanionApp {
       this.hudStepPills.push(pill);
       this.hudStepMobileLabels.push(pill.querySelector('.hud-step-mobile-label') as HTMLElement);
       this.hudStepBars.push(pill.querySelector('.hud-step-bar') as HTMLElement);
-      pill.addEventListener('click', () => this.jumpToPhase(PHASES[idx], true));
+      pill.addEventListener('click', () => this.jumpToPhase(PHASES[idx]));
     });
 
     this.hudPlayBtnEl.addEventListener('click', () => {
@@ -997,7 +998,7 @@ class Pure3DCompanionApp {
       ? this.telemetry
       : undefined;
     const guide = spec.technique;
-    const cue = this.mistakeMode ? spec.mistakeInfo.title : t?.relaxing ? '保持支点，放松肌肉，自然呼吸'
+    const cue = this.mistakeMode ? spec.mistakeInfo.title : t?.part === '就位' ? '沿动作路径回到本步起点' : t?.relaxing ? '保持支点，放松肌肉，自然呼吸'
       : this.phase === 'setup' ? guide.support : this.phase === 'resist' ? guide.effort : guide.movement;
     const cueEl = document.getElementById('stage-cue')!;
     if (cueEl.textContent !== cue) cueEl.textContent = cue;
@@ -1027,7 +1028,7 @@ class Pure3DCompanionApp {
       this.hudStepBars[idx].style.width = barWidth;
 
       const remSec = active && t ? Math.ceil(t.phaseRemainingSec) : spec.phases[idx].durationSec;
-      const timer = active && t?.relaxing ? `放松 ${remSec}s` : `${remSec}s`;
+      const timer = t?.part === '完成' && active ? '已完成' : active && t ? `${t.part} ${remSec}s` : `${remSec}s`;
       if (this.vStepTimers[idx].textContent !== timer) this.vStepTimers[idx].textContent = timer;
 
       const mobileLabel = active ? `${idx + 1} ${SHORT_PHASES[idx]} · ${timer}` : `${idx + 1} ${SHORT_PHASES[idx]}`;
@@ -1041,7 +1042,10 @@ class Pure3DCompanionApp {
     const previous = this.telemetry;
     this.telemetry = t;
     const secondsChanged = Math.ceil(t.phaseRemainingSec) !== Math.ceil(previous?.phaseRemainingSec ?? -1);
-    const clockChanged = secondsChanged || t.phase !== previous?.phase || t.relaxing !== previous?.relaxing;
+    const playbackChanged = this.playing !== t.isPlaying;
+    this.playing = t.isPlaying;
+    if (playbackChanged) this.syncUrlHash();
+    const clockChanged = playbackChanged || t.part !== previous?.part || secondsChanged || t.phase !== previous?.phase || t.relaxing !== previous?.relaxing;
     const now = performance.now();
     if (!clockChanged && now - this.lastTelemetry < 95) return;
     this.lastTelemetry = now;

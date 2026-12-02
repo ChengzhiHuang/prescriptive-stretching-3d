@@ -209,7 +209,8 @@ export class Overlays3D {
     xray = false,
     mobile = false,
     relaxing = false,
-    poseChanged = true
+    poseChanged = true,
+    effort = 0
   ): number {
     if (!this.currentSpec) return 0;
 
@@ -252,25 +253,34 @@ export class Overlays3D {
     }
 
     // 2. Update 3D Force Arrows
-    this.arrowRuntimes.forEach((ar, i) => {
-      const visible = !isMistake && !relaxing && ar.spec.phases.includes(phase);
-      ar.group.visible = visible;
-      const lbl = this.arrowLabelEls[i];
-      if (!visible || !showLabels || !xray || mobile) {
-        lbl.style.display = 'none';
-        if (!visible) return;
+    for (const arrow of this.arrowRuntimes) {
+      arrow.group.visible = !isMistake && !relaxing && arrow.spec.phases.includes(phase);
+      if (!arrow.group.visible) continue;
+      const origin = rig.getSocketWorldPos(arrow.spec.socket, arrow.group.position);
+      const dir = this.bundleEnd.fromArray(arrow.spec.direction).normalize();
+      const scale = phase === 'resist' ? .35 + .75 * effort : 1;
+      arrow.group.quaternion.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, dir);
+      arrow.group.scale.set(1, scale, 1);
+      arrow.tipWorld.copy(origin).addScaledVector(dir, (arrow.spec.length ?? .2) * scale + .03);
+      if (showLabels) {
+        // Reserve both opposing arrows before placing the first label. From
+        // behind, a label centered on the elbow can cover the whole force cue.
+        const start = this.bundleStart.copy(origin).project(camera);
+        const end = this.projScratch.copy(arrow.tipWorld).project(camera);
+        this.blocked.push({
+          x: (2 + start.x + end.x) * width / 4,
+          y: (2 - start.y - end.y) * height / 4,
+          w: Math.abs(start.x - end.x) * width / 4 + 6,
+          h: Math.abs(start.y - end.y) * height / 4 + 6,
+        });
       }
-      const origin = rig.getSocketWorldPos(ar.spec.socket);
-      const dir = new THREE.Vector3(...ar.spec.direction).normalize();
-      const pulseScale = xray && phase === 'resist' ? 0.92 + 0.16 * Math.sin(elapsedSec * 8.0) : 1.0;
-      ar.group.position.copy(origin);
-      ar.group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-      ar.group.scale.set(1, pulseScale, 1);
-
-      const len = (ar.spec.length ?? 0.2) * pulseScale;
-      ar.tipWorld.copy(origin).addScaledVector(dir, len + 0.03);
-      if (showLabels && xray && !mobile) {
-        this.projectToScreen(ar.tipWorld, camera, width, height, lbl);
+    }
+    this.arrowRuntimes.forEach((arrow, i) => {
+      const label = this.arrowLabelEls[i];
+      if (arrow.group.visible && showLabels && !mobile && (xray || (phase === 'resist' && arrow.spec.kind === 'effort'))) {
+        this.projectToScreen(arrow.tipWorld, camera, width, height, label);
+      } else {
+        label.style.display = 'none';
       }
     });
 

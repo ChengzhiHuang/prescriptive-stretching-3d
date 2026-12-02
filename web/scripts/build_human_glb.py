@@ -11,6 +11,8 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shoulder_correctives import bake_raised_shoulders
+from fit_joint_weights import fit_joint_weights
 from fit_torso import fit_exported_torso
 
 
@@ -474,6 +476,8 @@ def main():
                               export_normals=True, export_animations=False, export_skins=True,
                               export_yup=True)
     fit_exported_torso(args.output)
+    fit_joint_weights(args.output)
+    bake_raised_shoulders(args.output)
 
 
 if __name__ == "__main__":

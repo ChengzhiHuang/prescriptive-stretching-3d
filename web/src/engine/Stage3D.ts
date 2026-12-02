@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ContactShadows } from './ContactShadows';
+import { PhasePlayback } from './PhasePlayback';
 import { HumanRig, sampleTransition } from './HumanRig';
 import { MuscleWindowPass } from './MuscleWindowPass';
 import { MuscleSystem } from './MuscleSystem';
@@ -11,6 +12,7 @@ import type { CameraPreset, PnfPhaseId, PoseAngles, Stretch3DSpec } from './type
 export interface StageTelemetry {
   phase: PnfPhaseId;
   phaseIndex: number;
+  part: PhasePlayback['part'];
   phaseRemainingSec: number;
   phaseDurationSec: number;
   relaxing: boolean;
@@ -30,7 +32,6 @@ interface StageOptions {
   onRenderError?: (error: unknown) => void;
 }
 
-const TRANSITION_SECONDS = 1.2;
 const PHASE_ORDER: PnfPhaseId[] = ['setup', 'stretch', 'resist', 'deepen'];
 
 const BODY_EXTENT_SOCKETS: ReadonlyArray<{ name: string; radius: number; yBias?: number }> = [
@@ -81,8 +82,7 @@ export class Stage3D {
   private userMovedCamera = false;
   private mobile: boolean;
 
-  private phaseIndex = 1;
-  private phaseElapsed = 0;
+  private playback?: PhasePlayback;
   private isPlaying = true;
   private playbackSuspended = false;
   private speed = 1.0;
@@ -98,17 +98,18 @@ export class Stage3D {
   } | null = null;
 
   private rafId = 0;
-  private holdTimer = 0;
+
   private stageDirty = true;
   private lastPose?: PoseAngles;
-  private lastSample = NaN;
+  private lastPath?: PhasePlayback['cursor'];
+  private lastEffort = NaN;
   private lastPhase?: PnfPhaseId;
-  private relaxing = false;
+  private lastPart?: PhasePlayback['part'];
   private mistakeElapsed = 0;
   private xray = false;
   private muscleReading = { strainRatio: 0, elongationPct: 0 };
   private lastTime = 0;
-  private totalElapsed = 0;
+
   private viewportWidth = 0;
   private viewportHeight = 0;
   private viewportPortrait = false;
@@ -213,13 +214,14 @@ export class Stage3D {
   public loadStretch(spec: Stretch3DSpec, initialPhase: PnfPhaseId = 'setup', mistake = false): void {
     this.currentSpec = spec;
     this.isMistake = mistake;
-    this.phaseIndex = Math.max(0, PHASE_ORDER.indexOf(initialPhase));
-    this.phaseElapsed = 0;
+    this.playback = new PhasePlayback(spec, initialPhase, this.isPlaying);
+    this.lastPath = undefined;
+    this.lastEffort = NaN;
     this.userMovedCamera = false;
 
     this.lastPose = undefined;
     this.lastPhase = undefined;
-    this.relaxing = false;
+    this.lastPart = undefined;
     this.mistakeElapsed = this.isPlaying ? 0 : 1.2;
     this.lastTime = performance.now();
     this.invalidate();
@@ -444,25 +446,20 @@ export class Stage3D {
     this.moveCamera(framed.pos, framed.target, instant);
   }
 
-  public setPhase(phase: PnfPhaseId, pauseAuto = false): void {
-    const idx = PHASE_ORDER.indexOf(phase);
-    if (idx >= 0) {
-      this.phaseIndex = idx;
-      this.lastPose = undefined;
-      this.phaseElapsed = 0;
-      this.relaxing = false;
-      if (this.isMistake) this.mistakeElapsed = 1.2;
-      this.lastTime = performance.now();
-      this.invalidate();
-      if (pauseAuto) {
-        this.isPlaying = false;
-      }
-    }
+  public setPhase(phase: PnfPhaseId): void {
+    if (!this.playback) return;
+    const single = !this.isPlaying;
+    // Use the last presented sample even when a second click precedes the next RAF.
+    this.playback.select(phase, single, this.lastPath ?? this.playback.cursor);
+    this.isPlaying = true;
+    this.lastTime = performance.now();
+    this.invalidate();
   }
 
   public setPlaying(playing: boolean): void {
-    this.captureTime();
+    this.lastTime = performance.now();
     this.isPlaying = playing;
+    if (!this.isMistake) this.playback?.setPlaying(playing);
     this.invalidate();
   }
 
@@ -486,6 +483,7 @@ export class Stage3D {
   public setMistakeMode(mistake: boolean): void {
     if (this.isMistake === mistake) return;
     this.isMistake = mistake;
+    if (!mistake && this.playback) this.playback.setPlaying(this.isPlaying);
     this.mistakeElapsed = this.isPlaying ? 0 : 1.2;
     this.lastPose = undefined;
     this.invalidate();
@@ -528,24 +526,6 @@ export class Stage3D {
     } catch {
       // The procedural rig remains usable if the visual asset fails to load.
     }
-  }
-
-  private computeCurrentPose(spec: Stretch3DSpec, phase: PnfPhaseId, elapsed: number): PoseAngles {
-    if (this.isMistake) {
-      const time = this.mistakeElapsed % 5;
-      const amount = time < 1.2 ? time / 1.2 : time < 3.5 ? 1 : Math.max(0, 1 - (time - 3.5) / 1.2);
-      return sampleTransition(spec, 'setup', 'mistake', amount);
-    }
-
-    const resist = spec.phases[2];
-    const returnsDuringRest = spec.technique.resistance === 'move' && !!resist.relaxSec;
-    if (phase === 'resist' && returnsDuringRest && elapsed >= resist.durationSec) {
-      return sampleTransition(spec, 'resist', 'stretch', Math.min(1, (elapsed - resist.durationSec) / TRANSITION_SECONDS));
-    }
-    const t = Math.min(1, 1 + elapsed / TRANSITION_SECONDS);
-    if (t >= 1) return spec.poses[phase];
-    const previous = PHASE_ORDER[(this.phaseIndex + PHASE_ORDER.length - 1) % PHASE_ORDER.length];
-    return sampleTransition(spec, phase === 'deepen' && returnsDuringRest ? 'stretch' : previous, phase, t);
   }
 
   public setMobile(mobile: boolean): void {
@@ -630,14 +610,12 @@ export class Stage3D {
   }
 
   private stopFrames(): void {
-    clearTimeout(this.holdTimer);
     cancelAnimationFrame(this.rafId);
     this.rafId = 0;
   }
 
   private invalidate = (): void => {
     this.stageDirty = true;
-    clearTimeout(this.holdTimer);
     this.resumeFrames();
   };
 
@@ -669,20 +647,11 @@ export class Stage3D {
 
   private advanceClock(dt: number): void {
     if (!this.isPlaying || this.playbackSuspended || !this.currentSpec) return;
-    this.totalElapsed += dt;
     if (this.isMistake) {
       this.mistakeElapsed += dt * this.speed;
-      return;
-    }
-    const spec = this.currentSpec;
-    this.phaseElapsed += dt * this.speed;
-    let duration = spec.phases[this.phaseIndex].durationSec + (spec.phases[this.phaseIndex].relaxSec ?? 0);
-    while (this.phaseElapsed >= duration) {
-      this.phaseElapsed -= duration;
-      this.phaseIndex = (this.phaseIndex + 1) % PHASE_ORDER.length;
-      const next = spec.phases[this.phaseIndex];
-      if (next.id !== 'resist' || spec.technique.resistance === 'move') this.phaseElapsed -= TRANSITION_SECONDS;
-      duration = next.durationSec + (next.relaxSec ?? 0);
+    } else if (this.playback) {
+      this.playback.advance(dt * this.speed);
+      this.isPlaying = this.playback.playing;
     }
   }
 
@@ -710,65 +679,52 @@ export class Stage3D {
     const cameraMoved = this.controls.update();
     redraw ||= cameraMoved;
 
-    if (this.currentSpec) {
-      const spec = this.currentSpec;
-      const activeInfo = spec.phases[this.phaseIndex];
-      const relaxing = !!activeInfo.relaxSec && this.phaseElapsed >= activeInfo.durationSec;
-      const restChanged = this.relaxing !== relaxing;
-      this.relaxing = relaxing;
-      const elapsed = Math.max(0, this.phaseElapsed);
-      const progress = Math.min(1, elapsed / activeInfo.durationSec);
-      const releasing = relaxing && activeInfo.id === 'resist' && spec.technique.resistance === 'move';
-      const sample = this.isMistake ? this.mistakeElapsed : releasing
-        ? 1 + Math.min(TRANSITION_SECONDS, elapsed - activeInfo.durationSec) : Math.min(0, this.phaseElapsed);
-      const pose = this.lastPose && this.lastPhase === activeInfo.id && this.lastSample === sample
-        ? this.lastPose : this.computeCurrentPose(spec, activeInfo.id, this.phaseElapsed);
-      this.lastSample = sample;
-      const poseChanged = pose !== this.lastPose;
-      const phaseChanged = this.lastPhase !== activeInfo.id;
-      const pulse = advancing && (this.isMistake || (this.xray && activeInfo.id === 'resist' && !relaxing));
-      redraw ||= poseChanged || phaseChanged || restChanged || pulse;
+    if (this.currentSpec && this.playback) {
+      const timeline = this.playback;
+      const phaseIndex = PHASE_ORDER.indexOf(timeline.phase);
+      const phase = timeline.phase;
+      const part = timeline.part;
+      const relaxing = !this.isMistake && part === '放松';
+      const phaseChanged = this.lastPhase !== phase || part !== this.lastPart;
+      this.lastPart = part;
+      const time = this.isMistake ? this.mistakeElapsed : timeline.time;
+      let path = timeline.cursor;
+      if (this.isMistake) {
+        const t = time % 5;
+        path = { from: 'setup', to: 'mistake', t: t < 1.2 ? t / 1.2 : t < 3.5 ? 1 : Math.max(0, 1 - (t - 3.5) / 1.2) };
+      }
+      const poseChanged = !this.lastPose || path.from !== this.lastPath?.from ||
+        path.to !== this.lastPath?.to || path.t !== this.lastPath?.t;
       if (poseChanged) {
-        this.rig.applyPose(pose);
+        this.lastPose = timeline.sample(path);
+        this.rig.applyPose(this.lastPose);
+        this.rig.updateShoulders();
         this.contactShadows.update(this.rig);
       }
-      if (redraw) this.props.updateDynamicProps(this.rig, this.camera, poseChanged);
-      if (poseChanged || phaseChanged || restChanged || (pulse && this.xray)) {
-        this.muscleReading = this.muscles.update(this.rig, relaxing ? 'stretch' : activeInfo.id, this.isMistake, this.totalElapsed, poseChanged, this.xray);
+      this.lastPath = path;
+      const effort = this.isMistake ? 0 : timeline.effort;
+      const effortChanged = effort !== this.lastEffort;
+      const overlayChanged = redraw || poseChanged || phaseChanged || effortChanged || (advancing && this.isMistake);
+      const breathChanged = this.rig.setBreathing(this.isMistake ? 0 : timeline.breath);
+      if (overlayChanged) this.props.updateDynamicProps(this.rig, this.camera, poseChanged);
+      if (poseChanged || phaseChanged || effortChanged || (advancing && this.isMistake)) {
+        this.muscleReading = this.muscles.update(this.rig, relaxing ? 'stretch' : phase, this.isMistake, time, poseChanged, effort);
       }
-      const { strainRatio, elongationPct } = this.muscleReading;
-      const angleDeg = redraw ? this.overlays.update(
-        this.rig, this.camera, this.viewportWidth, this.viewportHeight, activeInfo.id,
-        this.isMistake, this.totalElapsed, this.showLabels, this.xray, this.mobile, relaxing, poseChanged
+      const angleDeg = overlayChanged ? this.overlays.update(
+        this.rig, this.camera, this.viewportWidth, this.viewportHeight, phase,
+        this.isMistake, time, this.showLabels, this.xray, this.mobile, relaxing || part === '就位' || part === '完成', poseChanged, effort
       ) : this.overlays.angleDeg;
-      this.lastPose = pose;
-      this.lastPhase = activeInfo.id;
+      this.lastPhase = phase;
+      this.lastEffort = effort;
+      redraw ||= overlayChanged || breathChanged;
+      if (this.camTransition || cameraMoved || (this.isPlaying && !this.playbackSuspended)) this.resumeFrames();
 
-      const inTransition = this.phaseElapsed < 0 || (releasing && elapsed - activeInfo.durationSec < TRANSITION_SECONDS);
-      if (this.camTransition || cameraMoved || (advancing && (inTransition || pulse))) {
-        this.resumeFrames();
-      } else if (advancing) {
-        // Static holds only need the next integer countdown tick.
-        const seconds = 1 - (elapsed % 1);
-        this.holdTimer = window.setTimeout(() => this.resumeFrames(), Math.max(1, seconds * 1000 / this.speed));
-      }
-
-      if (this.onTelemetry) {
-        const scaledRemaining = relaxing ? activeInfo.durationSec + activeInfo.relaxSec! - elapsed : activeInfo.durationSec - elapsed;
-        this.onTelemetry({
-          phase: activeInfo.id,
-          phaseIndex: this.phaseIndex,
-          phaseRemainingSec: scaledRemaining,
-          phaseDurationSec: activeInfo.durationSec,
-          phaseProgress: progress,
-          relaxing,
-          angleDeg,
-          strainRatio,
-          elongationPct,
-          isPlaying: this.isPlaying,
-          isMistake: this.isMistake,
-        });
-      }
+      this.onTelemetry?.({
+        phase, phaseIndex, part, phaseRemainingSec: timeline.remaining,
+        phaseDurationSec: this.currentSpec.phases[phaseIndex].durationSec,
+        phaseProgress: timeline.progress, relaxing, angleDeg, ...this.muscleReading,
+        isPlaying: this.isPlaying, isMistake: this.isMistake,
+      });
     }
 
     if (redraw) {

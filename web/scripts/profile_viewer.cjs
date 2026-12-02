@@ -92,7 +92,13 @@ async function profile(browser, url, exercises, [name, width, height]) {
     await page.waitForFunction(() => viewerProfile.surface > 0 && viewerProfile.steps > 0);
     const readCold = () => ({ stepsMs: Math.round(viewerProfile.steps), surfaceMs: Math.round(viewerProfile.surface) });
     const cold = [await page.evaluate(readCold)];
-    await page.evaluate(() => document.querySelector('#btn-mode-mistake').click());
+    if (process.env.PROFILE_CORRECT) {
+      await page.goto(url + '#stretch=pectoralis-minor-standing');
+      await page.waitForFunction(() => document.querySelector('#coach-eyebrow')?.textContent.includes('#09/') &&
+        document.querySelectorAll('#hud-mini-steps button')[1]?.getAttribute('aria-pressed') === 'true');
+    } else {
+      await page.evaluate(() => document.querySelector('#btn-mode-mistake').click());
+    }
     const frameP95Ms = await dragDuringPlayback(page);
     await select(page, exercises[0]);
     await page.waitForTimeout(1800);

@@ -339,6 +339,7 @@ export const chestExtraSpecs: Stretch3DSpec[] = [
         id: 'stretch',
         stepNumber: 2,
         title: '初次拉伸：屈右膝让上身缓慢向前下方倾',
+        movementSec: 6,
         durationSec: 8,
         relaxSec: 6,
         cue: '保持核心收紧，缓慢屈右腿让身体向前、向下平移，带动肩胛骨喙突向后上方拉开 5–10 秒，出现微刺感即停并放松 5 秒。',
@@ -357,6 +358,7 @@ export const chestExtraSpecs: Stretch3DSpec[] = [
         id: 'deepen',
         stepNumber: 4,
         title: '放松加深：继续屈前腿到达新终止点',
+        movementSec: 7,
         durationSec: 8,
         cue: '保持右肘在眼睛高度，继续屈右腿加深拉伸直到新的轻微刺感终点，重复 2–3 次。',
         breathingTip: '对改善圆肩含胸与夜间手臂发麻非常有帮助。',
@@ -386,7 +388,7 @@ export const chestExtraSpecs: Stretch3DSpec[] = [
     cameras: [
       { id: 'front34', label: '右前深层胸小肌视角', position: [0.65, 1.38, 1.78], target: [-0.1, 1.16, 0.08] },
       { id: 'side', label: '右侧 130° 肘高核对', position: [-1.65, 1.22, 0.22], target: [-0.08, 1.12, 0.1] },
-      { id: 'back34', label: '右后肩胛后缩观察', position: [-1.05, 1.42, -1.35], target: [-0.08, 1.15, 0.05] },
+      { id: 'back34', label: '背面核对右肩与门框', position: [0.86, 1.06, -1.46], target: [-0.07, 1.03, 0.08] },
     ],
   },
 

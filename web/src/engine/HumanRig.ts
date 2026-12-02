@@ -1,5 +1,6 @@
 import { AnatomicalWindow } from './AnatomicalWindow';
 import type { MuscleWindowPass } from './MuscleWindowPass';
+import { ShoulderSurface } from './ShoulderSurface';
 import { HandSurface } from './HandSurface';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -151,12 +152,15 @@ export class HumanRig {
   public readonly root = new THREE.Group();
   public readonly joints: Record<string, THREE.Bone> = {};
   public readonly sockets: Record<string, THREE.Object3D> = {};
+  private shoulderShapes: { bone: THREE.Bone; index: number }[] = [];
+  private readonly breathingRibs = new THREE.Group();
+  private breathAmount = -1;
   private readonly skinMeshes: THREE.Mesh[] = [];
   private readonly skeletonMeshes: THREE.Mesh[] = [];
   private readonly inverseRestMatrices = new Map<THREE.Bone, THREE.Matrix4>();
   private readonly skullCrown = new THREE.Vector3();
   private readonly fallbackCrown = new THREE.Vector3();
-  private surface?: { colorPass: THREE.SkinnedMesh; window: AnatomicalWindow; crown: THREE.Vector3 };
+  private surface?: { colorPass: ShoulderSurface; window: AnatomicalWindow; crown: THREE.Vector3 };
   private xray = false;
   private readonly supports = new WeakMap<Stretch3DSpec, Map<PoseId, Map<string, THREE.Matrix4>>>();
   private hands: (HandSurface | undefined)[] = [];
@@ -214,15 +218,33 @@ export class HumanRig {
     const window = new AnatomicalWindow(geometry, jointNames);
     const material = new THREE.MeshStandardMaterial({ color: 0xd5bba5, roughness: 0.74 });
     this.windowPass?.configureSkin(material);
-    const colorPass = new THREE.SkinnedMesh(geometry, material);
+    const colorPass = new ShoulderSurface(geometry, material, this.joints);
     colorPass.bind(new THREE.Skeleton(bones, inverseMatrices), new THREE.Matrix4());
     colorPass.frustumCulled = false;
     colorPass.boundingSphere = new THREE.Sphere(this.joints.root.position.clone(), 1.5);
     colorPass.name = 'HumanSurface';
     this.surface = { colorPass, window, crown };
+    this.breathAmount = -1;
+    this.shoulderShapes = (geometry.userData.raisedShoulders ?? []).map(
+      ({ joint, index }: { joint: string; index: number }) => ({ bone: this.joints[joint], index })
+    );
     this.root.add(colorPass);
     this.setTargetMuscles(this.targetMuscles);
     this.setXrayMode(this.xray);
+    return true;
+  }
+
+  public updateShoulders(): void {
+    this.surface?.colorPass.updateShoulders();
+  }
+
+  public setBreathing(amount: number): boolean {
+    if (amount === this.breathAmount) return false;
+    this.breathAmount = amount;
+    this.breathingRibs.scale.set(1 + .013 * amount, 1 + .003 * amount, 1 + .016 * amount);
+    const mesh = this.surface?.colorPass;
+    const index = mesh?.geometry.userData.breathTarget;
+    if (mesh?.morphTargetInfluences && typeof index === 'number') mesh.morphTargetInfluences[index] = amount;
     return true;
   }
 
@@ -255,6 +277,7 @@ export class HumanRig {
       this.surface.colorPass.skeleton.dispose();
       this.root.remove(this.surface.colorPass);
       this.surface = undefined;
+      this.shoulderShapes = [];
       this.setXrayMode(this.xray);
     }
   }
@@ -349,7 +372,8 @@ export class HumanRig {
         }
       }
     }
-    thoracic.add(
+    thoracic.add(this.breathingRibs);
+    this.breathingRibs.add(
       new THREE.Mesh(mergeGeometries(ribs), this.boneMat),
       new THREE.Mesh(mergeGeometries(cartilage), this.jointCartilageMat),
     );
@@ -368,7 +392,7 @@ export class HumanRig {
       depth: 0.009, bevelSize: 0.003, bevelThickness: 0.002, bevelSegments: 2, curveSegments: 4,
     }), this.boneMat);
     sternum.position.z = 0.122;
-    thoracic.add(sternum);
+    this.breathingRibs.add(sternum);
   }
 
   private addPelvicBones(pelvis: THREE.Bone): void {
@@ -860,6 +884,14 @@ export class HumanRig {
 
     this.root.updateMatrixWorld(true);
     if (pose.supportPath) this.plantLimbs(pose, pose.supportPath);
+    this.surface?.colorPass.markPoseDirty();
+    const influences = this.surface?.colorPass.morphTargetInfluences;
+    if (influences) for (const { bone, index } of this.shoulderShapes) {
+      // Cosine of the angle between the bind and solved upper-arm axes in clavicle space.
+      const { x, z } = bone.quaternion;
+      const lift = 2 * (x * x + z * z) - 1;
+      influences[index] = THREE.MathUtils.smoothstep(lift, -0.35, 0.72);
+    }
   }
 
   private plantLimbs(pose: PoseAngles, path: NonNullable<PoseAngles['supportPath']>): void {

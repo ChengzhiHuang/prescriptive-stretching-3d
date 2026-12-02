@@ -12,12 +12,18 @@
 
 局部透视的串色修正、坐姿腰方肌同机位对照图和全书逐项结果见 [肌束显示验收](../docs/全书肌束显示验收.md)。
 
+抬臂同机位对照、肘髋膝近景和 40 项动作的关节检查见 [全书关节蒙皮验收](../docs/全书关节蒙皮验收.md)。
+
+右后肩截图角度的修形对照、四步按钮录屏及最新性能数据见 [后肩与阶段播放验收](../docs/后肩与阶段播放验收.md)。
+
 ## 常用脚本
 
 ```sh
 npm install       # 安装依赖
 npm run dev       # 启动本地开发服务器 (http://127.0.0.1:5173/)
 npm run validate  # 校验全部 40 个动作的生物力学单调性及蒙皮支撑/防穿模接触
+npm run validate:playback # 全书阶段推进、发力、暂停及切步连续性
+npm run validate:joints   # 双侧肩、肘、髋、膝的网格变形与过渡采样
 npm run validate:contacts # 单独运行蒙皮体表接触与防穿模采样校验
 npm run build     # TypeScript 类型检查并构建静态站点至 dist/
 npm run preview   # 本地预览生产构建产物 (http://127.0.0.1:4173/)

@@ -306,6 +306,30 @@ function jambBounds(spec) {
   return bounds;
 }
 
+// Standing pectoralis minor keeps the forearm against the teacher-facing jamb.
+{
+  const spec = STRETCH_3D_SPECS['pectoralis-minor-standing'];
+  const jamb = jambBounds(spec);
+  const forearm = vertexRegions(surface).get('elbowR');
+  const point = new Vector3();
+  for (const [from, to] of TRANSITIONS) {
+    let min = Infinity, max = -Infinity;
+    for (let i = 0; i < SAMPLES_PER_TRANSITION; i++) {
+      rig.applyPose(sampleTransition(spec, from, to, i / (SAMPLES_PER_TRANSITION - 1)));
+      let gap = Infinity;
+      for (const j of forearm) {
+        surface.getVertexPosition(j, point).applyMatrix4(surface.matrixWorld);
+        gap = Math.min(gap, boxClearance(point, jamb));
+      }
+      min = Math.min(min, gap);
+      max = Math.max(max, gap);
+    }
+    assert(min >= -MAX_PENETRATION, `Standing pectoralis minor forearm penetrated the jamb: ${min} m`);
+    if (to !== 'mistake') assert(max <= .005, `Standing pectoralis minor forearm left the jamb: ${max} m`);
+    console.log(`✓ Standing pectoralis minor ${from}→${to} forearm/jamb: ${(min*1000).toFixed(1)}…${(max*1000).toFixed(1)} mm`);
+  }
+}
+
 // Keep each panel in its own local frame. A world-aligned box around an oblique
 // wall would incorrectly classify empty space beside the wall as penetration.
 function cylinderClearance(p, { cylinder, scale }) {
