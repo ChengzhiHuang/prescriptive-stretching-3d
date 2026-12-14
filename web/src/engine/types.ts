@@ -28,6 +28,10 @@ export interface BallJointAngles {
 export interface PoseAngles {
   /** Right and left hand closure, from open (0) to fist (1). */
   grip?: [number, number];
+  /** The right fingers unfold from a fist without a cylindrical support. */
+  freeReleaseR?: boolean;
+  /** Alternate fingers of both hands around the occiput. */
+  interlace?: boolean;
   rootPos?: [number, number, number];
   supportPath?: { spec: Stretch3DSpec; from: PoseId; to: PoseId; weight: number };
   rootYaw?: number;
@@ -120,14 +124,24 @@ export interface PhaseInfo {
   /** When provided, travel occupies this portion of the step instead of preceding the prescribed hold. */
   movementSec?: number;
   relaxSec?: number;
+  relaxCue?: string;
   cue: string;
   breathingTip: string;
 }
 
 export type PoseId = PnfPhaseId | 'mistake';
+export interface SupportArc {
+  limb: PlantedLimb;
+  offset: [number, number, number];
+  transitions?: [PoseId, PoseId][];
+  /** Positive for earlier clearance, negative for later. Both endpoints stay fixed. */
+  skew?: number;
+}
 export type PlantedLimb = 'ankleR' | 'ankleL' | 'wristR' | 'wristL';
 
 export interface Stretch3DSpec {
+  /** Right leg folds before returning from the wall slide (book p. 100). */
+  returnBend?: { kneeFlex: number; hipFlex: number };
   /** End effectors that retain contact during transitions between the authored poses. */
   planted?: PlantedLimb[];
   /** Interpolate this contact in a moving bone's frame, e.g. a hand on the nape. */
@@ -135,7 +149,7 @@ export interface Stretch3DSpec {
   /** The right elbow slides along the vertical inner face of a door jamb. */
   elbowOnJamb?: boolean;
   /** Clearance arc in the support frame for a planted extremity as the palm/sole turns. */
-  supportArc?: { limb: PlantedLimb; offset: [number, number, number]; transitions?: [PoseId, PoseId][] };
+  supportArc?: SupportArc | SupportArc[];
   slug: string;
   nameZh: string;
   nameEn: string;
@@ -172,6 +186,8 @@ export interface Stretch3DSpec {
   };
   // Arm positions on the way from setup to a held pose, including the reverse release.
   approach?: Partial<Record<'stretch' | 'deepen' | 'mistake', PoseAngles>>;
+  approachAt?: number; // Fraction of the outward motion at the guide pose.
+  elbowLift?: number; // Temporary elbow extension (degrees) to clear the crown.
   mistakeInfo: {
     title: string;
     description: string;
@@ -191,6 +207,7 @@ export interface BookStretchEntry {
   slug: string;
   chinese: string;
   english: string;
+  aliases?: string[];
   regionId: string;
   regionName: string;
   printedPage: string;

@@ -1,0 +1,53 @@
+// Export the actual CPU positions used by the WebGL material for IPC. This is
+// a build-time diagnostic, not another source of animation keyframes.
+import { mkdirSync, openSync, writeFileSync, writeSync, closeSync } from 'node:fs';
+import { posePaths } from './posePaths.mjs';
+import { Vector3 } from 'three';
+import { loadHumanSurface } from '../engine/HumanSurface';
+import { HumanRig, sampleTransition } from '../engine/HumanRig';
+import { ALL_STRETCH_3D_LIST } from '../data/stretches/index';
+import { readFile } from 'node:fs/promises';
+
+const [dir, ids = '', count = '0'] = process.argv.slice(2);
+mkdirSync(dir, { recursive: true });
+const file = await readFile(process.env.JOINT_MODEL || 'src/assets/human.glb');
+const surface = await loadHumanSurface(Promise.resolve(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength)));
+const { geometry, jointNames } = surface;
+const { position, skinIndex, skinWeight } = geometry.attributes;
+const owners = Array.from({ length: position.count }, (_, i) => {
+  let k = 0;
+  for (let j = 1; j < 4; ++j) if (skinWeight.getComponent(i, j) > skinWeight.getComponent(i, k)) k = j;
+  return jointNames[skinIndex.getComponent(i, k)];
+});
+const rig = new HumanRig();
+rig.attachSurface(surface);
+const breath = Number(process.env.STRETCH_BREATH || 0);
+if (!(breath >= 0 && breath <= 1)) throw new Error('Expected STRETCH_BREATH in [0,1]');
+rig.setBreathing(breath);
+const mesh = rig.root.getObjectByName('HumanSurface');
+const point = new Vector3();
+const frames = [];
+const points = new Float64Array(position.array.length);
+const fd = openSync(dir + '/poses.f64', 'w');
+const record = (pose, tag) => {
+  rig.applyPose(pose);
+  for (let i = 0; i < position.count; i++) mesh.getVertexPosition(i, point).toArray(points, i * 3);
+  writeSync(fd, points);
+  frames.push(tag);
+};
+writeFileSync(dir + '/bind.f32', position.array);
+writeFileSync(dir + '/faces.u32', Uint32Array.from(geometry.index.array));
+record({}, 'neutral');
+for (const [i, spec] of ALL_STRETCH_3D_LIST.entries()) {
+  if (ids && !ids.split(',').map(Number).includes(i + 1)) continue;
+  const n = +count;
+  if (!n) {
+    for (const phase of ['setup','stretch','resist','deepen','mistake']) record(spec.poses[phase], (i+1)+'/'+phase);
+    continue;
+  }
+  for (const [a,b] of posePaths(spec)) {
+    for (let j=0; j<=n; j++) record(sampleTransition(spec,a,b,j/n), (i+1)+'/'+a+'-'+b+'/'+j);
+  }
+}
+closeSync(fd);
+writeFileSync(dir+'/index.json', JSON.stringify({frames, owners}));

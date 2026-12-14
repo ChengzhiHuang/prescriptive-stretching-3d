@@ -1,85 +1,126 @@
 import * as THREE from 'three';
+import { FascicleSurface } from './FascicleSurface';
 import type { HumanRig } from './HumanRig';
 import type { FascicleSpec, PnfPhaseId } from './types';
 
 interface FascicleRuntime {
   spec: FascicleSpec;
-  mesh: THREE.Mesh;
+  mesh: THREE.Mesh<FascicleSurface, THREE.MeshStandardMaterial>;
   originPin: THREE.Mesh;
   insertionPin: THREE.Mesh;
   sockets: string[];
   curve: THREE.CatmullRomCurve3;
-  samples: THREE.Vector3[];
-  frames?: ReturnType<THREE.Curve<THREE.Vector3>['computeFrenetFrames']>;
+  dirty: boolean;
   restLength: number;
   maxLength: number;
   currentLength: number;
 }
 
-const RADIAL_SEGMENTS = 12;
-const TUBULAR_SEGMENTS = 28;
 const CONTRACTION_COLOR = new THREE.Color().setRGB(0.96, 0.58, 0.18);
 const IVORY_TENDON = new THREE.Color(0xf4efe6);
 const SYNERGIST_TENDON = new THREE.Color(0xcec4ba);
 const SYNERGIST_BELLY = new THREE.Color(0xa18c90);
 
-/**
- * Builds and updates 3D spindle-shaped anatomical muscle fascicles (with ivory tendons
- * at origin/insertion and dynamic tension-colored muscle bellies) between bone sockets.
- */
+// Allow the highlighted structures to show through nearby anatomy, while
+// retaining ordinary depth testing against more distant foreground objects.
+// Perspective depth is A + B / w. Change only z to sample at w - bias,
+// so that attachments keep the exact same screen coordinates when zooming.
+function revealAnatomy(shader: { vertexShader: string }): void {
+  shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>', `
+    #include <project_vertex>
+    #ifdef ANATOMY_DEPTH
+      float bias = min(ANATOMY_DEPTH, max(0.0, gl_Position.w - 0.09));
+      #ifdef LATISSIMUS_INSERTION
+        // The final tendon turns underneath the deltoid. Ease the reveal
+        // into that insertion instead of projecting the tip over the arm.
+        bias *= 1.0 - smoothstep(.80, .992, fiber.y);
+      #endif
+      gl_Position.z += projectionMatrix[3].z * bias / max(0.09, gl_Position.w - bias);
+    #endif
+  `);
+}
+
+function pinMaterial(color: number) {
+  const mat = new THREE.MeshBasicMaterial({ color });
+  mat.defines = { ANATOMY_DEPTH: .18 };
+  mat.onBeforeCompile = revealAnatomy;
+  return mat;
+}
+
+function makeMaterial(spec: FascicleSpec, contraction: THREE.IUniform<number>) {
+  const mat = new THREE.MeshStandardMaterial({ roughness: .63 });
+  if (spec.role === 'nerve') {
+    mat.roughness = .48;
+    mat.onBeforeCompile = revealAnatomy;
+    return mat;
+  }
+  mat.onBeforeCompile = (shader) => {
+    revealAnatomy(shader);
+    shader.uniforms.contraction = contraction;
+    shader.uniforms.tendonTint = { value: spec.role === 'synergist' ? SYNERGIST_TENDON : IVORY_TENDON };
+    shader.vertexShader = `
+      attribute vec4 fiber;
+      varying vec3 vFiber;
+      uniform float contraction;
+    ` + shader.vertexShader.replace('#include <begin_vertex>', `
+      #include <begin_vertex>
+      vFiber = fiber.xyz;
+      transformed += normal * (fiber.w * contraction);
+    `);
+    shader.fragmentShader = `
+      uniform vec3 tendonTint;
+      varying vec3 vFiber;
+    ` + shader.fragmentShader.replace('#include <color_fragment>', `
+      #include <color_fragment>
+      // Vary the spacing and direction of the strands along the muscle,
+      // filtering each frequency before it can shimmer during camera motion.
+      float angle = vFiber.x * 6.2831853;
+      float along = vFiber.y;
+      float bend = sin(3.0 * angle + along * 3.5);
+      float strand = 13.0 * angle + 1.5 * bend + .65 * sin(7.0 * angle - along * 4.0);
+      float detail = fwidth(vFiber.x);
+      float coarse = cos(strand) * (1.0 - smoothstep(.02, .06, detail));
+      float fine = cos(31.0 * angle + 2.0 * bend) * (1.0 - smoothstep(.007, .024, detail));
+      float tendon = smoothstep(.0, 1.0, vFiber.z + .075 * coarse);
+      diffuseColor.rgb = mix(diffuseColor.rgb, tendonTint, tendon);
+      diffuseColor.rgb *= mix(.92, .99, tendon) + (.14 * coarse + .075 * fine) * (1.0 - .7 * tendon);
+    `);
+  };
+  return mat;
+}
+
+function pathLength(curve: THREE.CatmullRomCurve3): number {
+  if (curve.points.length === 2) return curve.points[0].distanceTo(curve.points[1]);
+  curve.updateArcLengths();
+  return curve.getLength();
+}
+
 export class MuscleSystem {
   public readonly group = new THREE.Group();
   private items: FascicleRuntime[] = [];
-
-
-  private readonly pinOriginMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-  private readonly pinInsertMat = new THREE.MeshBasicMaterial({ color: 0xfb7185 });
+  private readonly contraction = { value: 0 };
+  private readonly pinGeometry = new THREE.SphereGeometry(.008, 10, 8);
+  private readonly pinOriginMat = pinMaterial(0x38bdf8);
+  private readonly pinInsertMat = pinMaterial(0xfb7185);
 
   public loadFascicles(specs: FascicleSpec[], rig: HumanRig): void {
     this.clear();
     for (const spec of specs) {
-      const isNerve = spec.role === 'nerve';
-      const geo = this.createSpindleGeometry(isNerve ? 0 : (spec.tendonRatio ?? 0.2));
-      const mat = new THREE.MeshStandardMaterial({
-        vertexColors: true,
-        roughness: isNerve ? 0.48 : 0.77,
-      });
-      if (!isNerve) {
-        mat.onBeforeCompile = (shader) => {
-          shader.vertexShader = `varying vec2 vFiberUv;\n${shader.vertexShader}`.replace(
-            '#include <uv_vertex>',
-            '#include <uv_vertex>\nvFiberUv = uv;',
-          );
-          shader.fragmentShader = `varying vec2 vFiberUv;\n${shader.fragmentShader}`.replace(
-            '#include <color_fragment>',
-            `#include <color_fragment>
-            // Longitudinal fibers follow the curved tube and fade into the tendon.
-            float around = vFiberUv.x * 6.2831853;
-            float fibers = 0.5 + 0.5 * cos(13.0 * around + 0.9 * sin(3.0 * around));
-            float resolved = 1.0 - smoothstep(0.022, 0.065, fwidth(vFiberUv.x));
-            diffuseColor.rgb *= 1.0 - 0.21 * fibers * resolved * (1.0 - vFiberUv.y);`,
-          );
-        };
-      }
-      const mesh = new THREE.Mesh(geo, mat);
+      const mesh = new THREE.Mesh(new FascicleSurface(spec, rig.joints), makeMaterial(spec, this.contraction));
       this.group.add(mesh);
-
-      const pinGeo = new THREE.SphereGeometry(spec.role === 'nerve' ? 0.005 : 0.011, 10, 8);
-      const originPin = new THREE.Mesh(pinGeo, this.pinOriginMat);
-      const insertionPin = new THREE.Mesh(pinGeo, this.pinInsertMat);
-      if (spec.role !== 'nerve') {
-        this.group.add(originPin);
-        this.group.add(insertionPin);
-      }
+      const originPin = new THREE.Mesh(this.pinGeometry, this.pinOriginMat);
+      const insertionPin = new THREE.Mesh(this.pinGeometry, this.pinInsertMat);
+      if (spec.role !== 'nerve') this.group.add(originPin, insertionPin);
 
       const sockets = [spec.origin, ...(spec.via ?? []), spec.insertion];
-      const curve = new THREE.CatmullRomCurve3(sockets.map(name => rig.getSocketWorldPos(name)), false, 'catmullrom', 0.35);
-      const len = curve.getLength();
+      // Centripetal interpolation avoids loops between closely spaced wraps
+      // and long limb segments. Simple two-socket paths are evaluated exactly.
+      const curve = new THREE.CatmullRomCurve3(sockets.map(name => rig.getSocketWorldPos(name)), false, 'centripetal');
+      curve.arcLengthDivisions = 14 * (sockets.length - 1);
+      const len = pathLength(curve);
       this.items.push({
-        spec, sockets, curve, samples: [],
-        mesh,
-        originPin,
-        insertionPin,
+        spec, sockets, curve, mesh, originPin, insertionPin,
+        dirty: true,
         restLength: len,
         maxLength: len * 1.18,
         currentLength: len,
@@ -87,10 +128,23 @@ export class MuscleSystem {
     }
   }
 
-  public setAnatomyDetail(detailed: boolean): void {
+  public setAnatomyDetail(detailed: boolean, atlas = false): void {
     for (const item of this.items) {
       item.mesh.visible = detailed || (item.spec.role !== 'nerve' && item.spec.role !== 'synergist');
       item.originPin.visible = item.insertionPin.visible = detailed;
+      const mat = item.mesh.material;
+      const reveal = detailed || atlas;
+      if (reveal !== ('ANATOMY_DEPTH' in mat.defines)) {
+        if (reveal) mat.defines.ANATOMY_DEPTH = item.spec.role === 'nerve' ? .16 : .14;
+        else delete mat.defines.ANATOMY_DEPTH;
+        mat.needsUpdate = true;
+      }
+      const insertion = atlas && !detailed && item.spec.id.startsWith('lat-');
+      if (insertion !== ('LATISSIMUS_INSERTION' in mat.defines)) {
+        if (insertion) mat.defines.LATISSIMUS_INSERTION = 1;
+        else delete mat.defines.LATISSIMUS_INSERTION;
+        mat.needsUpdate = true;
+      }
     }
   }
 
@@ -103,7 +157,7 @@ export class MuscleSystem {
       const l0 = setupLenMap[item.spec.id] ?? item.restLength;
       const lMax = deepenLenMap[item.spec.id] ?? l0 * 1.16;
       item.restLength = l0;
-      item.maxLength = Math.max(l0 + 0.015, lMax);
+      item.maxLength = lMax;
     }
     this.measureAll(rig);
   }
@@ -118,48 +172,13 @@ export class MuscleSystem {
   }
 
   private updatePath(item: FascicleRuntime, rig: HumanRig): void {
-    item.sockets.forEach((name, index) => rig.getSocketWorldPos(name, item.curve.points[index]));
-    item.curve.updateArcLengths();
-    item.currentLength = item.curve.getLength();
-    item.frames = undefined;
+    for (let i = 0; i < item.sockets.length; ++i) {
+      rig.getSocketWorldPos(item.sockets[i], item.curve.points[i]);
+    }
+    item.currentLength = pathLength(item.curve);
+    item.dirty = true;
   }
 
-  private createSpindleGeometry(tendonRatio: number): THREE.BufferGeometry {
-    const vertCount = (TUBULAR_SEGMENTS + 1) * (RADIAL_SEGMENTS + 1);
-    const uvs = new Float32Array(vertCount * 2);
-    const indices: number[] = [];
-
-    for (let i = 0; i <= TUBULAR_SEGMENTS; i++) {
-      const u = i / TUBULAR_SEGMENTS;
-      const distanceFromEnd = Math.min(u, 1 - u);
-      const tendonMix = tendonRatio > 0
-        ? 1 - THREE.MathUtils.smoothstep(distanceFromEnd, tendonRatio * 0.25, tendonRatio)
-        : 0;
-      for (let j = 0; j <= RADIAL_SEGMENTS; j++) {
-        const a = i * (RADIAL_SEGMENTS + 1) + j;
-        uvs[a * 2] = j / RADIAL_SEGMENTS;
-        uvs[a * 2 + 1] = tendonMix;
-
-        if (i === TUBULAR_SEGMENTS || j === RADIAL_SEGMENTS) continue;
-        const b = a + RADIAL_SEGMENTS + 1;
-        // The circumference derivative crossed with the path tangent points outward.
-        indices.push(a, a + 1, b, b, a + 1, b + 1);
-      }
-    }
-
-    const geo = new THREE.BufferGeometry();
-    for (const name of ['position', 'normal', 'color']) {
-      const attribute = new THREE.BufferAttribute(new Float32Array(vertCount * 3), 3);
-      geo.setAttribute(name, attribute.setUsage(THREE.DynamicDrawUsage));
-    }
-    geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
-    geo.setIndex(indices);
-    return geo;
-  }
-
-  /**
-   * Updates muscle geometry and returns average primary-muscle strain (0..1+).
-   */
   public update(
     rig: HumanRig,
     phase: PnfPhaseId,
@@ -168,29 +187,31 @@ export class MuscleSystem {
     poseChanged = true,
     effort = 0
   ): { strainRatio: number; elongationPct: number } {
-    let strainSum = 0;
-    let primaryCount = 0;
-
-    const bellyCol = new THREE.Color();
-    const ringColor = new THREE.Color();
+    let initial = 0, current = 0, deepest = 0;
+    this.contraction.value = phase === 'resist' && !isMistake ? effort : 0;
 
     for (const item of this.items) {
       const { spec, mesh, originPin, insertionPin } = item;
       const isNerve = spec.role === 'nerve';
       const isSynergist = spec.role === 'synergist';
-      const tendonCol = isSynergist ? SYNERGIST_TENDON : IVORY_TENDON;
       if (poseChanged) this.updatePath(item, rig);
       const { curve, currentLength: len } = item;
-
       const rawStrain = THREE.MathUtils.clamp(
         (len - item.restLength) / Math.max(0.012, item.maxLength - item.restLength),
         0,
         1.25
       );
+      if (!isNerve && !isSynergist) {
+        initial += item.restLength;
+        current += len;
+        deepest += item.maxLength;
+      }
 
-      let bellyBulge = 1.0;
+      if (!mesh.visible) continue;
+      // Only the uniforms change during a stationary resistance or warning
+      // pulse. No resampling, vertex writes or buffer transfers are needed.
+      const bellyCol = mesh.material.color;
       if (isNerve) {
-        // Sciatic / brachial nerve cord: golden yellow, flashes orange if compressed in mistake mode
         if (isMistake) {
           const pulse = 0.5 + 0.5 * Math.sin(elapsedSec * 8.0);
           bellyCol.setRGB(0.98, 0.52 - 0.25 * pulse, 0.12);
@@ -198,98 +219,31 @@ export class MuscleSystem {
           bellyCol.setHex(0xfacc15);
         }
       } else if (isMistake) {
-        // Slack / ineffective stretch color
         bellyCol.setHex(0x9b6464);
       } else {
-        const strain = THREE.MathUtils.clamp(rawStrain, 0, 1);
-        bellyCol.setRGB(0.55 + 0.14 * strain, 0.095 - 0.052 * strain, 0.063 - 0.032 * strain);
-        bellyBulge = 1 - 0.14 * strain;
-        if (phase === 'resist') {
-          bellyCol.lerp(CONTRACTION_COLOR, effort);
-          bellyBulge += 0.22 * effort;
-        }
+        const strain = Math.min(rawStrain, 1);
+        bellyCol.setRGB(.52 + .15 * strain, .074 - .036 * strain, .058 - .029 * strain);
+        bellyCol.lerp(CONTRACTION_COLOR, this.contraction.value);
       }
-
-      if (isSynergist) bellyCol.lerp(SYNERGIST_BELLY, 0.58);
-      if (!isNerve && !isSynergist) {
-        strainSum += isMistake ? rawStrain * 0.25 : rawStrain;
-        primaryCount += 1;
-      }
-
-      if (!mesh.visible) continue;
+      if (isSynergist) bellyCol.lerp(SYNERGIST_BELLY, .58);
+      if (!item.dirty) continue;
       originPin.position.copy(curve.points[0]);
       insertionPin.position.copy(curve.points[curve.points.length - 1]);
-      if (!item.frames) {
-        item.frames = curve.computeFrenetFrames(TUBULAR_SEGMENTS, false);
-        for (let i = 0; i <= TUBULAR_SEGMENTS; i++) {
-          curve.getPointAt(i / TUBULAR_SEGMENTS, item.samples[i] ??= new THREE.Vector3());
-        }
-      }
-      const frames = item.frames;
-      const posAttr = mesh.geometry.getAttribute('position') as THREE.BufferAttribute;
-      const normAttr = mesh.geometry.getAttribute('normal') as THREE.BufferAttribute;
-      const colAttr = mesh.geometry.getAttribute('color') as THREE.BufferAttribute;
-      const uvAttr = mesh.geometry.getAttribute('uv');
-
-      let idx = 0;
-      const normal = new THREE.Vector3();
-
-      for (let i = 0; i <= TUBULAR_SEGMENTS; i++) {
-        const u = i / TUBULAR_SEGMENTS;
-        const pt = item.samples[i];
-        const N = frames.normals[i];
-        const B = frames.binormals[i];
-
-        // Spindle profile: tapered tendon ends, fusiform belly in the center
-        const tendonMix = uvAttr.getY(idx);
-        const bellyProfile = Math.sin(Math.PI * u);
-        const rScale = isNerve ? 1 : (0.34 + 0.66 * Math.pow(bellyProfile, 0.75)) * bellyBulge;
-        const r = spec.radius * rScale;
-        ringColor.copy(bellyCol).lerp(tendonCol, tendonMix);
-        for (let j = 0; j <= RADIAL_SEGMENTS; j++) {
-          const v = (j / RADIAL_SEGMENTS) * Math.PI * 2;
-          const cosV = Math.cos(v);
-          const sinV = Math.sin(v);
-          normal.set(
-            cosV * N.x + sinV * B.x,
-            cosV * N.y + sinV * B.y,
-            cosV * N.z + sinV * B.z
-          );
-
-          posAttr.setXYZ(
-            idx,
-            pt.x + normal.x * r,
-            pt.y + normal.y * r * 0.78,
-            pt.z + normal.z * r,
-          );
-          normal.y /= 0.78;
-          normal.normalize();
-          normAttr.setXYZ(idx, normal.x, normal.y, normal.z);
-          colAttr.setXYZ(idx, ringColor.r, ringColor.g, ringColor.b);
-          idx++;
-        }
-      }
-
-      posAttr.needsUpdate = true;
-      normAttr.needsUpdate = true;
-      colAttr.needsUpdate = true;
-      mesh.geometry.computeBoundingSphere();
+      mesh.geometry.deform(curve, item.restLength, len);
+      item.dirty = false;
     }
 
-    const avgStrain = primaryCount > 0 ? strainSum / primaryCount : 0;
-    const refItem = this.items.find((it) => it.spec.role !== 'nerve');
-    const elongationPct = refItem
-      ? Math.max(0, ((refItem.currentLength - refItem.restLength) / Math.max(0.05, refItem.restLength)) * 100)
-      : avgStrain * 16;
-
+    // Compare the mean primary path length with setup in both modes.
+    // This is a geometric reading, not a measurement of force or injury risk.
     return {
-      strainRatio: THREE.MathUtils.clamp(avgStrain, 0, 1.15),
-      elongationPct: isMistake ? Math.min(3.5, elongationPct * 0.3) : elongationPct,
+      strainRatio: deepest > initial ? THREE.MathUtils.clamp((current - initial) / (deepest - initial), 0, 1) : 0,
+      elongationPct: initial > 0 ? 100 * (current - initial) / initial : 0,
     };
   }
 
   public dispose(): void {
     this.clear();
+    this.pinGeometry.dispose();
     this.pinOriginMat.dispose();
     this.pinInsertMat.dispose();
   }
@@ -297,9 +251,7 @@ export class MuscleSystem {
   public clear(): void {
     for (const item of this.items) {
       item.mesh.geometry.dispose();
-      (item.mesh.material as THREE.Material).dispose();
-      item.originPin.geometry.dispose();
-
+      item.mesh.material.dispose();
     }
     this.items = [];
     this.group.clear();

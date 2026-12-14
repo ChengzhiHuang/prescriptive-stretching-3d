@@ -1,15 +1,18 @@
+import { hipSwing } from './HipSwing';
 import { AnatomicalWindow } from './AnatomicalWindow';
 import type { MuscleWindowPass } from './MuscleWindowPass';
-import { ShoulderSurface } from './ShoulderSurface';
-import { HandSurface } from './HandSurface';
+import { JointSurface } from './JointSurface';
+import { interlaceFinger } from './InterlacedHands';
+import { HandSurface, PalmContact, curlFinger } from './HandSurface';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { HumanSurface } from './HumanSurface';
 import type { BallJointAngles, ClavicleAngles, Euler3, FascicleSpec, PlantedLimb, PoseAngles, PoseId, SpineAngles, Stretch3DSpec } from './types';
 
+const upperArmLen = .285, forearmLen = .255, thighLen = .43, shinLen = .415;
 const DEG = Math.PI / 180;
 
-function createFacelessHead(): THREE.BufferGeometry {
+export function createFacelessHead(): THREE.BufferGeometry {
   // A rounded oval with a slightly narrower jaw. Sections give height, half-width,
   // forward and rear radii, and center depth in millimeters from the neck seam.
   const sections = [
@@ -94,6 +97,8 @@ export function interpolatePoses(a: PoseAngles, b: PoseAngles, t: number): PoseA
 
   return {
     grip: a.grip || b.grip ? [lerpNum(a.grip?.[0], b.grip?.[0], s), lerpNum(a.grip?.[1], b.grip?.[1], s)] : undefined,
+    freeReleaseR: a.freeReleaseR || b.freeReleaseR,
+    interlace: a.interlace && b.interlace,
     rootPos: lp3(a.rootPos ?? [0, 0.94, 0], b.rootPos ?? [0, 0.94, 0]),
     rootYaw: lerpNum(a.rootYaw, b.rootYaw, s),
     rootPitch: lerpNum(a.rootPitch, b.rootPitch, s),
@@ -130,16 +135,36 @@ export function sampleTransition(spec: Stretch3DSpec, from: keyof Stretch3DSpec[
   if (from === 'stretch' && to === 'resist' && spec.technique.resistance === 'hold') return spec.poses.resist;
   if (t <= 0) return spec.poses[from];
   if (t >= 1) return spec.poses[to];
+  if (spec.returnBend && to === 'setup' && (from === 'stretch' || from === 'deepen')) {
+    // Fold, bring the bent leg back, then extend. Never sweep the straight
+    // leg all the way back from abduction. Each arc eases into the next.
+    const fold = (pose: PoseAngles): PoseAngles => ({
+      ...pose,
+      hipR: { ...pose.hipR, flex: spec.returnBend!.hipFlex },
+      kneeR: { flex: spec.returnBend!.kneeFlex },
+    });
+    const a = spec.poses[from], b = spec.poses.setup;
+    if (t < .25) return interpolatePoses(a, fold(a), t / .25);
+    if (t < .75) return interpolatePoses(fold(a), fold(b), (t - .25) / .5);
+    return interpolatePoses(fold(b), b, (t - .75) / .25);
+  }
   const other = from === 'setup' ? to : to === 'setup' ? from : null;
   const guide = other && other !== 'setup' && other !== 'resist' ? spec.approach?.[other] : undefined;
   const base = interpolatePoses(spec.poses[from], spec.poses[to], t);
   if (spec.planted?.length) base.supportPath = { spec, from, to, weight: t * t * (3 - 2 * t) };
   if (!guide || !other) return base;
   const outward = from === 'setup' ? t : 1 - t;
-  const mid = { ...interpolatePoses(spec.poses.setup, spec.poses[other], 0.68), ...guide };
-  const arm = outward < 0.68
-    ? interpolatePoses(spec.poses.setup, mid, outward / 0.68)
-    : interpolatePoses(mid, spec.poses[other], (outward - 0.68) / 0.32);
+  // Reach the approach earlier to leave time to wrap around the crown.
+  // The lift is zero with zero slope at both the guide and the held pose.
+  const reach = spec.approachAt ?? .55;
+  const mid = { ...interpolatePoses(spec.poses.setup, spec.poses[other], reach), ...guide };
+  const wrap = (outward - reach) / (1 - reach);
+  const arm = wrap < 0
+    ? interpolatePoses(spec.poses.setup, mid, outward / reach)
+    : interpolatePoses(mid, spec.poses[other], wrap);
+  if (wrap > 0 && spec.elbowLift && arm.elbowL?.flex != null) {
+    arm.elbowL.flex -= spec.elbowLift * Math.sin(Math.PI * wrap) ** 2;
+  }
   return { ...base, shoulderL: arm.shoulderL, elbowL: arm.elbowL, wristL: arm.wristL };
 }
 
@@ -159,11 +184,13 @@ export class HumanRig {
   private readonly skeletonMeshes: THREE.Mesh[] = [];
   private readonly inverseRestMatrices = new Map<THREE.Bone, THREE.Matrix4>();
   private readonly skullCrown = new THREE.Vector3();
-  private readonly fallbackCrown = new THREE.Vector3();
-  private surface?: { colorPass: ShoulderSurface; window: AnatomicalWindow; crown: THREE.Vector3 };
+  private readonly fallbackCrown = new THREE.Vector3(0, .165, .01);
+  private surface?: { colorPass: JointSurface; window: AnatomicalWindow; crown: THREE.Vector3 };
   private xray = false;
+  private atlasVisible = false;
   private readonly supports = new WeakMap<Stretch3DSpec, Map<PoseId, Map<string, THREE.Matrix4>>>();
   private hands: (HandSurface | undefined)[] = [];
+  private readonly palmContact = new PalmContact();
   private targetMuscles: FascicleSpec[] = [];
 
   private readonly boneMat = new THREE.MeshStandardMaterial({
@@ -192,16 +219,28 @@ export class HumanRig {
     for (const joint of Object.values(this.joints)) {
       this.inverseRestMatrices.set(joint, joint.matrixWorld.clone().invert());
     }
-    this.root.traverse((object) => {
-      if (object instanceof THREE.Mesh && object.material !== this.skinMat) {
-        this.skeletonMeshes.push(object);
-      }
-    });
+    // Sockets are fixed offset markers. Only the joints carry actual motion.
+    for (const socket of Object.values(this.sockets)) {
+      socket.updateMatrix();
+      socket.matrixAutoUpdate = false;
+    }
   }
 
   public attachSurface({ geometry, jointNames }: HumanSurface): boolean {
     if (this.surface) return false;
     const bones = jointNames.map((name) => this.joints[name]);
+    const assists: Record<string, number[]> = geometry.userData.assistWeights ?? {};
+    const { skinIndex, skinWeight } = geometry.attributes;
+    for (const [name, samples] of Object.entries(assists)) {
+      const index = bones.push(this.joints[name]) - 1;
+      for (let j = 0; j < samples.length; j += 2) {
+        const vertex = samples[j], amount = samples[j+1] / 255;
+        const t = (1 - amount) / (1 - skinWeight.getW(vertex));
+        skinIndex.setW(vertex, index);
+        skinWeight.setXYZW(vertex, skinWeight.getX(vertex)*t, skinWeight.getY(vertex)*t,
+          skinWeight.getZ(vertex)*t, amount);
+      }
+    }
     const inverseMatrices = bones.map((bone) => this.inverseRestMatrices.get(bone));
     if (!inverseMatrices.every((matrix) => matrix instanceof THREE.Matrix4)) return false;
 
@@ -216,9 +255,9 @@ export class HumanRig {
       .applyMatrix4(this.inverseRestMatrices.get(this.joints.head)!);
 
     const window = new AnatomicalWindow(geometry, jointNames);
-    const material = new THREE.MeshStandardMaterial({ color: 0xd5bba5, roughness: 0.74 });
-    this.windowPass?.configureSkin(material);
-    const colorPass = new ShoulderSurface(geometry, material, this.joints);
+    const material = new THREE.MeshStandardMaterial({ color: 0xe0b79b, roughness: 0.66 });
+    this.windowPass?.configureSkin(material, jointNames);
+    const colorPass = new JointSurface(geometry, material, this.joints, window.neighbors);
     colorPass.bind(new THREE.Skeleton(bones, inverseMatrices), new THREE.Matrix4());
     colorPass.frustumCulled = false;
     colorPass.boundingSphere = new THREE.Sphere(this.joints.root.position.clone(), 1.5);
@@ -234,8 +273,8 @@ export class HumanRig {
     return true;
   }
 
-  public updateShoulders(): void {
-    this.surface?.colorPass.updateShoulders();
+  public updateFolds(): void {
+    this.surface?.colorPass.updateFolds();
   }
 
   public setBreathing(amount: number): boolean {
@@ -258,16 +297,27 @@ export class HumanRig {
     });
   }
 
+  public setAtlasVisible(visible: boolean): void {
+    if (this.atlasVisible === visible) return;
+    this.atlasVisible = visible;
+    this.syncSurfaceVisibility();
+  }
+
+  private syncSurfaceVisibility(): void {
+    const fallback = !this.atlasVisible && !this.surface;
+    for (const mesh of this.skinMeshes) mesh.visible = fallback;
+    for (const mesh of this.skeletonMeshes) mesh.visible = !this.atlasVisible && (this.xray || fallback);
+    if (this.surface) this.surface.colorPass.visible = !this.atlasVisible && !this.xray;
+  }
+
   public setXrayMode(xray: boolean): void {
+    if (!this.atlasVisible && (xray || !this.surface) && !this.skeletonMeshes.length) this.buildSkeleton();
     this.xray = xray;
-    const crown = xray ? this.skullCrown : (this.surface?.crown ?? this.fallbackCrown);
+    const crown = xray && !this.atlasVisible ? this.skullCrown : (this.surface?.crown ?? this.fallbackCrown);
     this.sockets.head_crown.position.copy(crown);
+    this.sockets.head_crown.updateMatrix();
     this.skinMat.opacity = xray ? 0.1 : 0.34;
-    for (const mesh of this.skinMeshes) mesh.visible = !this.surface;
-    for (const mesh of this.skeletonMeshes) mesh.visible = xray || !this.surface;
-    if (this.surface) {
-      this.surface.colorPass.visible = !xray;
-    }
+    this.syncSurfaceVisibility();
   }
 
   public disposeSurface(): void {
@@ -278,7 +328,7 @@ export class HumanRig {
       this.root.remove(this.surface.colorPass);
       this.surface = undefined;
       this.shoulderShapes = [];
-      this.setXrayMode(this.xray);
+      this.hands = [];
     }
   }
 
@@ -483,14 +533,6 @@ export class HumanRig {
     const rootNode = this.makeJoint('root', this.root, 0, 0.94, 0);
     const pelvis = this.makeJoint('pelvis', rootNode, 0, 0, 0);
 
-    this.addPelvicBones(pelvis);
-
-    const pelvisSkin = new THREE.Mesh(new THREE.SphereGeometry(0.165, 20, 16), this.skinMat);
-    pelvisSkin.scale.set(1.08, 0.72, 0.78);
-    pelvisSkin.position.set(0, -0.01, -0.01);
-    pelvis.add(pelvisSkin);
-    this.skinMeshes.push(pelvisSkin);
-
     // Pelvis sockets
     this.addSocket('pelvis_center', pelvis, 0, 0.01, 0);
     for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
@@ -505,6 +547,178 @@ export class HumanRig {
 
     // Lumbar spine (y = 0 -> +0.18)
     const lumbar = this.makeJoint('lumbar', pelvis, 0, 0.05, -0.02);
+    this.addSocket('lumbar_disc', lumbar, 0, 0.065, -0.01);
+    this.addSocket('navel', lumbar, 0, 0.08, 0.125);
+    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
+      this.addSocket(`lumbar_transverse${sfx}`, lumbar, sg * 0.042, 0.085, -0.014);
+      this.addSocket(`t12_l4_ant${sfx}`, lumbar, sg * 0.028, 0.095, 0.016);
+      this.addSocket(`iliac_fossa${sfx}`, pelvis, sg * 0.085, 0.025, 0.032);
+      this.addSocket(`sacrum_post${sfx}`, pelvis, sg * 0.034, 0.008, -0.072);
+    }
+
+    // Thoracic spine & Ribcage (y = 0 -> +0.28)
+    const thoracic = this.makeJoint('thoracic', lumbar, 0, 0.175, 0);
+    this.addSocket('sternum_upper', thoracic, 0, 0.225, 0.126);
+    this.addSocket('sternum_mid', thoracic, 0, 0.165, 0.134);
+    this.addSocket('sternum_lower', thoracic, 0, 0.105, 0.132);
+    this.addSocket('t1_spinous', thoracic, 0, 0.265, -0.036);
+    this.addSocket('t4_spinous', thoracic, 0, 0.195, -0.044);
+    this.addSocket('t8_spinous', thoracic, 0, 0.11, -0.042);
+    this.addSocket('t12_spinous', thoracic, 0, 0.02, -0.032);
+    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
+      this.addSocket(`rib1${sfx}`, thoracic, sg * 0.056, 0.246, 0.045);
+      this.addSocket(`rib2${sfx}`, thoracic, sg * 0.074, 0.218, 0.068);
+      this.addSocket(`ribs_3_5${sfx}`, thoracic, sg * 0.088, 0.165, 0.105);
+      this.addSocket(`rib12${sfx}`, thoracic, sg * 0.108, 0.028, -0.032);
+    }
+
+    // Neck & Head
+    const neck = this.makeJoint('neck', thoracic, 0, 0.275, 0.005);
+    this.addSocket('c7_spinous', neck, 0, 0.005, -0.032);
+    this.addSocket('c4_spinous', neck, 0, 0.048, -0.024);
+    this.addSocket('c1_arch', neck, 0, 0.084, -0.026);
+    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
+      this.addSocket(`c_transverse_upper${sfx}`, neck, sg * 0.024, 0.074, -0.004);
+      this.addSocket(`c_transverse${sfx}`, neck, sg * 0.026, 0.05, 0.0);
+    }
+
+    const head = this.makeJoint('head', neck, 0, 0.095, 0.008);
+    this.addSocket('occiput', head, 0, 0.042, -0.078);
+    this.addSocket('vertex', head, 0, 0.205, 0.005);
+    this.addSocket('head_crown', head, 0, 0, 0).position.copy(this.fallbackCrown);
+    this.addSocket('forehead', head, 0, 0.092, 0.084);
+    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
+      this.addSocket(`occiput${sfx}`, head, sg * 0.026, 0.044, -0.075);
+      this.addSocket(`mastoid${sfx}`, head, sg * 0.068, 0.046, -0.022);
+      this.addSocket(`temple${sfx}`, head, sg * 0.072, 0.097, 0.015);
+    }
+
+    // Bilateral Shoulder Girdle (Clavicle + Scapula + Arm + Forearm + Hand)
+    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
+      const clav = this.makeJoint(`clavicle${sfx}`, thoracic, sg * 0.022, 0.242, 0.112);
+
+      // The blade pivots at the glenoid. It can glide over the ribs without
+      // changing the authored end-effector path or rotating the entire chest.
+      const scapula = this.makeJoint(`scapula${sfx}`, clav, sg * .168, -.006, -.092);
+      this.addSocket(`lat_posterior_crest${sfx}`, pelvis, sg * .087, .063, .004);
+      this.addSocket(`lat_aponeurosis${sfx}`, lumbar, sg * .025, .077, .015);
+      this.addSocket(`lat_lumbar_wrap${sfx}`, lumbar, sg * .069, .077, .041);
+      this.addSocket(`lat_iliac_wrap${sfx}`, thoracic, sg * .084, .072, .044);
+      this.addSocket(`lat_vertebral_wrap${sfx}`, thoracic, sg * .042, .064, .010);
+      this.addSocket(`lat_lateral_fold${sfx}`, thoracic, sg * .115, .194, .028);
+      this.addSocket(`lat_medial_fold${sfx}`, thoracic, sg * .104, .198, .015);
+      this.addSocket(`lat_axilla${sfx}`, clav, sg * .143, 0, -.073);
+      this.addSocket(`clavicle_med${sfx}`, clav, sg * 0.025, 0.003, -0.012);
+      this.addSocket(`clavicle_lat${sfx}`, clav, sg * 0.125, 0.012, -0.068);
+      this.addSocket(`acromion${sfx}`, clav, sg * 0.172, 0.016, -0.092);
+      this.addSocket(`coracoid${sfx}`, clav, sg * 0.138, -0.008, -0.055);
+      if (sfx === 'R') this.addSocket('strap_shoulderR', clav, -0.155, 0.045, -0.165);
+      this.addSocket(`scapula_sup_angle${sfx}`, clav, sg * 0.066, 0.022, -0.124);
+      this.addSocket(`supraspinous_fossa${sfx}`, clav, sg * 0.095, 0.02, -0.125);
+      this.addSocket(`infraspinous_fossa_sup${sfx}`, clav, sg * 0.088, -0.025, -0.132);
+      this.addSocket(`infraspinous_fossa_inf${sfx}`, clav, sg * 0.092, -0.082, -0.128);
+      this.addSocket(`scapula_medial_border${sfx}`, clav, sg * 0.068, -0.04, -0.128);
+      this.addSocket(`scapula_inf_angle${sfx}`, clav, sg * 0.075, -0.115, -0.125);
+      this.addSocket(`supraglenoid_tubercle${sfx}`, clav, sg * 0.162, 0.01, -0.086);
+      this.addSocket(`infraglenoid_tubercle${sfx}`, clav, sg * 0.158, -0.022, -0.098);
+
+      // Glenohumeral (Shoulder) Joint
+      const shoulder = this.makeJoint(`shoulder${sfx}`, clav, sg * 0.168, -0.006, -0.092);
+      this.addSocket(`shoulder_joint${sfx}`, shoulder, 0, 0, 0);
+      this.addSocket(`shoulder_post_capsule${sfx}`, clav, sg * 0.172, -0.008, -0.126);
+      this.addSocket(`shoulder_ant_capsule${sfx}`, clav, sg * 0.168, -0.006, -0.048);
+      this.addSocket(`shoulder_inf_capsule${sfx}`, clav, sg * 0.145, -0.045, -0.105);
+      this.addSocket(`humerus_greater_tubercle${sfx}`, shoulder, sg * 0.036, -0.022, -0.018);
+      this.addSocket(`humerus_bicipital_ridge${sfx}`, shoulder, sg * 0.026, -0.092, 0.028);
+      this.addSocket(`humerus_groove${sfx}`, shoulder, -sg * .007, -.088, .013);
+      this.addSocket(`humerus_med_crest${sfx}`, shoulder, -sg * 0.022, -0.105, -0.012);
+      this.addSocket(`humerus_post_shaft${sfx}`, shoulder, 0, -0.145, -0.026);
+      this.addSocket(`humerus_lat_epicondyle${sfx}`, shoulder, sg * 0.028, -upperArmLen + 0.012, 0);
+      this.addSocket(`humerus_med_epicondyle${sfx}`, shoulder, -sg * 0.026, -upperArmLen + 0.012, 0);
+
+      // Elbow & Forearm
+      const elbow = this.makeJoint(`elbow${sfx}`, shoulder, 0, -upperArmLen, 0);
+      this.makeJoint(`ulna${sfx}`, shoulder, 0, -upperArmLen, 0);
+      this.makeJoint(`elbowFold${sfx}`, shoulder, 0, -upperArmLen, 0);
+      this.addSocket(`elbow_joint${sfx}`, elbow, 0, 0, 0);
+      this.addSocket(`elbow_post_wrap${sfx}`, shoulder, 0, -upperArmLen - 0.008, -0.028);
+      this.addSocket(`olecranon${sfx}`, elbow, 0, 0.028, -0.028);
+      this.addSocket(`radial_tuberosity${sfx}`, elbow, sg * 0.016, -0.048, 0.022);
+      this.addSocket(`forearm_mid${sfx}`, elbow, 0, -forearmLen * 0.55, 0);
+      this.addSocket(`wrist_palmar${sfx}`, elbow, 0, -forearmLen + 0.004, 0.026);
+      this.addSocket(`wrist_dorsal${sfx}`, elbow, 0, -forearmLen + 0.004, -0.026);
+      this.addSocket(`wrist_ulnar${sfx}`, elbow, -sg * 0.024, -forearmLen + 0.009, -0.021);
+      this.addSocket(`wrist_radial${sfx}`, elbow, sg * 0.018, -forearmLen + 0.004, -0.024);
+
+      // Wrist & Hand
+      const wrist = this.makeJoint(`wrist${sfx}`, elbow, 0, -forearmLen, 0);
+      this.addSocket(`hand${sfx}`, wrist, 0, -0.065, 0.005);
+      this.addSocket(`metacarpal_2_3${sfx}`, wrist, -sg * 0.01, -0.056, -0.018);
+      this.addSocket(`metacarpal_5${sfx}`, wrist, -sg * 0.024, -0.057, -0.015);
+      this.addSocket(`metacarpal_3${sfx}`, wrist, -sg * 0.001, -0.060, -0.018);
+      this.addSocket(`palm_fingers${sfx}`, wrist, 0, -0.098, 0.018);
+      this.addSocket(`dorsal_fingers${sfx}`, wrist, 0, -0.095, -0.018);
+    }
+
+    // Bilateral Lower Limb (Hip + Femur + Knee + Tibia/Fibula + Ankle + Foot)
+    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
+      const hip = this.makeJoint(`hip${sfx}`, pelvis, sg * 0.096, -0.045, 0.0);
+      this.makeJoint(`hipFold${sfx}`, pelvis, sg * .096, -.045, 0);
+      this.makeJoint(`kneeFold${sfx}`, hip, 0, -thighLen, 0);
+      this.addSocket(`hip_joint${sfx}`, hip, 0, 0, 0);
+      this.addSocket(`hip_post_wrap${sfx}`, pelvis, sg * 0.098, -0.062, -0.062);
+      this.addSocket(`piriformis_lower_wrap${sfx}`, pelvis, sg * 0.105, -0.043, -0.080);
+      this.addSocket(`hip_lat_wrap${sfx}`, pelvis, sg * 0.158, -0.035, 0.012);
+      this.addSocket(`greater_trochanter${sfx}`, hip, sg * 0.048, -0.032, -0.016);
+      this.addSocket(`trochanter_anterior${sfx}`, hip, sg * 0.045, -0.034, 0.009);
+      this.addSocket(`lesser_trochanter${sfx}`, hip, -sg * 0.018, -0.052, -0.012);
+      this.addSocket(`gluteal_tuberosity${sfx}`, hip, sg * 0.028, -0.105, -0.032);
+      this.addSocket(`femur_linea_aspera${sfx}`, hip, -sg * 0.016, -0.19, -0.02);
+      this.addSocket(`femur_proximal_aspera${sfx}`, hip, -sg * 0.018, -0.102, -0.026);
+      this.addSocket(`thigh_lat_itb${sfx}`, hip, sg * 0.052, -0.21, 0.0);
+      this.addSocket(`thigh_ant_mid${sfx}`, hip, 0, -0.21, 0.038);
+      this.addSocket(`thigh_mid_post${sfx}`, hip, 0, -thighLen * 0.52, -0.038);
+      this.addSocket(`femur_condyle_med${sfx}`, hip, -sg * 0.024, -thighLen + 0.025, -0.026);
+      this.addSocket(`femur_condyle_lat${sfx}`, hip, sg * 0.024, -thighLen + 0.025, -0.026);
+
+      // Knee & Lower Leg
+      const knee = this.makeJoint(`knee${sfx}`, hip, 0, -thighLen, 0);
+      this.addSocket(`knee_joint${sfx}`, knee, 0, 0, 0);
+      this.addSocket(`patella_ant${sfx}`, knee, 0, 0.008, 0.04);
+      this.addSocket(`knee_post_wrap${sfx}`, knee, 0, -0.01, -0.034);
+      this.addSocket(`tibia_med_condyle${sfx}`, knee, -sg * 0.024, -0.038, -0.02);
+      this.addSocket(`pes_anserinus${sfx}`, knee, -sg * 0.026, -0.052, 0.012);
+      this.addSocket(`gerdy_tubercle${sfx}`, knee, sg * 0.03, -0.036, 0.016);
+      this.addSocket(`fibula_head${sfx}`, knee, sg * 0.028, -0.042, -0.016);
+      this.addSocket(`tibial_tuberosity${sfx}`, knee, 0, -0.048, 0.03);
+      this.addSocket(`tibia_post_upper${sfx}`, knee, 0, -0.105, -0.026);
+      this.addSocket(`tibia_lat_shaft${sfx}`, knee, sg * 0.018, -0.125, 0.022);
+      this.addSocket(`calf_belly_lower${sfx}`, knee, 0, -shinLen * 0.52, -0.036);
+      this.addSocket(`achilles_mid${sfx}`, knee, 0, -shinLen * 0.78, -0.03);
+      this.addSocket(`ankle_ant_retinaculum${sfx}`, knee, 0, -shinLen + 0.018, 0.026);
+
+      // Ankle & Foot
+      const ankle = this.makeJoint(`ankle${sfx}`, knee, 0, -shinLen, 0);
+      this.addSocket(`ankle_joint${sfx}`, ankle, 0, 0, 0);
+      this.addSocket(`calcaneus${sfx}`, ankle, 0, -0.024, -0.048);
+      this.addSocket(`medial_cuneiform${sfx}`, ankle, -sg * 0.026, -0.034, 0.068);
+      this.addSocket(`forefoot${sfx}`, ankle, 0, -0.045, 0.115);
+    }
+  }
+
+
+  /** The opaque surface uses joint transforms only. Build the rib cage, bones,
+   * and fallback shell on first X-ray use or while a slow asset is in flight. */
+  private buildSkeleton(): void {
+    const { pelvis, lumbar, thoracic, neck, head } = this.joints;
+    this.addPelvicBones(pelvis);
+
+    const pelvisSkin = new THREE.Mesh(new THREE.SphereGeometry(0.165, 20, 16), this.skinMat);
+    pelvisSkin.scale.set(1.08, 0.72, 0.78);
+    pelvisSkin.position.set(0, -0.01, -0.01);
+    pelvis.add(pelvisSkin);
+    this.skinMeshes.push(pelvisSkin);
+
     for (let i = 0; i < 5; i++) {
       const vy = 0.02 + i * 0.032;
       const vBody = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.03, 0.022, 12), this.boneMat);
@@ -519,17 +733,7 @@ export class HumanRig {
     abdomenSkin.position.set(0, 0.09, 0.022);
     lumbar.add(abdomenSkin);
     this.skinMeshes.push(abdomenSkin);
-    this.addSocket('lumbar_disc', lumbar, 0, 0.065, -0.01);
-    this.addSocket('navel', lumbar, 0, 0.08, 0.125);
-    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
-      this.addSocket(`lumbar_transverse${sfx}`, lumbar, sg * 0.042, 0.085, -0.014);
-      this.addSocket(`t12_l4_ant${sfx}`, lumbar, sg * 0.028, 0.095, 0.016);
-      this.addSocket(`iliac_fossa${sfx}`, pelvis, sg * 0.085, 0.025, 0.032);
-      this.addSocket(`sacrum_post${sfx}`, pelvis, sg * 0.034, 0.008, -0.072);
-    }
 
-    // Thoracic spine & Ribcage (y = 0 -> +0.28)
-    const thoracic = this.makeJoint('thoracic', lumbar, 0, 0.175, 0);
     for (let i = 0; i < 12; i++) {
       const vy = 0.023 + i * 0.020;
       const radius = 0.023 - i * 0.0006;
@@ -550,22 +754,6 @@ export class HumanRig {
     thoracic.add(chestSkin);
     this.skinMeshes.push(chestSkin);
 
-    this.addSocket('sternum_upper', thoracic, 0, 0.225, 0.126);
-    this.addSocket('sternum_mid', thoracic, 0, 0.165, 0.134);
-    this.addSocket('sternum_lower', thoracic, 0, 0.105, 0.132);
-    this.addSocket('t1_spinous', thoracic, 0, 0.265, -0.036);
-    this.addSocket('t4_spinous', thoracic, 0, 0.195, -0.044);
-    this.addSocket('t8_spinous', thoracic, 0, 0.11, -0.042);
-    this.addSocket('t12_spinous', thoracic, 0, 0.02, -0.032);
-    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
-      this.addSocket(`rib1${sfx}`, thoracic, sg * 0.056, 0.246, 0.045);
-      this.addSocket(`rib2${sfx}`, thoracic, sg * 0.074, 0.218, 0.068);
-      this.addSocket(`ribs_3_5${sfx}`, thoracic, sg * 0.088, 0.165, 0.105);
-      this.addSocket(`rib12${sfx}`, thoracic, sg * 0.108, 0.028, -0.032);
-    }
-
-    // Neck & Head
-    const neck = this.makeJoint('neck', thoracic, 0, 0.275, 0.005);
     for (let i = 0; i < 4; i++) {
       const cv = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.021, 0.018, 10), this.boneMat);
       cv.position.set(0, 0.016 + i * 0.022, 0.004);
@@ -576,15 +764,6 @@ export class HumanRig {
     neck.add(neckSkin);
     this.skinMeshes.push(neckSkin);
 
-    this.addSocket('c7_spinous', neck, 0, 0.005, -0.032);
-    this.addSocket('c4_spinous', neck, 0, 0.048, -0.024);
-    this.addSocket('c1_arch', neck, 0, 0.084, -0.026);
-    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
-      this.addSocket(`c_transverse_upper${sfx}`, neck, sg * 0.024, 0.074, -0.004);
-      this.addSocket(`c_transverse${sfx}`, neck, sg * 0.026, 0.05, 0.0);
-    }
-
-    const head = this.makeJoint('head', neck, 0, 0.095, 0.008);
     const headGeometry = createFacelessHead();
     const headPositions = headGeometry.getAttribute('position');
     this.fallbackCrown.fromBufferAttribute(headPositions, headPositions.count - 1);
@@ -598,21 +777,10 @@ export class HumanRig {
     cranium.updateMatrix();
     this.skullCrown.copy(this.fallbackCrown).applyMatrix4(cranium.matrix);
     head.add(cranium, fallbackHead);
-
-    this.addSocket('occiput', head, 0, 0.042, -0.078);
-    this.addSocket('vertex', head, 0, 0.205, 0.005);
-    this.addSocket('head_crown', head, 0, 0, 0).position.copy(this.fallbackCrown);
-    this.addSocket('forehead', head, 0, 0.092, 0.084);
     for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
-      this.addSocket(`occiput${sfx}`, head, sg * 0.026, 0.044, -0.075);
-      this.addSocket(`mastoid${sfx}`, head, sg * 0.068, 0.046, -0.022);
-      this.addSocket(`temple${sfx}`, head, sg * 0.072, 0.097, 0.015);
-    }
-
-    // Bilateral Shoulder Girdle (Clavicle + Scapula + Arm + Forearm + Hand)
-    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
-      const clav = this.makeJoint(`clavicle${sfx}`, thoracic, sg * 0.022, 0.242, 0.112);
-
+      const clav = this.joints['clavicle' + sfx], shoulder = this.joints['shoulder' + sfx];
+      const elbow = this.joints['elbow' + sfx], wrist = this.joints['wrist' + sfx];
+      const hip = this.joints['hip' + sfx], knee = this.joints['knee' + sfx], ankle = this.joints['ankle' + sfx];
       // Clavicle bone from sternoclavicular joint out to acromion
       const clavEnd: [number, number, number] = [sg * 0.162, 0.012, -0.085];
       this.addLimbSegment(clav, [0, 0, 0], clavEnd, 0.018, 0.018, 0.011);
@@ -634,53 +802,8 @@ export class HumanRig {
       spineRidge.position.set(sg * 0.112, 0.006, -0.132);
       spineRidge.rotation.z = sg * -0.15;
       clav.add(spineRidge);
-
-      this.addSocket(`clavicle_med${sfx}`, clav, sg * 0.025, 0.003, -0.012);
-      this.addSocket(`clavicle_lat${sfx}`, clav, sg * 0.125, 0.012, -0.068);
-      this.addSocket(`acromion${sfx}`, clav, sg * 0.172, 0.016, -0.092);
-      this.addSocket(`coracoid${sfx}`, clav, sg * 0.138, -0.008, -0.055);
-      if (sfx === 'R') this.addSocket('strap_shoulderR', clav, -0.155, 0.045, -0.165);
-      this.addSocket(`scapula_sup_angle${sfx}`, clav, sg * 0.066, 0.022, -0.124);
-      this.addSocket(`supraspinous_fossa${sfx}`, clav, sg * 0.095, 0.02, -0.125);
-      this.addSocket(`infraspinous_fossa_sup${sfx}`, clav, sg * 0.088, -0.025, -0.132);
-      this.addSocket(`infraspinous_fossa_inf${sfx}`, clav, sg * 0.092, -0.082, -0.128);
-      this.addSocket(`scapula_medial_border${sfx}`, clav, sg * 0.068, -0.04, -0.128);
-      this.addSocket(`scapula_inf_angle${sfx}`, clav, sg * 0.075, -0.115, -0.125);
-      this.addSocket(`supraglenoid_tubercle${sfx}`, clav, sg * 0.162, 0.01, -0.086);
-      this.addSocket(`infraglenoid_tubercle${sfx}`, clav, sg * 0.158, -0.022, -0.098);
-
-      // Glenohumeral (Shoulder) Joint
-      const shoulder = this.makeJoint(`shoulder${sfx}`, clav, sg * 0.168, -0.006, -0.092);
-      const upperArmLen = 0.285;
       this.addLimbSegment(shoulder, [0, 0, 0], [0, -upperArmLen, 0], 0.052, 0.042, 0.018);
-
-      this.addSocket(`shoulder_joint${sfx}`, shoulder, 0, 0, 0);
-      this.addSocket(`shoulder_post_capsule${sfx}`, clav, sg * 0.172, -0.008, -0.126);
-      this.addSocket(`shoulder_ant_capsule${sfx}`, clav, sg * 0.168, -0.006, -0.048);
-      this.addSocket(`shoulder_inf_capsule${sfx}`, clav, sg * 0.145, -0.045, -0.105);
-      this.addSocket(`humerus_greater_tubercle${sfx}`, shoulder, sg * 0.036, -0.022, -0.018);
-      this.addSocket(`humerus_bicipital_ridge${sfx}`, shoulder, sg * 0.026, -0.092, 0.028);
-      this.addSocket(`humerus_med_crest${sfx}`, shoulder, -sg * 0.022, -0.105, -0.012);
-      this.addSocket(`humerus_post_shaft${sfx}`, shoulder, 0, -0.145, -0.026);
-      this.addSocket(`humerus_lat_epicondyle${sfx}`, shoulder, sg * 0.028, -upperArmLen + 0.012, 0);
-      this.addSocket(`humerus_med_epicondyle${sfx}`, shoulder, -sg * 0.026, -upperArmLen + 0.012, 0);
-
-      // Elbow & Forearm
-      const elbow = this.makeJoint(`elbow${sfx}`, shoulder, 0, -upperArmLen, 0);
-      const forearmLen = 0.255;
       this.addLimbSegment(elbow, [0, 0, 0], [0, -forearmLen, 0], 0.041, 0.03, 0.015);
-      this.addSocket(`elbow_joint${sfx}`, elbow, 0, 0, 0);
-      this.addSocket(`elbow_post_wrap${sfx}`, shoulder, 0, -upperArmLen - 0.008, -0.028);
-      this.addSocket(`olecranon${sfx}`, elbow, 0, 0.028, -0.028);
-      this.addSocket(`radial_tuberosity${sfx}`, elbow, sg * 0.016, -0.048, 0.022);
-      this.addSocket(`forearm_mid${sfx}`, elbow, 0, -forearmLen * 0.55, 0);
-      this.addSocket(`wrist_palmar${sfx}`, elbow, 0, -forearmLen + 0.004, 0.026);
-      this.addSocket(`wrist_dorsal${sfx}`, elbow, 0, -forearmLen + 0.004, -0.026);
-      this.addSocket(`wrist_ulnar${sfx}`, elbow, -sg * 0.024, -forearmLen + 0.009, -0.021);
-      this.addSocket(`wrist_radial${sfx}`, elbow, sg * 0.018, -forearmLen + 0.004, -0.024);
-
-      // Wrist & Hand
-      const wrist = this.makeJoint(`wrist${sfx}`, elbow, 0, -forearmLen, 0);
       const palm = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.095, 0.065), this.boneMat);
       palm.position.set(0, -0.048, 0.005);
       wrist.add(palm);
@@ -688,67 +811,18 @@ export class HumanRig {
       palmSkin.position.set(0, -0.05, 0.005);
       wrist.add(palmSkin);
       this.skinMeshes.push(palmSkin);
-      this.addSocket(`hand${sfx}`, wrist, 0, -0.065, 0.005);
-      this.addSocket(`metacarpal_2_3${sfx}`, wrist, -sg * 0.01, -0.056, -0.018);
-      this.addSocket(`metacarpal_5${sfx}`, wrist, -sg * 0.024, -0.057, -0.015);
-      this.addSocket(`metacarpal_3${sfx}`, wrist, -sg * 0.001, -0.060, -0.018);
-      this.addSocket(`palm_fingers${sfx}`, wrist, 0, -0.098, 0.018);
-      this.addSocket(`dorsal_fingers${sfx}`, wrist, 0, -0.095, -0.018);
-    }
-
-    // Bilateral Lower Limb (Hip + Femur + Knee + Tibia/Fibula + Ankle + Foot)
-    for (const [sfx, sg] of [['R', -1], ['L', 1]] as const) {
-      const hip = this.makeJoint(`hip${sfx}`, pelvis, sg * 0.096, -0.045, 0.0);
-      const thighLen = 0.43;
       this.addLimbSegment(hip, [0, 0, 0], [0, -thighLen, 0], 0.076, 0.056, 0.024);
 
       // Greater trochanter bony prominence
       const trochanter = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 8), this.boneMat);
       trochanter.position.set(sg * 0.032, -0.018, -0.008);
       hip.add(trochanter);
-
-      this.addSocket(`hip_joint${sfx}`, hip, 0, 0, 0);
-      this.addSocket(`hip_post_wrap${sfx}`, pelvis, sg * 0.098, -0.062, -0.062);
-      this.addSocket(`piriformis_lower_wrap${sfx}`, pelvis, sg * 0.105, -0.043, -0.080);
-      this.addSocket(`hip_lat_wrap${sfx}`, pelvis, sg * 0.158, -0.035, 0.012);
-      this.addSocket(`greater_trochanter${sfx}`, hip, sg * 0.048, -0.032, -0.016);
-      this.addSocket(`trochanter_anterior${sfx}`, hip, sg * 0.045, -0.034, 0.009);
-      this.addSocket(`lesser_trochanter${sfx}`, hip, -sg * 0.018, -0.052, -0.012);
-      this.addSocket(`gluteal_tuberosity${sfx}`, hip, sg * 0.028, -0.105, -0.032);
-      this.addSocket(`femur_linea_aspera${sfx}`, hip, -sg * 0.016, -0.19, -0.02);
-      this.addSocket(`femur_proximal_aspera${sfx}`, hip, -sg * 0.018, -0.102, -0.026);
-      this.addSocket(`thigh_lat_itb${sfx}`, hip, sg * 0.052, -0.21, 0.0);
-      this.addSocket(`thigh_ant_mid${sfx}`, hip, 0, -0.21, 0.038);
-      this.addSocket(`thigh_mid_post${sfx}`, hip, 0, -thighLen * 0.52, -0.038);
-      this.addSocket(`femur_condyle_med${sfx}`, hip, -sg * 0.024, -thighLen + 0.025, -0.026);
-      this.addSocket(`femur_condyle_lat${sfx}`, hip, sg * 0.024, -thighLen + 0.025, -0.026);
-
-      // Knee & Lower Leg
-      const knee = this.makeJoint(`knee${sfx}`, hip, 0, -thighLen, 0);
       const patella = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 8), this.boneMat);
       patella.scale.set(1, 1.1, 0.55);
       patella.position.set(0, 0.005, 0.036);
       knee.add(patella);
 
-      const shinLen = 0.415;
       this.addLimbSegment(knee, [0, 0, 0], [0, -shinLen, 0], 0.054, 0.036, 0.019);
-
-      this.addSocket(`knee_joint${sfx}`, knee, 0, 0, 0);
-      this.addSocket(`patella_ant${sfx}`, knee, 0, 0.008, 0.04);
-      this.addSocket(`knee_post_wrap${sfx}`, knee, 0, -0.01, -0.034);
-      this.addSocket(`tibia_med_condyle${sfx}`, knee, -sg * 0.024, -0.038, -0.02);
-      this.addSocket(`pes_anserinus${sfx}`, knee, -sg * 0.026, -0.052, 0.012);
-      this.addSocket(`gerdy_tubercle${sfx}`, knee, sg * 0.03, -0.036, 0.016);
-      this.addSocket(`fibula_head${sfx}`, knee, sg * 0.028, -0.042, -0.016);
-      this.addSocket(`tibial_tuberosity${sfx}`, knee, 0, -0.048, 0.03);
-      this.addSocket(`tibia_post_upper${sfx}`, knee, 0, -0.105, -0.026);
-      this.addSocket(`tibia_lat_shaft${sfx}`, knee, sg * 0.018, -0.125, 0.022);
-      this.addSocket(`calf_belly_lower${sfx}`, knee, 0, -shinLen * 0.52, -0.036);
-      this.addSocket(`achilles_mid${sfx}`, knee, 0, -shinLen * 0.78, -0.03);
-      this.addSocket(`ankle_ant_retinaculum${sfx}`, knee, 0, -shinLen + 0.018, 0.026);
-
-      // Ankle & Foot
-      const ankle = this.makeJoint(`ankle${sfx}`, knee, 0, -shinLen, 0);
       const calcaneus = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), this.boneMat);
       calcaneus.scale.set(0.85, 0.85, 1.25);
       calcaneus.position.set(0, -0.026, -0.032);
@@ -762,25 +836,35 @@ export class HumanRig {
       footSkin.position.set(0, -0.03, 0.056);
       ankle.add(footSkin);
       this.skinMeshes.push(footSkin);
-
-      this.addSocket(`ankle_joint${sfx}`, ankle, 0, 0, 0);
-      this.addSocket(`calcaneus${sfx}`, ankle, 0, -0.024, -0.048);
-      this.addSocket(`medial_cuneiform${sfx}`, ankle, -sg * 0.026, -0.034, 0.068);
-      this.addSocket(`forefoot${sfx}`, ankle, 0, -0.045, 0.115);
     }
+    this.joints.root.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      object.updateMatrix();
+      object.matrixAutoUpdate = false;
+      if (object.material !== this.skinMat) this.skeletonMeshes.push(object);
+    });
   }
 
+  public grip?: PoseAngles['grip'];
+  public interlace = false;
+  private freeReleaseR = false;
+  get releasingRightHand() { return this.freeReleaseR; }
+
   public applyPose(pose: PoseAngles): void {
-    if (this.surface && (pose.grip || this.hands.length)) {
+    this.grip = pose.grip;
+    this.interlace = !!pose.interlace;
+    this.freeReleaseR = !!pose.freeReleaseR;
+    if (this.surface && (this.interlace || pose.grip || this.hands.length)) {
       const mesh = this.surface.colorPass;
       for (const [i, side] of ['R', 'L'].entries()) {
         const amount = pose.grip?.[i] ?? 0;
-        if (amount && !this.hands[i]) {
+        if ((amount || this.interlace) && !this.hands[i]) {
           const bone = this.joints['wrist' + side];
+          mesh.prepareWrist(bone);
           this.hands[i] = new HandSurface(mesh.geometry, mesh.skeleton.bones.indexOf(bone),
             this.inverseRestMatrices.get(bone)!, i === 0 ? 1 : -1);
         }
-        this.hands[i]?.setAmount(amount);
+        this.hands[i]?.setAmount(amount, i === 0 && this.freeReleaseR, this.interlace);
       }
     }
     const [rx, ry, rz] = pose.rootPos ?? [0, 0.94, 0];
@@ -884,7 +968,27 @@ export class HumanRig {
 
     this.root.updateMatrixWorld(true);
     if (pose.supportPath) this.plantLimbs(pose, pose.supportPath);
-    this.surface?.colorPass.markPoseDirty();
+    if (this.surface) for (const side of ['R','L']) {
+      const wrist = this.joints['wrist'+side];
+      for (const joint of [this.joints.kneeR, this.joints.kneeL, this.joints[side==='L'?'elbowR':'elbowL']]) {
+        const d = this.palmContact.brace(wrist.matrixWorld, joint.matrixWorld, this.surface.colorPass.geometry,
+          this.inverseRestMatrices.get(wrist)!, side==='R', joint.name.startsWith('knee'));
+        if (!d) continue;
+        this.placeLimb(wrist,new THREE.Vector3().setFromMatrixPosition(wrist.matrixWorld).add(d),
+          new THREE.Quaternion().setFromRotationMatrix(wrist.matrixWorld));
+      }
+    }
+    const hand = this.joints.wristL;
+    // The alternating fingers pass each other. Separating both palms by a
+    // single plane here would undo their contact and move one arm off the head.
+    const shift = this.surface && !this.interlace && this.palmContact.resolve(this.joints.wristR.matrixWorld, hand.matrixWorld,
+      this.surface.colorPass.geometry, this.inverseRestMatrices.get(this.joints.wristR)!, this.inverseRestMatrices.get(hand)!);
+    if (shift) {
+      const target = new THREE.Vector3().setFromMatrixPosition(hand.matrixWorld).add(shift);
+      this.placeLimb(hand, target, new THREE.Quaternion().setFromRotationMatrix(hand.matrixWorld));
+    }
+    this.solveAuxiliaryBones();
+    this.surface?.colorPass.markPoseDirty(this.interlace);
     const influences = this.surface?.colorPass.morphTargetInfluences;
     if (influences) for (const { bone, index } of this.shoulderShapes) {
       // Cosine of the angle between the bind and solved upper-arm axes in clavicle space.
@@ -894,6 +998,37 @@ export class HumanRig {
     }
   }
 
+  private solveAuxiliaryBones(): void {
+    const j = this.joints;
+    for (const s of ['R', 'L']) {
+      const sign = s === 'R' ? -1 : 1;
+      const q = j['shoulder' + s].quaternion;
+      const elevation = 2 * Math.asin(Math.min(1, Math.hypot(q.x, q.z)));
+      const forward = -2 * (q.y * q.z + q.w * q.x);
+      // Use the solved swing, not the original Euler angles. The clavicle
+      // already supplies part of the lift in all of the support poses.
+      const up = THREE.MathUtils.smoothstep(elevation, .36, Math.PI);
+      const blade = j['scapula' + s];
+      blade.rotation.set(.14 * up, -sign * (.14 * forward + .08 * up), sign * (.61 * up), 'YZX');
+      blade.updateWorldMatrix(false, true);
+
+      const elbow = j['elbow' + s].quaternion;
+      const ulna = j['ulna' + s];
+      // Remove most of the axial twist. The radius still follows the hand.
+      const twist = Math.atan2(elbow.y, elbow.w);
+      ulna.quaternion.copy(elbow).multiply(this.untwist.set(0, -Math.sin(.85*twist), 0, Math.cos(.85*twist)));
+      ulna.updateWorldMatrix(false, false);
+      for (const part of ['hip','knee','elbow']) {
+        const fold = j[part + 'Fold' + s];
+        if (part === 'hip') hipSwing(j[part + s].quaternion, .5, fold.quaternion);
+        else fold.quaternion.identity().slerp(j[part + s].quaternion, .5);
+        fold.updateWorldMatrix(false, false);
+      }
+    }
+  }
+
+  private readonly untwist = new THREE.Quaternion();
+
   private plantLimbs(pose: PoseAngles, path: NonNullable<PoseAngles['supportPath']>): void {
     const { spec, from, to, weight } = path;
     let poses = this.supports.get(spec);
@@ -901,7 +1036,7 @@ export class HumanRig {
       poses = new Map();
       for (const id of Object.keys(spec.poses) as PoseId[]) {
         this.applyPose(spec.poses[id]);
-        const names = spec.elbowOnJamb ? [...spec.planted!, 'elbowR'] : spec.planted!;
+        const names = spec.elbowOnJamb ? [...spec.planted!, 'shoulderR', 'elbowR'] : spec.planted!;
         const endpoints = new Map<string, THREE.Matrix4>();
         for (const name of names) {
           const matrix = this.joints[name].matrixWorld.clone();
@@ -918,9 +1053,11 @@ export class HumanRig {
       const a = poses.get(from)!.get(name)!, b = poses.get(to)!.get(name)!;
       const position = new THREE.Vector3().setFromMatrixPosition(a).lerp(new THREE.Vector3().setFromMatrixPosition(b), weight);
       const rotation = new THREE.Quaternion().setFromRotationMatrix(a).slerp(new THREE.Quaternion().setFromRotationMatrix(b), weight);
-      const arc = spec.supportArc;
-      if (arc?.limb === name && (!arc.transitions || arc.transitions.some(([a, b]) => a === from && b === to))) {
-        position.addScaledVector(new THREE.Vector3(...arc.offset), 4 * weight * (1 - weight));
+      const arcs = spec.supportArc;
+      if (arcs) for (const arc of Array.isArray(arcs) ? arcs : [arcs]) {
+        if (arc.limb !== name || (arc.transitions && !arc.transitions.some(([a, b]) => a === from && b === to))) continue;
+        const sweep = 4 * weight * (1 - weight) * (1 + (arc.skew ?? 0) * (1 - 2 * weight));
+        position.addScaledVector(new THREE.Vector3(...arc.offset), sweep);
       }
       const reference = spec.supportBone?.[name];
       if (reference) {
@@ -928,47 +1065,58 @@ export class HumanRig {
         position.applyMatrix4(bone.matrixWorld);
         rotation.premultiply(bone.getWorldQuaternion(new THREE.Quaternion()));
       }
-      const elbowX = name === 'wristR' && spec.elbowOnJamb
-        ? THREE.MathUtils.lerp(poses.get(from)!.get('elbowR')!.elements[12],
-          poses.get(to)!.get('elbowR')!.elements[12], weight) : undefined;
-      this.placeLimb(this.joints[name], position, rotation, elbowX);
+      let jamb;
+      if (name === 'wristR' && spec.elbowOnJamb) {
+        const start = poses.get(from)!, finish = poses.get(to)!;
+        const side = this.jambSide(start);
+        jamb = {
+          x: THREE.MathUtils.lerp(start.get('elbowR')!.elements[12], finish.get('elbowR')!.elements[12], weight),
+          side: side === this.jambSide(finish) ? side : 0,
+          handOnWaist: spec.technique.contacts.some(c => c.at === 'handR' && c.on === 'pelvis_center'),
+        };
+      }
+      this.placeLimb(this.joints[name], position, rotation, jamb);
     }
   }
 
+  // Signed area in the jamb plane. Choosing the solution from both keyframes
+  // makes seeking, reversing and playing at different frame rates equivalent.
+  private jambSide(points: Map<string, THREE.Matrix4>): number {
+    const shoulder = points.get('shoulderR')!.elements;
+    const elbow = points.get('elbowR')!.elements;
+    const wrist = points.get('wristR')!.elements;
+    return Math.sign((elbow[13] - shoulder[13]) * (wrist[14] - shoulder[14]) -
+      (elbow[14] - shoulder[14]) * (wrist[13] - shoulder[13]));
+  }
+
   /** Two-link IK keeps the elbow/knee in the plane selected by the authored pose. */
-  private placeLimb(end: THREE.Bone, target: THREE.Vector3, rotation: THREE.Quaternion, elbowX?: number): void {
+  private placeLimb(end: THREE.Bone, target: THREE.Vector3, rotation: THREE.Quaternion,
+    jamb?: { x: number; side: number; handOnWaist: boolean }): void {
     const middle = end.parent!, upper = middle.parent!;
     const a = upper.getWorldPosition(new THREE.Vector3());
     const b = middle.getWorldPosition(new THREE.Vector3());
     const c = end.getWorldPosition(new THREE.Vector3());
     const first = a.distanceTo(b), second = b.distanceTo(c);
-    const direction = target.clone().sub(a);
-    const distance = THREE.MathUtils.clamp(direction.length(), Math.abs(first - second) + 1e-6, first + second - 1e-6);
-    direction.normalize();
-    const pole = b.clone().sub(a);
-    pole.addScaledVector(direction, -pole.dot(direction));
-    if (pole.lengthSq() < 1e-10) {
-      pole.set(0, 0, 1).applyQuaternion(upper.getWorldQuaternion(new THREE.Quaternion()));
-      pole.addScaledVector(direction, -pole.dot(direction));
-    }
-    const along = (first * first - second * second + distance * distance) / (2 * distance);
-    const center = a.clone().addScaledVector(direction, along);
-    const radius = Math.sqrt(Math.max(0, first * first - along * along));
-    pole.normalize();
-    if (elbowX !== undefined && radius > 1e-6) {
-      // An elbow with fixed upper/lower arm lengths lies on a circle about the
-      // shoulder–wrist line. Intersect that circle with the jamb contact plane.
-      const normal = new THREE.Vector3(1, 0, 0).addScaledVector(direction, -direction.x);
-      const length = normal.length();
-      if (length > 1e-6) {
-        normal.divideScalar(length);
-        const tangent = new THREE.Vector3().crossVectors(direction, normal);
-        const cosine = THREE.MathUtils.clamp((elbowX - center.x) / (radius * length), -1, 1);
-        const sine = Math.sqrt(1 - cosine * cosine) * (pole.dot(tangent) >= 0 ? 1 : -1);
-        pole.copy(normal).multiplyScalar(cosine).addScaledVector(tangent, sine);
+    let newMiddle;
+    if (jamb?.side === 0) {
+      // The two circle intersections are disconnected when the elbow must
+      // cross the shoulder–wrist line. Follow the authored upper-arm angle
+      // in the jamb plane and solve the free sliding direction of the hand.
+      const radius = Math.sqrt(Math.max(0, first ** 2 - (jamb.x - a.x) ** 2));
+      newMiddle = b.clone().sub(a).setX(0).setLength(radius).add(a).setX(jamb.x);
+      if (jamb.handOnWaist) {
+        // Keep the hand at belt height and depth as it slides across the back.
+        const yz = (target.y - newMiddle.y) ** 2 + (target.z - newMiddle.z) ** 2;
+        target.x = jamb.x + Math.sign(target.x - jamb.x) * Math.sqrt(Math.max(0, second ** 2 - yz));
+      } else {
+        // Forearm and hand slide together on the vertical face.
+        const x = target.x;
+        const reach = Math.sqrt(Math.max(0, second ** 2 - (x - jamb.x) ** 2));
+        target.sub(newMiddle).setX(0).setLength(reach).add(newMiddle).setX(x);
       }
+    } else {
+      newMiddle = this.solveBend(a, b, target, first, second, upper, jamb);
     }
-    const newMiddle = center.addScaledVector(pole, radius);
     const aim = (joint: THREE.Object3D, origin: THREE.Vector3, tip: THREE.Vector3, goal: THREE.Vector3) => {
       const delta = new THREE.Quaternion().setFromUnitVectors(tip.sub(origin).normalize(), goal.clone().sub(origin).normalize());
       const world = delta.multiply(joint.getWorldQuaternion(new THREE.Quaternion()));
@@ -981,11 +1129,59 @@ export class HumanRig {
     end.updateWorldMatrix(false, true);
   }
 
+  private solveBend(a: THREE.Vector3, b: THREE.Vector3, target: THREE.Vector3, first: number, second: number,
+    upper: THREE.Object3D, jamb?: { x: number; side: number }): THREE.Vector3 {
+    const direction = target.clone().sub(a);
+    const distance = THREE.MathUtils.clamp(direction.length(), Math.abs(first - second) + 1e-6, first + second - 1e-6);
+    direction.normalize();
+    // A near-straight planted leg has essentially zero projected bend. Using
+    // that tiny residual as a pole can reverse the knee in a single frame.
+    // The hip's forward axis stays well-defined all the way to full extension.
+    const pole = upper === this.joints.hipR || upper === this.joints.hipL
+      ? new THREE.Vector3().setFromMatrixColumn(upper.matrixWorld, 2)
+      : b.clone().sub(a);
+    pole.addScaledVector(direction, -pole.dot(direction));
+    if (pole.lengthSq() < 1e-10) {
+      pole.set(0, 0, 1).applyQuaternion(upper.getWorldQuaternion(new THREE.Quaternion()));
+      pole.addScaledVector(direction, -pole.dot(direction));
+    }
+    const along = (first * first - second * second + distance * distance) / (2 * distance);
+    const center = a.clone().addScaledVector(direction, along);
+    const radius = Math.sqrt(Math.max(0, first * first - along * along));
+    pole.normalize();
+    if (jamb && radius > 1e-6) {
+      // An elbow with fixed upper/lower arm lengths lies on a circle about the
+      // shoulder–wrist line. Intersect that circle with the jamb contact plane.
+      const normal = new THREE.Vector3(1, 0, 0).addScaledVector(direction, -direction.x);
+      const length = normal.length();
+      if (length > 1e-6) {
+        normal.divideScalar(length);
+        const tangent = new THREE.Vector3().crossVectors(direction, normal);
+        const cosine = THREE.MathUtils.clamp((jamb.x - center.x) / (radius * length), -1, 1);
+        const sine = Math.sqrt(1 - cosine * cosine) * jamb.side;
+        pole.copy(normal).multiplyScalar(cosine).addScaledVector(tangent, sine);
+      }
+    }
+    return center.addScaledVector(pole, radius);
+  }
+
   public getSocketWorldPos(name: string, out = new THREE.Vector3()): THREE.Vector3 {
     const s = this.sockets[name] ?? this.joints[name];
     if (!s) {
       return out.set(0, 1, 0);
     }
-    return s.getWorldPosition(out);
+    if (this.interlace && (s.parent === this.joints.wristR || s.parent === this.joints.wristL)) {
+      return interlaceFinger(out.copy(s.position), s.parent === this.joints.wristR ? 1 : -1)
+        .applyMatrix4(s.parent.matrixWorld);
+    }
+    if (this.grip && (name.startsWith('dorsal_fingers') || name.startsWith('palm_fingers') || name.startsWith('metacarpal_'))) {
+      const right = name.endsWith('R');
+      return curlFinger(out.copy(s.position), this.grip[right ? 0 : 1], right ? 1 : -1,
+        undefined, right && this.freeReleaseR).applyMatrix4(s.parent!.matrixWorld);
+    }
+    // applyPose has already updated the entire joint chain, including support IK.
+    // Avoid asking every marker to recompute all its ancestors for every query.
+    return s instanceof THREE.Bone ? out.setFromMatrixPosition(s.matrixWorld)
+      : out.copy(s.position).applyMatrix4(s.parent!.matrixWorld);
   }
 }

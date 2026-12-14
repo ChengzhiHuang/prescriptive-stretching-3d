@@ -1,0 +1,5431 @@
+{
+  "steps": 10,
+  "desktop": {
+    "muscles": 378,
+    "bones": 222,
+    "neutral": {
+      "paths": 0,
+      "frames": 1,
+      "muscleMuscle": {
+        "meanTriangles": 79931,
+        "peakTriangles": 79931,
+        "peakPairs": 993,
+        "peakContourMM": 152783,
+        "distinctPairs": 993,
+        "newPairs": 0,
+        "largestIncreases": [
+          {
+            "a": "abductor digiti minimi of hand.l",
+            "b": "flexor digiti minimi of hand.l",
+            "mm": 43.4195,
+            "neutral": 43.4195,
+            "at": "neutral"
+          },
+          {
+            "a": "abductor digiti minimi of hand.r",
+            "b": "flexor digiti minimi of hand.r",
+            "mm": 48.5327,
+            "neutral": 48.5327,
+            "at": "neutral"
+          },
+          {
+            "a": "abductor pollicis brevis.l",
+            "b": "deep head of flexor pollicis brevis.l",
+            "mm": 34.258,
+            "neutral": 34.258,
+            "at": "neutral"
+          }
+        ]
+      },
+      "muscleBone": {
+        "meanTriangles": 55472,
+        "peakTriangles": 55472,
+        "peakPairs": 1253,
+        "peakContourMM": 82820,
+        "distinctPairs": 1253,
+        "newPairs": 0,
+        "largestIncreases": [
+          {
+            "a": "abductor digiti minimi of hand.l",
+            "b": "left pisiform",
+            "mm": 6.73802,
+            "neutral": 6.73802,
+            "at": "neutral"
+          },
+          {
+            "a": "abductor digiti minimi of hand.r",
+            "b": "proximal phalanx of right little finger",
+            "mm": 17.924,
+            "neutral": 17.924,
+            "at": "neutral"
+          },
+          {
+            "a": "abductor digiti minimi of hand.r",
+            "b": "right pisiform",
+            "mm": 10.5068,
+            "neutral": 10.5068,
+            "at": "neutral"
+          }
+        ]
+      }
+    },
+    "exercises": {
+      "1": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 99832,
+          "peakTriangles": 103193,
+          "peakPairs": 1147,
+          "peakContourMM": 189233,
+          "distinctPairs": 1225,
+          "newPairs": 256,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1417.2,
+              "neutral": 163.352,
+              "at": "setup-stretch/6"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1456.62,
+              "neutral": 278.325,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "innermost intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 713.73,
+              "neutral": 0,
+              "at": "setup-mistake/3"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 67346,
+          "peakTriangles": 69093,
+          "peakPairs": 1326,
+          "peakContourMM": 97592,
+          "distinctPairs": 1470,
+          "newPairs": 249,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1307.22,
+              "neutral": 303.21,
+              "at": "setup-mistake/1"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 643.719,
+              "neutral": 0,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "longissimus thoracis muscle.r",
+              "b": "right scapula",
+              "mm": 642.415,
+              "neutral": 0,
+              "at": "resist-deepen/3"
+            }
+          ]
+        }
+      },
+      "2": {
+        "paths": 7,
+        "frames": 77,
+        "muscleMuscle": {
+          "meanTriangles": 93085,
+          "peakTriangles": 94098,
+          "peakPairs": 1105,
+          "peakContourMM": 175091,
+          "distinctPairs": 1164,
+          "newPairs": 205,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 965.288,
+              "neutral": 163.352,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 940.783,
+              "neutral": 278.325,
+              "at": "resist-deepen/9"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 713.4,
+              "neutral": 165.202,
+              "at": "setup-mistake/2"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 62804,
+          "peakTriangles": 63739,
+          "peakPairs": 1302,
+          "peakContourMM": 92862,
+          "distinctPairs": 1427,
+          "newPairs": 214,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 581.124,
+              "neutral": 12.6295,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "brachioradialis muscle.l",
+              "b": "left radius",
+              "mm": 374.259,
+              "neutral": 37.3508,
+              "at": "stretch-deepen/4"
+            },
+            {
+              "a": "brachialis muscle.r",
+              "b": "right humerus",
+              "mm": 753.256,
+              "neutral": 444.636,
+              "at": "setup-stretch/1"
+            }
+          ]
+        }
+      },
+      "3": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 98692,
+          "peakTriangles": 105316,
+          "peakPairs": 1161,
+          "peakContourMM": 192202,
+          "distinctPairs": 1277,
+          "newPairs": 304,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1525.87,
+              "neutral": 278.325,
+              "at": "setup-stretch/4"
+            },
+            {
+              "a": "subscapularis muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1150.54,
+              "neutral": 0,
+              "at": "setup-stretch/8"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1311.19,
+              "neutral": 163.352,
+              "at": "resist-deepen/8"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 66460,
+          "peakTriangles": 70956,
+          "peakPairs": 1344,
+          "peakContourMM": 101020,
+          "distinctPairs": 1527,
+          "newPairs": 301,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1320.33,
+              "neutral": 303.21,
+              "at": "resist-deepen/5"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 908.326,
+              "neutral": 119.362,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 700.893,
+              "neutral": 0,
+              "at": "setup-stretch/6"
+            }
+          ]
+        }
+      },
+      "4": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 105039,
+          "peakTriangles": 108428,
+          "peakPairs": 1190,
+          "peakContourMM": 195749,
+          "distinctPairs": 1253,
+          "newPairs": 293,
+          "largestIncreases": [
+            {
+              "a": "teres minor muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1127.53,
+              "neutral": 0,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "short head of biceps brachii.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1118.49,
+              "neutral": 2.15706,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "teres minor muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1079,
+              "neutral": 0,
+              "at": "setup-mistake/5"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 67688,
+          "peakTriangles": 69421,
+          "peakPairs": 1345,
+          "peakContourMM": 97822,
+          "distinctPairs": 1480,
+          "newPairs": 315,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 829.054,
+              "neutral": 119.362,
+              "at": "resist-deepen/1"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 797.512,
+              "neutral": 121.872,
+              "at": "resist-deepen/2"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 516.514,
+              "neutral": 12.6295,
+              "at": "setup-mistake/5"
+            }
+          ]
+        },
+        "crossHandBones": [],
+        "crossHandTissues": []
+      },
+      "5": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 103156,
+          "peakTriangles": 107855,
+          "peakPairs": 1190,
+          "peakContourMM": 196935,
+          "distinctPairs": 1289,
+          "newPairs": 319,
+          "largestIncreases": [
+            {
+              "a": "subscapularis muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1722.76,
+              "neutral": 0,
+              "at": "resist-deepen/5"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1533.19,
+              "neutral": 278.325,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1293.57,
+              "neutral": 163.352,
+              "at": "setup-mistake/4"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 69860,
+          "peakTriangles": 73403,
+          "peakPairs": 1358,
+          "peakContourMM": 102332,
+          "distinctPairs": 1516,
+          "newPairs": 316,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1315.93,
+              "neutral": 303.21,
+              "at": "setup-mistake/1"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 1043.8,
+              "neutral": 119.362,
+              "at": "deepen-setup/5"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 679.975,
+              "neutral": 0,
+              "at": "setup-mistake/3"
+            }
+          ]
+        }
+      },
+      "6": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 101789,
+          "peakTriangles": 105250,
+          "peakPairs": 1153,
+          "peakContourMM": 192349,
+          "distinctPairs": 1310,
+          "newPairs": 344,
+          "largestIncreases": [
+            {
+              "a": "subscapularis muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1503.83,
+              "neutral": 0,
+              "at": "deepen-setup/1"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1540.87,
+              "neutral": 162.028,
+              "at": "deepen-setup/6"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1426.28,
+              "neutral": 163.352,
+              "at": "setup-mistake/4"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 65907,
+          "peakTriangles": 68737,
+          "peakPairs": 1331,
+          "peakContourMM": 97335,
+          "distinctPairs": 1525,
+          "newPairs": 319,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 1084.74,
+              "neutral": 119.362,
+              "at": "deepen-setup/5"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 596.743,
+              "neutral": 12.6295,
+              "at": "resist-deepen/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left scapula",
+              "mm": 630.491,
+              "neutral": 62.9627,
+              "at": "resist-deepen/2"
+            }
+          ]
+        }
+      },
+      "7": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 89869,
+          "peakTriangles": 95075,
+          "peakPairs": 1095,
+          "peakContourMM": 171857,
+          "distinctPairs": 1221,
+          "newPairs": 247,
+          "largestIncreases": [
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 2809.16,
+              "neutral": 368.647,
+              "at": "deepen-setup/4"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1689.4,
+              "neutral": 278.325,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "rectus abdominis muscle.r",
+              "mm": 4330.91,
+              "neutral": 3421.53,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 61910,
+          "peakTriangles": 64741,
+          "peakPairs": 1323,
+          "peakContourMM": 90756,
+          "distinctPairs": 1462,
+          "newPairs": 215,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1065.52,
+              "neutral": 303.21,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 675.308,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "humero-ulnar head of flexor digitorum superficialis.r",
+              "b": "right ulna",
+              "mm": 581.437,
+              "neutral": 0,
+              "at": "deepen-setup/8"
+            }
+          ]
+        }
+      },
+      "8": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 94276,
+          "peakTriangles": 97384,
+          "peakPairs": 1122,
+          "peakContourMM": 177541,
+          "distinctPairs": 1206,
+          "newPairs": 237,
+          "largestIncreases": [
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 2703.8,
+              "neutral": 368.647,
+              "at": "resist-deepen/6"
+            },
+            {
+              "a": "descending part of trapezius muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 815.305,
+              "neutral": 132.115,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "descending part of trapezius muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 730.999,
+              "neutral": 62.5656,
+              "at": "setup-stretch/0"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 63428,
+          "peakTriangles": 66615,
+          "peakPairs": 1345,
+          "peakContourMM": 93995,
+          "distinctPairs": 1391,
+          "newPairs": 154,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.l",
+              "b": "left scapula",
+              "mm": 368.788,
+              "neutral": 0,
+              "at": "deepen-setup/2"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 359.387,
+              "neutral": 0,
+              "at": "deepen-setup/2"
+            },
+            {
+              "a": "iliocostalis thoracis muscle.l",
+              "b": "left scapula",
+              "mm": 355.943,
+              "neutral": 0,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "9": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 92500,
+          "peakTriangles": 94581,
+          "peakPairs": 1087,
+          "peakContourMM": 173809,
+          "distinctPairs": 1202,
+          "newPairs": 223,
+          "largestIncreases": [
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 2259.18,
+              "neutral": 368.647,
+              "at": "deepen-setup/1"
+            },
+            {
+              "a": "scapular spinal part of deltoid muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1336.76,
+              "neutral": 0,
+              "at": "deepen-setup/5"
+            },
+            {
+              "a": "acromial part of deltoid muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1154.18,
+              "neutral": 0,
+              "at": "resist-deepen/2"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 62886,
+          "peakTriangles": 64104,
+          "peakPairs": 1319,
+          "peakContourMM": 90597,
+          "distinctPairs": 1417,
+          "newPairs": 172,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 854.241,
+              "neutral": 121.872,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 558.674,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "iliocostalis thoracis muscle.r",
+              "b": "right scapula",
+              "mm": 528.966,
+              "neutral": 0,
+              "at": "resist-deepen/6"
+            }
+          ]
+        }
+      },
+      "10": {
+        "paths": 7,
+        "frames": 77,
+        "muscleMuscle": {
+          "meanTriangles": 99887,
+          "peakTriangles": 106332,
+          "peakPairs": 1148,
+          "peakContourMM": 190910,
+          "distinctPairs": 1273,
+          "newPairs": 305,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1711.31,
+              "neutral": 278.325,
+              "at": "resist-deepen/1"
+            },
+            {
+              "a": "external intercostal muscles.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1645.33,
+              "neutral": 229.491,
+              "at": "stretch-resist/10"
+            },
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor magnus.l",
+              "mm": 868.726,
+              "neutral": 137.952,
+              "at": "resist-deepen/8"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 64954,
+          "peakTriangles": 67853,
+          "peakPairs": 1356,
+          "peakContourMM": 96337,
+          "distinctPairs": 1446,
+          "newPairs": 248,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 611.65,
+              "neutral": 12.6295,
+              "at": "setup-stretch/6"
+            },
+            {
+              "a": "iliocostalis thoracis muscle.r",
+              "b": "right scapula",
+              "mm": 549.597,
+              "neutral": 0,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "iliocostalis thoracis muscle.l",
+              "b": "left scapula",
+              "mm": 540.453,
+              "neutral": 0,
+              "at": "setup-mistake/3"
+            }
+          ]
+        }
+      },
+      "11": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 93145,
+          "peakTriangles": 97639,
+          "peakPairs": 1077,
+          "peakContourMM": 177053,
+          "distinctPairs": 1137,
+          "newPairs": 185,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1497.84,
+              "neutral": 162.028,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "pectineus muscle.r",
+              "mm": 1532.39,
+              "neutral": 246.691,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "(adductor minimus).r",
+              "b": "adductor brevis.r",
+              "mm": 1481.32,
+              "neutral": 250.23,
+              "at": "setup-stretch/0"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 61197,
+          "peakTriangles": 61645,
+          "peakPairs": 1279,
+          "peakContourMM": 89120,
+          "distinctPairs": 1366,
+          "newPairs": 166,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 600.252,
+              "neutral": 12.6295,
+              "at": "setup-mistake/4"
+            },
+            {
+              "a": "adductor longus.r",
+              "b": "right hip bone",
+              "mm": 496.979,
+              "neutral": 19.1661,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "external abdominal oblique muscle.r",
+              "b": "right hip bone",
+              "mm": 401.082,
+              "neutral": 21.0501,
+              "at": "setup-mistake/10"
+            }
+          ]
+        }
+      },
+      "12": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 101163,
+          "peakTriangles": 103273,
+          "peakPairs": 1136,
+          "peakContourMM": 192787,
+          "distinctPairs": 1185,
+          "newPairs": 235,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.l",
+              "b": "pectineus muscle.l",
+              "mm": 1660.72,
+              "neutral": 242.936,
+              "at": "setup-mistake/4"
+            },
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor magnus.l",
+              "mm": 1471.86,
+              "neutral": 137.952,
+              "at": "deepen-setup/1"
+            },
+            {
+              "a": "(adductor minimus).l",
+              "b": "adductor brevis.l",
+              "mm": 1389.72,
+              "neutral": 275.691,
+              "at": "setup-mistake/4"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 63121,
+          "peakTriangles": 63498,
+          "peakPairs": 1283,
+          "peakContourMM": 93275,
+          "distinctPairs": 1347,
+          "newPairs": 174,
+          "largestIncreases": [
+            {
+              "a": "adductor longus.l",
+              "b": "left hip bone",
+              "mm": 717.472,
+              "neutral": 20.5909,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "adductor magnus.l",
+              "b": "left hip bone",
+              "mm": 602.369,
+              "neutral": 8.98418,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 540.735,
+              "neutral": 12.6295,
+              "at": "setup-mistake/5"
+            }
+          ]
+        }
+      },
+      "13": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 100753,
+          "peakTriangles": 102969,
+          "peakPairs": 1159,
+          "peakContourMM": 182546,
+          "distinctPairs": 1318,
+          "newPairs": 348,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1768.78,
+              "neutral": 163.352,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "teres minor muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1602.59,
+              "neutral": 0,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "subscapularis muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1450.24,
+              "neutral": 0,
+              "at": "setup-mistake/2"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 66377,
+          "peakTriangles": 67833,
+          "peakPairs": 1323,
+          "peakContourMM": 93977,
+          "distinctPairs": 1504,
+          "newPairs": 259,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left scapula",
+              "mm": 1386.15,
+              "neutral": 62.9627,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right scapula",
+              "mm": 1164.31,
+              "neutral": 65.2218,
+              "at": "setup-mistake/2"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 1016.92,
+              "neutral": 119.362,
+              "at": "setup-mistake/3"
+            }
+          ]
+        }
+      },
+      "14": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 104478,
+          "peakTriangles": 106097,
+          "peakPairs": 1168,
+          "peakContourMM": 192228,
+          "distinctPairs": 1251,
+          "newPairs": 287,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1562.2,
+              "neutral": 162.028,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "clavicular head of pectoralis major muscle.r",
+              "b": "sternocostal head of pectoralis major muscle.r",
+              "mm": 1447.85,
+              "neutral": 206.531,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 1212.97,
+              "neutral": 165.202,
+              "at": "setup-stretch/0"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 64387,
+          "peakTriangles": 65168,
+          "peakPairs": 1310,
+          "peakContourMM": 93629,
+          "distinctPairs": 1385,
+          "newPairs": 167,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 1003.18,
+              "neutral": 121.872,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "right femur",
+              "mm": 606.228,
+              "neutral": 128.285,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right scapula",
+              "mm": 503.405,
+              "neutral": 65.2218,
+              "at": "setup-mistake/1"
+            }
+          ]
+        }
+      },
+      "15": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 83999,
+          "peakTriangles": 84819,
+          "peakPairs": 1015,
+          "peakContourMM": 160776,
+          "distinctPairs": 1038,
+          "newPairs": 79,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1995.67,
+              "neutral": 162.028,
+              "at": "deepen-setup/7"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1163.77,
+              "neutral": 163.352,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "descending part of trapezius muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 678.65,
+              "neutral": 132.115,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 57906,
+          "peakTriangles": 58397,
+          "peakPairs": 1272,
+          "peakContourMM": 86598,
+          "distinctPairs": 1327,
+          "newPairs": 91,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.l",
+              "b": "left ulna",
+              "mm": 611.281,
+              "neutral": 105.84,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "humero-ulnar head of flexor digitorum superficialis.l",
+              "b": "left ulna",
+              "mm": 494.991,
+              "neutral": 0,
+              "at": "resist-deepen/7"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 395.77,
+              "neutral": 12.6295,
+              "at": "setup-mistake/4"
+            }
+          ]
+        }
+      },
+      "16": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 86521,
+          "peakTriangles": 93135,
+          "peakPairs": 1190,
+          "peakContourMM": 169967,
+          "distinctPairs": 1314,
+          "newPairs": 329,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1279.77,
+              "neutral": 278.325,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "clavicular head of pectoralis major muscle.r",
+              "b": "sternocostal head of pectoralis major muscle.r",
+              "mm": 853.574,
+              "neutral": 206.531,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "innermost intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 598.957,
+              "neutral": 0,
+              "at": "deepen-setup/8"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 59636,
+          "peakTriangles": 62758,
+          "peakPairs": 1352,
+          "peakContourMM": 90748,
+          "distinctPairs": 1447,
+          "newPairs": 210,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 745.842,
+              "neutral": 0,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 763.185,
+              "neutral": 303.21,
+              "at": "deepen-setup/7"
+            },
+            {
+              "a": "internal intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 387.606,
+              "neutral": 0,
+              "at": "setup-stretch/4"
+            }
+          ]
+        }
+      },
+      "17": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 95635,
+          "peakTriangles": 98505,
+          "peakPairs": 1113,
+          "peakContourMM": 179888,
+          "distinctPairs": 1225,
+          "newPairs": 251,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1458.1,
+              "neutral": 163.352,
+              "at": "deepen-setup/3"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1635.92,
+              "neutral": 368.647,
+              "at": "deepen-setup/6"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1369.88,
+              "neutral": 162.028,
+              "at": "setup-mistake/7"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 63006,
+          "peakTriangles": 64933,
+          "peakPairs": 1306,
+          "peakContourMM": 91602,
+          "distinctPairs": 1452,
+          "newPairs": 218,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 1071.09,
+              "neutral": 121.872,
+              "at": "setup-mistake/1"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 490.254,
+              "neutral": 0,
+              "at": "deepen-setup/3"
+            },
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 754.57,
+              "neutral": 303.21,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "18": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 89118,
+          "peakTriangles": 92356,
+          "peakPairs": 1063,
+          "peakContourMM": 172693,
+          "distinctPairs": 1127,
+          "newPairs": 165,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 2649.81,
+              "neutral": 162.028,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 2314.8,
+              "neutral": 163.352,
+              "at": "setup-stretch/8"
+            },
+            {
+              "a": "external intercostal muscles.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1310.75,
+              "neutral": 251.294,
+              "at": "resist-deepen/1"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 58546,
+          "peakTriangles": 59173,
+          "peakPairs": 1268,
+          "peakContourMM": 88157,
+          "distinctPairs": 1328,
+          "newPairs": 96,
+          "largestIncreases": [
+            {
+              "a": "brachioradialis muscle.l",
+              "b": "left radius",
+              "mm": 485.458,
+              "neutral": 37.3508,
+              "at": "setup-stretch/3"
+            },
+            {
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "left humerus",
+              "mm": 406.952,
+              "neutral": 0,
+              "at": "resist-deepen/2"
+            },
+            {
+              "a": "extensor digiti minimi.l",
+              "b": "left ulna",
+              "mm": 391.928,
+              "neutral": 0,
+              "at": "setup-stretch/3"
+            }
+          ]
+        }
+      },
+      "19": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 85390,
+          "peakTriangles": 86674,
+          "peakPairs": 1029,
+          "peakContourMM": 163287,
+          "distinctPairs": 1066,
+          "newPairs": 101,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 2646.73,
+              "neutral": 162.028,
+              "at": "setup-stretch/2"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1293.42,
+              "neutral": 163.352,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1191.63,
+              "neutral": 267.01,
+              "at": "deepen-setup/1"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 57438,
+          "peakTriangles": 57737,
+          "peakPairs": 1261,
+          "peakContourMM": 86161,
+          "distinctPairs": 1280,
+          "newPairs": 53,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 400.246,
+              "neutral": 12.6295,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "scapular spinal part of deltoid muscle.r",
+              "b": "right scapula",
+              "mm": 565.367,
+              "neutral": 231.817,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "long head of biceps brachii.r",
+              "b": "right humerus",
+              "mm": 307.596,
+              "neutral": 56.1877,
+              "at": "setup-stretch/10"
+            }
+          ]
+        }
+      },
+      "20": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 86999,
+          "peakTriangles": 92540,
+          "peakPairs": 1099,
+          "peakContourMM": 174535,
+          "distinctPairs": 1163,
+          "newPairs": 196,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1101.97,
+              "neutral": 163.352,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1088.49,
+              "neutral": 368.647,
+              "at": "setup-mistake/4"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 880.33,
+              "neutral": 165.202,
+              "at": "resist-deepen/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 59439,
+          "peakTriangles": 60495,
+          "peakPairs": 1291,
+          "peakContourMM": 89298,
+          "distinctPairs": 1374,
+          "newPairs": 140,
+          "largestIncreases": [
+            {
+              "a": "rectus femoris muscle.r",
+              "b": "right hip bone",
+              "mm": 365.399,
+              "neutral": 49.4712,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "sartorius muscle.r",
+              "b": "right hip bone",
+              "mm": 301.676,
+              "neutral": 30.5656,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "gluteus maximus muscle.r",
+              "b": "right hip bone",
+              "mm": 310.692,
+              "neutral": 52.8994,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "21": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 90649,
+          "peakTriangles": 95525,
+          "peakPairs": 1063,
+          "peakContourMM": 174421,
+          "distinctPairs": 1147,
+          "newPairs": 184,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1214.33,
+              "neutral": 163.352,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 1161.34,
+              "neutral": 165.202,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1054.15,
+              "neutral": 162.028,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 58990,
+          "peakTriangles": 59579,
+          "peakPairs": 1258,
+          "peakContourMM": 88936,
+          "distinctPairs": 1347,
+          "newPairs": 127,
+          "largestIncreases": [
+            {
+              "a": "gluteus maximus muscle.r",
+              "b": "right hip bone",
+              "mm": 662.053,
+              "neutral": 52.8994,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "right femur",
+              "mm": 601.989,
+              "neutral": 128.285,
+              "at": "deepen-setup/7"
+            },
+            {
+              "a": "pectineus muscle.r",
+              "b": "right femur",
+              "mm": 393.125,
+              "neutral": 0,
+              "at": "setup-mistake/1"
+            }
+          ]
+        }
+      },
+      "22": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 91088,
+          "peakTriangles": 94582,
+          "peakPairs": 1063,
+          "peakContourMM": 173513,
+          "distinctPairs": 1137,
+          "newPairs": 174,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1214.17,
+              "neutral": 163.352,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 1134.8,
+              "neutral": 165.202,
+              "at": "resist-deepen/8"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1054.08,
+              "neutral": 162.028,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 59343,
+          "peakTriangles": 60178,
+          "peakPairs": 1269,
+          "peakContourMM": 89486,
+          "distinctPairs": 1355,
+          "newPairs": 130,
+          "largestIncreases": [
+            {
+              "a": "gluteus maximus muscle.r",
+              "b": "right hip bone",
+              "mm": 530.232,
+              "neutral": 52.8994,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "right femur",
+              "mm": 588.21,
+              "neutral": 128.285,
+              "at": "setup-stretch/5"
+            },
+            {
+              "a": "gluteus maximus muscle.r",
+              "b": "right femur",
+              "mm": 731.244,
+              "neutral": 329.974,
+              "at": "resist-deepen/7"
+            }
+          ]
+        }
+      },
+      "23": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 97993,
+          "peakTriangles": 104045,
+          "peakPairs": 1164,
+          "peakContourMM": 191866,
+          "distinctPairs": 1244,
+          "newPairs": 275,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 1360.42,
+              "neutral": 165.202,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "pectineus muscle.r",
+              "mm": 1321.25,
+              "neutral": 246.691,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "external abdominal oblique muscle.r",
+              "b": "internal abdominal oblique muscle.r",
+              "mm": 2909.42,
+              "neutral": 1972.68,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 61217,
+          "peakTriangles": 63274,
+          "peakPairs": 1296,
+          "peakContourMM": 93748,
+          "distinctPairs": 1430,
+          "newPairs": 204,
+          "largestIncreases": [
+            {
+              "a": "gluteus maximus muscle.r",
+              "b": "right hip bone",
+              "mm": 574.232,
+              "neutral": 52.8994,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "right femur",
+              "mm": 621.439,
+              "neutral": 128.285,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "gluteus maximus muscle.r",
+              "b": "right femur",
+              "mm": 778.56,
+              "neutral": 329.974,
+              "at": "deepen-setup/5"
+            }
+          ]
+        }
+      },
+      "24": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 88094,
+          "peakTriangles": 91249,
+          "peakPairs": 1066,
+          "peakContourMM": 169782,
+          "distinctPairs": 1130,
+          "newPairs": 168,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1733.81,
+              "neutral": 163.352,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 976.246,
+              "neutral": 162.028,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1158.41,
+              "neutral": 368.647,
+              "at": "deepen-setup/8"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 60068,
+          "peakTriangles": 60954,
+          "peakPairs": 1282,
+          "peakContourMM": 88112,
+          "distinctPairs": 1390,
+          "newPairs": 169,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 593.994,
+              "neutral": 12.6295,
+              "at": "resist-deepen/6"
+            },
+            {
+              "a": "gluteus medius muscle.l",
+              "b": "left hip bone",
+              "mm": 410.626,
+              "neutral": 36.1406,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.l",
+              "b": "left hip bone",
+              "mm": 364.138,
+              "neutral": 1.48697,
+              "at": "deepen-setup/6"
+            }
+          ]
+        }
+      },
+      "25": {
+        "paths": 7,
+        "frames": 77,
+        "muscleMuscle": {
+          "meanTriangles": 102038,
+          "peakTriangles": 103101,
+          "peakPairs": 1116,
+          "peakContourMM": 188622,
+          "distinctPairs": 1160,
+          "newPairs": 200,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1437.77,
+              "neutral": 162.028,
+              "at": "setup-mistake/7"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 1231.05,
+              "neutral": 165.202,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "external abdominal oblique muscle.l",
+              "b": "internal abdominal oblique muscle.l",
+              "mm": 2994.66,
+              "neutral": 2004.37,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 62059,
+          "peakTriangles": 62748,
+          "peakPairs": 1296,
+          "peakContourMM": 91454,
+          "distinctPairs": 1364,
+          "newPairs": 151,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.r",
+              "b": "right femur",
+              "mm": 613.122,
+              "neutral": 128.285,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "scapular spinal part of deltoid muscle.r",
+              "b": "right humerus",
+              "mm": 449.517,
+              "neutral": 23.4383,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "clavicular part of deltoid muscle.r",
+              "b": "right humerus",
+              "mm": 415.74,
+              "neutral": 0,
+              "at": "setup-mistake/6"
+            }
+          ]
+        }
+      },
+      "26": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 95721,
+          "peakTriangles": 99019,
+          "peakPairs": 1125,
+          "peakContourMM": 187904,
+          "distinctPairs": 1271,
+          "newPairs": 302,
+          "largestIncreases": [
+            {
+              "a": "adductor magnus.l",
+              "b": "internal abdominal oblique muscle.l",
+              "mm": 1099.39,
+              "neutral": 0,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor longus.l",
+              "mm": 992.311,
+              "neutral": 166.277,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "vastus medialis muscle.l",
+              "b": "external abdominal oblique muscle.l",
+              "mm": 821.621,
+              "neutral": 0,
+              "at": "resist-deepen/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 62304,
+          "peakTriangles": 63585,
+          "peakPairs": 1296,
+          "peakContourMM": 94420,
+          "distinctPairs": 1421,
+          "newPairs": 186,
+          "largestIncreases": [
+            {
+              "a": "external abdominal oblique muscle.r",
+              "b": "right humerus",
+              "mm": 661.312,
+              "neutral": 0,
+              "at": "setup-mistake/9"
+            },
+            {
+              "a": "brachioradialis muscle.l",
+              "b": "left radius",
+              "mm": 547.89,
+              "neutral": 37.3508,
+              "at": "resist-deepen/2"
+            },
+            {
+              "a": "extensor digitorum.l",
+              "b": "left ulna",
+              "mm": 508.167,
+              "neutral": 0,
+              "at": "setup-mistake/1"
+            }
+          ]
+        }
+      },
+      "27": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 120716,
+          "peakTriangles": 130467,
+          "peakPairs": 1314,
+          "peakContourMM": 221315,
+          "distinctPairs": 1443,
+          "newPairs": 486,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor longus.l",
+              "mm": 1680.07,
+              "neutral": 166.277,
+              "at": "setup-mistake/9"
+            },
+            {
+              "a": "adductor brevis.l",
+              "b": "pectineus muscle.l",
+              "mm": 1626.32,
+              "neutral": 242.936,
+              "at": "setup-mistake/7"
+            },
+            {
+              "a": "(adductor minimus).l",
+              "b": "adductor brevis.l",
+              "mm": 1466.91,
+              "neutral": 275.691,
+              "at": "setup-mistake/2"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 73033,
+          "peakTriangles": 73692,
+          "peakPairs": 1384,
+          "peakContourMM": 103924,
+          "distinctPairs": 1453,
+          "newPairs": 258,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 1152.45,
+              "neutral": 119.362,
+              "at": "setup-stretch/1"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left scapula",
+              "mm": 800.808,
+              "neutral": 62.9627,
+              "at": "resist-deepen/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 851.354,
+              "neutral": 121.872,
+              "at": "setup-stretch/6"
+            }
+          ]
+        }
+      },
+      "28": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 85523,
+          "peakTriangles": 90976,
+          "peakPairs": 1058,
+          "peakContourMM": 175397,
+          "distinctPairs": 1098,
+          "newPairs": 129,
+          "largestIncreases": [
+            {
+              "a": "internal abdominal oblique muscle.l",
+              "b": "rectus abdominis muscle.l",
+              "mm": 4707.9,
+              "neutral": 3452.32,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "rectus abdominis muscle.r",
+              "mm": 4629.38,
+              "neutral": 3421.53,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor magnus.l",
+              "mm": 870.648,
+              "neutral": 137.952,
+              "at": "setup-stretch/0"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 58074,
+          "peakTriangles": 58797,
+          "peakPairs": 1256,
+          "peakContourMM": 87719,
+          "distinctPairs": 1296,
+          "newPairs": 79,
+          "largestIncreases": [
+            {
+              "a": "sartorius muscle.l",
+              "b": "left hip bone",
+              "mm": 416.197,
+              "neutral": 43.6926,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "iliacus muscle.l",
+              "b": "left hip bone",
+              "mm": 897.167,
+              "neutral": 575.752,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "lateral head of gastrocnemius.r",
+              "b": "right fibula",
+              "mm": 317.405,
+              "neutral": 0,
+              "at": "setup-mistake/8"
+            }
+          ]
+        }
+      },
+      "29": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 91484,
+          "peakTriangles": 95772,
+          "peakPairs": 1092,
+          "peakContourMM": 178842,
+          "distinctPairs": 1186,
+          "newPairs": 213,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1442.09,
+              "neutral": 278.325,
+              "at": "setup-stretch/10"
+            },
+            {
+              "a": "external intercostal muscles.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 930.103,
+              "neutral": 229.491,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor magnus.l",
+              "mm": 827.259,
+              "neutral": 137.952,
+              "at": "setup-mistake/4"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 61188,
+          "peakTriangles": 63152,
+          "peakPairs": 1292,
+          "peakContourMM": 92028,
+          "distinctPairs": 1365,
+          "newPairs": 149,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.l",
+              "b": "left ulna",
+              "mm": 615.836,
+              "neutral": 105.84,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "external abdominal oblique muscle.l",
+              "b": "left hip bone",
+              "mm": 433.218,
+              "neutral": 33.0956,
+              "at": "setup-stretch/3"
+            },
+            {
+              "a": "internal abdominal oblique muscle.l",
+              "b": "left hip bone",
+              "mm": 400.736,
+              "neutral": 1.48697,
+              "at": "setup-stretch/5"
+            }
+          ]
+        }
+      },
+      "30": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 87187,
+          "peakTriangles": 94098,
+          "peakPairs": 1061,
+          "peakContourMM": 172294,
+          "distinctPairs": 1118,
+          "newPairs": 160,
+          "largestIncreases": [
+            {
+              "a": "external abdominal oblique muscle.l",
+              "b": "internal abdominal oblique muscle.l",
+              "mm": 3794.81,
+              "neutral": 2004.37,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "external abdominal oblique muscle.r",
+              "b": "internal abdominal oblique muscle.r",
+              "mm": 3722.58,
+              "neutral": 1972.68,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.l",
+              "b": "rectus abdominis muscle.l",
+              "mm": 4736.58,
+              "neutral": 3452.32,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 58809,
+          "peakTriangles": 60926,
+          "peakPairs": 1290,
+          "peakContourMM": 87634,
+          "distinctPairs": 1413,
+          "newPairs": 183,
+          "largestIncreases": [
+            {
+              "a": "rectus femoris muscle.r",
+              "b": "right hip bone",
+              "mm": 344.368,
+              "neutral": 49.4712,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right eleventh rib",
+              "mm": 303.906,
+              "neutral": 24.7894,
+              "at": "setup-mistake/9"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left eleventh rib",
+              "mm": 301.736,
+              "neutral": 25.3411,
+              "at": "setup-mistake/9"
+            }
+          ]
+        }
+      },
+      "31": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 81602,
+          "peakTriangles": 86439,
+          "peakPairs": 1026,
+          "peakContourMM": 165341,
+          "distinctPairs": 1046,
+          "newPairs": 87,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor magnus.l",
+              "mm": 688.031,
+              "neutral": 137.952,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "adductor magnus.l",
+              "b": "long head of biceps femoris.l",
+              "mm": 546.433,
+              "neutral": 0,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "gluteus medius muscle.l",
+              "b": "iliotibial tract.l",
+              "mm": 671.973,
+              "neutral": 128.34,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 57947,
+          "peakTriangles": 59289,
+          "peakPairs": 1260,
+          "peakContourMM": 87046,
+          "distinctPairs": 1283,
+          "newPairs": 89,
+          "largestIncreases": [
+            {
+              "a": "rectus femoris muscle.l",
+              "b": "left hip bone",
+              "mm": 467.869,
+              "neutral": 73.8988,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "lateral head of gastrocnemius.r",
+              "b": "right fibula",
+              "mm": 317.394,
+              "neutral": 0,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "lateral head of gastrocnemius.l",
+              "b": "left fibula",
+              "mm": 289.893,
+              "neutral": 0,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "32": {
+        "paths": 8,
+        "frames": 88,
+        "muscleMuscle": {
+          "meanTriangles": 86597,
+          "peakTriangles": 90587,
+          "peakPairs": 1046,
+          "peakContourMM": 170849,
+          "distinctPairs": 1075,
+          "newPairs": 109,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 863.193,
+              "neutral": 165.202,
+              "at": "deepen-setup/2"
+            },
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor magnus.l",
+              "mm": 746.017,
+              "neutral": 137.952,
+              "at": "setup-mistake/9"
+            },
+            {
+              "a": "adductor magnus.r",
+              "b": "long head of biceps femoris.r",
+              "mm": 603.311,
+              "neutral": 0,
+              "at": "resist-deepen/5"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 57932,
+          "peakTriangles": 58672,
+          "peakPairs": 1266,
+          "peakContourMM": 87193,
+          "distinctPairs": 1274,
+          "newPairs": 33,
+          "largestIncreases": [
+            {
+              "a": "sartorius muscle.l",
+              "b": "left hip bone",
+              "mm": 459.031,
+              "neutral": 43.6926,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "sartorius muscle.r",
+              "b": "right hip bone",
+              "mm": 413.366,
+              "neutral": 30.5656,
+              "at": "setup-mistake/7"
+            },
+            {
+              "a": "psoas major.l",
+              "b": "left hip bone",
+              "mm": 237,
+              "neutral": 24.1105,
+              "at": "setup-mistake/4"
+            }
+          ]
+        }
+      },
+      "33": {
+        "paths": 7,
+        "frames": 77,
+        "muscleMuscle": {
+          "meanTriangles": 79034,
+          "peakTriangles": 79489,
+          "peakPairs": 985,
+          "peakContourMM": 150862,
+          "distinctPairs": 995,
+          "newPairs": 20,
+          "largestIncreases": [
+            {
+              "a": "adductor magnus.r",
+              "b": "long head of biceps femoris.r",
+              "mm": 223.505,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor magnus.l",
+              "b": "long head of biceps femoris.l",
+              "mm": 211.183,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor magnus.r",
+              "b": "semitendinosus muscle.r",
+              "mm": 188.048,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 56447,
+          "peakTriangles": 57063,
+          "peakPairs": 1263,
+          "peakContourMM": 85263,
+          "distinctPairs": 1277,
+          "newPairs": 42,
+          "largestIncreases": [
+            {
+              "a": "brachialis muscle.l",
+              "b": "left humerus",
+              "mm": 746.199,
+              "neutral": 506.816,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "brachialis muscle.r",
+              "b": "right humerus",
+              "mm": 671.298,
+              "neutral": 444.636,
+              "at": "setup-mistake/4"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "right hip bone",
+              "mm": 194.861,
+              "neutral": 14.9041,
+              "at": "setup-mistake/4"
+            }
+          ]
+        }
+      },
+      "34": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 84816,
+          "peakTriangles": 88017,
+          "peakPairs": 1030,
+          "peakContourMM": 163346,
+          "distinctPairs": 1056,
+          "newPairs": 103,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1261.86,
+              "neutral": 162.028,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1153.54,
+              "neutral": 163.352,
+              "at": "deepen-setup/3"
+            },
+            {
+              "a": "adductor magnus.r",
+              "b": "long head of biceps femoris.r",
+              "mm": 617.688,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 60495,
+          "peakTriangles": 61486,
+          "peakPairs": 1301,
+          "peakContourMM": 88131,
+          "distinctPairs": 1330,
+          "newPairs": 105,
+          "largestIncreases": [
+            {
+              "a": "brachialis muscle.r",
+              "b": "right humerus",
+              "mm": 664.597,
+              "neutral": 444.636,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "medial head of gastrocnemius.r",
+              "b": "right femur",
+              "mm": 195.879,
+              "neutral": 0,
+              "at": "setup-mistake/7"
+            },
+            {
+              "a": "medial head of gastrocnemius.l",
+              "b": "left femur",
+              "mm": 192.69,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            }
+          ]
+        }
+      },
+      "35": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 90803,
+          "peakTriangles": 93020,
+          "peakPairs": 1076,
+          "peakContourMM": 172361,
+          "distinctPairs": 1123,
+          "newPairs": 148,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1432.28,
+              "neutral": 278.325,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "innermost intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 771.032,
+              "neutral": 0,
+              "at": "resist-deepen/3"
+            },
+            {
+              "a": "medial head of gastrocnemius.r",
+              "b": "semimembranosus muscle.r",
+              "mm": 718.344,
+              "neutral": 62.9539,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 64949,
+          "peakTriangles": 65244,
+          "peakPairs": 1304,
+          "peakContourMM": 94528,
+          "distinctPairs": 1334,
+          "newPairs": 135,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 842.909,
+              "neutral": 0,
+              "at": "deepen-setup/6"
+            },
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1072.58,
+              "neutral": 303.21,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "innermost intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 502.647,
+              "neutral": 0,
+              "at": "setup-stretch/5"
+            }
+          ]
+        }
+      },
+      "36": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 88300,
+          "peakTriangles": 90798,
+          "peakPairs": 1085,
+          "peakContourMM": 166106,
+          "distinctPairs": 1152,
+          "newPairs": 170,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1530.76,
+              "neutral": 278.325,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1439.86,
+              "neutral": 368.647,
+              "at": "setup-stretch/4"
+            },
+            {
+              "a": "clavicular head of pectoralis major muscle.r",
+              "b": "sternocostal head of pectoralis major muscle.r",
+              "mm": 1074.29,
+              "neutral": 206.531,
+              "at": "deepen-setup/1"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 61351,
+          "peakTriangles": 64856,
+          "peakPairs": 1317,
+          "peakContourMM": 93580,
+          "distinctPairs": 1417,
+          "newPairs": 167,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1213.34,
+              "neutral": 303.21,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 846.024,
+              "neutral": 0,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 571.03,
+              "neutral": 12.6295,
+              "at": "setup-mistake/2"
+            }
+          ]
+        }
+      },
+      "37": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 99703,
+          "peakTriangles": 104725,
+          "peakPairs": 1160,
+          "peakContourMM": 187714,
+          "distinctPairs": 1286,
+          "newPairs": 311,
+          "largestIncreases": [
+            {
+              "a": "subscapularis muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1925.97,
+              "neutral": 0,
+              "at": "resist-deepen/5"
+            },
+            {
+              "a": "teres minor muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1176.46,
+              "neutral": 0,
+              "at": "resist-deepen/7"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1332.48,
+              "neutral": 163.352,
+              "at": "deepen-setup/6"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 64348,
+          "peakTriangles": 66716,
+          "peakPairs": 1315,
+          "peakContourMM": 92822,
+          "distinctPairs": 1433,
+          "newPairs": 203,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left scapula",
+              "mm": 1147.1,
+              "neutral": 62.9627,
+              "at": "deepen-setup/2"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 1140.26,
+              "neutral": 121.872,
+              "at": "setup-mistake/2"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 502.606,
+              "neutral": 0,
+              "at": "setup-stretch/7"
+            }
+          ]
+        }
+      },
+      "38": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 89489,
+          "peakTriangles": 92657,
+          "peakPairs": 1100,
+          "peakContourMM": 172772,
+          "distinctPairs": 1200,
+          "newPairs": 232,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 2680.73,
+              "neutral": 162.028,
+              "at": "setup-mistake/4"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1791.38,
+              "neutral": 368.647,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1141.27,
+              "neutral": 163.352,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 62381,
+          "peakTriangles": 64335,
+          "peakPairs": 1308,
+          "peakContourMM": 94231,
+          "distinctPairs": 1403,
+          "newPairs": 175,
+          "largestIncreases": [
+            {
+              "a": "humero-ulnar head of flexor digitorum superficialis.l",
+              "b": "left ulna",
+              "mm": 589.011,
+              "neutral": 0,
+              "at": "setup-stretch/6"
+            },
+            {
+              "a": "external abdominal oblique muscle.r",
+              "b": "right humerus",
+              "mm": 577.35,
+              "neutral": 0,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 649.719,
+              "neutral": 121.872,
+              "at": "setup-mistake/4"
+            }
+          ]
+        }
+      },
+      "39": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 83375,
+          "peakTriangles": 91125,
+          "peakPairs": 1097,
+          "peakContourMM": 169770,
+          "distinctPairs": 1192,
+          "newPairs": 212,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 2404.99,
+              "neutral": 163.352,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "external intercostal muscles.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1227.18,
+              "neutral": 251.294,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1018.57,
+              "neutral": 162.028,
+              "at": "setup-stretch/0"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 59807,
+          "peakTriangles": 60699,
+          "peakPairs": 1302,
+          "peakContourMM": 89120,
+          "distinctPairs": 1394,
+          "newPairs": 157,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 610.864,
+              "neutral": 12.6295,
+              "at": "deepen-setup/5"
+            },
+            {
+              "a": "humero-ulnar head of flexor digitorum superficialis.l",
+              "b": "left ulna",
+              "mm": 597.52,
+              "neutral": 0,
+              "at": "setup-stretch/6"
+            },
+            {
+              "a": "(abdominal part of pectoralis major muscle).l",
+              "b": "left humerus",
+              "mm": 462.439,
+              "neutral": 0,
+              "at": "setup-mistake/9"
+            }
+          ]
+        }
+      },
+      "40": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 82324,
+          "peakTriangles": 87298,
+          "peakPairs": 1060,
+          "peakContourMM": 165928,
+          "distinctPairs": 1171,
+          "newPairs": 197,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 2738.23,
+              "neutral": 163.352,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1210.02,
+              "neutral": 368.647,
+              "at": "deepen-setup/5"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 889.653,
+              "neutral": 162.028,
+              "at": "resist-deepen/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 58688,
+          "peakTriangles": 59672,
+          "peakPairs": 1288,
+          "peakContourMM": 88115,
+          "distinctPairs": 1372,
+          "newPairs": 146,
+          "largestIncreases": [
+            {
+              "a": "external abdominal oblique muscle.l",
+              "b": "left humerus",
+              "mm": 681.186,
+              "neutral": 0,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 601.855,
+              "neutral": 12.6295,
+              "at": "setup-stretch/8"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right scapula",
+              "mm": 470.337,
+              "neutral": 65.2218,
+              "at": "setup-stretch/6"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mobile": {
+    "muscles": 378,
+    "bones": 222,
+    "neutral": {
+      "paths": 0,
+      "frames": 1,
+      "muscleMuscle": {
+        "meanTriangles": 36845,
+        "peakTriangles": 36845,
+        "peakPairs": 819,
+        "peakContourMM": 109227,
+        "distinctPairs": 819,
+        "newPairs": 0,
+        "largestIncreases": [
+          {
+            "a": "abductor digiti minimi of hand.l",
+            "b": "flexor digiti minimi of hand.l",
+            "mm": 4.4353,
+            "neutral": 4.4353,
+            "at": "neutral"
+          },
+          {
+            "a": "abductor digiti minimi of hand.r",
+            "b": "flexor digiti minimi of hand.r",
+            "mm": 6.85742,
+            "neutral": 6.85742,
+            "at": "neutral"
+          },
+          {
+            "a": "abductor pollicis brevis.l",
+            "b": "deep head of flexor pollicis brevis.l",
+            "mm": 27.7573,
+            "neutral": 27.7573,
+            "at": "neutral"
+          }
+        ]
+      },
+      "muscleBone": {
+        "meanTriangles": 26481,
+        "peakTriangles": 26481,
+        "peakPairs": 909,
+        "peakContourMM": 64902,
+        "distinctPairs": 909,
+        "newPairs": 0,
+        "largestIncreases": [
+          {
+            "a": "abductor digiti minimi of hand.l",
+            "b": "left pisiform",
+            "mm": 7.38704,
+            "neutral": 7.38704,
+            "at": "neutral"
+          },
+          {
+            "a": "abductor digiti minimi of hand.l",
+            "b": "proximal phalanx of left little finger",
+            "mm": 3.68723,
+            "neutral": 3.68723,
+            "at": "neutral"
+          },
+          {
+            "a": "abductor digiti minimi of hand.r",
+            "b": "proximal phalanx of right little finger",
+            "mm": 8.79317,
+            "neutral": 8.79317,
+            "at": "neutral"
+          }
+        ]
+      }
+    },
+    "exercises": {
+      "1": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 48380,
+          "peakTriangles": 50161,
+          "peakPairs": 984,
+          "peakContourMM": 143163,
+          "distinctPairs": 1078,
+          "newPairs": 282,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1492.56,
+              "neutral": 167.759,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1000.95,
+              "neutral": 129.09,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "longissimus thoracis muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 646.292,
+              "neutral": 0,
+              "at": "resist-deepen/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 33776,
+          "peakTriangles": 34890,
+          "peakPairs": 1025,
+          "peakContourMM": 79692,
+          "distinctPairs": 1162,
+          "newPairs": 280,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1277.56,
+              "neutral": 238.491,
+              "at": "setup-mistake/1"
+            },
+            {
+              "a": "longissimus thoracis muscle.r",
+              "b": "right scapula",
+              "mm": 618.116,
+              "neutral": 0,
+              "at": "resist-deepen/7"
+            },
+            {
+              "a": "iliocostalis thoracis muscle.r",
+              "b": "right scapula",
+              "mm": 507.126,
+              "neutral": 0,
+              "at": "setup-mistake/4"
+            }
+          ]
+        }
+      },
+      "2": {
+        "paths": 7,
+        "frames": 77,
+        "muscleMuscle": {
+          "meanTriangles": 44583,
+          "peakTriangles": 45104,
+          "peakPairs": 953,
+          "peakContourMM": 130765,
+          "distinctPairs": 1011,
+          "newPairs": 232,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 862.734,
+              "neutral": 167.759,
+              "at": "setup-mistake/9"
+            },
+            {
+              "a": "adductor magnus.l",
+              "b": "long head of biceps femoris.l",
+              "mm": 599.227,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 738.507,
+              "neutral": 152.134,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 31072,
+          "peakTriangles": 31697,
+          "peakPairs": 998,
+          "peakContourMM": 75692,
+          "distinctPairs": 1093,
+          "newPairs": 212,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 557.741,
+              "neutral": 22.7805,
+              "at": "resist-deepen/9"
+            },
+            {
+              "a": "brachioradialis muscle.l",
+              "b": "left radius",
+              "mm": 365.03,
+              "neutral": 6.9085,
+              "at": "stretch-deepen/9"
+            },
+            {
+              "a": "humero-ulnar head of flexor digitorum superficialis.r",
+              "b": "right ulna",
+              "mm": 262.082,
+              "neutral": 0,
+              "at": "setup-mistake/5"
+            }
+          ]
+        }
+      },
+      "3": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 47694,
+          "peakTriangles": 51820,
+          "peakPairs": 1002,
+          "peakContourMM": 145517,
+          "distinctPairs": 1135,
+          "newPairs": 336,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1405.23,
+              "neutral": 167.759,
+              "at": "setup-stretch/4"
+            },
+            {
+              "a": "teres minor muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1170.73,
+              "neutral": 0,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1110.56,
+              "neutral": 129.09,
+              "at": "setup-stretch/3"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 33290,
+          "peakTriangles": 35982,
+          "peakPairs": 1035,
+          "peakContourMM": 82667,
+          "distinctPairs": 1203,
+          "newPairs": 314,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1299.93,
+              "neutral": 238.491,
+              "at": "resist-deepen/4"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 762.122,
+              "neutral": 113.966,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "longissimus thoracis muscle.r",
+              "b": "right scapula",
+              "mm": 630.973,
+              "neutral": 0,
+              "at": "deepen-setup/1"
+            }
+          ]
+        }
+      },
+      "4": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 51045,
+          "peakTriangles": 53220,
+          "peakPairs": 1028,
+          "peakContourMM": 149667,
+          "distinctPairs": 1112,
+          "newPairs": 329,
+          "largestIncreases": [
+            {
+              "a": "teres minor muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1243.26,
+              "neutral": 0,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "short head of biceps brachii.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 968.119,
+              "neutral": 0,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1114.24,
+              "neutral": 152.134,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 34118,
+          "peakTriangles": 35408,
+          "peakPairs": 1022,
+          "peakContourMM": 80590,
+          "distinctPairs": 1175,
+          "newPairs": 329,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 731.558,
+              "neutral": 108.567,
+              "at": "resist-deepen/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 714.688,
+              "neutral": 113.966,
+              "at": "setup-stretch/10"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 535.715,
+              "neutral": 22.7805,
+              "at": "setup-mistake/9"
+            }
+          ]
+        },
+        "crossHandBones": [],
+        "crossHandTissues": []
+      },
+      "5": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 50307,
+          "peakTriangles": 53096,
+          "peakPairs": 1031,
+          "peakContourMM": 150471,
+          "distinctPairs": 1147,
+          "newPairs": 348,
+          "largestIncreases": [
+            {
+              "a": "subscapularis muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1499.85,
+              "neutral": 0,
+              "at": "deepen-setup/1"
+            },
+            {
+              "a": "teres minor muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1289.36,
+              "neutral": 0,
+              "at": "deepen-setup/2"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1411.13,
+              "neutral": 167.759,
+              "at": "setup-mistake/4"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 35457,
+          "peakTriangles": 37457,
+          "peakPairs": 1071,
+          "peakContourMM": 84175,
+          "distinctPairs": 1215,
+          "newPairs": 340,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1288.74,
+              "neutral": 238.491,
+              "at": "setup-mistake/1"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 940.827,
+              "neutral": 113.966,
+              "at": "setup-stretch/5"
+            },
+            {
+              "a": "longissimus thoracis muscle.r",
+              "b": "right scapula",
+              "mm": 615.062,
+              "neutral": 0,
+              "at": "setup-stretch/10"
+            }
+          ]
+        }
+      },
+      "6": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 49838,
+          "peakTriangles": 52040,
+          "peakPairs": 1010,
+          "peakContourMM": 147675,
+          "distinctPairs": 1169,
+          "newPairs": 378,
+          "largestIncreases": [
+            {
+              "a": "subscapularis muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1506.46,
+              "neutral": 0,
+              "at": "setup-stretch/9"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1651.6,
+              "neutral": 152.134,
+              "at": "setup-stretch/5"
+            },
+            {
+              "a": "teres minor muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1283.52,
+              "neutral": 0,
+              "at": "deepen-setup/2"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 33271,
+          "peakTriangles": 35000,
+          "peakPairs": 1039,
+          "peakContourMM": 80212,
+          "distinctPairs": 1215,
+          "newPairs": 340,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 988.939,
+              "neutral": 113.966,
+              "at": "deepen-setup/5"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 632.699,
+              "neutral": 22.7805,
+              "at": "setup-mistake/7"
+            },
+            {
+              "a": "humero-ulnar head of flexor digitorum superficialis.r",
+              "b": "right ulna",
+              "mm": 508.26,
+              "neutral": 0,
+              "at": "setup-mistake/9"
+            }
+          ]
+        }
+      },
+      "7": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 42496,
+          "peakTriangles": 45529,
+          "peakPairs": 929,
+          "peakContourMM": 128965,
+          "distinctPairs": 1067,
+          "newPairs": 265,
+          "largestIncreases": [
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 2036.95,
+              "neutral": 334.522,
+              "at": "deepen-setup/4"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1220.24,
+              "neutral": 129.09,
+              "at": "resist-deepen/8"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "rectus abdominis muscle.r",
+              "mm": 3856.98,
+              "neutral": 2791.67,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 30526,
+          "peakTriangles": 32116,
+          "peakPairs": 999,
+          "peakContourMM": 74154,
+          "distinctPairs": 1147,
+          "newPairs": 244,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1024.85,
+              "neutral": 238.491,
+              "at": "setup-mistake/9"
+            },
+            {
+              "a": "humero-ulnar head of flexor digitorum superficialis.r",
+              "b": "right ulna",
+              "mm": 621.606,
+              "neutral": 0,
+              "at": "deepen-setup/8"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 578.924,
+              "neutral": 22.7805,
+              "at": "setup-stretch/4"
+            }
+          ]
+        }
+      },
+      "8": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 45168,
+          "peakTriangles": 46744,
+          "peakPairs": 947,
+          "peakContourMM": 132681,
+          "distinctPairs": 1033,
+          "newPairs": 238,
+          "largestIncreases": [
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 2255.78,
+              "neutral": 334.522,
+              "at": "deepen-setup/2"
+            },
+            {
+              "a": "internal abdominal oblique muscle.l",
+              "b": "rectus abdominis muscle.l",
+              "mm": 4111.5,
+              "neutral": 3139.44,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "rectus abdominis muscle.r",
+              "mm": 3682.81,
+              "neutral": 2791.67,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 31248,
+          "peakTriangles": 33181,
+          "peakPairs": 1015,
+          "peakContourMM": 75546,
+          "distinctPairs": 1073,
+          "newPairs": 176,
+          "largestIncreases": [
+            {
+              "a": "iliocostalis thoracis muscle.l",
+              "b": "left scapula",
+              "mm": 349.397,
+              "neutral": 0,
+              "at": "deepen-setup/1"
+            },
+            {
+              "a": "iliocostalis thoracis muscle.r",
+              "b": "right scapula",
+              "mm": 338.918,
+              "neutral": 0,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 537.127,
+              "neutral": 238.491,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "9": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 44105,
+          "peakTriangles": 45603,
+          "peakPairs": 928,
+          "peakContourMM": 129733,
+          "distinctPairs": 1058,
+          "newPairs": 251,
+          "largestIncreases": [
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1772.4,
+              "neutral": 334.522,
+              "at": "resist-deepen/8"
+            },
+            {
+              "a": "acromial part of deltoid muscle.r",
+              "b": "scapular spinal part of deltoid muscle.r",
+              "mm": 1302.48,
+              "neutral": 123.982,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "scapular spinal part of deltoid muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1082.5,
+              "neutral": 0,
+              "at": "setup-mistake/6"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 30942,
+          "peakTriangles": 31625,
+          "peakPairs": 997,
+          "peakContourMM": 72394,
+          "distinctPairs": 1099,
+          "newPairs": 197,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 706.484,
+              "neutral": 108.567,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 825.228,
+              "neutral": 238.491,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "iliocostalis thoracis muscle.r",
+              "b": "right scapula",
+              "mm": 512.391,
+              "neutral": 0,
+              "at": "resist-deepen/6"
+            }
+          ]
+        }
+      },
+      "10": {
+        "paths": 7,
+        "frames": 77,
+        "muscleMuscle": {
+          "meanTriangles": 48874,
+          "peakTriangles": 52248,
+          "peakPairs": 1006,
+          "peakContourMM": 145812,
+          "distinctPairs": 1132,
+          "newPairs": 337,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1282.4,
+              "neutral": 129.09,
+              "at": "stretch-resist/10"
+            },
+            {
+              "a": "external intercostal muscles.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1320.33,
+              "neutral": 206.2,
+              "at": "resist-deepen/1"
+            },
+            {
+              "a": "short head of biceps brachii.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 653.003,
+              "neutral": 0,
+              "at": "stretch-deepen/8"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 32886,
+          "peakTriangles": 34477,
+          "peakPairs": 1058,
+          "peakContourMM": 79720,
+          "distinctPairs": 1138,
+          "newPairs": 268,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 602.611,
+              "neutral": 22.7805,
+              "at": "setup-stretch/4"
+            },
+            {
+              "a": "iliocostalis thoracis muscle.l",
+              "b": "left scapula",
+              "mm": 545.086,
+              "neutral": 0,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "iliocostalis thoracis muscle.r",
+              "b": "right scapula",
+              "mm": 502.329,
+              "neutral": 0,
+              "at": "setup-mistake/3"
+            }
+          ]
+        }
+      },
+      "11": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 45019,
+          "peakTriangles": 47409,
+          "peakPairs": 918,
+          "peakContourMM": 134564,
+          "distinctPairs": 980,
+          "newPairs": 205,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1820.56,
+              "neutral": 152.134,
+              "at": "setup-mistake/7"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor magnus.r",
+              "mm": 1176.39,
+              "neutral": 107.723,
+              "at": "deepen-setup/8"
+            },
+            {
+              "a": "(adductor minimus).r",
+              "b": "adductor brevis.r",
+              "mm": 1024.95,
+              "neutral": 6.87533,
+              "at": "setup-stretch/0"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 30264,
+          "peakTriangles": 30474,
+          "peakPairs": 963,
+          "peakContourMM": 71639,
+          "distinctPairs": 1052,
+          "newPairs": 191,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 583.907,
+              "neutral": 22.7805,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "adductor longus.r",
+              "b": "right hip bone",
+              "mm": 489.042,
+              "neutral": 0,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "scapular spinal part of deltoid muscle.r",
+              "b": "right humerus",
+              "mm": 394.958,
+              "neutral": 9.44871,
+              "at": "setup-mistake/9"
+            }
+          ]
+        }
+      },
+      "12": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 49582,
+          "peakTriangles": 50655,
+          "peakPairs": 990,
+          "peakContourMM": 148434,
+          "distinctPairs": 1041,
+          "newPairs": 271,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1315.34,
+              "neutral": 152.134,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor magnus.l",
+              "mm": 1267.78,
+              "neutral": 144.764,
+              "at": "deepen-setup/2"
+            },
+            {
+              "a": "(adductor minimus).l",
+              "b": "adductor brevis.l",
+              "mm": 1108.51,
+              "neutral": 18.4851,
+              "at": "setup-stretch/5"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 31515,
+          "peakTriangles": 31855,
+          "peakPairs": 963,
+          "peakContourMM": 76990,
+          "distinctPairs": 1029,
+          "newPairs": 189,
+          "largestIncreases": [
+            {
+              "a": "adductor longus.l",
+              "b": "left hip bone",
+              "mm": 777.138,
+              "neutral": 0,
+              "at": "setup-stretch/6"
+            },
+            {
+              "a": "adductor magnus.l",
+              "b": "left hip bone",
+              "mm": 592.078,
+              "neutral": 30.6258,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 576.291,
+              "neutral": 22.7805,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "13": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 50078,
+          "peakTriangles": 51446,
+          "peakPairs": 990,
+          "peakContourMM": 142498,
+          "distinctPairs": 1165,
+          "newPairs": 371,
+          "largestIncreases": [
+            {
+              "a": "teres minor muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1858.8,
+              "neutral": 0,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1837.84,
+              "neutral": 152.134,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1734.93,
+              "neutral": 167.759,
+              "at": "setup-mistake/8"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 33481,
+          "peakTriangles": 34489,
+          "peakPairs": 1010,
+          "peakContourMM": 76744,
+          "distinctPairs": 1196,
+          "newPairs": 298,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left scapula",
+              "mm": 1287.6,
+              "neutral": 69.9709,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right scapula",
+              "mm": 957.017,
+              "neutral": 50.2855,
+              "at": "setup-mistake/2"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 828.028,
+              "neutral": 113.966,
+              "at": "setup-mistake/2"
+            }
+          ]
+        }
+      },
+      "14": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 51530,
+          "peakTriangles": 52146,
+          "peakPairs": 1005,
+          "peakContourMM": 148076,
+          "distinctPairs": 1090,
+          "newPairs": 303,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1455.05,
+              "neutral": 152.134,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 1214.1,
+              "neutral": 155.664,
+              "at": "setup-mistake/2"
+            },
+            {
+              "a": "(abdominal part of pectoralis major muscle).r",
+              "b": "sternocostal head of pectoralis major muscle.r",
+              "mm": 1169.73,
+              "neutral": 216.616,
+              "at": "setup-mistake/5"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 32083,
+          "peakTriangles": 32652,
+          "peakPairs": 978,
+          "peakContourMM": 76217,
+          "distinctPairs": 1064,
+          "newPairs": 180,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 960.124,
+              "neutral": 108.567,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 744.718,
+              "neutral": 238.491,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "adductor longus.r",
+              "b": "right femur",
+              "mm": 704.657,
+              "neutral": 202.538,
+              "at": "setup-mistake/6"
+            }
+          ]
+        }
+      },
+      "15": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 39291,
+          "peakTriangles": 39788,
+          "peakPairs": 851,
+          "peakContourMM": 117543,
+          "distinctPairs": 885,
+          "newPairs": 104,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1996.21,
+              "neutral": 152.134,
+              "at": "setup-stretch/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1245.54,
+              "neutral": 167.759,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "descending part of trapezius muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 649.576,
+              "neutral": 42.3199,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 28022,
+          "peakTriangles": 28355,
+          "peakPairs": 937,
+          "peakContourMM": 69015,
+          "distinctPairs": 994,
+          "newPairs": 98,
+          "largestIncreases": [
+            {
+              "a": "humero-ulnar head of flexor digitorum superficialis.l",
+              "b": "left ulna",
+              "mm": 498.065,
+              "neutral": 0,
+              "at": "resist-deepen/9"
+            },
+            {
+              "a": "flexor digitorum profundus.l",
+              "b": "left ulna",
+              "mm": 631.002,
+              "neutral": 166.897,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 423.485,
+              "neutral": 22.7805,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "16": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 40443,
+          "peakTriangles": 44535,
+          "peakPairs": 1001,
+          "peakContourMM": 125756,
+          "distinctPairs": 1129,
+          "newPairs": 323,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 820.153,
+              "neutral": 129.09,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "short head of biceps brachii.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 635.266,
+              "neutral": 0,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "rectus abdominis muscle.r",
+              "mm": 3362.54,
+              "neutral": 2791.67,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 28970,
+          "peakTriangles": 30959,
+          "peakPairs": 1015,
+          "peakContourMM": 71848,
+          "distinctPairs": 1104,
+          "newPairs": 209,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 803.898,
+              "neutral": 238.491,
+              "at": "setup-mistake/1"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 565.326,
+              "neutral": 0,
+              "at": "deepen-setup/9"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right radius",
+              "mm": 358.211,
+              "neutral": 0,
+              "at": "setup-mistake/6"
+            }
+          ]
+        }
+      },
+      "17": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 45887,
+          "peakTriangles": 47482,
+          "peakPairs": 938,
+          "peakContourMM": 136105,
+          "distinctPairs": 1075,
+          "newPairs": 275,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1705.62,
+              "neutral": 167.759,
+              "at": "deepen-setup/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1669.13,
+              "neutral": 152.134,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "(abdominal part of pectoralis major muscle).r",
+              "b": "sternocostal head of pectoralis major muscle.r",
+              "mm": 1687.93,
+              "neutral": 216.616,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 30990,
+          "peakTriangles": 32124,
+          "peakPairs": 977,
+          "peakContourMM": 73373,
+          "distinctPairs": 1120,
+          "newPairs": 227,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 899.01,
+              "neutral": 108.567,
+              "at": "setup-stretch/7"
+            },
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 791.077,
+              "neutral": 238.491,
+              "at": "deepen-setup/2"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 384.921,
+              "neutral": 0,
+              "at": "deepen-setup/2"
+            }
+          ]
+        }
+      },
+      "18": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 42377,
+          "peakTriangles": 44066,
+          "peakPairs": 892,
+          "peakContourMM": 127870,
+          "distinctPairs": 968,
+          "newPairs": 183,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 2681.97,
+              "neutral": 152.134,
+              "at": "setup-stretch/1"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 2348.82,
+              "neutral": 167.759,
+              "at": "setup-stretch/8"
+            },
+            {
+              "a": "external intercostal muscles.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1052.18,
+              "neutral": 135.427,
+              "at": "resist-deepen/1"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 28520,
+          "peakTriangles": 28933,
+          "peakPairs": 940,
+          "peakContourMM": 70549,
+          "distinctPairs": 1001,
+          "newPairs": 106,
+          "largestIncreases": [
+            {
+              "a": "brachioradialis muscle.l",
+              "b": "left radius",
+              "mm": 503.57,
+              "neutral": 6.9085,
+              "at": "deepen-setup/8"
+            },
+            {
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "left humerus",
+              "mm": 413.499,
+              "neutral": 0,
+              "at": "resist-deepen/2"
+            },
+            {
+              "a": "scapular spinal part of deltoid muscle.r",
+              "b": "right scapula",
+              "mm": 552.117,
+              "neutral": 186.84,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "19": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 40369,
+          "peakTriangles": 41063,
+          "peakPairs": 858,
+          "peakContourMM": 119968,
+          "distinctPairs": 898,
+          "newPairs": 112,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 2734.64,
+              "neutral": 152.134,
+              "at": "setup-stretch/2"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1270.2,
+              "neutral": 167.759,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 929.062,
+              "neutral": 135.309,
+              "at": "resist-deepen/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 27773,
+          "peakTriangles": 28011,
+          "peakPairs": 926,
+          "peakContourMM": 68415,
+          "distinctPairs": 945,
+          "newPairs": 58,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 447.31,
+              "neutral": 22.7805,
+              "at": "setup-mistake/2"
+            },
+            {
+              "a": "scapular spinal part of deltoid muscle.r",
+              "b": "right scapula",
+              "mm": 555.255,
+              "neutral": 186.84,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left scapula",
+              "mm": 406.469,
+              "neutral": 69.9709,
+              "at": "setup-stretch/6"
+            }
+          ]
+        }
+      },
+      "20": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 41062,
+          "peakTriangles": 44086,
+          "peakPairs": 934,
+          "peakContourMM": 130091,
+          "distinctPairs": 1003,
+          "newPairs": 208,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1072.54,
+              "neutral": 167.759,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 988.991,
+              "neutral": 334.522,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor magnus.r",
+              "mm": 762.057,
+              "neutral": 107.723,
+              "at": "resist-deepen/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 29168,
+          "peakTriangles": 29797,
+          "peakPairs": 970,
+          "peakContourMM": 71670,
+          "distinctPairs": 1063,
+          "newPairs": 168,
+          "largestIncreases": [
+            {
+              "a": "rectus femoris muscle.r",
+              "b": "right hip bone",
+              "mm": 322.186,
+              "neutral": 0,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "iliacus muscle.r",
+              "b": "right hip bone",
+              "mm": 666.577,
+              "neutral": 396.071,
+              "at": "deepen-setup/3"
+            },
+            {
+              "a": "brachioradialis muscle.l",
+              "b": "left radius",
+              "mm": 268.832,
+              "neutral": 6.9085,
+              "at": "setup-mistake/10"
+            }
+          ]
+        }
+      },
+      "21": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 43220,
+          "peakTriangles": 45827,
+          "peakPairs": 904,
+          "peakContourMM": 131376,
+          "distinctPairs": 993,
+          "newPairs": 211,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1144.37,
+              "neutral": 167.759,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 1096.58,
+              "neutral": 155.664,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1091.58,
+              "neutral": 152.134,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 28611,
+          "peakTriangles": 29020,
+          "peakPairs": 944,
+          "peakContourMM": 71208,
+          "distinctPairs": 1038,
+          "newPairs": 150,
+          "largestIncreases": [
+            {
+              "a": "gluteus maximus muscle.r",
+              "b": "right hip bone",
+              "mm": 650.654,
+              "neutral": 51.1542,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "adductor longus.r",
+              "b": "right femur",
+              "mm": 699.938,
+              "neutral": 202.538,
+              "at": "setup-mistake/4"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "right femur",
+              "mm": 608.853,
+              "neutral": 112.847,
+              "at": "setup-stretch/6"
+            }
+          ]
+        }
+      },
+      "22": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 43502,
+          "peakTriangles": 45084,
+          "peakPairs": 904,
+          "peakContourMM": 131203,
+          "distinctPairs": 980,
+          "newPairs": 197,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 1140.28,
+              "neutral": 155.664,
+              "at": "resist-deepen/9"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1144.36,
+              "neutral": 167.759,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1091.54,
+              "neutral": 152.134,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 28834,
+          "peakTriangles": 29310,
+          "peakPairs": 952,
+          "peakContourMM": 71632,
+          "distinctPairs": 1038,
+          "newPairs": 147,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.r",
+              "b": "right femur",
+              "mm": 655.036,
+              "neutral": 112.847,
+              "at": "setup-stretch/6"
+            },
+            {
+              "a": "adductor longus.r",
+              "b": "right femur",
+              "mm": 703.556,
+              "neutral": 202.538,
+              "at": "setup-mistake/4"
+            },
+            {
+              "a": "gluteus maximus muscle.r",
+              "b": "right hip bone",
+              "mm": 531.522,
+              "neutral": 51.1542,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "23": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 47721,
+          "peakTriangles": 51277,
+          "peakPairs": 1013,
+          "peakContourMM": 148778,
+          "distinctPairs": 1098,
+          "newPairs": 308,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 1358.67,
+              "neutral": 155.664,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "(adductor minimus).r",
+              "b": "adductor brevis.r",
+              "mm": 926.373,
+              "neutral": 6.87533,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor magnus.r",
+              "mm": 1011.36,
+              "neutral": 107.723,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 30187,
+          "peakTriangles": 31430,
+          "peakPairs": 982,
+          "peakContourMM": 76372,
+          "distinctPairs": 1112,
+          "newPairs": 221,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.r",
+              "b": "right femur",
+              "mm": 665.79,
+              "neutral": 112.847,
+              "at": "deepen-setup/8"
+            },
+            {
+              "a": "adductor longus.r",
+              "b": "right femur",
+              "mm": 722.329,
+              "neutral": 202.538,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "gluteus maximus muscle.r",
+              "b": "right hip bone",
+              "mm": 547.264,
+              "neutral": 51.1542,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "24": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 41663,
+          "peakTriangles": 43405,
+          "peakPairs": 915,
+          "peakContourMM": 126272,
+          "distinctPairs": 975,
+          "newPairs": 182,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1835.44,
+              "neutral": 167.759,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 998.071,
+              "neutral": 152.134,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1100.15,
+              "neutral": 334.522,
+              "at": "setup-mistake/2"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 29262,
+          "peakTriangles": 29820,
+          "peakPairs": 963,
+          "peakContourMM": 70455,
+          "distinctPairs": 1070,
+          "newPairs": 182,
+          "largestIncreases": [
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 590.473,
+              "neutral": 22.7805,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right scapula",
+              "mm": 465.794,
+              "neutral": 50.2855,
+              "at": "setup-stretch/1"
+            },
+            {
+              "a": "gluteus medius muscle.l",
+              "b": "left hip bone",
+              "mm": 394.434,
+              "neutral": 53.615,
+              "at": "setup-mistake/10"
+            }
+          ]
+        }
+      },
+      "25": {
+        "paths": 7,
+        "frames": 77,
+        "muscleMuscle": {
+          "meanTriangles": 49912,
+          "peakTriangles": 50387,
+          "peakPairs": 950,
+          "peakContourMM": 144505,
+          "distinctPairs": 1000,
+          "newPairs": 218,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1515.86,
+              "neutral": 152.134,
+              "at": "setup-mistake/4"
+            },
+            {
+              "a": "adductor brevis.r",
+              "b": "adductor longus.r",
+              "mm": 1218.28,
+              "neutral": 155.664,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "adductor longus.r",
+              "b": "adductor magnus.r",
+              "mm": 1008.62,
+              "neutral": 182.237,
+              "at": "setup-stretch/0"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 30615,
+          "peakTriangles": 30964,
+          "peakPairs": 964,
+          "peakContourMM": 74116,
+          "distinctPairs": 1046,
+          "newPairs": 164,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.r",
+              "b": "right femur",
+              "mm": 663.549,
+              "neutral": 112.847,
+              "at": "setup-mistake/1"
+            },
+            {
+              "a": "adductor longus.r",
+              "b": "right femur",
+              "mm": 701.475,
+              "neutral": 202.538,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "scapular spinal part of deltoid muscle.r",
+              "b": "right humerus",
+              "mm": 426.49,
+              "neutral": 9.44871,
+              "at": "setup-mistake/10"
+            }
+          ]
+        }
+      },
+      "26": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 46215,
+          "peakTriangles": 48044,
+          "peakPairs": 977,
+          "peakContourMM": 142973,
+          "distinctPairs": 1120,
+          "newPairs": 325,
+          "largestIncreases": [
+            {
+              "a": "adductor magnus.l",
+              "b": "internal abdominal oblique muscle.l",
+              "mm": 979.933,
+              "neutral": 0,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.l",
+              "b": "rectus abdominis muscle.l",
+              "mm": 4111.57,
+              "neutral": 3139.44,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "rectus abdominis muscle.r",
+              "mm": 3682.81,
+              "neutral": 2791.67,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 30714,
+          "peakTriangles": 31470,
+          "peakPairs": 975,
+          "peakContourMM": 77328,
+          "distinctPairs": 1086,
+          "newPairs": 191,
+          "largestIncreases": [
+            {
+              "a": "external abdominal oblique muscle.r",
+              "b": "right humerus",
+              "mm": 685.89,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "brachioradialis muscle.l",
+              "b": "left radius",
+              "mm": 603.272,
+              "neutral": 6.9085,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "extensor digitorum.l",
+              "b": "left ulna",
+              "mm": 573.737,
+              "neutral": 0,
+              "at": "resist-deepen/7"
+            }
+          ]
+        }
+      },
+      "27": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 61113,
+          "peakTriangles": 66715,
+          "peakPairs": 1142,
+          "peakContourMM": 178527,
+          "distinctPairs": 1271,
+          "newPairs": 492,
+          "largestIncreases": [
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor longus.l",
+              "mm": 1664.57,
+              "neutral": 174.877,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "(adductor minimus).l",
+              "b": "adductor brevis.l",
+              "mm": 1345.73,
+              "neutral": 18.4851,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "adductor longus.l",
+              "b": "pectineus muscle.l",
+              "mm": 1259.09,
+              "neutral": 30.0113,
+              "at": "setup-mistake/8"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 37183,
+          "peakTriangles": 37673,
+          "peakPairs": 1055,
+          "peakContourMM": 85671,
+          "distinctPairs": 1130,
+          "newPairs": 267,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left humerus",
+              "mm": 1120.86,
+              "neutral": 113.966,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left scapula",
+              "mm": 830.135,
+              "neutral": 69.9709,
+              "at": "resist-deepen/3"
+            },
+            {
+              "a": "adductor longus.l",
+              "b": "left femur",
+              "mm": 868.542,
+              "neutral": 198.882,
+              "at": "setup-mistake/4"
+            }
+          ]
+        }
+      },
+      "28": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 40116,
+          "peakTriangles": 43372,
+          "peakPairs": 901,
+          "peakContourMM": 132262,
+          "distinctPairs": 947,
+          "newPairs": 156,
+          "largestIncreases": [
+            {
+              "a": "internal abdominal oblique muscle.l",
+              "b": "rectus abdominis muscle.l",
+              "mm": 4570.75,
+              "neutral": 3139.44,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "rectus abdominis muscle.r",
+              "mm": 4125.39,
+              "neutral": 2791.67,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor brevis.l",
+              "b": "adductor longus.l",
+              "mm": 834.064,
+              "neutral": 174.877,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 28059,
+          "peakTriangles": 28585,
+          "peakPairs": 931,
+          "peakContourMM": 69527,
+          "distinctPairs": 971,
+          "newPairs": 90,
+          "largestIncreases": [
+            {
+              "a": "sartorius muscle.l",
+              "b": "left hip bone",
+              "mm": 381.73,
+              "neutral": 7.11748,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "lateral head of gastrocnemius.r",
+              "b": "right fibula",
+              "mm": 329.102,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "gluteus maximus muscle.l",
+              "b": "left hip bone",
+              "mm": 358.33,
+              "neutral": 43.5413,
+              "at": "setup-mistake/10"
+            }
+          ]
+        }
+      },
+      "29": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 43278,
+          "peakTriangles": 45792,
+          "peakPairs": 931,
+          "peakContourMM": 134177,
+          "distinctPairs": 1032,
+          "newPairs": 237,
+          "largestIncreases": [
+            {
+              "a": "internal abdominal oblique muscle.l",
+              "b": "rectus abdominis muscle.l",
+              "mm": 4111.51,
+              "neutral": 3139.44,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "rectus abdominis muscle.r",
+              "mm": 3682.79,
+              "neutral": 2791.67,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 836.839,
+              "neutral": 129.09,
+              "at": "resist-deepen/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 29955,
+          "peakTriangles": 31138,
+          "peakPairs": 980,
+          "peakContourMM": 74792,
+          "distinctPairs": 1045,
+          "newPairs": 161,
+          "largestIncreases": [
+            {
+              "a": "flexor carpi radialis.l",
+              "b": "left ulna",
+              "mm": 457.759,
+              "neutral": 0,
+              "at": "resist-deepen/9"
+            },
+            {
+              "a": "flexor digitorum profundus.l",
+              "b": "left ulna",
+              "mm": 621.115,
+              "neutral": 166.897,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "external abdominal oblique muscle.l",
+              "b": "left hip bone",
+              "mm": 406.071,
+              "neutral": 0,
+              "at": "setup-stretch/0"
+            }
+          ]
+        }
+      },
+      "30": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 40982,
+          "peakTriangles": 44803,
+          "peakPairs": 900,
+          "peakContourMM": 128624,
+          "distinctPairs": 965,
+          "newPairs": 183,
+          "largestIncreases": [
+            {
+              "a": "external abdominal oblique muscle.r",
+              "b": "internal abdominal oblique muscle.r",
+              "mm": 3535.37,
+              "neutral": 2036.79,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "external abdominal oblique muscle.l",
+              "b": "internal abdominal oblique muscle.l",
+              "mm": 3417.73,
+              "neutral": 1921.53,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "transversus abdominis muscle.r",
+              "mm": 2050.51,
+              "neutral": 938.235,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 28641,
+          "peakTriangles": 29935,
+          "peakPairs": 963,
+          "peakContourMM": 70225,
+          "distinctPairs": 1097,
+          "newPairs": 206,
+          "largestIncreases": [
+            {
+              "a": "rectus femoris muscle.r",
+              "b": "right hip bone",
+              "mm": 316.163,
+              "neutral": 0,
+              "at": "resist-deepen/9"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right eleventh rib",
+              "mm": 291.18,
+              "neutral": 23.8834,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left eleventh rib",
+              "mm": 282.771,
+              "neutral": 26.2723,
+              "at": "setup-mistake/10"
+            }
+          ]
+        }
+      },
+      "31": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 37823,
+          "peakTriangles": 40859,
+          "peakPairs": 869,
+          "peakContourMM": 123272,
+          "distinctPairs": 888,
+          "newPairs": 103,
+          "largestIncreases": [
+            {
+              "a": "internal abdominal oblique muscle.l",
+              "b": "rectus abdominis muscle.l",
+              "mm": 3885.41,
+              "neutral": 3139.44,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "rectus abdominis muscle.r",
+              "mm": 3489.97,
+              "neutral": 2791.67,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor magnus.l",
+              "b": "long head of biceps femoris.l",
+              "mm": 575.742,
+              "neutral": 0,
+              "at": "setup-mistake/9"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 28213,
+          "peakTriangles": 28928,
+          "peakPairs": 941,
+          "peakContourMM": 69557,
+          "distinctPairs": 961,
+          "newPairs": 94,
+          "largestIncreases": [
+            {
+              "a": "rectus femoris muscle.l",
+              "b": "left hip bone",
+              "mm": 425.791,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "lateral head of gastrocnemius.r",
+              "b": "right fibula",
+              "mm": 329.103,
+              "neutral": 0,
+              "at": "setup-stretch/5"
+            },
+            {
+              "a": "lateral head of gastrocnemius.l",
+              "b": "left fibula",
+              "mm": 260.024,
+              "neutral": 0,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "32": {
+        "paths": 8,
+        "frames": 88,
+        "muscleMuscle": {
+          "meanTriangles": 40812,
+          "peakTriangles": 43308,
+          "peakPairs": 893,
+          "peakContourMM": 128534,
+          "distinctPairs": 918,
+          "newPairs": 125,
+          "largestIncreases": [
+            {
+              "a": "internal abdominal oblique muscle.r",
+              "b": "rectus abdominis muscle.r",
+              "mm": 3479.22,
+              "neutral": 2791.67,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "internal abdominal oblique muscle.l",
+              "b": "rectus abdominis muscle.l",
+              "mm": 3824.61,
+              "neutral": 3139.44,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor magnus.r",
+              "b": "long head of biceps femoris.r",
+              "mm": 607.388,
+              "neutral": 0,
+              "at": "setup-stretch/5"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 28187,
+          "peakTriangles": 28645,
+          "peakPairs": 929,
+          "peakContourMM": 70132,
+          "distinctPairs": 944,
+          "newPairs": 43,
+          "largestIncreases": [
+            {
+              "a": "sartorius muscle.l",
+              "b": "left hip bone",
+              "mm": 455.389,
+              "neutral": 7.11748,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "sartorius muscle.r",
+              "b": "right hip bone",
+              "mm": 379.855,
+              "neutral": 2.51635,
+              "at": "setup-mistake/6"
+            },
+            {
+              "a": "iliacus muscle.r",
+              "b": "right hip bone",
+              "mm": 613.994,
+              "neutral": 396.071,
+              "at": "setup-mistake/10"
+            }
+          ]
+        }
+      },
+      "33": {
+        "paths": 7,
+        "frames": 77,
+        "muscleMuscle": {
+          "meanTriangles": 36280,
+          "peakTriangles": 36452,
+          "peakPairs": 822,
+          "peakContourMM": 107931,
+          "distinctPairs": 833,
+          "newPairs": 31,
+          "largestIncreases": [
+            {
+              "a": "adductor magnus.r",
+              "b": "long head of biceps femoris.r",
+              "mm": 227.205,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor magnus.l",
+              "b": "long head of biceps femoris.l",
+              "mm": 213.44,
+              "neutral": 0,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "adductor magnus.r",
+              "b": "gracilis muscle.r",
+              "mm": 571.777,
+              "neutral": 371.186,
+              "at": "setup-mistake/5"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 26996,
+          "peakTriangles": 27375,
+          "peakPairs": 926,
+          "peakContourMM": 66734,
+          "distinctPairs": 941,
+          "newPairs": 46,
+          "largestIncreases": [
+            {
+              "a": "iliacus muscle.l",
+              "b": "left hip bone",
+              "mm": 759.8,
+              "neutral": 583.972,
+              "at": "stretch-deepen/3"
+            },
+            {
+              "a": "brachialis muscle.r",
+              "b": "right humerus",
+              "mm": 529.16,
+              "neutral": 364.368,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "medial head of gastrocnemius.l",
+              "b": "left femur",
+              "mm": 148.038,
+              "neutral": 0,
+              "at": "setup-stretch/0"
+            }
+          ]
+        }
+      },
+      "34": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 39679,
+          "peakTriangles": 41122,
+          "peakPairs": 868,
+          "peakContourMM": 119573,
+          "distinctPairs": 898,
+          "newPairs": 122,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1205.93,
+              "neutral": 152.134,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1011.12,
+              "neutral": 167.759,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "adductor magnus.r",
+              "b": "long head of biceps femoris.r",
+              "mm": 593.765,
+              "neutral": 0,
+              "at": "setup-mistake/8"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 29642,
+          "peakTriangles": 30283,
+          "peakPairs": 976,
+          "peakContourMM": 70656,
+          "distinctPairs": 1007,
+          "newPairs": 123,
+          "largestIncreases": [
+            {
+              "a": "iliacus muscle.r",
+              "b": "right hip bone",
+              "mm": 647.528,
+              "neutral": 396.071,
+              "at": "setup-mistake/3"
+            },
+            {
+              "a": "psoas major.r",
+              "b": "right hip bone",
+              "mm": 212.356,
+              "neutral": 9.68602,
+              "at": "setup-mistake/9"
+            },
+            {
+              "a": "medial head of gastrocnemius.r",
+              "b": "right femur",
+              "mm": 187.802,
+              "neutral": 0,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "35": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 42597,
+          "peakTriangles": 44017,
+          "peakPairs": 909,
+          "peakContourMM": 126637,
+          "distinctPairs": 950,
+          "newPairs": 160,
+          "largestIncreases": [
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 976.211,
+              "neutral": 129.09,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "innermost intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 651.019,
+              "neutral": 0,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "lateral head of gastrocnemius.r",
+              "b": "long head of biceps femoris.r",
+              "mm": 828.631,
+              "neutral": 182.293,
+              "at": "setup-mistake/6"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 32347,
+          "peakTriangles": 32447,
+          "peakPairs": 984,
+          "peakContourMM": 76106,
+          "distinctPairs": 1012,
+          "newPairs": 145,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1150.01,
+              "neutral": 238.491,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 697.798,
+              "neutral": 0,
+              "at": "resist-deepen/2"
+            },
+            {
+              "a": "innermost intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 383.694,
+              "neutral": 0,
+              "at": "setup-stretch/8"
+            }
+          ]
+        }
+      },
+      "36": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 41894,
+          "peakTriangles": 42903,
+          "peakPairs": 903,
+          "peakContourMM": 121541,
+          "distinctPairs": 996,
+          "newPairs": 189,
+          "largestIncreases": [
+            {
+              "a": "clavicular head of pectoralis major muscle.r",
+              "b": "sternocostal head of pectoralis major muscle.r",
+              "mm": 1109.77,
+              "neutral": 110.074,
+              "at": "deepen-setup/5"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1299.74,
+              "neutral": 334.522,
+              "at": "setup-stretch/3"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1023.66,
+              "neutral": 129.09,
+              "at": "setup-mistake/6"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 30145,
+          "peakTriangles": 31891,
+          "peakPairs": 987,
+          "peakContourMM": 74944,
+          "distinctPairs": 1104,
+          "newPairs": 199,
+          "largestIncreases": [
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 1239.11,
+              "neutral": 238.491,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "external intercostal muscles.r",
+              "b": "right scapula",
+              "mm": 680.614,
+              "neutral": 0,
+              "at": "setup-mistake/7"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 587.869,
+              "neutral": 22.7805,
+              "at": "resist-deepen/3"
+            }
+          ]
+        }
+      },
+      "37": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 48477,
+          "peakTriangles": 51439,
+          "peakPairs": 993,
+          "peakContourMM": 144137,
+          "distinctPairs": 1137,
+          "newPairs": 336,
+          "largestIncreases": [
+            {
+              "a": "subscapularis muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1819.43,
+              "neutral": 0,
+              "at": "deepen-setup/2"
+            },
+            {
+              "a": "teres minor muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1366.97,
+              "neutral": 0,
+              "at": "deepen-setup/1"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1455.73,
+              "neutral": 167.759,
+              "at": "deepen-setup/6"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 31954,
+          "peakTriangles": 33435,
+          "peakPairs": 986,
+          "peakContourMM": 74988,
+          "distinctPairs": 1097,
+          "newPairs": 204,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "left scapula",
+              "mm": 1147.59,
+              "neutral": 69.9709,
+              "at": "resist-deepen/7"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "right humerus",
+              "mm": 1014.51,
+              "neutral": 108.567,
+              "at": "setup-mistake/2"
+            },
+            {
+              "a": "serratus anterior muscle.r",
+              "b": "right scapula",
+              "mm": 779.937,
+              "neutral": 238.491,
+              "at": "resist-deepen/10"
+            }
+          ]
+        }
+      },
+      "38": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 42743,
+          "peakTriangles": 44613,
+          "peakPairs": 930,
+          "peakContourMM": 129269,
+          "distinctPairs": 1045,
+          "newPairs": 253,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 2734.99,
+              "neutral": 152.134,
+              "at": "setup-mistake/4"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1488.4,
+              "neutral": 334.522,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 1086.14,
+              "neutral": 167.759,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 30801,
+          "peakTriangles": 32032,
+          "peakPairs": 976,
+          "peakContourMM": 76920,
+          "distinctPairs": 1068,
+          "newPairs": 179,
+          "largestIncreases": [
+            {
+              "a": "external abdominal oblique muscle.r",
+              "b": "right humerus",
+              "mm": 617.419,
+              "neutral": 0,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "humero-ulnar head of flexor digitorum superficialis.l",
+              "b": "left ulna",
+              "mm": 564.196,
+              "neutral": 0,
+              "at": "setup-stretch/1"
+            },
+            {
+              "a": "brachioradialis muscle.r",
+              "b": "right radius",
+              "mm": 561.532,
+              "neutral": 0,
+              "at": "setup-mistake/7"
+            }
+          ]
+        }
+      },
+      "39": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 39701,
+          "peakTriangles": 43153,
+          "peakPairs": 921,
+          "peakContourMM": 125490,
+          "distinctPairs": 1031,
+          "newPairs": 229,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 2521.15,
+              "neutral": 167.759,
+              "at": "setup-mistake/10"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1032.09,
+              "neutral": 152.134,
+              "at": "setup-stretch/0"
+            },
+            {
+              "a": "external intercostal muscles.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 850.459,
+              "neutral": 135.427,
+              "at": "setup-mistake/10"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 29195,
+          "peakTriangles": 29602,
+          "peakPairs": 968,
+          "peakContourMM": 71513,
+          "distinctPairs": 1069,
+          "newPairs": 177,
+          "largestIncreases": [
+            {
+              "a": "humero-ulnar head of flexor digitorum superficialis.l",
+              "b": "left ulna",
+              "mm": 640.61,
+              "neutral": 0,
+              "at": "setup-stretch/2"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 594.827,
+              "neutral": 22.7805,
+              "at": "setup-mistake/2"
+            },
+            {
+              "a": "(abdominal part of pectoralis major muscle).l",
+              "b": "left humerus",
+              "mm": 423.674,
+              "neutral": 0,
+              "at": "setup-mistake/9"
+            }
+          ]
+        }
+      },
+      "40": {
+        "paths": 5,
+        "frames": 55,
+        "muscleMuscle": {
+          "meanTriangles": 38699,
+          "peakTriangles": 41447,
+          "peakPairs": 896,
+          "peakContourMM": 122716,
+          "distinctPairs": 1007,
+          "newPairs": 213,
+          "largestIncreases": [
+            {
+              "a": "latissimus dorsi muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 2819.42,
+              "neutral": 167.759,
+              "at": "setup-mistake/8"
+            },
+            {
+              "a": "latissimus dorsi muscle.r",
+              "b": "serratus anterior muscle.r",
+              "mm": 1026.35,
+              "neutral": 152.134,
+              "at": "resist-deepen/10"
+            },
+            {
+              "a": "teres major muscle.r",
+              "b": "latissimus dorsi muscle.r",
+              "mm": 1132.12,
+              "neutral": 334.522,
+              "at": "deepen-setup/4"
+            }
+          ]
+        },
+        "muscleBone": {
+          "meanTriangles": 28583,
+          "peakTriangles": 29270,
+          "peakPairs": 965,
+          "peakContourMM": 70747,
+          "distinctPairs": 1047,
+          "newPairs": 159,
+          "largestIncreases": [
+            {
+              "a": "external abdominal oblique muscle.l",
+              "b": "left humerus",
+              "mm": 671.983,
+              "neutral": 0,
+              "at": "setup-mistake/5"
+            },
+            {
+              "a": "flexor digitorum profundus.r",
+              "b": "right ulna",
+              "mm": 640.285,
+              "neutral": 22.7805,
+              "at": "setup-stretch/3"
+            },
+            {
+              "a": "brachioradialis muscle.l",
+              "b": "left radius",
+              "mm": 444.742,
+              "neutral": 6.9085,
+              "at": "setup-mistake/3"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

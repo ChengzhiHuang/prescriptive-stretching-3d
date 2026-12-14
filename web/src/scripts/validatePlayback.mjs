@@ -50,6 +50,24 @@ for (const spec of ALL_STRETCH_3D_LIST) {
   }
 }
 assert.deepEqual(count, { hold: 34, move: 6 });
+// Page 100: fold the knee before bringing the leg back from abduction.
+for (const from of ['stretch', 'deepen']) {
+  const wall = STRETCH_3D_SPECS.gracilis;
+  const exit = new PhasePlayback(wall, from, false);
+  exit.select('setup', true);
+  const spread = wall.poses[from].hipR.abduct;
+  const neutral = wall.poses.setup.hipR.abduct;
+  let returned = false;
+  for (let tick = 0; tick < 200 && exit.part === '就位'; tick++) {
+    const pose = exit.sample();
+    if (pose.hipR.abduct < spread - 1 && pose.hipR.abduct > neutral + 1) {
+      assert(pose.kneeR.flex > 20, 'Gracilis: knee must already be bent during return');
+      returned = true;
+    }
+    exit.advance(.025);
+  }
+  assert(returned && exit.sample().kneeR.flex === 0, 'Gracilis: return ends in the original straight-leg setup');
+}
 const spec = STRETCH_3D_SPECS['pectoralis-minor-standing'];
 const p = new PhasePlayback(spec, 'setup', false);
 for (const phase of ['stretch','deepen','resist','setup','stretch','stretch','deepen']) {

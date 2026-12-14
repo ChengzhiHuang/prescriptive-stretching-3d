@@ -371,8 +371,9 @@
     {
       "order": 27,
       "slug": "rectus-femoris-supine",
-      "chinese": "股直肌（仰卧版）",
-      "english": "Rectus femoris (supine version)",
+      "chinese": "股直肌（凳上俯身）",
+      "english": "Rectus femoris (face down on a bench)",
+      "aliases": ["股直肌（仰卧版）", "Rectus femoris (supine version)", "俯卧"],
       "regionId": "thigh",
       "regionName": "五、大腿肌群",
       "printedPage": "86",

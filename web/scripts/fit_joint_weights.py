@@ -77,6 +77,24 @@ def fit_joint_weights(path):
             sigma, blend = joint_patch(point, names[max(source, key=source.get)])
             x, y, z = point
             side = 'R' if x < 0 else 'L'
+            # A tiny influence from the opposite foot in the source can
+            # invert the toe web when the legs separate. Never transfer
+            # across the midline below the ankle. Broaden the transition
+            # behind the malleoli for strong plantar flexion.
+            if y < .14 and abs(x) > .02:
+                ankle = names.index('ankle' + side)
+                shin = names.index('knee' + side)
+                heel = (1-smoothstep(-.018,.018,z)) * (1-smoothstep(.034,.067,abs(y-.063)))
+                foot = 1-smoothstep(.012,.123,y)
+                influence = source.get(ankle,0)
+                if y < .045 and z > .085:
+                    influence = 1
+                elif not heel:
+                    continue
+                weight = heel*foot+(1-heel)*influence
+                joint_ids[i] = [ankle,shin,0,0] if weight >= .5 else [shin,ankle,0,0]
+                values[i] = [max(weight,1-weight), min(weight,1-weight),0.,0.]
+                continue
             hip = names.index('hip' + side)
             # Give the flexing thigh some ownership of the anterior inguinal
             # crease. Fade across the midline and into the seated support area.

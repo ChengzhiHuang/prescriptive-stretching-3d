@@ -1,0 +1,267 @@
+{
+  "baseline": "4c11d53",
+  "mode": "PROFILE_CORRECT=1",
+  "before": [
+    {
+      "name": "desktop",
+      "stepsMs": 51,
+      "surfaceMs": 158,
+      "cold": [
+        {
+          "stepsMs": 248,
+          "surfaceMs": 596
+        },
+        {
+          "stepsMs": 51,
+          "surfaceMs": 283
+        },
+        {
+          "stepsMs": 46,
+          "surfaceMs": 149
+        },
+        {
+          "stepsMs": 47,
+          "surfaceMs": 148
+        },
+        {
+          "stepsMs": 55,
+          "surfaceMs": 158
+        }
+      ],
+      "frameP95Ms": 17.3,
+      "submitP95Ms": 1.5,
+      "frames": 240,
+      "submitMeanMs": 1.034,
+      "uploadBytesPerFrame": 360372,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 443,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 443,
+        "textures": 8
+      },
+      "errors": []
+    },
+    {
+      "name": "portrait",
+      "stepsMs": 43,
+      "surfaceMs": 132,
+      "cold": [
+        {
+          "stepsMs": 55,
+          "surfaceMs": 149
+        },
+        {
+          "stepsMs": 44,
+          "surfaceMs": 131
+        },
+        {
+          "stepsMs": 41,
+          "surfaceMs": 129
+        },
+        {
+          "stepsMs": 43,
+          "surfaceMs": 134
+        },
+        {
+          "stepsMs": 42,
+          "surfaceMs": 132
+        }
+      ],
+      "frameP95Ms": 17.3,
+      "submitP95Ms": 1.9,
+      "frames": 242,
+      "submitMeanMs": 1.091,
+      "uploadBytesPerFrame": 360372,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 443,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 443,
+        "textures": 8
+      },
+      "errors": []
+    },
+    {
+      "name": "landscape",
+      "stepsMs": 37,
+      "surfaceMs": 121,
+      "cold": [
+        {
+          "stepsMs": 41,
+          "surfaceMs": 131
+        },
+        {
+          "stepsMs": 36,
+          "surfaceMs": 121
+        },
+        {
+          "stepsMs": 37,
+          "surfaceMs": 120
+        },
+        {
+          "stepsMs": 36,
+          "surfaceMs": 120
+        },
+        {
+          "stepsMs": 38,
+          "surfaceMs": 124
+        }
+      ],
+      "frameP95Ms": 17.5,
+      "submitP95Ms": 1.9,
+      "frames": 242,
+      "submitMeanMs": 1.208,
+      "uploadBytesPerFrame": 360372,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 443,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 443,
+        "textures": 8
+      },
+      "errors": []
+    }
+  ],
+  "after": [
+    {
+      "name": "desktop",
+      "stepsMs": 49,
+      "surfaceMs": 108,
+      "cold": [
+        {
+          "stepsMs": 55,
+          "surfaceMs": 141
+        },
+        {
+          "stepsMs": 52,
+          "surfaceMs": 109
+        },
+        {
+          "stepsMs": 48,
+          "surfaceMs": 103
+        },
+        {
+          "stepsMs": 47,
+          "surfaceMs": 104
+        },
+        {
+          "stepsMs": 49,
+          "surfaceMs": 108
+        }
+      ],
+      "frameP95Ms": 17.6,
+      "submitP95Ms": 1.4,
+      "frames": 239,
+      "submitMeanMs": 0.685,
+      "uploadBytesPerFrame": 32388,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "errors": []
+    },
+    {
+      "name": "portrait",
+      "stepsMs": 45,
+      "surfaceMs": 100,
+      "cold": [
+        {
+          "stepsMs": 44,
+          "surfaceMs": 99
+        },
+        {
+          "stepsMs": 47,
+          "surfaceMs": 103
+        },
+        {
+          "stepsMs": 45,
+          "surfaceMs": 105
+        },
+        {
+          "stepsMs": 44,
+          "surfaceMs": 99
+        },
+        {
+          "stepsMs": 45,
+          "surfaceMs": 100
+        }
+      ],
+      "frameP95Ms": 17.5,
+      "submitP95Ms": 1.5,
+      "frames": 240,
+      "submitMeanMs": 0.987,
+      "uploadBytesPerFrame": 32388,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "errors": []
+    },
+    {
+      "name": "landscape",
+      "stepsMs": 43,
+      "surfaceMs": 98,
+      "cold": [
+        {
+          "stepsMs": 44,
+          "surfaceMs": 98
+        },
+        {
+          "stepsMs": 45,
+          "surfaceMs": 101
+        },
+        {
+          "stepsMs": 43,
+          "surfaceMs": 99
+        },
+        {
+          "stepsMs": 43,
+          "surfaceMs": 97
+        },
+        {
+          "stepsMs": 41,
+          "surfaceMs": 96
+        }
+      ],
+      "frameP95Ms": 17.6,
+      "submitP95Ms": 1.6,
+      "frames": 241,
+      "submitMeanMs": 0.904,
+      "uploadBytesPerFrame": 32388,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "errors": []
+    }
+  ],
+  "search": {
+    "beforeMs": 8.6,
+    "inputs": 40,
+    "afterMs": 5.6,
+    "timeReductionPct": 34.9
+  },
+  "controls": "passed"
+}

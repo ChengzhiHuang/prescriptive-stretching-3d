@@ -1,0 +1,115 @@
+"""Inspect all authored paths with IPC Toolkit. Produce a contact inventory,
+including unresolved cases. --strict fails on the first nonempty report.
+"""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+import ipctk as ipc
+import numpy as np
+
+
+def sweep(path, steps, exercises):
+    script = path / 'export.mjs'
+    subprocess.run(['node_modules/.bin/esbuild', 'src/scripts/surfaceSamples.mjs',
+                    '--bundle', '--platform=node', '--format=esm', '--outfile=' + str(script)], check=True)
+    # Use bounded batches so even a detailed sweep fits in a temporary directory.
+    results = {}
+    for batch in range(0, len(exercises), 4):
+        ids = ','.join(str(i) for i in exercises[batch:batch+4])
+        subprocess.run(['node', script, path, ids, str(steps)], check=True)
+        labels = json.loads((path / 'index.json').read_text())['frames']
+        faces = np.fromfile(path / 'faces.u32', '<u4').reshape(-1, 3).astype(np.int32)
+        bind = np.fromfile(path / 'bind.f32', '<f4').reshape(-1, 3).astype(float)
+        poses = np.memmap(path / 'poses.f64', mode='r', dtype='<f8', shape=(len(labels), *bind.shape))
+        edges = np.sort(faces[:, [[0, 1], [1, 2], [2, 0]]].reshape(-1, 2), axis=1)
+        mesh = ipc.CollisionMesh(bind, np.unique(edges, axis=0), faces)
+        expected = {'setup-stretch', 'stretch-resist', 'resist-deepen', 'deepen-setup', 'setup-mistake'}
+        for number in ids.split(','):
+            routes = {label.split('/')[1] for label in labels if label.startswith(number + '/')}
+            if not expected <= routes:
+                raise ValueError(f'#{number} missing paths: {expected - routes}')
+            for route in routes:
+                prefix = f'{number}/{route}/'
+                if [label for label in labels if label.startswith(prefix)] != [prefix + str(j) for j in range(steps + 1)]:
+                    raise ValueError(f'Incomplete sampling for {prefix}')
+        for label, pose in zip(labels, poses):
+            if label == 'neutral':
+                continue
+            number, route, index = label.split('/')
+            index = int(index)
+            paths = results.setdefault(number, {})
+            record = paths.setdefault(route, {'static': [], 'swept': []})
+            if not np.isfinite(pose).all():
+                raise ValueError('Non-finite coordinates at ' + label)
+            current = np.asfortranarray(pose)
+            if ipc.has_intersections(mesh, current):
+                record['static'].append(index)
+            if index and not ipc.is_step_collision_free(mesh, previous, current):
+                record['swept'].append(index)
+            previous = current
+        del poses
+        print('Scanned', ids, flush=True)
+    if set(results) != set(map(str, exercises)):
+        raise ValueError('The exported catalogue is incomplete')
+    return {'steps': steps, 'exercises': results}
+
+
+def compare(current, baseline):
+    """Fail when any tracked path acquires more intersections or swept contacts.
+    A newly clean path cannot compensate for a regression on another path.
+    """
+    if current['steps'] != baseline['steps']:
+        raise ValueError('Use the same number of intervals as the reference inventory')
+    failures = []
+    for number, paths in current['exercises'].items():
+        ref = baseline['exercises'].get(number, {})
+        if not ref.keys() <= paths.keys():
+            failures.append(f'#{number} missing paths: {sorted(ref.keys() - paths.keys())}')
+        for path, values in paths.items():
+            for test in ('static', 'swept'):
+                limit = len(ref.get(path, {}).get(test, []))
+                found = len(values[test])
+                if found > limit:
+                    failures.append(f'#{number} {path} {test}: {limit} -> {found}')
+    if failures:
+        raise ValueError('Contact regressions:\n' + '\n'.join(failures))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--steps', type=int, default=10)
+    parser.add_argument('--strict', action='store_true', help='Reject any static or swept contact')
+    parser.add_argument('--output', type=Path, default=Path('contact-survey.json'))
+    parser.add_argument('--baseline', type=Path, help='Check every selected path against a reference inventory')
+    parser.add_argument('--ids', type=int, nargs='+', default=list(range(1, 41)),
+                        help='Recheck selected exercise numbers (default: all 40)')
+    args = parser.parse_args()
+    if any(i < 1 or i > 40 for i in args.ids):
+        parser.error('Exercise numbers must be between 1 and 40')
+    if args.steps < 2:
+        parser.error('Each path needs at least two intervals')
+    if args.baseline and args.baseline.resolve() == args.output.resolve():
+        parser.error('Choose a separate output for the new measurements')
+    baseline = json.loads(args.baseline.read_text()) if args.baseline else None
+    with TemporaryDirectory(prefix='stretch-contact-') as tmp:
+        report = sweep(Path(tmp), args.steps, sorted(set(args.ids)))
+    args.output.write_text(json.dumps(report, indent=1)+'\n')
+    for name in ['static', 'swept']:
+        counts = {n:sum(len(v[name]) for v in paths.values()) for n, paths in report['exercises'].items()}
+        print(name, 'frames or intervals with contacts', sum(counts.values()), 'contact-free exercises',
+              [n for n, count in counts.items() if not count])
+    if args.strict:
+        failures = [f'#{n} {route} {test} {samples}'
+                    for n, routes in report['exercises'].items() for route, tests in routes.items()
+                    for test, samples in tests.items() if samples]
+        if failures:
+            raise ValueError('Self-intersections or continuous collisions:\n' + '\n'.join(failures))
+        paths = sum(map(len, report['exercises'].values()))
+        print(f"Passed {len(report['exercises'])} exercises, {paths} paths, "
+              f"{paths * (args.steps + 1)} poses and {paths * args.steps} swept intervals")
+    if baseline is not None:
+        compare(report, baseline)
+        print('No increase in contacts on any selected path')

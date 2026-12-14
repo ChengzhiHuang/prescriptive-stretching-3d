@@ -7,7 +7,7 @@ import { HumanRig, sampleTransition } from '../engine/HumanRig.ts';
 import { MuscleSystem } from '../engine/MuscleSystem.ts';
 import { PropSystem } from '../engine/PropSystem.ts';
 
-import { boxClearance, scalpProbe, vertexRegions } from './skinClearance.mjs';
+import { braceDistance, boxClearance, scalpProbe, vertexRegions } from './skinClearance.mjs';
 
 const MAX_PENETRATION = 0.005;
 const SAMPLES_PER_TRANSITION = 51;
@@ -114,7 +114,7 @@ function validatePiriformisElongation(rig, spec) {
 
 function motionTransitions(spec) {
   return spec.technique.resistance === 'move' && spec.phases[2].relaxSec
-    ? [...TRANSITIONS, ['resist', 'stretch'], ['stretch', 'deepen']] : TRANSITIONS;
+    ? [...TRANSITIONS, ['resist', 'stretch'], ['stretch', 'deepen'], ...(spec.returnBend ? [['stretch', 'setup']] : [])] : TRANSITIONS;
 }
 
 function validateExercise(rig, surface, slug, supportType) {
@@ -163,13 +163,13 @@ function validateExercise(rig, surface, slug, supportType) {
 
       // The support plane is y = 0. The visible floor sits 2 mm below it.
       check('lowest body point', minimum(points, all, 'y'), Infinity);
-      check('left sole', minimum(leftSole, all, 'y'), 0.010);
+      check('left sole', minimum(leftSole, all, 'y'), 0.005);
       if (supportType === 'chair') {
-        check('seat', minimum(points, overSeat, 'y') - support.max.y, 0.020);
+        check('seat', minimum(points, overSeat, 'y') - support.max.y, 0.005);
         check('crossed-leg contact', figureFourGap(leftThigh, rightShin), 0.005);
       } else {
-        check('right knee', minimum(rightKnee, all, 'y'), 0.010);
-        check('right foot at wall', minimum(rightFoot, inWallProjection, 'z') - support.max.z, 0.020);
+        check('right knee', minimum(rightKnee, all, 'y'), 0.005);
+        check('right foot at wall', minimum(rightFoot, inWallProjection, 'z') - support.max.z, 0.005);
         check('closest body point at wall', minimum(points, inWallProjection, 'z') - support.max.z, Infinity);
       }
     }
@@ -183,6 +183,40 @@ const rig = new HumanRig();
 const surface = await loadSkinnedSurface(rig);
 validateExercise(rig, surface, 'piriformis-seated', 'chair');
 validateExercise(rig, surface, 'rectus-femoris-kneeling', 'wall');
+
+// Check each hand against the supporting limb or other hand on the posed skin.
+const handRegions = vertexRegions(surface);
+for (const [slug, hand, targets] of [
+  ['middle-trapezius-rhomboids-standing', 'wristL', ['hipL', 'kneeL']],
+  ['middle-trapezius-rhomboids-seated', 'wristL', ['hipL', 'kneeL']],
+  ['middle-trapezius-rhomboids-seated', 'wristR', ['ankleL']],
+  ['infraspinatus-1', 'wristL', ['elbowR', 'shoulderR']],
+  ['teres-major', 'wristL', ['elbowR', 'shoulderR']],
+  ['supraspinatus-1', 'wristL', ['wristR']],
+  ['piriformis-seated', 'wristR', ['kneeR', 'hipR']],
+  ['piriformis-seated', 'wristL', ['ankleR']],
+  ['quadratus-lumborum-seated', 'wristR', ['shoulderL', 'clavicleL']],
+  ['tibialis-anterior', 'wristR', ['ankleR']],
+  ['triceps-brachii', 'wristL', ['elbowR', 'shoulderR']],
+  ['forearm-flexors', 'wristL', ['wristR']],
+  ['forearm-extensors', 'wristL', ['wristR']],
+  ['extensor-carpi-radialis', 'wristL', ['wristR']],
+]) {
+  const measure = braceDistance(surface, handRegions, hand, targets);
+  const spec = STRETCH_3D_SPECS[slug];
+  let max = 0, min = Infinity, worst = '';
+  for (const [from, to] of motionTransitions(spec)) {
+    if (from === 'mistake' || to === 'mistake') continue;
+    for (let i = 0; i < SAMPLES_PER_TRANSITION; i++) {
+      rig.applyPose(sampleTransition(spec, from, to, i / (SAMPLES_PER_TRANSITION - 1)));
+      const gap = measure();
+      min = Math.min(min, gap);
+      if (gap > max) { max = gap; worst = `${from}-${to} @ ${i}`; }
+    }
+  }
+  assert(max <= .005, `${slug}: ${hand} separation at ${worst} reached ${(max * 1000).toFixed(2)} mm`);
+  console.log(`Hand clearance ${slug}: ${(min*1000).toFixed(2)}…${(max*1000).toFixed(2)} mm (${hand}, ${worst})`);
+}
 
 // Use the same skinned surface and eased/IK path as the interactive viewer.
 function validateTeachingContacts() {
@@ -209,10 +243,10 @@ function validateTeachingContacts() {
   const cases = [
     ['upper-trapezius', 'chair', 'wristR', 0.005],
     ['levator-scapulae-1', 'chair', 'wristR', 0.005],
-    ['pectoralis-major-1', 'doorframe', 'wristR', 0.010],
-    ['rectus-femoris-supine', 'bench', 'hipR', 0.010],
+    ['pectoralis-major-1', 'doorframe', 'wristR', 0.005],
+    ['rectus-femoris-supine', 'bench', 'hipR', 0.005],
     ['gastrocnemius', 'step', 'ankleR', 0.005],
-    ['forearm-extensors', 'table', 'wristR', 0.010],
+    ['forearm-extensors', 'table', 'wristR', 0.005],
   ];
   for (const [slug, prop, bone, maxGap] of cases) {
     const spec = STRETCH_3D_SPECS[slug];
@@ -380,7 +414,7 @@ function validateAllExercisesContacts(rigInstance, skinnedSurface) {
       return total;
     };
     if (x < 0 && y < 0.075) return 'right foot';
-    if (x < -0.035 && y > 0.79 && y < 0.96 && weight('pelvis') + weight('hipR') > 0.65) {
+    if (x < -0.035 && y > 0.79 && y < 0.96 && weight('pelvis') + weight('hipR') + weight('hipFoldR') > 0.65) {
       return 'right hip';
     }
     if (weight('wristR') > 0.8 || (y > 0.97 && y < 1.07 && weight('elbowR') > 0.4)) {
@@ -401,6 +435,7 @@ function validateAllExercisesContacts(rigInstance, skinnedSurface) {
       ? supportBounds(spec, 'table') : null;
     const usesBenchForHandSupport = spec.slug === 'pectoralis-minor-seated';
     const usesSideSupport = spec.slug === 'quadratus-lumborum-lying';
+    let nearestSeat = Infinity, farthestSeat = -Infinity, nearestKnee = Infinity, farthestKnee = -Infinity;
     const lastSample = (table || usesBenchForHandSupport || usesSideSupport
       ? SAMPLES_PER_TRANSITION : ALL_EXERCISE_SAMPLES) - 1;
     for (const [from, to] of motionTransitions(spec)) {
@@ -468,6 +503,14 @@ function validateAllExercisesContacts(rigInstance, skinnedSurface) {
           );
         }
         if (table) {
+          if (to !== 'mistake') {
+            assert(minSeatGap <= MAX_PENETRATION && rightKneeTableGap <= MAX_PENETRATION,
+              `${ctx}: seated support missing (seat ${minSeatGap}, knee ${rightKneeTableGap})`);
+            nearestSeat = Math.min(nearestSeat,minSeatGap);
+            farthestSeat = Math.max(farthestSeat,minSeatGap);
+            nearestKnee = Math.min(nearestKnee,rightKneeTableGap);
+            farthestKnee = Math.max(farthestKnee,rightKneeTableGap);
+          }
           assert(
             deepestTableIntersection <= MAX_PENETRATION,
             `${ctx}: tabletop penetration ${(deepestTableIntersection * 1000).toFixed(1)} mm`,
@@ -487,10 +530,14 @@ function validateAllExercisesContacts(rigInstance, skinnedSurface) {
         }
         if (sideGaps) {
           for (const [region, gap] of Object.entries(sideGaps)) {
-            assert(gap <= 0.025, `${ctx}: ${region} gap ${(gap * 1000).toFixed(1)} mm`);
+            assert(gap <= 0.005, `${ctx}: ${region} gap ${(gap * 1000).toFixed(1)} mm`);
           }
         }
       }
+    }
+    if (table) {
+      const mm = x => (x * 1000).toFixed(1);
+      console.log(`✓ ${spec.slug}: seat ${mm(nearestSeat)}…${mm(farthestSeat)} mm, knee ${mm(nearestKnee)}…${mm(farthestKnee)} mm`);
     }
   }
   console.log(`✓ All ${ALL_STRETCH_3D_LIST.length}/40 exercises passed floor and prop contact checks (at least ${ALL_EXERCISE_SAMPLES * TRANSITIONS.length} samples/exercise)`);

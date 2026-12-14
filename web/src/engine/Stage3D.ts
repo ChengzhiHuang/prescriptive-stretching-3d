@@ -3,11 +3,27 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ContactShadows } from './ContactShadows';
 import { PhasePlayback } from './PhasePlayback';
 import { HumanRig, sampleTransition } from './HumanRig';
+import { fetchModelBytes } from './modelBytes';
+import { loadHumanSurface } from './HumanSurface';
 import { MuscleWindowPass } from './MuscleWindowPass';
 import { MuscleSystem } from './MuscleSystem';
 import { Overlays3D } from './Overlays3D';
 import { PropSystem } from './PropSystem';
+import type { AnatomyAtlas } from './AnatomyAtlas';
 import type { CameraPreset, PnfPhaseId, PoseAngles, Stretch3DSpec } from './types';
+
+export type AnatomyMode = 'skin' | 'muscle' | 'skeleton';
+export type AnatomyState = 'loading' | 'ready' | 'fallback';
+
+// Choose once per atlas so orientation changes never request a second copy.
+// Keep the same skin and joint correctives on all devices.
+function useCompactAtlas(mobile: boolean) {
+  const hints = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  if (hints.connection?.saveData || (hints.deviceMemory ?? Infinity) <= 2) return true;
+  if (!mobile) return false;
+  const highDensity = window.devicePixelRatio >= 2;
+  return !highDensity || (hints.deviceMemory ?? 0) < 8 || hints.hardwareConcurrency < 8;
+}
 
 export interface StageTelemetry {
   phase: PnfPhaseId;
@@ -25,11 +41,13 @@ export interface StageTelemetry {
 }
 
 interface StageOptions {
+  model?: Promise<ArrayBuffer | null>;
   mobile?: boolean;
   onFirstFrame?: () => void;
   onContextLost?: () => void;
   onContextRestored?: () => void;
   onRenderError?: (error: unknown) => void;
+  onAnatomyChange?: (mode: AnatomyMode, state: AnatomyState) => void;
 }
 
 const PHASE_ORDER: PnfPhaseId[] = ['setup', 'stretch', 'resist', 'deepen'];
@@ -61,6 +79,7 @@ interface BodyExtentSample {
 }
 
 export class Stage3D {
+  private readonly options: StageOptions;
   private renderer: THREE.WebGLRenderer;
   private scene: THREE.Scene;
   private camera: THREE.PerspectiveCamera;
@@ -69,6 +88,8 @@ export class Stage3D {
   private muscles: MuscleSystem;
   private readonly windowPass: MuscleWindowPass;
   private hasSurface = false;
+  private fallbackTimer = 0;
+  private waitingForModel = true;
   private props: PropSystem;
   private overlays: Overlays3D;
   private readonly contactShadows: ContactShadows;
@@ -106,7 +127,13 @@ export class Stage3D {
   private lastPhase?: PnfPhaseId;
   private lastPart?: PhasePlayback['part'];
   private mistakeElapsed = 0;
-  private xray = false;
+  private atlas?: AnatomyAtlas;
+  private anatomyMode: AnatomyMode = 'skin';
+  private renderedMode: AnatomyMode = 'skin';
+  private atlasVisible = false;
+  private atlasTimer = 0;
+  private viewRequest = 0;
+  private reportAtlasFrame = false;
   private muscleReading = { strainRatio: 0, elongationPct: 0 };
   private lastTime = 0;
 
@@ -123,8 +150,10 @@ export class Stage3D {
   constructor(
     canvasContainer: HTMLElement,
     private readonly overlayContainer: HTMLElement,
-    private readonly options: StageOptions = {},
+    options: StageOptions = {},
   ) {
+    const { model, ...callbacks } = options;
+    this.options = callbacks;
     this.container = canvasContainer;
     this.mobile = options.mobile ?? false;
     this.showLabels = !this.mobile;
@@ -134,14 +163,21 @@ export class Stage3D {
     this.camera = new THREE.PerspectiveCamera(36, 1, 0.08, 28);
     this.camera.position.set(0.95, 1.25, 2.25);
 
+    // Three starts at 1×. Avoid allocating a 300×150 buffer only to
+    // discard it on the first resize. Higher densities are set in one pass below.
+    const canvas = document.createElement('canvas');
+    if (window.devicePixelRatio === 1) {
+      canvas.width = canvasContainer.clientWidth || canvas.width;
+      canvas.height = canvasContainer.clientHeight || canvas.height;
+    }
     this.renderer = new THREE.WebGLRenderer({
+      canvas,
       antialias: true,
       powerPreference: this.mobile ? 'default' : 'high-performance',
     });
     this.renderer.setClearAlpha(0);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.02;
-    const canvas = this.renderer.domElement;
     Object.assign(canvas.style, { display: 'block', width: '100%', height: '100%' });
     canvasContainer.appendChild(canvas);
 
@@ -151,7 +187,7 @@ export class Stage3D {
     this.controls.minDistance = 0.65;
     this.controls.maxDistance = this.mobile ? 10 : 6.5;
     this.controls.target.set(0, 0.9, 0);
-    this.controls.addEventListener('change', this.invalidate);
+    this.controls.addEventListener('change', this.handleOrbitChange);
     this.controls.addEventListener('start', () => {
       this.userMovedCamera = true;
       this.camTransition = null;
@@ -162,14 +198,14 @@ export class Stage3D {
     canvas.addEventListener('webglcontextrestored', this.handleContextRestored);
 
     // Studio lighting
-    const hemi = new THREE.HemisphereLight(0xe8eef5, 0x637384, 1.35);
+    const hemi = new THREE.HemisphereLight(0xf5f8ff, 0x64748f, 1.23);
     this.scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfff4e9, 1.15);
+    const keyLight = new THREE.DirectionalLight(0xfff1e6, 1.58);
     keyLight.position.set(2.2, 3.4, 2.6);
     this.scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xc6def9, 0.72);
+    const rimLight = new THREE.DirectionalLight(0xc4e1ff, 1.16);
     rimLight.position.set(-2.4, 2.0, -2.2);
     this.scene.add(rimLight);
 
@@ -197,6 +233,18 @@ export class Stage3D {
     this.muscles = new MuscleSystem();
     this.overlays = new Overlays3D(overlayContainer);
 
+    // Allocate the muscle pass before the floor and grid begin linking.
+    // A first framebuffer allocation during linking can stall the main thread.
+    this.handleResize();
+    if (this.viewportWidth && this.viewportHeight) {
+      try {
+        this.windowPass.target.setSize(canvas.width, canvas.height);
+        this.renderer.initRenderTarget(this.windowPass.target);
+      } catch (error) {
+        console.warn('肌肉图层预分配失败，将在绘制时重试。', error);
+      }
+    }
+    this.renderer.compile(this.scene, this.camera);
     this.scene.add(this.props.group);
     this.scene.add(this.contactShadows.group);
     this.scene.add(this.rig.root);
@@ -206,9 +254,9 @@ export class Stage3D {
     this.resizeObserver = new ResizeObserver(() => this.handleResize());
     this.resizeObserver.observe(canvasContainer);
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
-    this.handleResize();
-    void this.loadHumanSurface();
-    this.resumeFrames();
+    // Avoid compiling the entire fallback skeleton for one frame on a cache hit.
+    this.fallbackTimer = window.setTimeout(this.startFallback, 180);
+    void this.attachModel(loadHumanSurface(model ?? fetchModelBytes()));
   }
 
   public loadStretch(spec: Stretch3DSpec, initialPhase: PnfPhaseId = 'setup', mistake = false): void {
@@ -229,16 +277,9 @@ export class Stage3D {
     this.props.setProps(spec.props);
     this.muscles.loadFascicles(spec.fascicles, this.rig);
     this.updateMuscleView();
+    if (this.anatomyMode !== 'skin') this.setAnatomyMode(this.anatomyMode);
 
-    // Calibrate setup rest length vs deepen max stretch length for accurate strain %
-    this.rig.applyPose(spec.poses.setup);
-    const setupLens = this.muscles.measureAll(this.rig);
-    this.rig.applyPose(spec.poses.deepen);
-    const deepenLens = this.muscles.measureAll(this.rig);
-    this.muscles.calibrateLengths(this.rig, setupLens, deepenLens);
-
-    // Sample full-body 3D bounding points across all key poses for smart camera auto-framing
-    this.sampleActionBodyBounds(spec);
+    this.sampleAction(spec);
 
     this.overlays.loadStretch(spec, this.isMistake);
 
@@ -258,7 +299,7 @@ export class Stage3D {
    * Samples key anatomical sockets with spherical silhouette envelopes across key poses,
    * reusing a pre-allocated sample pool to eliminate per-switch heap/GC churn.
    */
-  private sampleActionBodyBounds(spec: Stretch3DSpec): void {
+  private sampleAction(spec: Stretch3DSpec): void {
     this.actionSampleCount = 0;
     this.actionBodyBox.makeEmpty();
     const { setup, stretch, resist, deepen, mistake } = spec.poses;
@@ -275,8 +316,15 @@ export class Stage3D {
     const boxMin = new THREE.Vector3();
     const boxMax = new THREE.Vector3();
 
+    // The camera needs both calibration poses. Measure in this pass so
+    // hand constraints and auxiliary joints are solved just once per pose.
+    let setupLengths: Record<string, number> | undefined;
     for (const p of poses) {
       this.rig.applyPose(p);
+      if (p === setup) setupLengths = this.muscles.measureAll(this.rig);
+      if (p === deepen && setupLengths) {
+        this.muscles.calibrateLengths(this.rig, setupLengths, this.muscles.measureAll(this.rig));
+      }
       for (const sSpec of BODY_EXTENT_SOCKETS) {
         this.rig.getSocketWorldPos(sSpec.name, tmp);
         if (sSpec.yBias) tmp.y += sSpec.yBias;
@@ -495,36 +543,132 @@ export class Stage3D {
     this.invalidate();
   }
 
-  public setXrayMode(xray: boolean): void {
-    if (this.xray === xray) return;
-    this.xray = xray;
+  public setAnatomyMode(mode: AnatomyMode): void {
+    const spec = this.currentSpec;
+    this.anatomyMode = mode;
+    const request = ++this.viewRequest;
+    this.reportAtlasFrame = false;
+    clearTimeout(this.atlasTimer);
+    if (!spec) return;
+    if (mode === 'skin') {
+      // show('skin') also invalidates any pending decode in the atlas itself.
+      void this.atlas?.show('skin', spec);
+      this.applyView('skin', false);
+      this.options.onAnatomyChange?.(mode, 'ready');
+      return;
+    }
+    this.options.onAnatomyChange?.(mode, 'loading');
+    if (mode === 'skeleton' && !this.atlasVisible) {
+      this.atlasTimer = window.setTimeout(() => {
+        if (request === this.viewRequest) this.applyView('skeleton', false);
+      }, 250);
+    }
+    void this.loadAtlas(mode, spec, request);
+  }
+
+  private async loadAtlas(mode: Exclude<AnatomyMode, 'skin'>, spec: Stretch3DSpec, request: number) {
+    try {
+      if (!this.atlas) {
+        const { AnatomyAtlas } = await import('./AnatomyAtlas');
+        if (request !== this.viewRequest) return;
+        this.atlas = new AnatomyAtlas(this.rig, useCompactAtlas(this.mobile));
+      }
+      await this.atlas.show(mode, spec);
+      if (request !== this.viewRequest) return;
+      this.applyView(mode, true);
+      this.reportAtlasFrame = true;
+    } catch (error) {
+      if (request !== this.viewRequest) return;
+      console.warn('解剖图层加载失败，已切换至备用视图。', error);
+      void this.atlas?.show('skin', spec);
+      this.applyView(mode === 'skeleton' ? 'skeleton' : 'skin', false);
+      this.options.onAnatomyChange?.(mode, 'fallback');
+    } finally {
+      if (request === this.viewRequest) clearTimeout(this.atlasTimer);
+    }
+  }
+
+  private applyView(mode: AnatomyMode, atlas: boolean): void {
+    this.renderedMode = mode;
+    this.atlasVisible = atlas;
+    this.rig.setAtlasVisible(atlas);
+    this.rig.setXrayMode(mode === 'skeleton');
     this.updateMuscleView();
-    this.rig.setXrayMode(xray);
     this.lastPose = undefined;
     this.invalidate();
   }
 
   private updateMuscleView(): void {
-    const local = this.hasSurface && !this.xray;
+    const local = this.hasSurface && this.renderedMode === 'skin';
     (local ? this.windowPass.scene : this.scene).add(this.muscles.group);
-    this.muscles.setAnatomyDetail(this.xray);
+    this.muscles.setAnatomyDetail(this.renderedMode === 'skeleton', this.atlasVisible);
   }
 
-  private async loadHumanSurface(): Promise<void> {
+  private startFallback = (): void => {
+    if (this.disposed || !this.waitingForModel) return;
+    if (!this.atlasVisible) this.rig.setXrayMode(this.renderedMode === 'skeleton');
+    this.waitingForModel = false;
+    this.lastTime = performance.now();
+    this.invalidate();
+  };
+
+  private prepareSkinPrograms(skin: THREE.Object3D): void {
+    // Compile just the visible skin and its muscle pass before CPU fitting.
+    // Use the actual linear render target so Three can reuse both programs.
+    const { renderer, camera, windowPass } = this;
+    const { width, height } = renderer.domElement;
+    if (!width || !height) return;
     try {
-      const { loadHumanSurface } = await import('./HumanSurface');
-      if (this.disposed) return;
-      const surface = await loadHumanSurface();
+      renderer.compile(skin, camera, this.scene);
+      windowPass.target.setSize(width, height);
+      renderer.setRenderTarget(windowPass.target);
+      renderer.compile(windowPass.scene, camera);
+      renderer.getContext().flush();
+    } catch (error) {
+      // Keep the normal render and its error/retry path available.
+      console.warn('着色器预编译未完成，将在首帧绘制时重试。', error);
+    } finally {
+      renderer.setRenderTarget(null);
+    }
+  }
+
+  private async attachModel(request: ReturnType<typeof loadHumanSurface>): Promise<void> {
+    try {
+      const surface = await request;
+      if (!surface) {
+        this.startFallback();
+        return;
+      }
       if (this.disposed || !this.rig.attachSurface(surface)) {
         surface.geometry.dispose();
-      } else {
-        this.hasSurface = true;
-        this.updateMuscleView();
-        this.lastPose = undefined;
-        this.invalidate();
+        this.startFallback();
+        return;
       }
-    } catch {
-      // The procedural rig remains usable if the visual asset fails to load.
+      if (this.waitingForModel) this.lastTime = performance.now();
+      this.waitingForModel = false;
+      this.hasSurface = true;
+      if (this.atlasVisible) this.rig.setAtlasVisible(true);
+      // Mark the actual mesh submission, independent of topology or triangle count.
+      const skin = this.rig.root.getObjectByName('HumanSurface')!;
+      skin.onAfterRender = () => {
+        if (!this.currentSpec) return;
+        performance.mark('stretch-skin-drawn');
+        skin.onAfterRender = THREE.Object3D.prototype.onAfterRender;
+      };
+      this.updateMuscleView();
+      this.lastPose = undefined;
+      if (this.canRender() && this.renderedMode === 'skin' && this.currentSpec) {
+        this.prepareSkinPrograms(skin);
+      }
+      if (this.currentSpec && this.canRender() && !this.rafId) {
+        this.stageDirty = true;
+        this.animate(performance.now());
+      } else this.invalidate();
+    } catch (error) {
+      console.warn('人体网格加载失败，已启用简化模型。', error);
+      this.startFallback();
+    } finally {
+      clearTimeout(this.fallbackTimer);
     }
   }
 
@@ -541,7 +685,7 @@ export class Stage3D {
     const h = this.container.clientHeight;
     if (w === 0 || h === 0) return;
     const ratio = Math.min(window.devicePixelRatio || 1, this.mobile ? 1.5 : 2);
-    if (ratio !== this.renderer.getPixelRatio()) this.renderer.setPixelRatio(ratio);
+    const densityChanged = ratio !== this.renderer.getPixelRatio();
 
     const activeEl = document.activeElement;
     const isTextInputFocused =
@@ -553,14 +697,20 @@ export class Stage3D {
 
     const portrait = keyboardResize ? this.viewportPortrait : window.innerWidth <= window.innerHeight;
     const orientationChanged = !keyboardResize && portrait !== this.viewportPortrait;
-    if (!forceRefit && !orientationChanged && w === this.viewportWidth && h === this.viewportHeight) return;
+    const resized = w !== this.viewportWidth || h !== this.viewportHeight;
+    if (!forceRefit && !orientationChanged && !densityChanged && !resized) return;
 
     this.viewportWidth = w;
     this.viewportHeight = h;
     this.viewportPortrait = portrait;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.renderer.setSize(w, h, false);
+    // setPixelRatio() also resizes the canvas. Update size and density in
+    // one allocation, skipping a no-op refit on an unchanged drawing buffer.
+    const canvas = this.renderer.domElement;
+    if (densityChanged || canvas.width !== Math.floor(w * ratio) || canvas.height !== Math.floor(h * ratio)) {
+      this.renderer.setDrawingBufferSize(w, h, ratio);
+    }
     this.invalidate();
 
     // Avoid resetting camera while soft keyboard is open or drawer has suspended playback without width change
@@ -619,8 +769,14 @@ export class Stage3D {
     this.resumeFrames();
   };
 
+  private orbitChanged = false;
+  private handleOrbitChange = (): void => {
+    this.orbitChanged = true;
+    this.invalidate();
+  };
+
   private resumeFrames(): void {
-    if (this.rafId || !this.canRender()) return;
+    if (this.waitingForModel || this.rafId || !this.canRender()) return;
     this.rafId = requestAnimationFrame(this.animate);
   }
 
@@ -657,7 +813,7 @@ export class Stage3D {
 
   private captureTime(): void {
     const now = performance.now();
-    if (this.lastTime && this.canRender()) this.advanceClock(Math.max(0, now - this.lastTime) / 1000);
+    if (!this.waitingForModel && this.lastTime && this.canRender()) this.advanceClock(Math.max(0, now - this.lastTime) / 1000);
     this.lastTime = now;
   }
 
@@ -665,8 +821,10 @@ export class Stage3D {
     const advancing = this.isPlaying && !this.playbackSuspended;
     this.advanceClock(dt);
     let redraw = this.stageDirty;
+    let refreshMuscles = redraw;
     this.stageDirty = false;
 
+    const updateCamera = this.orbitChanged || !!this.camTransition;
     if (this.camTransition) {
       this.camTransition.t = Math.min(1, this.camTransition.t + dt * 3.0);
       const s = this.camTransition.t * this.camTransition.t * (3 - 2 * this.camTransition.t);
@@ -676,7 +834,10 @@ export class Stage3D {
         this.camTransition = null;
       }
     }
-    const cameraMoved = this.controls.update();
+    // OrbitControls retains a small damping delta after its last change event.
+    // A layer or label redraw must not resume that completed camera gesture.
+    this.orbitChanged = false;
+    const cameraMoved = updateCamera && this.controls.update();
     redraw ||= cameraMoved;
 
     if (this.currentSpec && this.playback) {
@@ -695,27 +856,31 @@ export class Stage3D {
       }
       const poseChanged = !this.lastPose || path.from !== this.lastPath?.from ||
         path.to !== this.lastPath?.to || path.t !== this.lastPath?.t;
+      const breathChanged = this.rig.setBreathing(this.isMistake ? 0 : timeline.breath);
       if (poseChanged) {
         this.lastPose = timeline.sample(path);
         this.rig.applyPose(this.lastPose);
-        this.rig.updateShoulders();
+        if (this.atlasVisible) this.atlas!.update();
+        else if (this.renderedMode === 'skin') this.rig.updateFolds();
         this.contactShadows.update(this.rig);
       }
       this.lastPath = path;
       const effort = this.isMistake ? 0 : timeline.effort;
       const effortChanged = effort !== this.lastEffort;
       const overlayChanged = redraw || poseChanged || phaseChanged || effortChanged || (advancing && this.isMistake);
-      const breathChanged = this.rig.setBreathing(this.isMistake ? 0 : timeline.breath);
       if (overlayChanged) this.props.updateDynamicProps(this.rig, this.camera, poseChanged);
       if (poseChanged || phaseChanged || effortChanged || (advancing && this.isMistake)) {
         this.muscleReading = this.muscles.update(this.rig, relaxing ? 'stretch' : phase, this.isMistake, time, poseChanged, effort);
       }
       const angleDeg = overlayChanged ? this.overlays.update(
         this.rig, this.camera, this.viewportWidth, this.viewportHeight, phase,
-        this.isMistake, time, this.showLabels, this.xray, this.mobile, relaxing || part === '就位' || part === '完成', poseChanged, effort
+        this.isMistake, time, this.showLabels, this.renderedMode === 'skeleton', this.mobile, relaxing || part === '就位' || part === '完成', poseChanged, effort
       ) : this.overlays.angleDeg;
       this.lastPhase = phase;
       this.lastEffort = effort;
+      // Breathing moves the skin only. Reuse the previous muscle image when
+      // camera, muscle geometry and contraction uniforms are unchanged.
+      refreshMuscles ||= overlayChanged;
       redraw ||= overlayChanged || breathChanged;
       if (this.camTransition || cameraMoved || (this.isPlaying && !this.playbackSuspended)) this.resumeFrames();
 
@@ -728,14 +893,25 @@ export class Stage3D {
     }
 
     if (redraw) {
-      if (this.hasSurface && !this.xray) this.windowPass.render(this.renderer, this.camera);
+      if (refreshMuscles && this.hasSurface && this.renderedMode === 'skin') this.windowPass.render(this.renderer, this.camera);
       this.renderer.render(this.scene, this.camera);
+      if (this.reportAtlasFrame) {
+        this.reportAtlasFrame = false;
+        const mark = 'stretch-' + this.renderedMode + '-drawn';
+        performance.clearMarks(mark);
+        performance.mark(mark);
+        this.options.onAnatomyChange?.(this.renderedMode, 'ready');
+      }
     }
   }
 
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    ++this.viewRequest;
+    clearTimeout(this.atlasTimer);
+    this.atlas?.dispose();
+    clearTimeout(this.fallbackTimer);
     this.stopFrames();
     this.resizeObserver.disconnect();
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
@@ -743,7 +919,7 @@ export class Stage3D {
     canvas.removeEventListener('dblclick', this.handleDoubleClick);
     canvas.removeEventListener('webglcontextlost', this.handleContextLost);
     canvas.removeEventListener('webglcontextrestored', this.handleContextRestored);
-    this.controls.removeEventListener('change', this.invalidate);
+    this.controls.removeEventListener('change', this.handleOrbitChange);
     this.controls.dispose();
     this.props.dispose();
     this.rig.disposeSurface();

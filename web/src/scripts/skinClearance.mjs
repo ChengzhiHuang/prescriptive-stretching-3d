@@ -92,3 +92,33 @@ export function scalpProbe(mesh, regions) {
     return clearance;
   };
 }
+
+// Minimum distance from a hand vertex to a support triangle. IPC checks
+// interpenetration separately, since unsigned distance alone cannot detect it.
+export function braceDistance(mesh, regions, hand, targets) {
+  const points = new Map(regions.get(hand).map(i => [i, new Vector3()]));
+  const support = new Map(targets.flatMap(t => regions.get(t)).map(i => [i, new Vector3()]));
+  const triangles = [];
+  const ids = mesh.geometry.index.array;
+  for (let j = 0; j < ids.length; j += 3) {
+    const a = support.get(ids[j]), b = support.get(ids[j+1]), c = support.get(ids[j+2]);
+    if (a && b && c) triangles.push(new Triangle(a, b, c));
+  }
+  const box = new Box3(), near = new Box3(), closest = new Vector3();
+  return () => {
+    box.makeEmpty();
+    for (const [i, p] of points) box.expandByPoint(mesh.getVertexPosition(i, p));
+    for (const [i, p] of support) mesh.getVertexPosition(i, p);
+    box.expandByScalar(.015);
+    let d2 = Infinity;
+    for (const tri of triangles) {
+      near.makeEmpty().expandByPoint(tri.a).expandByPoint(tri.b).expandByPoint(tri.c);
+      if (!box.intersectsBox(near)) continue;
+      near.expandByScalar(Math.min(.015, Math.sqrt(d2)));
+      for (const p of points.values()) {
+        if (near.containsPoint(p)) d2 = Math.min(d2, tri.closestPointToPoint(p, closest).distanceToSquared(p));
+      }
+    }
+    return Math.sqrt(d2);
+  };
+}

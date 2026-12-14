@@ -2,11 +2,13 @@
 
 `human.glb` 基于 MakeHuman 的 hm08 核心人体网格、默认骨骼地标和原始蒙皮权重。底模来自 Data Collection AB、Joel Palmius 和 Jonas Hauquier。三份源素材都使用 CC0 1.0。 [MakeHuman 素材许可](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md#c-the-license-for-the-bundled-assets)
 
-素材锁定到 MakeHuman 提交 `a8bc2d54ff0ac92e78ff71431b1023eda42bf482`。在 Blender 4.5.16 LTS 中保留连续人体表面，按现有关节重新拟合四肢和体态，将原始权重归并到现有的 20 个命名关节。头部按自然椭圆轮廓生成，通过共享顶点与原有颈部接合，并沿颈部过渡到头部关节的权重。导出的模型以米为单位，Y 轴向上，Z 轴向前，由现有动作驱动。模型包含 11,901 个顶点和 23,798 个三角形。
+素材锁定到 MakeHuman 提交 `a8bc2d54ff0ac92e78ff71431b1023eda42bf482`。以米为单位，Y 轴向上，Z 轴向前。原始蒙皮拟合到 20 个逻辑关节，头颈共用一圈顶点。开放颈圈以上按截面放样，只保留颅顶、下颌和颈部轮廓，移除面部结构与发际线。该版导出包含 11,901 个顶点和 23,798 个三角面，运行时通过关节名、权重及几何位置识别区域。
 
-躯干采用已选定的修长成年男性比例。导出脚本会调整肩线、胸廓、腰腹和髋部曲线，并根据更新后的三角面重算法线。双侧腋下、肘窝、髋前和膝窝的权重沿相连三角面按实际距离调匀。双肩另有高抬臂的稀疏位置与法线形状修正，由支撑约束求解后的上臂方向驱动。后肩另外保存了两侧局部顶点及渐变权重，高举并旋转上臂时，用实际变形后的三角面平顺肩峰下方的折线。胸廓呼吸使用独立形状修正。
+[sculpt_surface.py](../../scripts/sculpt_surface.py) 负责体表轮廓和关节区域，[limb_weights.py](../../scripts/limb_weights.py) 生成辅助变形权重及接触分区。[fit_joint_weights.py](../../scripts/fit_joint_weights.py) 重新分配腋窝和四肢的蒙皮权重，隔离左右脚趾，平滑踝后过渡。Blender 导出后还会烘焙抬臂和呼吸形态。运行时 [JointSurface](../engine/JointSurface.ts) 在手脚支点求解后处理肩、肘、腕、髋及膝部，向 GPU 传递局部位移和法线。[SkinFinish](../engine/SkinFinish.ts) 负责肤色和短裤。全身肌肉与骨骼按需加载，独立存放，见[解剖图谱制作与许可](../../../docs/解剖资产.md)。
 
-从仓库根目录运行以下命令可重新导出模型。应用运行时直接读取本地 GLB。
+开发模式直接读取 GLB。生产构建将 GLB 无损压缩为带内容哈希的 `.bin`，浏览器通过 DecompressionStream 解压，旧环境按需加载 fflate。静态服务直接提供这个二进制文件即可，不能把文件本身的 gzip 再声明为 HTTP Content-Encoding。
+
+从仓库根目录运行以下命令可以从底模重新导出。本次复测采用 Python 3.11 和 Blender 的 bpy 4.5.4 模块。
 
 ```sh
 asset_dir="$(mktemp -d)"
@@ -14,8 +16,18 @@ makehuman="https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d
 curl -fsSL "$makehuman/3dobjs/base.obj" -o "$asset_dir/base.obj"
 curl -fsSL "$makehuman/rigs/default.mhskel" -o "$asset_dir/default.mhskel"
 curl -fsSL "$makehuman/rigs/default_weights.mhw" -o "$asset_dir/default_weights.mhw"
-blender --background --factory-startup --python-exit-code 1 \
-  --python web/scripts/build_human_glb.py -- \
+python3.11 -m venv "$asset_dir/blender"
+"$asset_dir/blender/bin/python" -m pip install bpy==4.5.4 numpy==1.26.4
+"$asset_dir/blender/bin/python" -B web/scripts/build_human_glb.py \
   "$asset_dir/base.obj" "$asset_dir/default.mhskel" "$asset_dir/default_weights.mhw" \
   web/src/assets/human.glb
 ```
+
+亦可用 `blender --background --factory-startup --python-exit-code 1 --python web/scripts/build_human_glb.py --` 后接相同的四个路径。在本次环境中，两次生成的 GLB 一致。换用其他 Blender 版本后，应重新检查导出格式、权重和碰撞。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| base.obj | `8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c` |
+| default.mhskel | `99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24` |
+| default_weights.mhw | `0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625` |
+| human.glb | `3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438` |

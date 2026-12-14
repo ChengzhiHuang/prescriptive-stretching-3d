@@ -11,7 +11,8 @@
   --accent-amber: #f59e0b;
   --accent-crimson: #f43f5e;
   --accent-emerald: #10b981;
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  /* Keep initial font matching to the system UI face in regular and bold. */
+  font-family: system-ui, sans-serif;
   color: var(--text-main);
   background: var(--bg-deep);
 }
@@ -87,7 +88,7 @@ button:disabled {
 
 .brand-badge {
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
   background: rgba(56, 189, 248, 0.14);
@@ -102,6 +103,22 @@ button:disabled {
   gap: 6px;
   flex-wrap: nowrap;
 }
+
+.ui-icon {
+  display: inline-block;
+  vertical-align: -.16em;
+  width: 1.14em;
+  height: 1.14em;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  pointer-events: none;
+  flex: none;
+}
+
+.hud-play-btn .ui-icon { margin-right: .3em; stroke-width: 2.8; }
 
 .icon-btn {
   background: var(--bg-card);
@@ -178,10 +195,10 @@ button:disabled {
   padding: 5px 6px;
   border-radius: 5px;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-muted);
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: color 0.14s, background-color 0.14s, border-color 0.14s;
 }
 
 .sidebar-tab.active {
@@ -206,6 +223,7 @@ button:disabled {
 
 .sidebar-list {
   flex: 1;
+  contain: layout style;
   overflow-y: auto;
   padding: 7px 8px 12px;
   display: flex;
@@ -234,7 +252,7 @@ button:disabled {
   text-align: left;
   cursor: pointer;
   margin-bottom: 3px;
-  transition: all 0.12s ease;
+  transition: color 0.12s, background-color 0.12s, border-color 0.12s;
 }
 
 .stretch-item-btn:hover {
@@ -267,7 +285,7 @@ button:disabled {
 
 .stretch-zh {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: #e2e8f0;
   white-space: nowrap;
   overflow: hidden;
@@ -305,6 +323,11 @@ button:disabled {
 }
 
 .pain-card-head {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -379,7 +402,7 @@ button:disabled {
   padding: 3px 8px;
   border-radius: 6px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   background: rgba(15, 23, 42, 0.84);
   border: 1px solid rgba(148, 163, 184, 0.35);
@@ -447,6 +470,67 @@ button:disabled {
   pointer-events: auto;
 }
 
+.view-toggles {
+  align-items: center;
+  justify-content: flex-end;
+}
+
+#anatomy-modes {
+  display: flex;
+  padding: 2px;
+  border: 1px solid #40516a;
+  border-radius: 9px;
+  background: rgba(11, 18, 34, .94);
+}
+
+#anatomy-modes button {
+  flex: 1;
+  background: none;
+  padding: 3px 9px;
+  border: none;
+  border-radius: 6px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#anatomy-modes button:hover {
+  background: var(--bg-elevated);
+}
+
+#anatomy-modes button[aria-pressed="true"] {
+  color: #fff;
+  background: #0369a1;
+  box-shadow: inset 0 0 0 1px #38bdf8;
+}
+
+#anatomy-status {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 56px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, .95);
+  border: 1px solid #475569;
+  font-size: 12px;
+  color: #e0f2fe;
+  white-space: nowrap;
+}
+
+.stage-column:not([data-stage-state="ready"]) #anatomy-status {
+  display: none;
+}
+
+.modal-card a {
+  color: #7dd3fc;
+}
+
 .hud-chip {
   background: rgba(15, 23, 42, 0.76);
   border: 1px solid rgba(148, 163, 184, 0.3);
@@ -456,7 +540,7 @@ button:disabled {
   font-size: 11px;
   cursor: pointer;
   backdrop-filter: blur(6px);
-  transition: all 0.14s ease;
+  transition: color 0.14s, background-color 0.14s, border-color 0.14s;
 }
 
 .hud-chip:hover, .hud-chip.active {
@@ -466,22 +550,40 @@ button:disabled {
 }
 
 .active-pain-hud {
-  position: absolute;
-  top: 44px;
-  left: 12px;
-  right: 12px;
-  padding: 6px 11px;
-  border-radius: 8px;
+  padding: 3px 11px;
   background: rgba(15, 23, 42, 0.86);
-  border: 1px solid rgba(56, 189, 248, 0.38);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.38);
   font-size: 11.5px;
   color: #e0f2fe;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  z-index: 14;
-  backdrop-filter: blur(6px);
+  gap: 8px;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.pain-sequence {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: #475569 transparent;
+}
+
+.pain-count {
+  color: #7dd3fc;
+  font-variant-numeric: tabular-nums;
+}
+
+.pain-sequence .pain-chip {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pain-hud-label {
@@ -497,7 +599,7 @@ button:disabled {
   border-radius: 999px;
   font-size: 11px;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: color 0.14s, background-color 0.14s, border-color 0.14s;
 }
 
 .pain-chip:hover,
@@ -505,7 +607,7 @@ button:disabled {
   background: #0284c7;
   border-color: #7dd3fc;
   color: #ffffff;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Slim Bottom Playback + Step Pill HUD Bar inside 3D Viewport */
@@ -533,7 +635,7 @@ button:disabled {
   background: #0284c7;
   border: none;
   color: #ffffff;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 11.5px;
   padding: 4px 10px;
   border-radius: 999px;
@@ -555,11 +657,11 @@ button:disabled {
   background: #1e293b;
   color: #94a3b8;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 3px 8px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: color 0.14s, background-color 0.14s, border-color 0.14s;
 }
 
 .hud-step-pill:hover {
@@ -591,10 +693,11 @@ button:disabled {
 
 .meter-fill {
   height: 100%;
-  width: 40%;
+  transform: scaleX(0.4);
+  transform-origin: left;
   border-radius: 999px;
   background: linear-gradient(90deg, #38bdf8 0%, #f59e0b 55%, #f43f5e 100%);
-  transition: width 0.12s linear;
+  transition: transform 0.12s linear;
 }
 
 /* 3. Right Coach Dock: Title + Mode Switch + Vertical Step 1-4 Timeline + Anatomy/Safety */
@@ -620,7 +723,7 @@ button:disabled {
 .coach-eyebrow {
   font-size: 11px;
   color: var(--accent-blue);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .coach-title {
@@ -657,8 +760,8 @@ button:disabled {
   border-radius: 6px;
   cursor: pointer;
   color: var(--text-muted);
-  font-weight: 600;
-  transition: all 0.14s ease;
+  font-weight: 700;
+  transition: color 0.14s, background-color 0.14s, border-color 0.14s;
 }
 
 .compare-btn.active-correct {
@@ -826,13 +929,16 @@ button:disabled {
   color: #93c5fd;
 }
 
-.v-step-progress {
+.v-step-progress, .hud-step-bar {
   position: absolute;
   left: 0;
   bottom: 0;
   height: 2.5px;
   background: var(--accent-blue);
-  width: 0%;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
 }
 
 /* Degree Target + Anatomy + Red-Flag Cards in Right Sidebar */
@@ -872,7 +978,7 @@ button:disabled {
   background: #0284c7;
   border: none;
   color: #fff;
-  font-weight: 600;
+  font-weight: 700;
   padding: 8px 14px;
   border-radius: 7px;
   cursor: pointer;
@@ -913,7 +1019,13 @@ button:disabled {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.76);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  color: var(--text-main);
+  border: 0;
+  background: transparent;
   display: none;
   align-items: center;
   justify-content: center;
@@ -921,8 +1033,12 @@ button:disabled {
   padding: 20px;
 }
 
-.modal-backdrop.open {
+.modal-backdrop[open] {
   display: flex;
+}
+
+.modal-backdrop::backdrop {
+  background: rgba(2, 6, 23, 0.76);
 }
 
 .modal-card {
@@ -1025,8 +1141,69 @@ button:disabled {
   line-height: 1.45;
 }
 
+.app-shell:not(.is-mobile) .stage-column {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "pain" "canvas" "cue";
+}
+
+.app-shell:not(.is-mobile) .active-pain-hud { grid-area: pain; }
+.app-shell:not(.is-mobile) .viewport-wrap { grid-area: canvas; }
+.app-shell:not(.is-mobile) .stage-cue { grid-area: cue; }
 .app-shell:not(.is-mobile) .viewport-hud-bottom {
-  bottom: 42px;
+  grid-area: canvas;
+  position: relative;
+  place-self: end center;
+  left: auto;
+  bottom: auto;
+  margin-bottom: 6px;
+  transform: none;
+}
+
+@media (max-width: 1140px) {
+  .app-shell:not(.is-mobile) .brand-badge,
+  .keyboard-help { display: none; }
+}
+
+@container (max-width: 740px) {
+  .hud-strain-inline { display: none; }
+}
+
+@container (max-width: 535px) {
+  .viewport-hud-bottom {
+    max-width: calc(100% - 8px);
+    padding: 5px;
+    gap: 4px;
+  }
+  .hud-step-pill .desktop-only { display: none; }
+  .hud-step-pill::before { content: attr(data-short-label); }
+  .hud-step-pill, .hud-play-btn, #btn-speed { padding-inline: 5px; }
+  .viewport-hud-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    left: 6px;
+    right: 6px;
+  }
+  .cam-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .cam-presets .hud-chip {
+    line-height: 1.25;
+    border-radius: 7px;
+    text-wrap: balance;
+  }
+  .view-toggles { justify-content: space-between; gap: 2px; }
+  .hud-chip { padding-inline: 5px; }
+}
+
+@container (max-width: 325px) {
+  .toolbar-long { display: none; }
+  #anatomy-modes button { padding-inline: 6px; }
 }
 
 .app-shell.is-mobile {
@@ -1100,20 +1277,17 @@ button:disabled {
 
 .is-mobile .active-pain-hud {
   grid-area: pain;
-  position: static;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  white-space: nowrap;
   gap: 6px;
-  padding: 5px 12px;
-  border-radius: 0;
-  border: 0;
+  padding: 2px 12px;
   border-bottom: 1px solid rgba(56, 189, 248, 0.25);
   background: rgba(12, 24, 44, 0.96);
+}
+
+.is-mobile .pain-sequence {
   scrollbar-width: none;
 }
 
-.is-mobile .active-pain-hud::-webkit-scrollbar {
+.is-mobile .pain-sequence::-webkit-scrollbar {
   display: none;
 }
 
@@ -1143,16 +1317,24 @@ button:disabled {
 }
 
 .mobile-action-title strong {
-  font-size: 17px;
+  font-size: clamp(14px, 4.3vw, 17px);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .mobile-action-title small {
   flex: none;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.mobile-action-title:has(.mobile-mode-badge:not([hidden])) small {
+  display: none;
 }
 
 .mobile-mode-badge {
@@ -1164,7 +1346,7 @@ button:disabled {
   color: #fecdd3;
   background: rgba(244, 63, 94, 0.2);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -1188,8 +1370,31 @@ button:disabled {
   min-width: 44px;
 }
 
-.mobile-toolbar-spacer {
+.mobile-layer-slot {
   flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.is-mobile #anatomy-modes {
+  width: min(100%, 235px);
+  padding: 0;
+  border: 0;
+}
+
+.is-mobile #anatomy-modes button {
+  padding-inline: 4px;
+  font-size: 13px;
+}
+
+.is-mobile #anatomy-status {
+  bottom: 8px;
+}
+
+@media (max-width: 366px) {
+  .is-mobile .toolbar-long { display: none; }
+  .is-mobile .mobile-stage-toolbar { padding-inline: 6px; gap: 4px; }
+  .is-mobile .mobile-stage-toolbar button { padding-inline: 5px; }
 }
 
 .is-mobile .viewport-wrap {
@@ -1254,14 +1459,9 @@ button:disabled {
   border-radius: 8px;
 }
 
-.is-mobile .hud-step-bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 2.5px;
-  width: 0;
-  background: var(--accent-blue);
-  transition: width 0.12s linear;
+.hud-step-mobile-label {
+  white-space: pre-line;
+  line-height: 1.35;
 }
 
 .is-mobile .hud-play-btn,
@@ -1466,7 +1666,14 @@ button:disabled {
   }
 
   .is-mobile .mobile-stage-toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
     gap: 4px;
+  }
+
+  .mobile-layer-slot {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .is-mobile .mobile-stage-toolbar button {

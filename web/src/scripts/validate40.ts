@@ -44,6 +44,12 @@ function main(): void {
     for (const joint of Object.values(spec.supportBone ?? {})) assert(!!rig.joints[joint], `${spec.slug}: unknown support frame ${joint}`);
     const stationary = JSON.stringify(spec.poses.stretch) === JSON.stringify(spec.poses.resist);
     assert(stationary === (spec.technique.resistance === 'hold'), `${spec.slug}: resistance motion contradicts technique`);
+    for (const step of spec.phases) {
+      if (step.relaxCue) assert((step.relaxSec ?? 0) > 0, `${spec.slug}: relaxation cue without relaxation`);
+      if (step.relaxSec && (step.id === 'setup' || (step.id === 'resist' && !stationary))) {
+        assert(!!step.relaxCue, `${spec.slug}: missing setup or active return cue`);
+      }
+    }
 
     // Check all socket references
     for (const f of spec.fascicles) {
@@ -82,26 +88,32 @@ function main(): void {
     muscles.calibrateLengths(rig, setupLens, deepenLens);
 
     const primaryFascicles = spec.fascicles.filter((f) => f.role !== 'nerve' && f.role !== 'synergist');
-    const avgSetup = primaryFascicles.reduce((acc, f) => acc + setupLens[f.id], 0) / primaryFascicles.length;
-    const avgStretch = primaryFascicles.reduce((acc, f) => acc + stretchLens[f.id], 0) / primaryFascicles.length;
-    const avgDeepen = primaryFascicles.reduce((acc, f) => acc + deepenLens[f.id], 0) / primaryFascicles.length;
+    const average = (lengths: Record<string, number>) =>
+      primaryFascicles.reduce((acc, f) => acc + lengths[f.id], 0) / primaryFascicles.length;
+    const avgSetup = average(setupLens);
+    const avgStretch = average(stretchLens);
+    const avgDeepen = average(deepenLens);
 
+    assert(avgStretch > avgSetup, `${spec.slug}: primary bundles shortened during the initial stretch`);
     assert(
       avgDeepen > avgSetup + 0.002,
       `${spec.slug}: deepen fascicle length (${avgDeepen.toFixed(4)}m) must exceed setup (${avgSetup.toFixed(4)}m)`
     );
     assert(
-      avgDeepen >= avgStretch - 0.0005,
-      `${spec.slug}: deepen length (${avgDeepen.toFixed(4)}m) should be >= stretch (${avgStretch.toFixed(4)}m)`
+      avgDeepen > avgStretch,
+      `${spec.slug}: deepen length (${avgDeepen.toFixed(4)}m) must exceed stretch (${avgStretch.toFixed(4)}m)`
     );
 
-    // Verify mistake pose updates cleanly without NaN
+    // A mistake can shorten OR lengthen the target path. Its readout must
+    // follow the mesh rather than a preset reduction factor.
     rig.applyPose(spec.poses.mistake);
+    const expected = 100 * (average(muscles.measureAll(rig)) / avgSetup - 1);
     const res = muscles.update(rig, 'stretch', true, 1.0);
+    assert(Math.abs(res.elongationPct - expected) < 1e-6, spec.slug + ': incorrect model length display');
     assert(!Number.isNaN(res.strainRatio) && !Number.isNaN(res.elongationPct), `${spec.slug}: NaN telemetry`);
   }
 
-  console.log(`✓ Validated all ${ALL_STRETCH_3D_LIST.length}/40 Stretch3DSpec models: 100% sockets, FK poses, props, and biomechanical elongation verified!`);
+  console.log(`✓ Checked sockets, poses, props and model length changes for ${ALL_STRETCH_3D_LIST.length}/40 exercises.`);
 }
 
 main();

@@ -1,3 +1,4 @@
+import { skinFinish } from './SkinFinish';
 import * as THREE from 'three';
 
 /** Photograph just the target bundles from the main camera. The visible skin fragment
@@ -14,20 +15,31 @@ export class MuscleWindowPass {
     this.clipping = new THREE.Vector2(camera.near, camera.far);
   }
 
-  configureSkin(material: THREE.MeshStandardMaterial): void {
+  configureSkin(material: THREE.MeshStandardMaterial, joints: string[]): void {
     material.onBeforeCompile = shader => {
       shader.uniforms.bundleImage = { value: this.target.texture };
       shader.uniforms.bundleDepth = { value: this.target.depthTexture };
       shader.uniforms.bundleSize = { value: this.size };
       shader.uniforms.cameraClip = { value: this.clipping };
-      shader.vertexShader = 'attribute float muscleWindow; varying float vWindow;\n' + shader.vertexShader.replace(
-        '#include <begin_vertex>', '#include <begin_vertex>\nvWindow = muscleWindow;',
+      // Use the same continuous mesh for the fitted shorts. The garment
+      // follows the bind coordinates even in a deep lunge or crossed legs.
+      const arm = joints.map((name, i) => /^(elbow|wrist|shoulder)/.test(name) ? 'skinIndex.x == ' + i + '.0' : '')
+        .filter(Boolean).join(' || ');
+      shader.vertexShader = 'attribute float muscleWindow; varying float vWindow; varying vec3 vRest;\n' + shader.vertexShader.replace(
+        '#include <begin_vertex>', `#include <begin_vertex>
+        vWindow = muscleWindow;
+        vRest = position;
+        if (${arm}) vRest.y += 1.0;`,
       );
       shader.fragmentShader = `
         uniform sampler2D bundleImage, bundleDepth;
         uniform vec2 bundleSize, cameraClip;
         varying float vWindow;
-      ` + shader.fragmentShader.replace('#include <opaque_fragment>', `
+        varying vec3 vRest;
+      ` + shader.fragmentShader.replace('#include <color_fragment>', `
+        #include <color_fragment>
+        ${skinFinish}
+      `).replace('#include <opaque_fragment>', `
         if (vWindow > 0.001) {
           vec2 uv = gl_FragCoord.xy / bundleSize;
           vec4 muscle = texture2D(bundleImage, uv);

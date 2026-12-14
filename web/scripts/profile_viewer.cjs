@@ -1,17 +1,41 @@
 // Run against a production build with Playwright available to Node.
 const { chromium } = require('playwright');
 const { createServer } = require('node:http');
-const { createReadStream, existsSync, mkdirSync, readFileSync } = require('node:fs');
+const { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync } = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(process.argv[2] || 'dist');
 const captures = process.argv[3];
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.glb': 'model/gltf-binary' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream' };
 const layouts = [['desktop', 1440, 900], ['portrait', 390, 844], ['landscape', 844, 390]];
 
-function instrument() {
-  const probe = window.viewerProfile = { frames: 0, buffers: 0, textures: 0, steps: 0, surface: 0, times: [] };
+// Only the archived baseline predates stretch-skin-drawn. Read its draw
+// signature directly from that build's GLB so regenerated meshes also work.
+function legacySignature(dir) {
+  const name = readdirSync(dir).find(file => /^human[-.].*\.glb$/.test(file));
+  if (!name) return 0;
+  const glb = readFileSync(path.join(dir, name));
+  const json = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
+  return json.accessors[json.meshes[0].primitives[0].indices].count;
+}
+const legacyCount = legacySignature(path.join(root, 'assets'));
+
+function instrument(legacyCount) {
+  const probe = window.viewerProfile = { frames: 0, buffers: 0, textures: 0, steps: 0, surface: 0, times: [], work: [], uploads: 0 };
+  // Time only callbacks which submit a main canvas frame. This measures
+  // main-thread work through WebGL submission, not GPU time or vsync.
+  const raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = callback => raf(time => {
+    const before = probe.frames, start = performance.now();
+    callback(time);
+    if (probe.frames !== before) probe.work.push(performance.now() - start);
+  });
   const gl = WebGL2RenderingContext.prototype;
+  const upload = gl.bufferSubData;
+  gl.bufferSubData = function (target, offset, data, src, len) {
+    probe.uploads += len ? len * data.BYTES_PER_ELEMENT : data.byteLength;
+    return upload.apply(this, arguments);
+  };
   for (const [method, field, change] of [
     ['createBuffer', 'buffers', 1], ['deleteBuffer', 'buffers', -1],
     ['createTexture', 'textures', 1], ['deleteTexture', 'textures', -1],
@@ -38,12 +62,19 @@ function instrument() {
     }
     return clear.call(this, mask);
   };
-  const draw = gl.drawElements;
-  gl.drawElements = function (...args) {
-    // The shared GLB has 71k+ indices. Ignore the smaller procedural fallback.
-    if (!probe.surface && args[1] >= 71000) probe.surface = performance.now();
-    return draw.apply(this, args);
-  };
+  // New builds mark the fitted mesh's first onAfterRender.
+  Object.defineProperty(probe, 'surface', { get() {
+    return performance.getEntriesByName('stretch-skin-drawn', 'mark')[0]?.startTime ??
+      (document.getElementById('anatomy-modes') ? 0 : probe.legacySurface);
+  } });
+  probe.legacySurface = 0;
+  if (legacyCount) {
+    const draw = gl.drawElements;
+    gl.drawElements = function (...args) {
+      if (!probe.legacySurface && !framebuffer && args[1] === legacyCount) probe.legacySurface = performance.now();
+      return draw.apply(this, args);
+    };
+  }
   const observer = new MutationObserver(() => {
     if (document.querySelector('.v-step-cue')?.textContent?.trim().length > 6) {
       probe.steps = performance.now();
@@ -53,12 +84,34 @@ function instrument() {
   observer.observe(document, { subtree: true, childList: true, characterData: true });
 }
 
+async function profileAnatomy(browser, url, options, mode) {
+  // Each layer starts in a fresh context. Skeleton data downloaded by the
+  // muscle view must not make a first skeleton click look artificially fast.
+  const context = await browser.newContext(options);
+  try {
+    const page = await context.newPage();
+    await page.goto(url + '#stretch=pectoralis-minor-standing&phase=stretch');
+    await page.waitForFunction(() => performance.getEntriesByName('stretch-skin-drawn').length);
+    const start = await page.evaluate(mode => {
+      const begin = performance.now();
+      document.querySelector('[data-anatomy="' + mode + '"]').click();
+      return begin;
+    }, mode);
+    await page.waitForFunction(mode => performance.getEntriesByName('stretch-' + mode + '-drawn').length, mode);
+    return page.evaluate(({ mode, start }) => ({
+      firstDrawMs: Math.round(performance.getEntriesByName('stretch-' + mode + '-drawn')[0].startTime - start),
+      assets: performance.getEntriesByType('resource').filter(r => r.name.includes('/anatomy/'))
+        .map(r => ({ file: r.name.split('/').pop(), bytes: r.encodedBodySize })),
+    }), { mode, start });
+  } finally { await context.close(); }
+}
+
 async function dragDuringPlayback(page) {
   const box = await page.locator('canvas').boundingBox();
   const x = box.x + box.width / 2, y = box.y + box.height / 2;
   await page.mouse.move(x, y);
   await page.mouse.down();
-  await page.evaluate(() => { viewerProfile.times = []; });
+  await page.evaluate(() => { viewerProfile.times = []; viewerProfile.work = []; viewerProfile.uploads = 0; });
   const start = Date.now();
   while (Date.now() - start < 4000) {
     await page.mouse.move(x + 60 * Math.sin((Date.now() - start) / 750), y);
@@ -67,7 +120,12 @@ async function dragDuringPlayback(page) {
   await page.mouse.up();
   return page.evaluate(() => {
     const dt = viewerProfile.times.slice(1).map((t, i) => t - viewerProfile.times[i]).sort((a, b) => a - b);
-    return Number(dt[Math.ceil(0.95 * dt.length) - 1].toFixed(2));
+    const work = viewerProfile.work.sort((a, b) => a - b);
+    if (!work.length || !dt.length) throw new Error('No rendered frames during drag');
+    const p95 = data => Number(data[Math.ceil(.95 * data.length) - 1].toFixed(2));
+    return { frameP95Ms: p95(dt), submitP95Ms: p95(work), frames: work.length,
+      submitMeanMs: Number((work.reduce((sum, value) => sum + value, 0) / work.length).toFixed(3)),
+      uploadBytesPerFrame: Math.round(viewerProfile.uploads / work.length) };
   });
 }
 
@@ -87,9 +145,28 @@ async function profile(browser, url, exercises, [name, width, height]) {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('response', response => { if (response.status() >= 400) errors.push(response.status() + ' ' + new URL(response.url()).pathname); });
-    await page.addInitScript(instrument);
+    await page.addInitScript(instrument, legacyCount);
     await page.goto(url);
     await page.waitForFunction(() => viewerProfile.surface > 0 && viewerProfile.steps > 0);
+    // An explicit step click from a paused setup measures the approach, not
+    // the static hold. Keep this independent of the historical cold profile.
+    if (process.env.PROFILE_CONTACTS) {
+      const motions = [];
+      for (const order of [6, 14, 23, 26]) {
+        const entry = exercises.find(e => e.order === order);
+        await page.evaluate(slug => { location.hash = 'stretch=' + slug + '&phase=setup'; }, entry.slug);
+        await page.waitForFunction(n => document.querySelector('#coach-eyebrow')?.textContent.includes(
+          '#' + String(n).padStart(2, '0') + '/') && document.querySelectorAll('#hud-mini-steps button')[0]
+          ?.getAttribute('aria-pressed') === 'true', order);
+        await page.evaluate(() => document.querySelectorAll('#hud-mini-steps button')[1].click());
+        await page.waitForFunction(() => document.querySelectorAll('#hud-mini-steps button')[1]
+          ?.getAttribute('aria-pressed') === 'true');
+        motions.push({ order, ...await dragDuringPlayback(page) });
+      }
+      if (errors.length) throw Error(errors.join(', '));
+      console.log(JSON.stringify({ name, motions }));
+      return;
+    }
     const readCold = () => ({ stepsMs: Math.round(viewerProfile.steps), surfaceMs: Math.round(viewerProfile.surface) });
     const cold = [await page.evaluate(readCold)];
     if (process.env.PROFILE_CORRECT) {
@@ -99,7 +176,7 @@ async function profile(browser, url, exercises, [name, width, height]) {
     } else {
       await page.evaluate(() => document.querySelector('#btn-mode-mistake').click());
     }
-    const frameP95Ms = await dragDuringPlayback(page);
+    const drag = await dragDuringPlayback(page);
     await select(page, exercises[0]);
     await page.waitForTimeout(1800);
     const resources = () => page.evaluate(() => ({ buffers: viewerProfile.buffers, textures: viewerProfile.textures }));
@@ -127,7 +204,7 @@ async function profile(browser, url, exercises, [name, width, height]) {
       const fresh = await browser.newContext(options);
       try {
         const sample = await fresh.newPage();
-        await sample.addInitScript(instrument);
+        await sample.addInitScript(instrument, legacyCount);
         await sample.goto(url);
         await sample.waitForFunction(() => viewerProfile.surface > 0 && viewerProfile.steps > 0);
         cold.push(await sample.evaluate(readCold));
@@ -136,8 +213,13 @@ async function profile(browser, url, exercises, [name, width, height]) {
       }
     }
     const median = key => cold.map(sample => sample[key]).sort((a, b) => a - b)[2];
+    let anatomy;
+    if (process.env.PROFILE_ANATOMY && await page.locator('#anatomy-modes').count()) {
+      anatomy = {};
+      for (const mode of ['muscle', 'skeleton']) anatomy[mode] = await profileAnatomy(browser, url, options, mode);
+    }
     console.log(JSON.stringify({ name, stepsMs: median('stepsMs'), surfaceMs: median('surfaceMs'), cold,
-      frameP95Ms, idleFrames, start, end, errors }));
+      ...drag, idleFrames, start, end, errors, anatomy }));
   } finally {
     await context.close();
   }

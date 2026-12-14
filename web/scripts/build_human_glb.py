@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shoulder_correctives import bake_raised_shoulders
 from fit_joint_weights import fit_joint_weights
 from fit_torso import fit_exported_torso
+from sculpt_surface import sculpt
 
 
 def read_body(path):
@@ -477,6 +478,7 @@ def main():
                               export_yup=True)
     fit_exported_torso(args.output)
     fit_joint_weights(args.output)
+    sculpt(args.output)
     bake_raised_shoulders(args.output)
 
 

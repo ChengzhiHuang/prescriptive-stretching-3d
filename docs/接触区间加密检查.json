@@ -1,0 +1,134 @@
+{
+  "steps": 100,
+  "exercises": {
+    "1": {
+      "setup-stretch": {
+        "static": [],
+        "swept": []
+      },
+      "stretch-resist": {
+        "static": [],
+        "swept": []
+      },
+      "resist-deepen": {
+        "static": [],
+        "swept": []
+      },
+      "deepen-setup": {
+        "static": [
+          13
+        ],
+        "swept": [
+          13,
+          14
+        ]
+      },
+      "setup-mistake": {
+        "static": [],
+        "swept": [
+          87,
+          88
+        ]
+      }
+    },
+    "3": {
+      "setup-stretch": {
+        "static": [],
+        "swept": []
+      },
+      "stretch-resist": {
+        "static": [],
+        "swept": []
+      },
+      "resist-deepen": {
+        "static": [],
+        "swept": []
+      },
+      "deepen-setup": {
+        "static": [],
+        "swept": []
+      },
+      "setup-mistake": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "5": {
+      "setup-stretch": {
+        "static": [],
+        "swept": []
+      },
+      "stretch-resist": {
+        "static": [],
+        "swept": []
+      },
+      "resist-deepen": {
+        "static": [],
+        "swept": []
+      },
+      "deepen-setup": {
+        "static": [],
+        "swept": []
+      },
+      "setup-mistake": {
+        "static": [],
+        "swept": [
+          100
+        ]
+      }
+    },
+    "6": {
+      "setup-stretch": {
+        "static": [],
+        "swept": [
+          94,
+          95,
+          96
+        ]
+      },
+      "stretch-resist": {
+        "static": [],
+        "swept": []
+      },
+      "resist-deepen": {
+        "static": [],
+        "swept": []
+      },
+      "deepen-setup": {
+        "static": [],
+        "swept": []
+      },
+      "setup-mistake": {
+        "static": [],
+        "swept": [
+          98
+        ]
+      }
+    },
+    "17": {
+      "setup-stretch": {
+        "static": [],
+        "swept": []
+      },
+      "stretch-resist": {
+        "static": [],
+        "swept": []
+      },
+      "resist-deepen": {
+        "static": [],
+        "swept": []
+      },
+      "deepen-setup": {
+        "static": [],
+        "swept": []
+      },
+      "setup-mistake": {
+        "static": [],
+        "swept": [
+          81,
+          84
+        ]
+      }
+    }
+  }
+}

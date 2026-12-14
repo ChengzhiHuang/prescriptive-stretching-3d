@@ -1,0 +1,22 @@
+# 解剖图谱来源与许可
+
+本目录的 skeleton.bin、skeleton-mobile.bin、muscle.bin、muscle-mobile.bin 是经过筛选、配准、减面、蒙皮、重新着色、分级、部件标注和压缩的衍生模型。四个文件均按 [知识共享署名-相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)（CC BY-SA 4.0）提供。转载或继续改编这些文件时，请保留署名、出处和许可链接，说明修改，并按相同许可分享改编模型。
+
+## Z-Anatomy
+
+使用 [Z-Anatomy 的 Blender 图谱](https://github.com/Z-Anatomy/Models-of-human-anatomy#attributions) 中的肌肉、肌腱和骨骼配准参考。按项目要求保留下列署名。
+
+- BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan
+- Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0
+
+Z-Anatomy 图谱设计、三维模型及解剖工作由 Gauthier Kervyn 等贡献者完成。该项目的[许可与贡献者名单](https://github.com/Z-Anatomy/Models-of-human-anatomy#license)涵盖原图谱。这里未采用原图谱的脑、内耳、肾脏、颅神经、定义文本或插件。
+
+## BodyParts3D
+
+骨骼网格直接取自 [BodyParts3D 4.0 PART-OF](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html)。
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+DBCLS 的[当前许可](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。上方的 2.1 Japan 字样是 Z-Anatomy 要求保留的历史署名。DBCLS 已[澄清旧 OBJ 文件头的许可信息](https://dbarchive.biosciencedbc.jp/update_histories/180)。
+
+图谱仅用于辅助理解拉伸动作。网格经简化和动态形变，关节相对位置、肌肉长度和颜色不能作为医学测量值。上述许可仅指此目录列出的模型文件。

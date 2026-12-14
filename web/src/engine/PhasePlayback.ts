@@ -19,6 +19,8 @@ const hold = (id: PoseId, seconds: number, part: Part): Segment =>
 
 /** All travel, including interrupted/reversed selections, stays on authored IK paths. */
 function route(current: Path, goal: PoseId, spec: Stretch3DSpec): Segment[] {
+  const travelTime = (from: PoseId, to: PoseId) =>
+    spec.returnBend && (from === 'stretch' || from === 'deepen') && to === 'setup' ? 3 : 1.25;
   const edges: [PoseId, PoseId][] = [
     ['setup', 'stretch'], ['stretch', 'resist'], ['resist', 'deepen'], ['deepen', 'setup'], ['setup', 'mistake'],
   ];
@@ -27,7 +29,7 @@ function route(current: Path, goal: PoseId, spec: Stretch3DSpec): Segment[] {
     const start = end ? current.to : current.from;
     const distance = current.from === current.to ? 0 : Math.abs(end - current.t);
     const first: Segment[] = distance > 0
-      ? [{ path: current, end, seconds: distance * 1.25, part: '就位' }] : [];
+      ? [{ path: current, end, seconds: distance * travelTime(current.from, current.to), part: '就位' }] : [];
     const queue = [{ node: start, steps: first }];
     const visited = new Set<PoseId>([start]);
     for (const { node, steps } of queue) {
@@ -36,10 +38,13 @@ function route(current: Path, goal: PoseId, spec: Stretch3DSpec): Segment[] {
         const next = node === a ? b : node === b ? a : undefined;
         if (!next || visited.has(next)) continue;
         visited.add(next);
-        const forward = node === a;
+        // A wall slide has a separate folded-leg return, even on a manual reset.
+        const returning = spec.returnBend && node === 'stretch' && next === 'setup';
+        const forward = node === a || returning;
+        const path = returning ? { from: node, to: next, t: 0 } : { from: a, to: b, t: forward ? 0 : 1 };
         queue.push({ node: next, steps: [...steps, {
-          path: { from: a, to: b, t: forward ? 0 : 1 }, end: forward ? 1 : 0,
-          seconds: spec.technique.resistance === 'hold' && a === 'stretch' && b === 'resist' ? 0 : 1.25,
+          path, end: forward ? 1 : 0,
+          seconds: spec.technique.resistance === 'hold' && a === 'stretch' && b === 'resist' ? 0 : travelTime(path.from, path.to),
           part: '就位',
         }] });
       }
