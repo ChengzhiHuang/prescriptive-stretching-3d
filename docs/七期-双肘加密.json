@@ -1,0 +1,38 @@
+{
+  "purpose": "Bilateral elbow bone overlap scan using final joint matrices; compact six-bone stream; exact rendered-array cross-check at endpoints and each 25%.",
+  "solverSha256": "9762335bd9e1df4a9cd636899618feb1c65a8bf295541eeef880eaccd0682f05",
+  "desktop": {
+    "exercises": 40,
+    "paths": 211,
+    "steps": 100,
+    "frames": 21312,
+    "labels": [
+      "left radius",
+      "right radius",
+      "left humerus",
+      "right humerus",
+      "left ulna",
+      "right ulna"
+    ],
+    "pairChecks": 319680,
+    "renderedPositionsConfirmedFrames": 1056,
+    "crossings": 0
+  },
+  "mobile": {
+    "exercises": 40,
+    "paths": 211,
+    "steps": 100,
+    "frames": 21312,
+    "labels": [
+      "left radius",
+      "right radius",
+      "left humerus",
+      "right humerus",
+      "left ulna",
+      "right ulna"
+    ],
+    "pairChecks": 319680,
+    "renderedPositionsConfirmedFrames": 1056,
+    "crossings": 0
+  }
+}

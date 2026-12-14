@@ -218,8 +218,10 @@ async function profile(browser, url, exercises, [name, width, height]) {
       anatomy = {};
       for (const mode of ['muscle', 'skeleton']) anatomy[mode] = await profileAnatomy(browser, url, options, mode);
     }
-    console.log(JSON.stringify({ name, stepsMs: median('stepsMs'), surfaceMs: median('surfaceMs'), cold,
-      ...drag, idleFrames, start, end, errors, anatomy }));
+    const result = { name, stepsMs: median('stepsMs'), surfaceMs: median('surfaceMs'), cold,
+      ...drag, idleFrames, start, end, errors, anatomy };
+    console.log(JSON.stringify(result));
+    return result;
   } finally {
     await context.close();
   }
@@ -239,7 +241,27 @@ async function main() {
   try {
     const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true });
     try {
-      for (const layout of layouts) await profile(browser, 'http://127.0.0.1:' + server.address().port, exercises, layout);
+      const results = [];
+      for (const layout of layouts) {
+        results.push(await profile(browser, 'http://127.0.0.1:' + server.address().port, exercises, layout));
+      }
+      // Keep the machine-dependent cold budget on the reference rig. Do not
+      // compare the hardware baseline with a shared CI runner's software GL.
+      if (process.env.PROFILE_STRICT) {
+        const assert = require('node:assert/strict');
+        assert.equal(results.length, 3);
+        for (const row of results) {
+          assert.ok(row.cold.length === 5 && row.surfaceMs > 0, row.name + ' incomplete cold runs');
+          assert.equal(row.idleFrames, 0, row.name + ' continued to draw while paused');
+          assert.deepEqual(row.errors, [], row.name + ' browser errors');
+          assert.deepEqual(row.end, row.start, row.name + ' leaked buffers or textures');
+          for (const mode of ['muscle', 'skeleton']) {
+            assert.ok(row.anatomy?.[mode]?.firstDrawMs > 0, mode + ' did not load');
+          }
+        }
+        const mean = results.reduce((sum, r) => sum + r.surfaceMs, 0) / results.length;
+        assert.ok(mean <= 137 * .8, 'Full surface median average ' + mean + ' ms exceeds budget');
+      }
     } finally {
       await browser.close();
     }

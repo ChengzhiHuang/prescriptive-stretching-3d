@@ -6,7 +6,7 @@
   "description": "《精准拉伸》纯 3D 动态人体肌肉解剖与 PNF 伴读系统",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
-    "validate": "esbuild src/scripts/validate40.ts --bundle --platform=node --format=esm --outfile=/tmp/validate40.mjs && node /tmp/validate40.mjs && rm -f /tmp/validate40.mjs && npm run validate:windows && npm run validate:contacts && npm run validate:supports && npm run validate:joints && npm run validate:muscles && npm run validate:playback && npm run validate:atlas && npm run validate:surface && npm run validate:containment && npm run validate:exposure",
+    "validate": "esbuild src/scripts/validate40.ts --bundle --platform=node --format=esm --outfile=/tmp/validate40.mjs && node /tmp/validate40.mjs && rm -f /tmp/validate40.mjs && npm run validate:windows && npm run validate:contacts && npm run validate:supports && npm run validate:joints && npm run validate:arm-shape && npm run validate:muscles && npm run validate:playback && npm run validate:atlas && npm run validate:surface && npm run validate:containment && npm run validate:exposure && npm run validate:mode-switch && npm run validate:rigidity -- --strict",
     "validate:atlas": "esbuild scripts/anatomy/validate.mjs --bundle --platform=node --format=esm --define:import.meta.env.BASE_URL='\"/\"' --outfile=/tmp/validateStretchAtlas.mjs && node /tmp/validateStretchAtlas.mjs && rm -f /tmp/validateStretchAtlas.mjs",
     "validate:joints": "esbuild src/scripts/validateJoints.mjs --bundle --platform=node --format=esm --outfile=/tmp/validateStretchJoints.mjs && node /tmp/validateStretchJoints.mjs && rm -f /tmp/validateStretchJoints.mjs",
     "validate:shoulders": "${PYTHON:-python3} -B src/scripts/validateShoulders.py",
@@ -22,7 +22,15 @@
     "validate:collisions": "${PYTHON:-python3} -B src/scripts/surveyCollisions.py --strict",
     "survey:contacts": "${PYTHON:-python3} -B src/scripts/surveyCollisions.py",
     "survey:atlas": "esbuild scripts/anatomy/survey.mjs --bundle --platform=node --format=esm --define:import.meta.env.BASE_URL='\"/\"' --outfile=/tmp/surveyStretchAtlas.mjs && node /tmp/surveyStretchAtlas.mjs",
-    "validate:exposure": "esbuild scripts/anatomy/validateShoulderExposure.mjs --bundle --platform=node --format=esm --define:import.meta.env.BASE_URL='\"/\"' --outfile=/tmp/validateAtlasShoulder.mjs && node /tmp/validateAtlasShoulder.mjs"
+    "validate:exposure": "esbuild scripts/anatomy/validateShoulderExposure.mjs --bundle --platform=node --format=esm --define:import.meta.env.BASE_URL='\"/\"' --outfile=/tmp/validateAtlasShoulder.mjs && node /tmp/validateAtlasShoulder.mjs",
+    "validate:arm-shape": "esbuild src/scripts/validateArmShape.mjs --bundle --platform=node --format=esm --define:import.meta.env.BASE_URL='\"/\"' --outfile=/tmp/validateArmShape.mjs && node /tmp/validateArmShape.mjs",
+    "validate:mode-switch": "esbuild scripts/anatomy/validateModeSwitch.mjs --bundle --platform=node --format=esm --define:import.meta.env.BASE_URL='\"/\"' --outfile=/tmp/validateAtlasSwitch.mjs && node /tmp/validateAtlasSwitch.mjs",
+    "validate:rigidity": "esbuild scripts/anatomy/validateRigidity.mjs --bundle --platform=node --format=esm --define:import.meta.env.BASE_URL='\"/\"' --outfile=/tmp/validateAtlasRigidity.mjs && node /tmp/validateAtlasRigidity.mjs",
+    "validate:anatomy": "npm run survey:atlas -- --strict --extraFold --steps 10",
+    "validate:performance": "PROFILE_STRICT=1 PROFILE_ANATOMY=1 PROFILE_CORRECT=1 node scripts/profile_viewer.cjs dist",
+    "validate:arm-volume": "npm run validate:rigidity -- --mode muscle --ids 37 --steps 100",
+    "validate:bones": "npm run survey:bones -- --strict --steps 20",
+    "survey:bones": "${PYTHON:-python3} -B scripts/anatomy/measureBoneContact.py"
   },
   "dependencies": {
     "three": "^0.172.0"

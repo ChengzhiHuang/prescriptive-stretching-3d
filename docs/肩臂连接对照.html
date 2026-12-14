@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肩臂连接 · 同机位复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ecf3fa;font-family:system-ui,"PingFang SC",sans-serif;background:#0b1322;font-variant-numeric:tabular-nums}
+main{max-width:1512px;margin:auto;padding:3.4vw 4vw}
+h1{font-size:clamp(24px,3vw,37px);margin:0 0 .35em}p,footer{color:#a9bbce;line-height:1.75}
+header,nav,section{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}header p{margin:0}
+nav{gap:8px;margin:24px 0 18px}button{border-radius:7px;background:#121f31;color:#cddceb;border:1px solid #344559;padding:8px 13px;cursor:pointer;font:inherit;font-size:14px}button:hover,button:focus-visible{border-color:#70dfcb}button[aria-pressed=true]{background:#7ee3d0;color:#0e2233;border-color:#7ee3d0;font-weight:650}
+figure{margin:0;border-radius:10px;overflow:hidden;background:#101827;position:relative;flex:1;min-width:0}
+img{width:100%;display:block;aspect-ratio:1.44}figcaption{position:absolute;top:13px;left:13px;padding:5px 11px;background:#0b1322e6;border-radius:5px;font-size:14px;letter-spacing:.5px}
+figure:last-child figcaption,strong{color:#7ee3d0}section{flex-wrap:nowrap;align-items:start}
+#pair{position:relative}#pair.overlay{max-width:965px;margin:auto}#pair.overlay figure+figure{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+.overlay figure+figure figcaption{left:auto;right:13px}input{accent-color:#7ee3d0;width:100%;display:block;margin:12px 0 0}input[hidden]{display:none}
+dl{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0;margin:0;gap:14px}dt,footer{font-size:14px;color:#97aec5}dd{font-size:clamp(16px,1.75vw,24px);margin:7px 0 0}footer{padding-top:16px;border-top:1px solid #2a3b50}a{color:inherit}
+@media(max-width:720px){section:not(.overlay){display:grid;grid-template-columns:1fr}main{padding:18px}dl{grid-template-columns:1fr}dt{float:left;margin-right:12px}dd{margin:0;text-align:right}}
+</style>
+<main>
+<header><div><h1>肩臂连接 · 同机位复核</h1><p id="caption"></p></div><button id="swap" aria-pressed="false">叠放对照</button></header>
+<nav aria-label="动作与视图"></nav>
+<section id="pair">
+<figure><img id="before" alt=""><figcaption>修复前 · 653380d</figcaption></figure>
+<figure><img id="after" alt=""><figcaption>修复后</figcaption></figure>
+</section>
+<input id="handle" type="range" hidden aria-label="滑动分界线" value="50">
+<dl id="metrics"></dl>
+<footer>画面取自同一时刻的实际网页渲染。近景采用一致的诊断机位，隐藏了教学箭头和文字。第 2 项的数值对应画面左侧的人体右臂。截面沿肩肘轴向下 100 毫米测量，肩心覆盖为负时表示关节中心在体表外。<br>独立骨骼视图仍有局部骨面重叠。模型仅用于教学示意。<a href="肩臂形态修复与验收.md">查看测量方法与限制</a></footer>
+</main>
+<script>
+const cases=[
+['02-skin-oblique','02 右前近景','胸锁乳突肌'],
+['02-skin-front','02 正面','胸锁乳突肌'],
+['02-skin-default','02 原机位','胸锁乳突肌'],
+['02-muscle-oblique','02 肌肉','胸锁乳突肌'],
+['02-skeleton-oblique','02 骨骼','胸锁乳突肌'],
+['13-skin-diagonal','13 站姿','背阔肌 · 站姿'],
+['14-muscle-diagonal','14 坐姿','背阔肌 · 坐姿'],
+['18-skin-front','18 正面','肩臂体表'],
+['25-skin-oblique','25 搭肩','腰方肌 · 坐姿'],
+['37-skeleton-oblique','37 骨骼','上臂和肘部']
+];
+const el=id=>document.getElementById(id),nav=document.querySelector('nav');
+const rows=[['截面积保留率','64.3%','81.6%'],['肩心覆盖','−15.4 mm','16.7 mm'],['截面偏轴','25.0 mm','11.6 mm']];
+function show(i){
+ const [file,title,label]=cases[i],entry=file.startsWith('02');
+ [...nav.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ for(const [key,suffix,side] of [['before','old','修复前'],['after','new','修复后']]){
+  el(key).src='images/肩臂/'+file+'-'+suffix+'.jpg';el(key).alt=title+' '+side
+ }
+ el('caption').textContent=label+'　·　'+(entry?'初拉进入 10%　/　0.5 秒':'初拉结束');
+ el('metrics').innerHTML=(entry?rows:[]).map(([a,b,c])=>'<div><dt>'+a+'</dt><dd>'+b+' → <strong>'+c+'</strong></dd></div>').join('');
+}
+cases.forEach((c,i)=>{const button=document.createElement('button');button.textContent=c[1];button.onclick=()=>show(i);nav.append(button)});
+el('swap').onclick=()=>{const active=el('pair').classList.toggle('overlay');el('swap').setAttribute('aria-pressed',active);el('handle').hidden=!active};
+el('handle').oninput=e=>el('pair').style.setProperty('--pos',e.target.value+'%');
+show(0);
+</script>
+</html>

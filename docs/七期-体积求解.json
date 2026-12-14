@@ -1,0 +1,167 @@
+{
+  "recorded": "2026-12-14T10:58:18.135Z",
+  "commandFromWeb": "node scripts/anatomy/cage/verify.mjs --report ../docs/七期-体积求解.json",
+  "platform": {
+    "node": "v26.0.0",
+    "os": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M5 Pro"
+  },
+  "hashes": {
+    "cageSHA256": "c5cffb0f0c8a5a1942d4431c3884a6263802ae98375b3bbe1d2f13e61158326d",
+    "humanGLBSHA256": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438"
+  },
+  "cage": {
+    "prescribedSkinVertices": 11901,
+    "nodes": 26291,
+    "cells": 120869,
+    "adaptiveCells": 120873,
+    "adaptiveEdge": [
+      7418,
+      24064
+    ]
+  },
+  "method": [
+    "调用网页的 sampleTransition、HumanRig、最终体表顶点和 TissueCage.solve。各组都包含一帧中立位，动作过渡按有向路径取样并保留两端。",
+    "minJacobian 为各四面体有向体积除以中立位对应体积后的全局最小值。自适应细分帧按子四面体逐格复算。",
+    "solveMs 只计 Node 中的生产求解器运行时间，不含姿势采样、组织顶点映射、绘制和逐格检查。各组样本存在重合。",
+    "wave 使用 0.5 + 0.5 × sin(组内从零起算的帧号 × 2.513274)，每帧在 applyPose 前设置。",
+    "通过表示受测样本的体表坐标保持不变，内部单元无倒置。组织三角面相交与相邻采样之间的连续运动需要专门检查。"
+  ],
+  "runs": [
+    {
+      "motions": "1-40",
+      "steps": 10,
+      "breath": 0,
+      "framesIncludingNeutral": 2322,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 280657818,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.00006916815122503218,
+      "minFrame": "27/setup-mistake/5",
+      "solveMs": {
+        "mean": 4.1132,
+        "p50": 3.3373,
+        "p95": 7.5389,
+        "p99": 14.552,
+        "max": 47.2897
+      }
+    },
+    {
+      "motions": "1-40",
+      "steps": 100,
+      "breath": 0,
+      "framesIncludingNeutral": 21312,
+      "adaptiveFrames": 7,
+      "everyCellChecked": true,
+      "cellChecks": 2575960156,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.0000025321389957675736,
+      "minFrame": "27/setup-mistake/54",
+      "solveMs": {
+        "mean": 3.1933,
+        "p50": 2.9612,
+        "p95": 4.5899,
+        "p99": 8.442,
+        "max": 89.1688
+      }
+    },
+    {
+      "motions": "1-40",
+      "steps": 10,
+      "breath": 1,
+      "framesIncludingNeutral": 2322,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 280657818,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.00022175275020099632,
+      "minFrame": "27/setup-mistake/5",
+      "solveMs": {
+        "mean": 3.0386,
+        "p50": 2.8338,
+        "p95": 4.0163,
+        "p99": 9.2909,
+        "max": 32.3078
+      }
+    },
+    {
+      "motions": [
+        27
+      ],
+      "steps": 100,
+      "breath": 1,
+      "framesIncludingNeutral": 506,
+      "adaptiveFrames": 7,
+      "everyCellChecked": true,
+      "cellChecks": 61159742,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.000021542006908577224,
+      "minFrame": "27/setup-mistake/23",
+      "solveMs": {
+        "mean": 8.8468,
+        "p50": 7.8763,
+        "p95": 16.0619,
+        "p99": 26.8616,
+        "max": 84.6764
+      }
+    },
+    {
+      "motions": [
+        27
+      ],
+      "steps": 1000,
+      "breath": 0,
+      "path": "setup-mistake",
+      "from": 450,
+      "through": 650,
+      "increment": 1,
+      "framesIncludingNeutral": 202,
+      "adaptiveFrames": 71,
+      "everyCellChecked": true,
+      "cellChecks": 24415822,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.0000025321389957675736,
+      "minFrame": "27/setup-mistake/540",
+      "solveMs": {
+        "mean": 23.1874,
+        "p50": 20.5847,
+        "p95": 38.8119,
+        "p99": 96.2891,
+        "max": 101.838
+      }
+    },
+    {
+      "motions": [
+        27
+      ],
+      "steps": 10000,
+      "breath": "wave",
+      "path": "setup-mistake",
+      "from": 4500,
+      "through": 6500,
+      "increment": 3,
+      "framesIncludingNeutral": 668,
+      "adaptiveFrames": 235,
+      "everyCellChecked": true,
+      "cellChecks": 80741432,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.0000025105582077974174,
+      "minFrame": "27/setup-mistake/5214",
+      "solveMs": {
+        "mean": 22.6247,
+        "p50": 20.9595,
+        "p95": 31.5225,
+        "p99": 100.5818,
+        "max": 130.9835
+      }
+    }
+  ]
+}

@@ -610,7 +610,9 @@ export class HumanRig {
       this.addSocket(`lat_vertebral_wrap${sfx}`, thoracic, sg * .042, .064, .010);
       this.addSocket(`lat_lateral_fold${sfx}`, thoracic, sg * .115, .194, .028);
       this.addSocket(`lat_medial_fold${sfx}`, thoracic, sg * .104, .198, .015);
-      this.addSocket(`lat_axilla${sfx}`, clav, sg * .143, 0, -.073);
+      // Turn the common tendon behind the axillary fold, still medial to
+      // the humeral head. The insertion remains fixed to the moving arm.
+      this.addSocket(`lat_axilla${sfx}`, clav, sg * .151, -.005, -.081);
       this.addSocket(`clavicle_med${sfx}`, clav, sg * 0.025, 0.003, -0.012);
       this.addSocket(`clavicle_lat${sfx}`, clav, sg * 0.125, 0.012, -0.068);
       this.addSocket(`acromion${sfx}`, clav, sg * 0.172, 0.016, -0.092);

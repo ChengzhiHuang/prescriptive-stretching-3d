@@ -17,6 +17,7 @@ typedef struct {
  float *lv,*rv;
  double *diag,*det;
  u32 *alt_first,*alt_adj,*seen;u16 *expanded;u32 parents[4];
+ u8 *regions;
 } Cage;
 static inline double jacobian(Point *x,const u16 *t){
  Point a=x[t[0]],b=sub(x[t[1]],a),c=sub(x[t[2]],a),d=sub(x[t[3]],a);
@@ -77,6 +78,8 @@ Point *initialize(u8 *data) {
  TAKE(rest,Point,nv); TAKE(tet,u16,4*nt); TAKE(perm,u16,m);
  TAKE(lp,u32,m+1); TAKE(li,u16,nl); TAKE(lv,float,nl);
  TAKE(rp,u32,m+1); TAKE(ri,u16,nr); TAKE(rv,float,nr); TAKE(diag,double,m);
+ if(!head[6]||head[6]>head[5]-(u32)(p-data))return 0;
+ c->regions=p;p+=head[6];
  TAKE(x,Point,nv+1); TAKE(seed,Point,nv); TAKE(solution,Point,m);
  TAKE(det,double,nt+4); TAKE(first,u32,nv+2); TAKE(adj,u32,4*(nt+4));
  TAKE(visit,u32,nt+4); TAKE(curr,u32,nt+4); TAKE(next,u32,nt+4);
@@ -131,6 +134,87 @@ static void harmonic(Cage *c){
   seed[r]=add(c->rest[r],a);
  }
 }
+// Project the integrated volume of each region using the gradient of
+// its weighted tetrahedral determinants. The harmonic solve has finished,
+// so reuse its scratch buffer. Boundary nodes never enter the update.
+typedef struct {u16 t[4];float w;} Mass;
+typedef struct {u32 cells,points;double target;} Region;
+static inline double constrain(Cage *c, u8 **start, int arms){
+ Point *x=c->x,*g=c->solution;
+ u8 *r=*start;
+ double worst=0;
+ for(int area=0;area<(arms?18:16);area++){
+  Region *set=(Region*)r;
+  Mass *m=(Mass*)(r+16);
+  u16 *free=(u16*)(m+set->cells);
+  r=(u8*)free+(2*set->points);
+  r=(u8*)(((unsigned long)r+7)&~7ul);
+  for(u32 k=0;k<set->points;k++)g[free[k]-c->n]=(Point){0,0,0};
+  double val=0;
+  for(u32 k=0;k<set->cells;k++){
+   u16 *t=m[k].t;
+   Point a=x[t[0]],b=sub(x[t[1]],a),d=sub(x[t[2]],a),e=sub(x[t[3]],a);
+   Point ga=mul(cross(d,e),m[k].w),gb=mul(cross(e,b),m[k].w),gc=mul(cross(b,d),m[k].w);
+   val+=dot(b,ga);
+   if(t[0]>=c->n){int j=t[0]-c->n;g[j]=sub(g[j],add(add(ga,gb),gc));}
+   if(t[1]>=c->n){int j=t[1]-c->n;g[j]=add(g[j],ga);}
+   if(t[2]>=c->n){int j=t[2]-c->n;g[j]=add(g[j],gb);}
+   if(t[3]>=c->n){int j=t[3]-c->n;g[j]=add(g[j],gc);}
+  }
+  // The reference lattice predates shoulder restoration. The new neutral
+  // boundary expands the deltoid ~1.76x, the arm ~1.04x. Retain part of
+  // that extra space for gliding at the humeral head. Long bones keep 1x.
+  double target=set->target*(arms?1.:area<2?1.55:area<4?1.04:1.);
+  double err=target-val;
+  double frac=__builtin_fabs(err/target);
+  if(frac>worst)worst=frac;
+  if(frac<.004)continue;
+  double norm=1e-30;
+  for(u32 k=0;k<set->points;k++){
+    u32 i=free[k]-c->n; norm+=dot(g[i],g[i]);
+  }
+  double scale=err/norm*(arms?1.1:.89);
+  for(u32 k=0;k<set->points;k++){
+   u32 j=free[k];Point delta=mul(g[j-c->n],scale);double len=dot(delta,delta);
+   if(len>.0001) delta=mul(delta,.01/__builtin_sqrt(len));
+   x[j]=add(x[j],delta);
+  }
+ }
+ *start=r;
+ return worst;
+}
+
+// Alternate arm material volume constraints with a local positive
+// Jacobian projection. Internal nodes alone are movable. The full-body
+// positivity test below is always the final constraint, including retries.
+static void stabilizeArms(Cage *c, u8 *regions){
+ Point *x=c->x;
+ const u32 n=c->n;
+ for(int pass=0;pass<5;pass++){
+  u8 *end=regions;
+  constrain(c,&end,1);
+  const u32 *ring=(const u32*)end;
+  for(int iter=0;iter<2;iter++){
+   for(u32 j=1;j<=ring[0];j++){
+    u32 i=ring[j];
+    const u16 *t=c->tet+4*i;
+    Point a=x[t[0]],b=sub(x[t[1]],a),d=sub(x[t[2]],a),e=sub(x[t[3]],a);
+    Point g[4];g[1]=cross(d,e);
+    double val=dot(b,g[1]),limit=.02*c->det[i];
+    if(val>limit)continue;
+    g[2]=cross(e,b);g[3]=cross(b,d);
+    g[0]=mul(add(add(g[1],g[2]),g[3]),-1);
+    double norm=1e-36;
+    for(int k=0;k<4;k++)if(t[k]>=n)norm+=dot(g[k],g[k]);
+    double scale=1.05*(1.1*limit-val)/norm;
+    for(int k=0;k<4;k++)if(t[k]>=n){
+     u32 v=t[k];x[v]=add(x[v],mul(g[k],scale));
+    }
+   }
+  }
+ }
+}
+
 static inline int project(Cage *c,double eta,int maxiter,double relax,int restart){
  Point *x=c->x; const u32 n=c->n, nt=c->nt;
  if(restart)for(u32 i=n;i<c->nv;i++) x[i]=c->seed[i];
@@ -197,7 +281,17 @@ static inline int compressed(Cage *c){
 int solve(u8 *data){
  Cage *c=(Cage*)(data+32);
  harmonic(c);
- if(project(c,.01,700,1.18,1))return 1;
+ // Two ordered constraint sweeps suffice. Keep the resulting seed across
+ // all retries, including deep folds. The positive-cell pass has final say.
+ for(u32 i=c->n;i<c->nv;i++)c->x[i]=c->seed[i];
+ u8 *arms=c->regions;
+ if(constrain(c,&arms,0)>=.01){
+  arms=c->regions;
+  constrain(c,&arms,0);
+ }
+ stabilizeArms(c,arms);
+ for(u32 i=c->n;i<c->nv;i++)c->seed[i]=c->x[i];
+ if(project(c,.01,700,1.18,0))return 1;
  // A severely compressed hip crease already needs the smaller margin.
  if(!compressed(c)&&project(c,.002,2000,1.02,1))return 2;
  if(project(c,.0005,5000,1.02,1))return 3;
@@ -206,4 +300,21 @@ int solve(u8 *data){
  if(project(c,.0002,12000,1.13,1))return 5;
  if(project(c,.00001,40000,1.17,1))return 6;
  return refine(c)?7:0;
+}
+
+// Map unique contact vertices once before expanding the shared boundaries.
+// Keep the order of operations in TissueCage.map, including the dyadic grid.
+// floor(x+0.5) agrees with Math.round except immediately below +0.5.
+static inline float rounded(double x){
+ const double s=x*8388608.;
+ double y=__builtin_floor(s+.5);
+ return (float)((s==.49999999999999994?0.:y)/8388608.);
+}
+void deform(const Point *p,const u16 *nodes,const float *weights,float *out,u32 count){
+ for(u32 i=0;i<count;i++,nodes+=4,weights+=4,out+=3){
+  Point a=mul(p[nodes[0]],weights[0]),b=mul(p[nodes[1]],weights[1]);
+  Point d=mul(p[nodes[2]],weights[2]),e=mul(p[nodes[3]],weights[3]);
+  Point q=add(add(add(a,b),d),e);
+  out[0]=rounded(q.x);out[1]=rounded(q.y);out[2]=rounded(q.z);
+ }
 }

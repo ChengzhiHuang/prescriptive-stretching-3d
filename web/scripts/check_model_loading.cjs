@@ -78,7 +78,8 @@ async function check(browser, mode) {
         }
         // Force the optional skeleton download to fail. The procedural skeleton
         // is only expected in this fallback or while the skin itself is missing.
-        await page.route('**/anatomy/skeleton*.bin', route => route.abort());
+        // Match the resource independently of the release's cache key.
+        await page.route(url => /\/anatomy\/skeleton(?:-mobile)?\.bin$/.test(url.pathname), route => route.abort());
         await page.click('#btn-toggle-xray');
         await page.waitForSelector('[data-anatomy-state="fallback"]');
         assert.ok(await visible('Cranium'));

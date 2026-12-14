@@ -82,7 +82,7 @@ async function validate(mobile) {
   const files = new Map();
   globalThis.fetch = async url => {
     const requestURL = new URL(url,'https://localhost');
-    assert.equal(requestURL.searchParams.get('atlas'),'2');
+    assert.equal(requestURL.searchParams.get('atlas'),'4');
     url = requestURL.pathname;
     urls.push(url);
     if (url === '/anatomy/cage.bin') return new Response(await readFile('public' + url));
@@ -114,6 +114,24 @@ async function validate(mobile) {
   assert.ok(group.visible && skeleton.visible && muscle.visible);
   for (const layer of atlas.layers.values()) validateMesh(layer,atlas.cage);
   assert.deepEqual(Object.keys(files.get('muscle').targets).sort(), exercises.map(e => e.slug).sort());
+
+  // A separate JS array always invokes the scalar path. Compare against
+  // the actual rounded positions in the Wasm-backed WebGL production path.
+  const compareMapping = () => {
+    for (const {nodes, weights, points} of atlas.layers.values()) {
+      const expected = new Float32Array(points.length);
+      atlas.cage.map(nodes, weights, expected);
+      for (let i=0; i<points.length; ++i) {
+        if (expected[i]!==points[i]) assert.fail('Tissue mapping mismatch at component '+i);
+      }
+    }
+  };
+  compareMapping();
+  rig.applyPose(sampleTransition(exercises[36],'resist','deepen',.7));
+  atlas.update();
+  compareMapping();
+  rig.applyPose({});
+  atlas.update();
 
   const hand = skeleton.geometry.attributes.position;
   const open = hand.array.slice();

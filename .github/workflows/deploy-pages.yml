@@ -3,15 +3,15 @@ name: Deploy 3D Companion to GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -34,26 +34,77 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate all 40 3D biomechanical models
+      - name: Check all actions, shoulder contours, rigid bones and each muscle head
         run: npm run validate
 
-      - name: Check both tissue meshes at the hands, shoulders and deep hip fold
-        run: npm run survey:atlas -- --ids 4,13,14,27 --steps 1 --extraFold --strict --jobs 2 --output "$RUNNER_TEMP/atlas.json"
+      - name: Check both arms every 1% of movement 37
+        run: npm run validate:arm-volume -- --output "$RUNNER_TEMP/arm-volume.json"
 
       - name: Build static site
         run: npm run build
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
 
+  geometry:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {check: contours}
+          - {check: surface, first: 1, last: 10}
+          - {check: surface, first: 11, last: 20}
+          - {check: surface, first: 21, last: 30}
+          - {check: surface, first: 31, last: 40}
+          - {check: desktop}
+          - {check: mobile}
+          - {check: bone-contact}
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        if: matrix.check == 'surface' || matrix.check == 'bone-contact'
+        with:
+          python-version: '3.12'
+      - name: Check dense shoulder contours on all 211 paths
+        if: matrix.check == 'contours'
+        run: npm run validate:arm-shape -- --steps 100 --output "$RUNNER_TEMP/contours.json"
+      - name: Check skin intersections and swept intervals
+        if: matrix.check == 'surface'
+        run: |
+          python -m pip install ipctk==1.6.1 numpy
+          npm run validate:collisions -- --steps 100 --output "$RUNNER_TEMP/surface.json" --ids $(seq ${{ matrix.first }} ${{ matrix.last }})
+      - name: Reject any bone crossings or positive joint penetration across both skeletons
+        if: matrix.check == 'bone-contact'
+        run: |
+          python -m pip install libigl==2.6.3 numpy scipy
+          npm run validate:bones -- --serial --output "$RUNNER_TEMP/bones.json"
+      - name: Check all muscle and bone contacts, including the extra hip fold samples
+        if: matrix.check == 'desktop' || matrix.check == 'mobile'
+        run: npm run validate:anatomy -- --lod ${{ matrix.check }} --jobs 2 --output "$RUNNER_TEMP/atlas.json"
+
   deploy:
+    if: github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: [build, geometry]
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

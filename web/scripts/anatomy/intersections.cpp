@@ -81,6 +81,19 @@ double crossing(const Triangle& a, const Triangle& b) {
     double scale=axis.dot(axis);
     return w>0 && scale>0 ? w/sqrt(scale) : 0;
 }
+// Re-anchor the two intervals at a shared vertex. With unrelated
+// origins, two intervals meeting only at their endpoint may acquire a
+// tiny spurious overlap from the shift/cancellation in crossing().
+double alignedCrossing(Triangle a, Triangle b) {
+    for (int i=0;i<3;++i) for (int j=0;j<3;++j) {
+        Point d=a.v[i]-b.v[j];
+        if (d.x!=0 || d.y!=0 || d.z!=0) continue;
+        swap(a.v[i],a.v[0]);
+        swap(b.v[j],b.v[0]);
+        return crossing(a,b);
+    }
+    return crossing(a,b);
+}
 struct Node {
     Box box;
     int left=-1,right=-1,first=0,count=0;
@@ -90,6 +103,7 @@ struct Contact {
     double length=0;
 };
 struct Geometry {
+    bool standaloneSkeleton=false;
     vector<Vertex> points;
     vector<Face> faces;
     vector<int> order,roots;
@@ -163,8 +177,9 @@ struct Geometry {
         if (a.left<0 && b.left<0) {
             for(int s=a.first;s<a.first+a.count;s++) for(int t=b.first;t<b.first+b.count;t++) {
                 if (!bounds[s].touches(bounds[t])) continue;
-                const double line=crossing(tri(s),tri(t));
-                if (line>1e-9) { c.length+=line; ++c.pairs; }
+                const double line=standaloneSkeleton
+                    ? alignedCrossing(tri(s),tri(t)) : crossing(tri(s),tri(t));
+                if (line>(standaloneSkeleton ? 0.0 : 1e-9)) { c.length+=line; ++c.pairs; }
             }
         } else if (a.count>b.count) {
             visit(a.left,j,c); visit(a.right,j,c);
@@ -181,6 +196,20 @@ void selfTest() {
     if(crossing(a,b)!=0) throw runtime_error("Disjoint triangles reported");
     b={{{0,0,0},{1,0,0},{0,1,1}}};
     if(crossing(a,b)!=0) throw runtime_error("Tangency reported");
+
+    // Sharing the point (0,0,0) is legitimate tangency. Rotating the
+    // other two vertices across the first triangle opens an intersection
+    // that starts at exactly this point. Keep even tiny proper crossings.
+    Triangle limb{{{1,0,0},{0,1,0},{0,0,0}}};
+    Triangle touch{{{-1,-1,-1},{0,0,0},{-1,-1,1}}};
+    Triangle through{{{1,1,-1},{0,0,0},{1,1,1}}};
+    if (alignedCrossing(limb,touch)!=0 || alignedCrossing(limb,through)<=0)
+        throw runtime_error("Shared vertex classification failed");
+    const double tiny=1./(1ULL<<34);
+    for (auto& p:through.v) p={p.x*tiny,p.y*tiny,p.z*tiny};
+    const double overlap=alignedCrossing(limb,through);
+    if (!(overlap>0 && overlap<1e-9))
+        throw runtime_error("Sub-nanometre proper crossing lost");
 
     // Force a split and repack, then move a formerly disjoint part into
     // contact. The second frame must refit the BVH rather than reuse it.
@@ -215,13 +244,14 @@ int main(int argc,char** argv) {
     read(h);
     auto [nv,nf,nm,np,nframes]=h;
     Geometry g;
+    g.standaloneSkeleton=bonePairs && nm==0;
     g.points.resize(nv); g.faces.resize(nf); g.bounds.resize(nf); g.order.resize(nf);
     iota(g.order.begin(),g.order.end(),0);
     vector<uint32_t> offsets(np+1);
     read(offsets);
     read(g.faces);
     for (const auto& f:g.faces) if(max({f.a,f.b,f.c})>=nv) throw runtime_error("Bad face");
-    if(offsets.front()!=0 || offsets.back()!=nf || nm>=np || !nm || !nframes)
+    if(offsets.front()!=0 || offsets.back()!=nf || nm>=np || (!nm && !bonePairs) || !nframes)
         throw runtime_error("Bad parts or missing frames");
     for (unsigned i=0;i<np;i++) if(offsets[i]>=offsets[i+1]) throw runtime_error("Empty structure");
     g.nodes.reserve(nf);

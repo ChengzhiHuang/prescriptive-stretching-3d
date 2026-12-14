@@ -30,7 +30,12 @@ TOPOLOGY = '92f1af324ac2382faca7de68418b2219c783e645d9995ad260c7f38db196ab7d'
 
 
 def extract_surface(directory):
-    """Use the neutral pose after skin and joint corrections."""
+    """The skin is the boundary, but the tissue binding is in material space.
+
+    Import faces from the production GLB. Its topology and the reference
+    coordinates together must reproduce the original tetrahedralization.
+    The new shoulder shape is a prescribed displacement, including at rest.
+    """
     script = directory / 'sample.mjs'
     subprocess.run([WEB / 'node_modules/.bin/esbuild', 'src/scripts/surfaceSamples.mjs',
                     '--platform=node', '--format=esm', '--bundle', '--outfile=' + str(script)],
@@ -38,7 +43,9 @@ def extract_surface(directory):
     # An empty ID set is interpreted as all IDs, so specify an out-of-range ID.
     subprocess.run(['node', script, directory, '0'], cwd=WEB, check=True,
                    env=dict(os.environ, STRETCH_BREATH='0', JOINT_MODEL='src/assets/human.glb'))
-    surface = np.fromfile(directory / 'poses.f64', dtype='<f8').reshape(N, 3)
+    with np.load(HERE / 'bind.npz') as binding:
+        surface = binding['surface']
+    surface.astype('<f8').tofile(directory / 'poses.f64')
     faces = np.fromfile(directory / 'faces.u32', dtype='<u4').reshape(-1, 3)
     return surface, faces.astype(np.int32)
 
@@ -135,6 +142,60 @@ def topology(surface, faces):
     return v, t
 
 
+def regions(v, t):
+    """Material quadrature for solve.c. Accumulate soft tissue first, bones last.
+
+    Each uint32 packs a cell index and how many of 128 deterministic
+    samples lay inside this tissue at registration. Geometry and tissue
+    indices belong to the same SHA256-checked reference as the cut lists.
+    """
+    data = bytearray()
+    with np.load(HERE / 'bind.npz') as binding:
+        regions = [(side + '_' + group, 1.)
+                   for group in ('deltoid', 'upper', 'fibula', 'tibia', 'humerus', 'femur', 'ulna', 'radius')
+                   for side in ('right', 'left')]
+        # The angular neutral shoulder has more room than the original
+        # registration. Calibrate the individual volumes in that neutral
+        # envelope, symmetrically, before sampling any of the exercises.
+        components = [
+            ('acromial part of deltoid muscle', 1.74),
+            ('clavicular part of deltoid muscle', 1.56),
+            ('lateral head of triceps brachii', 1.08),
+            ('long head of biceps brachii', 1.03),
+            ('long head of triceps brachii', 1.03),
+            ('medial head of triceps brachii', 1.03),
+            ('scapular spinal part of deltoid muscle', 1.36),
+            ('short head of biceps brachii', 1.03),
+        ]
+        regions.extend((name + '.' + side, ratio)
+                       for name, ratio in components for side in ('l', 'r'))
+        # Rebalance the humeri as the last two constraints of the arm pass.
+        regions.extend((side + '_humerus', 1.03) for side in ('right', 'left'))
+        active = np.zeros(len(v), bool)
+        for i, (name, ratio) in enumerate(regions):
+            entries = binding[name]
+            count = entries & 255
+            if not len(entries) or not np.all((count > 0) & (count <= 128)):
+                raise ValueError('Invalid tissue volume weights')
+            cells = t[entries >> 8].astype('<u2')
+            free = np.unique(cells[cells >= N])
+            if i >= 16:
+                active[free] = True
+            w = count.astype('<f4') / 128
+            a, b, c, d = v[cells].transpose(1, 0, 2)
+            volume6 = w @ np.einsum('ij,ij->i', b - a, np.cross(c - a, d - a))
+            data += struct.pack('<IId', len(cells), len(free), volume6 * ratio)
+            mass = np.empty(len(w), dtype=[('nodes', '<u2', 4), ('weight', '<f4')])
+            mass['nodes'], mass['weight'] = cells, w
+            data += mass.tobytes() + free.tobytes()
+            data += bytes(-len(data) % 8)
+        # Only incident cells need rechecking between the local arm passes.
+        ring = np.flatnonzero(active[t].any(1)).astype('<u4')
+        data += struct.pack('<I', len(ring)) + ring.tobytes()
+        data += bytes(-len(data) % 8)
+    return data
+
+
 def model(v, t):
     """Precompute a nested-dissection LDLᵀ solve for the free vertices."""
     stiffness = -igl.cotmatrix(v, t).tocsc()
@@ -164,7 +225,9 @@ def model(v, t):
                        (1 / lu.U.diagonal(), '<f8')]:
         out.extend(arr.astype(dtype).tobytes())
         out.extend(bytes(-len(out) % 8))
-    return out
+    extra = regions(v, t)
+    struct.pack_into('<I', out, 24, len(extra))
+    return out + extra
 
 
 def compile_wasm(directory):
@@ -172,7 +235,7 @@ def compile_wasm(directory):
     out = directory / 'solve.wasm'
     subprocess.run([zig, 'cc', '-target', 'wasm32-freestanding', '-O3', '-ffp-contract=off',
                     '-fno-builtin', '-nostdlib', '-Wl,--no-entry', '-Wl,--strip-all',
-                    '-Wl,--export=initialize', '-Wl,--export=solve', '-Wl,--export=base',
+                    '-Wl,--export=initialize', '-Wl,--export=solve', '-Wl,--export=deform', '-Wl,--export=base',
                     '-Wl,--export-memory', HERE / 'solve.c', '-o', out], check=True,
                    env=dict(os.environ, ZIG_LOCAL_CACHE_DIR=str(directory / 'local'),
                             ZIG_GLOBAL_CACHE_DIR=str(directory / 'global')))

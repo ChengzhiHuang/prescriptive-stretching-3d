@@ -99,7 +99,7 @@ async function survey(mobile) {
   const files = new Map();
   globalThis.fetch = async url => {
     const requestURL = new URL(url,'https://localhost');
-    assert.equal(requestURL.searchParams.get('atlas'),'2');
+    assert.equal(requestURL.searchParams.get('atlas'),'4');
     url = requestURL.pathname;
     const bytes=readFileSync('public'+url);
     // cage.bin is a binary solver payload without a JSON header.

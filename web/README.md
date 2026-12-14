@@ -12,6 +12,23 @@
 
 [组织相交与肩带投影验收](../docs/图谱接触面与全书复测.md)记录两档图谱的检查方法和适用范围。使用 `npm run validate:exposure` 检查肩带，使用 `npm run survey:atlas -- --steps 10 --strict --output /tmp/atlas.json` 对 40 项做分区相交检查，后者需要 C++17 编译器。加 `--detail` 可列出全部相交部件对，加 `--strict` 会在检出任意相交时返回失败。默认生成清单，若双手之间有组织穿插也会失败。
 
+[肩臂形态与自动验收](../docs/肩臂形态修复与验收.md)记录上臂截面、偏轴、肩心覆盖、骨段刚性、关节距离和组织体积的门槛。`npm run validate` 包含肩臂、刚性及双档投影检查。`npm run validate:anatomy -- --output /tmp/atlas.json` 复测两档全部组织相交。体表连续碰撞和浏览器性能复测所需环境见报告。
+
+## 骨骼和肌肉验收
+
+[七期完整报告](../docs/骨间接触与肌肉分部验收.md)与[按动作和肌头查看结果](../docs/骨骼与肌头复测.html)保留两档独立数据。浏览器在肌肉视图求解共享组织接触面，骨骼视图另行拟合关节。两种视图必须分开检查。
+
+完成 `npm ci` 后，以下命令在本目录执行。后两项几何检查使用 C++17 编译器，骨间深度使用已安装 NumPy、SciPy 和 libigl 2.6.3 的 Python 3.12，可用 `PYTHON` 指定解释器。
+
+```sh
+npm run validate
+npm run validate:arm-volume -- --output /tmp/arm37.json
+npm run validate:anatomy -- --jobs 2 --output /tmp/atlas.json
+npm run validate:bones -- --output /tmp/bones.json
+```
+
+第一条包含 40 项逐分部体积、长骨刚性、关节间距、三种模式切换和双档肩带投影，第二条按每段进度 1% 加密检查第 37 项。后两条分别验证组织相交与骨间接触。工作流还会复测体表截面和连续碰撞，发布依赖每一项检查。局部诊断参数不替代整套检查。
+
 ## 历史验收记录
 
 [第二阶段运动解剖与碰撞验收](../docs/全身运动解剖与碰撞验收.md)保留重构前后的模型图及本轮修复前的穿插记录。

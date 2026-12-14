@@ -1,0 +1,494 @@
+{
+  "initialMs": 137,
+  "previousCommit": "653380d",
+  "method": "同一台机器，新建五个浏览器上下文测各视口首绘中位数。三个视口等权。帧间隔和 CPU 时间不含离线几何验收。",
+  "previousMeanMs": 88.66666666666667,
+  "currentMeanMs": 89,
+  "improvementPct": 35.03649635036496,
+  "previous": [
+    {
+      "name": "desktop",
+      "stepsMs": 13,
+      "surfaceMs": 94,
+      "cold": [
+        {
+          "stepsMs": 31,
+          "surfaceMs": 179
+        },
+        {
+          "stepsMs": 16,
+          "surfaceMs": 119
+        },
+        {
+          "stepsMs": 13,
+          "surfaceMs": 93
+        },
+        {
+          "stepsMs": 12,
+          "surfaceMs": 91
+        },
+        {
+          "stepsMs": 13,
+          "surfaceMs": 94
+        }
+      ],
+      "frameP95Ms": 17.2,
+      "submitP95Ms": 1.4,
+      "frames": 241,
+      "submitMeanMs": 1.251,
+      "uploadBytesPerFrame": 105076,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "errors": [],
+      "anatomy": {
+        "muscle": {
+          "firstDrawMs": 209,
+          "assets": [
+            {
+              "file": "cage.bin?atlas=2",
+              "bytes": 4406491
+            },
+            {
+              "file": "skeleton.bin?atlas=2",
+              "bytes": 2124954
+            },
+            {
+              "file": "muscle.bin?atlas=2",
+              "bytes": 10997943
+            }
+          ]
+        },
+        "skeleton": {
+          "firstDrawMs": 91,
+          "assets": [
+            {
+              "file": "skeleton.bin?atlas=2",
+              "bytes": 2124954
+            },
+            {
+              "file": "cage.bin?atlas=2",
+              "bytes": 4406491
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "portrait",
+      "stepsMs": 14,
+      "surfaceMs": 87,
+      "cold": [
+        {
+          "stepsMs": 15,
+          "surfaceMs": 87
+        },
+        {
+          "stepsMs": 17,
+          "surfaceMs": 95
+        },
+        {
+          "stepsMs": 14,
+          "surfaceMs": 88
+        },
+        {
+          "stepsMs": 14,
+          "surfaceMs": 84
+        },
+        {
+          "stepsMs": 13,
+          "surfaceMs": 84
+        }
+      ],
+      "frameP95Ms": 17.2,
+      "submitP95Ms": 1.4,
+      "frames": 242,
+      "submitMeanMs": 1.237,
+      "uploadBytesPerFrame": 105076,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "errors": [],
+      "anatomy": {
+        "muscle": {
+          "firstDrawMs": 149,
+          "assets": [
+            {
+              "file": "muscle-mobile.bin?atlas=2",
+              "bytes": 6856900
+            },
+            {
+              "file": "skeleton-mobile.bin?atlas=2",
+              "bytes": 1398282
+            },
+            {
+              "file": "cage.bin?atlas=2",
+              "bytes": 4406491
+            }
+          ]
+        },
+        "skeleton": {
+          "firstDrawMs": 72,
+          "assets": [
+            {
+              "file": "skeleton-mobile.bin?atlas=2",
+              "bytes": 1398282
+            },
+            {
+              "file": "cage.bin?atlas=2",
+              "bytes": 4406491
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "landscape",
+      "stepsMs": 15,
+      "surfaceMs": 85,
+      "cold": [
+        {
+          "stepsMs": 14,
+          "surfaceMs": 81
+        },
+        {
+          "stepsMs": 15,
+          "surfaceMs": 87
+        },
+        {
+          "stepsMs": 15,
+          "surfaceMs": 87
+        },
+        {
+          "stepsMs": 15,
+          "surfaceMs": 84
+        },
+        {
+          "stepsMs": 14,
+          "surfaceMs": 85
+        }
+      ],
+      "frameP95Ms": 17,
+      "submitP95Ms": 1.4,
+      "frames": 241,
+      "submitMeanMs": 1.236,
+      "uploadBytesPerFrame": 105076,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "errors": [],
+      "anatomy": {
+        "muscle": {
+          "firstDrawMs": 146,
+          "assets": [
+            {
+              "file": "skeleton-mobile.bin?atlas=2",
+              "bytes": 1398282
+            },
+            {
+              "file": "cage.bin?atlas=2",
+              "bytes": 4406491
+            },
+            {
+              "file": "muscle-mobile.bin?atlas=2",
+              "bytes": 6856900
+            }
+          ]
+        },
+        "skeleton": {
+          "firstDrawMs": 73,
+          "assets": [
+            {
+              "file": "skeleton-mobile.bin?atlas=2",
+              "bytes": 1398282
+            },
+            {
+              "file": "cage.bin?atlas=2",
+              "bytes": 4406491
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "current": [
+    {
+      "name": "desktop",
+      "stepsMs": 14,
+      "surfaceMs": 97,
+      "cold": [
+        {
+          "stepsMs": 20,
+          "surfaceMs": 138
+        },
+        {
+          "stepsMs": 14,
+          "surfaceMs": 112
+        },
+        {
+          "stepsMs": 14,
+          "surfaceMs": 97
+        },
+        {
+          "stepsMs": 12,
+          "surfaceMs": 94
+        },
+        {
+          "stepsMs": 12,
+          "surfaceMs": 93
+        }
+      ],
+      "frameP95Ms": 16.9,
+      "submitP95Ms": 1.6,
+      "frames": 240,
+      "submitMeanMs": 1.385,
+      "uploadBytesPerFrame": 105076,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "errors": [],
+      "anatomy": {
+        "muscle": {
+          "firstDrawMs": 210,
+          "assets": [
+            {
+              "file": "skeleton.bin?atlas=3",
+              "bytes": 2543290
+            },
+            {
+              "file": "cage.bin?atlas=3",
+              "bytes": 4489998
+            },
+            {
+              "file": "muscle.bin?atlas=3",
+              "bytes": 12861126
+            }
+          ]
+        },
+        "skeleton": {
+          "firstDrawMs": 117,
+          "assets": [
+            {
+              "file": "skeleton.bin?atlas=3",
+              "bytes": 2543290
+            },
+            {
+              "file": "cage.bin?atlas=3",
+              "bytes": 4489998
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "portrait",
+      "stepsMs": 14,
+      "surfaceMs": 83,
+      "cold": [
+        {
+          "stepsMs": 14,
+          "surfaceMs": 83
+        },
+        {
+          "stepsMs": 13,
+          "surfaceMs": 83
+        },
+        {
+          "stepsMs": 15,
+          "surfaceMs": 84
+        },
+        {
+          "stepsMs": 14,
+          "surfaceMs": 86
+        },
+        {
+          "stepsMs": 14,
+          "surfaceMs": 83
+        }
+      ],
+      "frameP95Ms": 17.3,
+      "submitP95Ms": 1.4,
+      "frames": 242,
+      "submitMeanMs": 1.274,
+      "uploadBytesPerFrame": 105076,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "errors": [],
+      "anatomy": {
+        "muscle": {
+          "firstDrawMs": 155,
+          "assets": [
+            {
+              "file": "skeleton-mobile.bin?atlas=3",
+              "bytes": 1838260
+            },
+            {
+              "file": "cage.bin?atlas=3",
+              "bytes": 4489998
+            },
+            {
+              "file": "muscle-mobile.bin?atlas=3",
+              "bytes": 8797369
+            }
+          ]
+        },
+        "skeleton": {
+          "firstDrawMs": 98,
+          "assets": [
+            {
+              "file": "skeleton-mobile.bin?atlas=3",
+              "bytes": 1838260
+            },
+            {
+              "file": "cage.bin?atlas=3",
+              "bytes": 4489998
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "landscape",
+      "stepsMs": 14,
+      "surfaceMs": 87,
+      "cold": [
+        {
+          "stepsMs": 15,
+          "surfaceMs": 87
+        },
+        {
+          "stepsMs": 15,
+          "surfaceMs": 95
+        },
+        {
+          "stepsMs": 14,
+          "surfaceMs": 91
+        },
+        {
+          "stepsMs": 14,
+          "surfaceMs": 87
+        },
+        {
+          "stepsMs": 13,
+          "surfaceMs": 84
+        }
+      ],
+      "frameP95Ms": 16.9,
+      "submitP95Ms": 1.5,
+      "frames": 242,
+      "submitMeanMs": 1.321,
+      "uploadBytesPerFrame": 105076,
+      "idleFrames": 0,
+      "start": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "end": {
+        "buffers": 58,
+        "textures": 8
+      },
+      "errors": [],
+      "anatomy": {
+        "muscle": {
+          "firstDrawMs": 167,
+          "assets": [
+            {
+              "file": "skeleton-mobile.bin?atlas=3",
+              "bytes": 1838260
+            },
+            {
+              "file": "cage.bin?atlas=3",
+              "bytes": 4489998
+            },
+            {
+              "file": "muscle-mobile.bin?atlas=3",
+              "bytes": 8797369
+            }
+          ]
+        },
+        "skeleton": {
+          "firstDrawMs": 106,
+          "assets": [
+            {
+              "file": "skeleton-mobile.bin?atlas=3",
+              "bytes": 1838260
+            },
+            {
+              "file": "cage.bin?atlas=3",
+              "bytes": 4489998
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "atlasMotion14": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "updateIntervalMs": {
+        "count": 264,
+        "mean": 16.67,
+        "median": 16.7,
+        "p95": 17.3
+      },
+      "updateCpuMs": {
+        "count": 265,
+        "mean": 8.04,
+        "median": 8,
+        "p95": 8.5
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "updateIntervalMs": {
+        "count": 264,
+        "mean": 16.73,
+        "median": 16.7,
+        "p95": 16.8
+      },
+      "updateCpuMs": {
+        "count": 265,
+        "mean": 6.53,
+        "median": 6.4,
+        "p95": 7.2
+      }
+    }
+  ]
+}

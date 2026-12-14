@@ -5,12 +5,13 @@ interface CageExports {
   base(): number;
   initialize(address: number): number;
   solve(address: number): number;
+  deform?(positions: number, nodes: number, weights: number, output: number, count: number): void;
 }
 
 // Bindings and their cell table must be from the same release. Version
 // asset requests separately from the application bundle on static hosts.
 export async function loadTissueData(url: string, signal?: AbortSignal): Promise<ArrayBuffer> {
-  const response = await fetch(url + '?atlas=2', { signal });
+  const response = await fetch(url + '?atlas=4', { signal });
   if (!response.ok) throw new Error('Anatomy HTTP ' + response.status);
   if (response.body && typeof DecompressionStream !== 'undefined') {
     return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -35,6 +36,7 @@ export class TissueCage {
     public readonly rest: Float64Array,
     public readonly positions: Float64Array,
     public readonly tetrahedra: Uint16Array,
+    private free: number,
   ) {
     this.extra = new Float64Array(positions.buffer, positions.byteOffset + positions.byteLength, 3);
   }
@@ -57,7 +59,12 @@ export class TissueCage {
     if (n !== 11901 || nodes <= n || nodes >= 65536 || allocation < source.length || allocation > (32 << 20)) {
       throw new Error('Invalid tissue cage dimensions');
     }
-    const pages = Math.ceil((start + allocation - kernel.memory.buffer.byteLength) / 65536);
+    // Reserve address space before creating views. A later memory.grow would
+    // detach every live buffer. The binding arrays replace the JS allocations
+    // as each layer arrives. No vertices are allocated on the skin path.
+    const free = start + allocation;
+    const reserved = kernel.deform ? 24 * 1024 * 1024 : 0;
+    const pages = Math.ceil((free + reserved - kernel.memory.buffer.byteLength) / 65536);
     if (pages > 0) kernel.memory.grow(pages);
     const buffer = kernel.memory.buffer;
     new Uint8Array(buffer, start, source.length).set(source);
@@ -65,7 +72,21 @@ export class TissueCage {
     if (!pointStart) throw new Error('Tissue cage has invalid neutral cells');
     return new TissueCage(kernel, start, n, new Float64Array(buffer, start + 288, nodes * 3),
       new Float64Array(buffer, pointStart, nodes * 3),
-      new Uint16Array(buffer, start + 288 + nodes * 24, cells * 4));
+      new Uint16Array(buffer, start + 288 + nodes * 24, cells * 4), free);
+  }
+
+  bindings(count: number) {
+    const buffer = this.positions.buffer;
+    const base = this.free;
+    const end = base + count * 36;
+    if (!this.kernel.deform || end > buffer.byteLength) {
+      return { nodes: new Uint16Array(count * 4), weights: new Float32Array(count * 4),
+        points: new Float32Array(count * 3) };
+    }
+    this.free = end;
+    return { nodes: new Uint16Array(buffer, base, count * 4),
+      weights: new Float32Array(buffer, base + count * 8, count * 4),
+      points: new Float32Array(buffer, base + count * 24, count * 3) };
   }
 
   /** Pass the final posed skin positions in GLB vertex order. The returned
@@ -88,6 +109,12 @@ export class TissueCage {
     // Use the same dyadic grid as the offline intersection checks.
     const grid = 8388608;
     const split = this.refined && p === this.positions;
+    if (!split && this.kernel.deform && p === this.positions && nodes instanceof Uint16Array
+      && weights instanceof Float32Array && output instanceof Float32Array
+      && nodes.buffer === p.buffer && weights.buffer === p.buffer && output.buffer === p.buffer) {
+      this.kernel.deform(p.byteOffset, nodes.byteOffset, weights.byteOffset, output.byteOffset, nodes.length / 4);
+      return;
+    }
     const edgeA = 3 * 7418, edgeB = 3 * 24064;
     const dx = 2 * this.extra[0] - p[edgeA] - p[edgeB];
     const dy = 2 * this.extra[1] - p[edgeA + 1] - p[edgeB + 1];

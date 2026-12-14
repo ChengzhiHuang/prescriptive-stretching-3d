@@ -65,11 +65,16 @@ export class ElbowContact {
       // The upper arm is thicker. Offset the bisector by 5 mm and leave
       // a 2 mm compliant margin on each side. Preserve the crease itself.
       const depth = 0.002 - side * (point.dot(normal) + 0.005);
-      if (depth <= 0) continue;
+      // A hard max(depth, 0) produces a ridge where the forearm meets
+      // the lateral upper arm. Ease into contact away from the elbow crease
+      // with a quadratic transition, preserving at least the original clearance.
+      const radius = .012 * smoothstep(distance, .075, .126);
+      if (depth <= -radius) continue;
+      const compression = depth >= radius ? depth : (depth + radius) ** 2 / (4 * radius);
       const fade =
         smoothstep(h, 0.022, 0.064) * (1 - smoothstep(h, 0.172, 0.208)) * smoothstep(Math.abs(distance), 0.018, 0.068);
       point
-        .addScaledVector(normal, side * amount * fade * depth)
+        .addScaledVector(normal, side * amount * fade * compression)
         .add(center)
         .toArray(points, 3 * i);
     }

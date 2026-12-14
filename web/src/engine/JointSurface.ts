@@ -62,7 +62,7 @@ class JointFold {
     if (def.joint.startsWith('elbow')) this.elbowContact = new ElbowContact(bone);
     if (def.joint.startsWith('shoulder')) {
       this.elbowContact = new ElbowContact(bone.getObjectByName('elbow' + bone.name.at(-1)) as THREE.Bone);
-      this.shoulder = new ShoulderChain(bone, geometry);
+      this.shoulder = new ShoulderChain(bone, geometry, neighbors);
       this.mask = this.shoulder.relaxation;
       for (const vertex of this.shoulder.vertices) add(vertex);
     } else {
@@ -169,6 +169,7 @@ class JointFold {
     const bones = mesh.skeleton.bones;
     const morph = mesh.morphTargetInfluences;
     if (weight && this.engaged && !this.wrist && !this.elbowContact?.changed() &&
+        !this.shoulder?.envelope.supportChanged() &&
         this.influences.every(s => s.last.equals(bones[s.index].matrixWorld)) &&
         this.shapes.every(s => s.last === morph?.[s.index])) return false;
     this.engaged = weight > 0;

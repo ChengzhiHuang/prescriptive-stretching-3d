@@ -1,10 +1,11 @@
 import {
   BufferAttribute, BufferGeometry, DataTexture, DynamicDrawUsage, FloatType, Group, Mesh,
-  MeshStandardMaterial, RGBAFormat, Vector3,
+  Matrix4, MeshStandardMaterial, RGBAFormat, Vector3,
 } from 'three';
 import { createFacelessHead, type HumanRig } from './HumanRig';
 import type { JointSurface } from './JointSurface';
 import { loadTissueData, TissueCage } from './TissueCage';
+import { limbFrameNodes, RigidLimbs } from './RigidLimbs';
 import type { Stretch3DSpec } from './types';
 
 type Layer = 'skeleton' | 'muscle';
@@ -124,13 +125,15 @@ export class AnatomyAtlas {
   private cageRequest?: Promise<TissueCage>;
   private nodes?: DataTexture;
   private surface?: JointSurface;
+  private limbs?: RigidLimbs;
+  private readonly rootInverse = new Matrix4();
 
   private getCage() {
     if (!this.cageRequest) {
       this.cageRequest = TissueCage.load(import.meta.env.BASE_URL + 'anatomy/cage.bin', this.abort.signal)
         .then(cage => {
           if (this.abort.signal.aborted) throw new DOMException('Atlas disposed', 'AbortError');
-          this.nodes = normalTexture(cage.positions.length / 3);
+          this.nodes = normalTexture(cage.positions.length / 3 + limbFrameNodes);
           return this.cage = cage;
         }).catch(error => {
           this.cageRequest = undefined;
@@ -147,7 +150,8 @@ export class AnatomyAtlas {
     if (!this.surface || this.surface.geometry.attributes.position.count !== cage.surfaceCount) {
       throw Error('Anatomy requires its matching body surface');
     }
-    this.head.matrix.copy(this.rig.root.matrixWorld).invert().multiply(this.rig.joints.head.matrixWorld);
+    this.rootInverse.copy(this.rig.root.matrixWorld).invert();
+    this.head.matrix.multiplyMatrices(this.rootInverse, this.rig.joints.head.matrixWorld);
     this.head.matrixWorldNeedsUpdate = true;
     // Include final IK, grip, breathing, deep-fold and contact corrections.
     const p = cage.positions;
@@ -160,11 +164,19 @@ export class AnatomyAtlas {
       data[j + 2] = p[i + 2];
     }
     this.nodes.needsUpdate = true;
+    const skeleton = this.layers.get('skeleton')!;
+    const boneView = !this.layers.get('muscle')?.mesh.visible;
+    if (boneView) this.limbs ??= new RigidLimbs(skeleton.mesh.geometry, skeleton.parts,
+      skeleton.rest, cage.rest, this.surface.skeleton, this.rig.joints);
+    this.limbs?.setEnabled(boneView);
     for (const { mesh, nodes, weights, points, link } of this.layers.values()) {
       if (!mesh.visible) continue;
       cage.map(nodes, weights, points);
       const position = mesh.geometry.getAttribute('position') as BufferAttribute;
       expand(link, points, position.array as Float32Array);
+      if (boneView && mesh === skeleton.mesh) {
+        this.limbs!.update(this.rootInverse, position.array as Float32Array, data);
+      }
       position.needsUpdate = true;
     }
   }
@@ -185,6 +197,7 @@ export class AnatomyAtlas {
     this.nodes?.dispose();
     this.cage = undefined;
     this.cageRequest = undefined;
+    this.limbs = undefined;
     this.group.clear();
   }
 
@@ -236,7 +249,7 @@ export class AnatomyAtlas {
     }
     const packed = new Uint8Array(bytes, offset);
     const read24 = (j: number) => packed[j] | packed[j+1] << 8 | packed[j+2] << 16;
-    const nodes = new Uint16Array(b * 4);
+    const { nodes, weights, points } = cage.bindings(b);
     const cells = cage.tetrahedra;
     let cursor = 0;
     for (let i = 0; i < nodes.length; i += 4, cursor += 3) {
@@ -265,7 +278,6 @@ export class AnatomyAtlas {
     }
     // The first three coefficients are exact binary fractions. The largest
     // coefficient is stored implicitly so the partition always sums to one.
-    const weights = new Float32Array(b * 4);
     for (let i = 0, j = cursor; i < weights.length; i += 4) {
       let remaining = 1;
       for (let k = 0; k < 3; k++, j += 3) {
@@ -277,7 +289,6 @@ export class AnatomyAtlas {
       weights[i+3] = remaining;
     }
     const colors = new Uint8Array(bytes, offset + cursor + b * 9, n * 3);
-    const points = new Float32Array(3 * b);
 
     const frame = new Uint16Array(n * 4);
     for (let i = 0; i < link.length; i++) {

@@ -6,7 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { loadHumanSurface } from '../../src/engine/HumanSurface';
 import { Matrix4, Vector3 } from 'three';
 import { AnatomyAtlas } from '../../src/engine/AnatomyAtlas';
-import { HumanRig } from '../../src/engine/HumanRig';
+import { HumanRig, sampleTransition } from '../../src/engine/HumanRig';
 import { ALL_STRETCH_3D_LIST as exercises } from '../../src/data/stretches/index';
 
 // In the thoracic frame, the same orthographic 300 x 290 mm field is
@@ -82,10 +82,11 @@ function recessArea(depth) {
   return area;
 }
 
-function measure(mesh, skin, labels, bones, muscles) {
+function measure(mesh, skin, labels, bones, muscles, side = 1) {
   const results = [];
   for (const direction of Object.values(views)) {
     const z = new Vector3(...direction).normalize();
+    z.x *= side;
     const x = new Vector3(0,1,0).cross(z).normalize(), y = new Vector3().crossVectors(z,x);
     const depth = new Float32Array(width*height).fill(-Infinity);
     const visible = new Uint8Array(width*height);
@@ -136,17 +137,22 @@ for (const mobile of [false, true]) {
   const deltoids = muscles.parts.filter(([, , segment, name]) =>
     segment === 'arm' && name.endsWith('deltoid muscle.r'));
   assert.ok(deltoids.length, 'Missing right deltoid');
-  const labels = new Uint8Array(boneRest.length / 3);
-  for (const [first, count, segment, name] of bones.parts) {
-    if (segment === 'scapula' && name === 'right scapula') labels.fill(1, first, first + count);
-    if (segment === 'shoulder' && name === 'right humerus') {
-      for (let i = first; i < first + count; i++) if (boneRest[3 * i + 1] > 1.30) labels[i] = 2;
+  function markBones(side) {
+    const labels = new Uint8Array(boneRest.length / 3);
+    const sign = side === 'right' ? -1 : 1;
+    for (const [first, count, segment, name] of bones.parts) {
+      if (segment === 'scapula' && name === side + ' scapula') labels.fill(1, first, first + count);
+      if (segment === 'shoulder' && name === side + ' humerus') {
+        for (let i = first; i < first + count; i++) if (boneRest[3*i + 1] > 1.30) labels[i] = 2;
+      }
+      if (segment === 'clavicle' && name === side + ' clavicle') {
+        for (let i = first; i < first + count; i++) if (sign * boneRest[3*i] > .090) labels[i] = 3;
+      }
     }
-    if (segment === 'clavicle' && name === 'right clavicle') {
-      for (let i = first; i < first + count; i++) if (boneRest[3 * i] < -.090) labels[i] = 3;
-    }
+    for (const id of [1,2,3]) assert.ok(labels.includes(id), 'Missing ' + side + ' shoulder region ' + id);
+    return labels;
   }
-  for (const id of [1,2,3]) assert.ok(labels.includes(id), 'Missing shoulder region ' + id);
+  const labels = markBones('right');
   const total = [0,0,0];
   const poses = {};
   // Keep the original 30-view #13/#14 measurements and limits comparable.
@@ -175,7 +181,19 @@ for (const mobile of [false, true]) {
     for (const values of results) for (let i = 0; i < total.length; i++) total[i] += values[i];
   }
   const lod = mobile ? 'mobile' : 'desktop';
-  report[lod] = { total, longest, poses, extended };
+  const entry = exercises.find(e => e.slug === 'sternocleidomastoid');
+  rig.applyPose(sampleTransition(entry, 'setup', 'stretch', .1));
+  atlas.update();
+  rig.root.updateMatrixWorld(true);
+  const entryViews = {};
+  for (const side of [1, -1]) {
+    const mask = side === 1 ? labels : markBones('left');
+    inv.makeTranslation(.145 * side, -.238, -.005)
+      .multiply(new Matrix4().copy(rig.joints.thoracic.matrixWorld).invert());
+    const rows = measure(mesh, skin, mask, positions(mesh, inv), positions(skin, inv), side);
+    entryViews[side === 1 ? 'right' : 'left'] = Object.fromEntries(Object.keys(views).map((v,i) => [v, rows[i]]));
+  }
+  report[lod] = { total, longest, poses, extended, entryViews };
   console.log(lod, '30 views, summed exposed mm² (scapula/humerus/clavicle)', total,
     'maximum deltoid edge ratio', longest.toFixed(2));
   console.log(lod, '45 views by angle, summed mm² (scapula/humerus/clavicle/recess)', byView);
@@ -184,15 +202,15 @@ for (const mobile of [false, true]) {
 globalThis.fetch = old;
 const output = process.argv[2];
 if (output) await writeFile(output, JSON.stringify(report, null, 2) + '\n');
-for (const [lod, {total, longest, extended}] of Object.entries(report)) {
-  assert.ok(total[0] < 4000 && total[1] < 2800 && total[2] < 1300, lod + ' shoulder exposure');
+for (const [lod, {total, longest, extended, entryViews}] of Object.entries(report)) {
+  for (const group of [extended.byView, entryViews.left, entryViews.right]) {
+    for (const [view, row] of Object.entries(group)) {
+      assert.deepEqual(row.slice(0,3), [0,0,0], lod + ' exposed shoulder bone in ' + view);
+    }
+  }
+  assert.deepEqual(total, [0,0,0], lod + ' #13/#14 shoulder exposure');
   assert.ok(longest > 0 && longest < 4, lod + ' deltoid fold stretched');
-  const { front, rear, axilla } = extended.byView;
-  const scapula4 = Object.entries(extended.poses).filter(([key]) => key.startsWith('4/'))
-    .flatMap(([, values]) => Object.values(values)).reduce((sum, row) => sum + row[0], 0);
-  assert.ok(scapula4 < 1200, lod + ' #4 exposed scapula');
-  assert.ok(front[0] < 1100 && front[1] < (lod === 'desktop' ? 310 : 425) && front[2] < 200,
-    lod + ' anterior oblique shoulder exposure');
-  assert.ok(rear[3] + axilla[3] < (lod === 'desktop' ? 7200 : 6600), lod + ' posterior axillary recess');
+  const { rear, axilla } = extended.byView;
+  assert.ok(rear[3] + axilla[3] < 2200, lod + ' posterior axillary recess');
   assert.ok(extended.longest > 0 && extended.longest < 4, lod + ' #4 deltoid fold stretched');
 }

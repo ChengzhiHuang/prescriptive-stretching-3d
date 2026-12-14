@@ -1,4 +1,6 @@
 import { Bone, BufferGeometry, MathUtils, Matrix4, Quaternion, SkinnedMesh, Vector3 } from 'three';
+import type { SkinRings } from './AnatomicalWindow';
+import { ShoulderEnvelope } from './ShoulderEnvelope';
 
 const { smoothstep, degToRad } = MathUtils;
 const UP = new Vector3(0, 1, 0);
@@ -43,6 +45,10 @@ export class ShoulderChain {
   private readonly wallNormal = new Vector3();
   private readonly acrossArm = new Vector3();
   private readonly wallFade: number[] = [];
+  readonly envelope: ShoulderEnvelope;
+  private readonly outer: number[] = [];
+  private readonly baseMask: number[] = [];
+  private support = 0;
   private readonly armFade: number[] = [];
   private readonly p = new Vector3();
   private readonly linear = new Vector3();
@@ -53,7 +59,7 @@ export class ShoulderChain {
   private roll = 0;
   private lift = 0;
 
-  constructor(private readonly shoulder: Bone, geometry: BufferGeometry) {
+  constructor(private readonly shoulder: Bone, geometry: BufferGeometry, rings: SkinRings) {
     this.sign = shoulder.name.endsWith('R') ? -1 : 1;
     this.scapula = shoulder.parent!.getObjectByName('scapula' + shoulder.name.at(-1)) as Bone;
     const { position } = geometry.attributes;
@@ -76,7 +82,9 @@ export class ShoulderChain {
       this.armFade.push(smoothstep(y, 1.233, 1.27));
       this.vertices.push(i);
       this.blend.push(weight);
-      this.relaxation.push(smoothstep(x, .065, .123) * smoothstep(y, 1.25, 1.34) * (1 - smoothstep(y, 1.438, 1.475)));
+      this.outer.push(smoothstep(x, .145, .205));
+      this.relaxation.push(0);
+      this.baseMask.push(smoothstep(x, .065, .123) * smoothstep(y, 1.25, 1.34) * (1 - smoothstep(y, 1.438, 1.475)));
       // At the posterior acromion the mesh has long, narrow triangles.
       // Equal weighting across their diagonals avoids a sharp ridge. Keep
       // length weighting on the fine axillary folds to preserve the crease.
@@ -84,6 +92,7 @@ export class ShoulderChain {
       this.distancePower.push(-1.75 * (1 - rear));
       this.axilla.push(smoothstep(1.41 - y, 0, .095));
     }
+    this.envelope = new ShoulderEnvelope(shoulder, this.sign, geometry, this.vertices, rings);
   }
 
   private solveCap() {
@@ -145,6 +154,7 @@ export class ShoulderChain {
 
   fit(mesh: SkinnedMesh, fitted: Float64Array) {
     this.solveCap();
+    this.support = this.envelope.handSupport;
     const { bones, boneInverses } = mesh.skeleton;
     const { position, skinIndex, skinWeight } = mesh.geometry.attributes;
     const { transforms, p, linear, weighted, real, dual } = this;
@@ -164,6 +174,9 @@ export class ShoulderChain {
     }
 
     for (let i = 0; i < this.vertices.length; i++) {
+      // Keep the exposed cap full when the arm is low. In a raised arm or
+      // under the opposite palm, preserve the stronger contact relaxation.
+      this.relaxation[i] = this.baseMask[i] * (1 - .81 * this.outer[i] * (1 - this.lift) * (1 - this.support));
       if (!this.blend[i]) {
         this.participation[i] = 0;
         continue;
@@ -260,5 +273,6 @@ export class ShoulderChain {
       }
       p.toArray(fitted, k);
     }
+    this.envelope.apply(fitted, center, direction, this.lift, this.support);
   }
 }
