@@ -1,0 +1,120 @@
+{
+  "steps": 1,
+  "extraFold": {
+    "id": 27,
+    "path": "setup-mistake",
+    "percent": [
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58
+    ]
+  },
+  "desktop": {
+    "muscles": 378,
+    "bones": 222,
+    "neutral": {
+      "paths": 0,
+      "frames": 1,
+      "scannedFrames": 1,
+      "muscleMuscle": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      },
+      "muscleBone": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      }
+    },
+    "exercises": {
+      "27": {
+        "paths": 5,
+        "frames": 17,
+        "scannedFrames": 11,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      }
+    }
+  },
+  "mobile": {
+    "muscles": 378,
+    "bones": 222,
+    "neutral": {
+      "paths": 0,
+      "frames": 1,
+      "scannedFrames": 1,
+      "muscleMuscle": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      },
+      "muscleBone": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      }
+    },
+    "exercises": {
+      "27": {
+        "paths": 5,
+        "frames": 17,
+        "scannedFrames": 11,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      }
+    }
+  }
+}

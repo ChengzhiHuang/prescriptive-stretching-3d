@@ -188,7 +188,7 @@ export class HumanRig {
   private surface?: { colorPass: JointSurface; window: AnatomicalWindow; crown: THREE.Vector3 };
   private xray = false;
   private atlasVisible = false;
-  private readonly supports = new WeakMap<Stretch3DSpec, Map<PoseId, Map<string, THREE.Matrix4>>>();
+  private supports = new WeakMap<Stretch3DSpec, Map<PoseId, Map<string, THREE.Matrix4>>>();
   private hands: (HandSurface | undefined)[] = [];
   private readonly palmContact = new PalmContact();
   private targetMuscles: FascicleSpec[] = [];
@@ -263,6 +263,9 @@ export class HumanRig {
     colorPass.boundingSphere = new THREE.Sphere(this.joints.root.position.clone(), 1.5);
     colorPass.name = 'HumanSurface';
     this.surface = { colorPass, window, crown };
+    // A slow model download may have primed support targets on the simple
+    // rig, before palm and knee contacts were available.
+    this.supports = new WeakMap();
     this.breathAmount = -1;
     this.shoulderShapes = (geometry.userData.raisedShoulders ?? []).map(
       ({ joint, index }: { joint: string; index: number }) => ({ bone: this.joints[joint], index })
@@ -851,6 +854,10 @@ export class HumanRig {
   get releasingRightHand() { return this.freeReleaseR; }
 
   public applyPose(pose: PoseAngles): void {
+    // Resolve planted endpoints before computing this pose. Running the
+    // endpoint pass midway through IK applies palm pressure twice on the
+    // first seek, leaving the wrist dependent on the previous animation.
+    if (pose.supportPath) this.prepareSupports(pose.supportPath.spec);
     this.grip = pose.grip;
     this.interlace = !!pose.interlace;
     this.freeReleaseR = !!pose.freeReleaseR;
@@ -967,7 +974,7 @@ export class HumanRig {
     }
 
     this.root.updateMatrixWorld(true);
-    if (pose.supportPath) this.plantLimbs(pose, pose.supportPath);
+    if (pose.supportPath) this.plantLimbs(pose.supportPath);
     if (this.surface) for (const side of ['R','L']) {
       const wrist = this.joints['wrist'+side];
       for (const joint of [this.joints.kneeR, this.joints.kneeL, this.joints[side==='L'?'elbowR':'elbowL']]) {
@@ -1029,26 +1036,27 @@ export class HumanRig {
 
   private readonly untwist = new THREE.Quaternion();
 
-  private plantLimbs(pose: PoseAngles, path: NonNullable<PoseAngles['supportPath']>): void {
-    const { spec, from, to, weight } = path;
-    let poses = this.supports.get(spec);
-    if (!poses) {
-      poses = new Map();
-      for (const id of Object.keys(spec.poses) as PoseId[]) {
-        this.applyPose(spec.poses[id]);
-        const names = spec.elbowOnJamb ? [...spec.planted!, 'shoulderR', 'elbowR'] : spec.planted!;
-        const endpoints = new Map<string, THREE.Matrix4>();
-        for (const name of names) {
-          const matrix = this.joints[name].matrixWorld.clone();
-          const reference = spec.supportBone?.[name as PlantedLimb];
-          if (reference) matrix.premultiply(this.joints[reference].matrixWorld.clone().invert());
-          endpoints.set(name, matrix);
-        }
-        poses.set(id, endpoints);
+  private prepareSupports(spec: Stretch3DSpec): void {
+    if (this.supports.has(spec)) return;
+    const poses = new Map<PoseId, Map<string, THREE.Matrix4>>();
+    for (const id of Object.keys(spec.poses) as PoseId[]) {
+      this.applyPose(spec.poses[id]);
+      const names = spec.elbowOnJamb ? [...spec.planted!, 'shoulderR', 'elbowR'] : spec.planted!;
+      const endpoints = new Map<string, THREE.Matrix4>();
+      for (const name of names) {
+        const matrix = this.joints[name].matrixWorld.clone();
+        const reference = spec.supportBone?.[name as PlantedLimb];
+        if (reference) matrix.premultiply(this.joints[reference].matrixWorld.clone().invert());
+        endpoints.set(name, matrix);
       }
-      this.supports.set(spec, poses);
-      this.applyPose({ ...pose, supportPath: undefined });
+      poses.set(id, endpoints);
     }
+    this.supports.set(spec, poses);
+  }
+
+  private plantLimbs(path: NonNullable<PoseAngles['supportPath']>): void {
+    const { spec, from, to, weight } = path;
+    const poses = this.supports.get(spec)!;
     for (const name of spec.planted!) {
       const a = poses.get(from)!.get(name)!, b = poses.get(to)!.get(name)!;
       const position = new THREE.Vector3().setFromMatrixPosition(a).lerp(new THREE.Vector3().setFromMatrixPosition(b), weight);

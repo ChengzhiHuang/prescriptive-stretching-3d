@@ -1,6 +1,6 @@
 # 解剖图谱来源与许可
 
-本目录的 skeleton.bin、skeleton-mobile.bin、muscle.bin、muscle-mobile.bin 是经过筛选、配准、减面、蒙皮、重新着色、分级、部件标注和压缩的衍生模型。四个文件均按 [知识共享署名-相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)（CC BY-SA 4.0）提供。转载或继续改编这些文件时，请保留署名、出处和许可链接，说明修改，并按相同许可分享改编模型。
+本目录的 skeleton.bin、skeleton-mobile.bin、muscle.bin、muscle-mobile.bin 是经过筛选、配准、减面、组织分区、共用接触面重建、四面体绑定、重新着色、分级、部件标注和压缩的衍生模型。四个文件均按 [知识共享署名-相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans)（CC BY-SA 4.0）提供。转载或继续改编这些文件时，请保留署名、出处和许可链接，说明修改，并按相同许可分享改编模型。
 
 ## Z-Anatomy
 
@@ -20,3 +20,8 @@ BodyParts3D, © The Database Center for Life Science licensed under CC Attributi
 DBCLS 的[当前许可](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。上方的 2.1 Japan 字样是 Z-Anatomy 要求保留的历史署名。DBCLS 已[澄清旧 OBJ 文件头的许可信息](https://dbarchive.biosciencedbc.jp/update_histories/180)。
 
 图谱仅用于辅助理解拉伸动作。网格经简化和动态形变，关节相对位置、肌肉长度和颜色不能作为医学测量值。上述许可仅指此目录列出的模型文件。
+
+
+## 共享求解器
+
+cage.bin 包含从 [MakeHuman CC0 体表](../../src/assets/README.md) 生成的四面体、系数和本项目的 WebAssembly 求解程序。程序源码见 [solve.c](../../scripts/anatomy/cage/solve.c)，采用[项目 MIT 许可](../../../LICENSE)。TetGen、libigl、SciPy、NumPy、PyMetis 和 Zig 用于离线构建。浏览器端使用的 Three.js 与 fflate 许可见 [第三方许可](../THIRD-PARTY.txt)。

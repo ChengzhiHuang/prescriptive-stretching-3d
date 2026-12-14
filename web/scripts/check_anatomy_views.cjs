@@ -62,14 +62,14 @@ async function check(browser, name, width, height) {
       // A visible group alone cannot prove that the real meshes drew, or
       // that switching exercise updated the per-vertex highlight.
       const colored = ranges.some(([first, count]) => {
-        for (let i = first * 4; i < (first + count) * 4; i += 4) {
+        for (let i = first * 3; i < (first + count) * 3; i += 3) {
           if (color[i] !== muscle.colors[i]) return true;
         }
         return false;
       });
       return {
-        skeletal: bones.mesh.visible && bones.mesh.isSkinnedMesh && bones.mesh.geometry.index.count > 0,
-        muscle: muscle.mesh.visible && muscle.mesh.isSkinnedMesh && muscle.mesh.geometry.index.count > 0,
+        skeletal: bones.mesh.visible && bones.mesh.isMesh && bones.mesh.geometry.attributes.frame.count === bones.link.length && bones.mesh.geometry.index.count > 0,
+        muscle: muscle.mesh.visible && muscle.mesh.isMesh && muscle.mesh.geometry.attributes.frame.count === muscle.link.length && muscle.mesh.geometry.index.count > 0,
         highlight: muscle.active === s.currentSpec.slug && colored,
       };
     });
@@ -106,7 +106,7 @@ async function check(browser, name, width, height) {
       // A response arriving after the user has returned to skin must stay hidden.
       let release;
       const gate = new Promise(resolve => { release = resolve; });
-      await page.route('**/anatomy/skeleton*.bin', async route => { await gate; await route.continue(); }, { times: 1 });
+      await page.route('**/anatomy/skeleton*.bin*', async route => { await gate; await route.continue(); }, { times: 1 });
       await choose('skeleton');
       await page.waitForFunction(() => observedStage.rig.root.getObjectByName('Cranium')?.visible);
       assert.ok(!requests.some(file => file.includes('/anatomy/muscle')), 'Skeleton downloaded the muscle layer');
@@ -116,7 +116,7 @@ async function check(browser, name, width, height) {
       await page.waitForLoadState('networkidle');
       assert.equal((await layers()).skin, true);
       assert.equal((await layers()).atlas, false);
-      await page.route('**/anatomy/muscle*.bin', route => route.abort(), { times: 1 });
+      await page.route('**/anatomy/muscle*.bin*', route => route.abort(), { times: 1 });
       await choose('muscle');
       await wait('skin', 'fallback');
       assert.equal((await layers()).skin, true);
@@ -133,6 +133,7 @@ async function check(browser, name, width, height) {
     assert.deepEqual(await state(), start);
     assert.deepEqual(await layers(), { skin: false, simple: false, atlas: true, nerve: true, pins: true, active: true });
     await capture('skeleton');
+    assert.equal(requests.filter(req => req.endsWith('/anatomy/cage.bin')).length, 1);
     for (const layer of ['skeleton', 'muscle']) {
       const file = '/anatomy/' + layer + (compact ? '-mobile' : '') + '.bin';
       assert.ok(requests.some(req => req.endsWith(file)), 'Missing ' + file);

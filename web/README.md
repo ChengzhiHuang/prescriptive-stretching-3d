@@ -10,7 +10,7 @@
 
 [全身接触修复与验收](../docs/全身接触修复与验收.md)包含 40 个动作的正误演示、连续碰撞数据、手部支撑距离和同机位视频。肌肉层和骨骼层按需获取，见[解剖资产](../docs/解剖资产.md)和[模型授权](public/anatomy/LICENSE.md)。[中英文动作复核](../docs/中英文动作复核.md)列出各动作的页码、技术细节和图文分歧。
 
-[肩部露骨与交扣验收](../docs/肌肉层穿模与交扣验收.md)记录两档图谱的检查方法和残余问题。使用 `npm run validate:exposure` 检查肩带，使用 `npm run survey:atlas -- --steps 10 --output /tmp/atlas.json` 对 40 项做分区相交检查，后者需要 C++17 编译器。加 `--detail` 可列出全部相交部件对，加 `--strict` 会在检出任意相交时返回失败。默认生成清单，若双手之间有组织穿插也会失败。
+[组织相交与肩带投影验收](../docs/图谱接触面与全书复测.md)记录两档图谱的检查方法和适用范围。使用 `npm run validate:exposure` 检查肩带，使用 `npm run survey:atlas -- --steps 10 --strict --output /tmp/atlas.json` 对 40 项做分区相交检查，后者需要 C++17 编译器。加 `--detail` 可列出全部相交部件对，加 `--strict` 会在检出任意相交时返回失败。默认生成清单，若双手之间有组织穿插也会失败。
 
 ## 历史验收记录
 

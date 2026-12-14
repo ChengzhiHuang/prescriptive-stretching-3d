@@ -1,4 +1,4 @@
-"""Build independent, gzip-framed WebGL assets from two offline extractors."""
+"""Register sources for tissues.py. Pass bones.npz, muscles.npz, then the intermediate assets directory."""
 from collections import defaultdict
 import gzip
 import json
@@ -73,7 +73,7 @@ def weld_bone(v, f):
     return v, f
 
 
-def decimate(v, f, layer, mobile, is_target):
+def decimate(v, f, layer, is_target):
     if layer == 'skeleton':
         desired = min(2300, 80 + .28*len(f))
         minimum = 62
@@ -82,7 +82,7 @@ def decimate(v, f, layer, mobile, is_target):
         # the movements covered by this book. Do not let the intercostals dominate.
         desired = min(2500, 88 + len(f)*.133) * (1.26 if is_target else 1)
         minimum = 52
-    count = max(minimum, round(desired * (.39 if mobile else 1.0)))
+    count = max(minimum, round(desired))
     if count < len(f):
         v, f = simplify(v, f, target_count=count, agg=7)
         # A restrained two-pass smooth reduces angular QEM ridges on large bones.
@@ -126,7 +126,7 @@ def appearance(v, original, faces, tendon, name, layer):
     return color, fiber
 
 
-def build(layer, src, refs, slugs, mobile):
+def build(layer, src, refs, slugs):
     streams = [[] for _ in range(6)]
     targets = defaultdict(list)
     deltoids = defaultdict(list)
@@ -153,7 +153,7 @@ def build(layer, src, refs, slugs, mobile):
                 v, f = weld_bone(v, f)
                 v = align_bone(name, v, refs)
 
-        reduced, indices = decimate(v, f, layer, mobile, bool(hits))
+        reduced, indices = decimate(v, f, layer, bool(hits))
         p = fit(reduced, segment)
         if not np.isfinite(p).all() or not len(indices) or np.abs(p).max() > 1990:
             raise ValueError('Unusable geometry: ' + key)
@@ -181,7 +181,7 @@ def build(layer, src, refs, slugs, mobile):
     meta = json.dumps(header, separators=(',', ':')).encode()
     meta += b' ' * (-len(meta) % 4)
     raw = struct.pack('<I', len(meta)) + meta + b''.join(a.tobytes() for a in data)
-    output = PUBLIC / 'anatomy' / (layer + ('-mobile' if mobile else '') + '.bin')
+    output = Path(sys.argv[3]) / (layer + '.bin')
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(gzip.compress(raw, compresslevel=8, mtime=0))
     print(output.name, 'parts', len(streams[0]), 'vertices', count, 'triangles', data[-1].size//3,
@@ -192,6 +192,5 @@ if __name__ == '__main__':
     book = json.loads((PUBLIC/'data/book_index.json').read_text())
     slugs = [slug for region in book['regions'] for slug in region['stretches']]
     with np.load(sys.argv[1]) as bones, np.load(sys.argv[2]) as muscles:
-        for mobile in (False, True):
-            build('skeleton', bones, muscles, slugs, mobile)
-            build('muscle', muscles, muscles, slugs, mobile)
+        build('skeleton', bones, muscles, slugs)
+        build('muscle', muscles, muscles, slugs)

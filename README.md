@@ -1,6 +1,6 @@
 # 精准拉伸 · 3D 动态人体解剖伴读系统
 
-[GitHub Pages 已发布版本](https://chengzhihuang.github.io/prescriptive-stretching-3d/) · [本地运行](web/README.md) · [肩带与十指交扣验收](docs/肌肉层穿模与交扣验收.md) · [全身接触修复与验收](docs/全身接触修复与验收.md) · [上一阶段运动解剖报告](docs/全身运动解剖与碰撞验收.md)
+[GitHub Pages 已发布版本](https://chengzhihuang.github.io/prescriptive-stretching-3d/) · [本地运行](web/README.md) · [40 项组织相交复测](docs/图谱接触面与全书复测.md) · [全身接触修复与验收](docs/全身接触修复与验收.md) · [上一阶段运动解剖报告](docs/全身运动解剖与碰撞验收.md)
 
 本项目是为阅读《精准拉伸》（*Prescriptive Stretching*, Kristian Berg / Human Kinetics, 2011）的自学者打造的一款**纯 3D 动态人体肌肉解剖与 PNF 伴读 Web 应用**（不含原书 PDF、原文或原书插图，标注对应原书页码方便对照纸质书或正版电子书学习）。
 
@@ -15,9 +15,11 @@
 
 ## 肩带与双手
 
-[第 4 项枕下肌群](https://chengzhihuang.github.io/prescriptive-stretching-3d/#stretch=suboccipitals&phase=stretch)可从后侧观察十指交扣。[第 14 项坐姿背阔肌](https://chengzhihuang.github.io/prescriptive-stretching-3d/#stretch=latissimus-dorsi-seated&phase=stretch)切换到「肌肉」可观察抬臂时的肩带。图谱内仍有组织相交，详见[复测结果和已知限制](docs/肌肉层穿模与交扣验收.md)。
+[第 4 项枕下肌群](https://chengzhihuang.github.io/prescriptive-stretching-3d/#stretch=suboccipitals&phase=stretch)可从后侧观察十指交扣。[第 14 项坐姿背阔肌](https://chengzhihuang.github.io/prescriptive-stretching-3d/#stretch=latissimus-dorsi-seated&phase=stretch)切换到「肌肉」可观察抬臂时的肩带。两档图谱共用接触面，详见[同机位对照、40 项相交复测和已知限制](docs/图谱接触面与全书复测.md)。
 
-![枕下肌群双手交扣前后对照](docs/images/四期-04-枕下肌群.jpg)
+![同机位对照，坐姿背阔肌的腋后壁和肩胛](docs/images/五期-14-坐姿背阔肌.jpg)
+
+[22 秒动态对照](docs/images/五期-手指和肩带.mp4) · [第 4 项手部肌腱](docs/images/五期-04-手部肌腱.jpg) · [前斜视角](docs/images/五期-14-腋下.jpg)
 
 ## 界面预览
 

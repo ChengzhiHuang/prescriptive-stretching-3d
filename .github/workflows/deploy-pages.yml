@@ -37,6 +37,9 @@ jobs:
       - name: Validate all 40 3D biomechanical models
         run: npm run validate
 
+      - name: Check both tissue meshes at the hands, shoulders and deep hip fold
+        run: npm run survey:atlas -- --ids 4,13,14,27 --steps 1 --extraFold --strict --jobs 2 --output "$RUNNER_TEMP/atlas.json"
+
       - name: Build static site
         run: npm run build
 

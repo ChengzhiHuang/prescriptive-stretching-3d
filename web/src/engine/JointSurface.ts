@@ -371,6 +371,19 @@ export class JointSurface extends THREE.SkinnedMesh {
     }
   }
 
+  /** Read the complete boundary in one pass. The fold solver has already
+   * combined every bone with its inverse bind transform for this pose. */
+  writeBoundary(target: Float64Array, point: THREE.Vector3) {
+    this.updateFolds();
+    const delta = this.delta.array;
+    for (let i = 0, j = 0; i < this.delta.count; i++, j += 3) {
+      this.readSkin(i, point);
+      target[j] = point.x + delta[j];
+      target[j+1] = point.y + delta[j+1];
+      target[j+2] = point.z + delta[j+2];
+    }
+  }
+
   override getVertexPosition(id: number, out: THREE.Vector3) {
     this.updateFolds();
     super.getVertexPosition(id, out);

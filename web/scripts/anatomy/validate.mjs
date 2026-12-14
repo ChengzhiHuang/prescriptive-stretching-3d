@@ -2,36 +2,49 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
-import { Matrix4, Vector3 } from 'three';
+import { Vector3 } from 'three';
 import { AnatomyAtlas } from '../../src/engine/AnatomyAtlas.ts';
 import { HumanRig, sampleTransition } from '../../src/engine/HumanRig.ts';
 import { ALL_STRETCH_3D_LIST as exercises } from '../../src/data/stretches/index.ts';
 
+import { loadHumanSurface } from '../../src/engine/HumanSurface.ts';
+
 const request = globalThis.fetch;
 const decompress = globalThis.DecompressionStream;
 const check = new Vector3();
-const matrix = new Matrix4();
-const identity = new Matrix4();
 const urls = [];
 
-function validateMesh(mesh) {
-  const { geometry, skeleton } = mesh;
-  const { position, normal, skinIndex, skinWeight, color } = geometry.attributes;
-  for (let i = 0; i < skeleton.bones.length; i++) {
-    matrix.multiplyMatrices(skeleton.bones[i].matrixWorld, skeleton.boneInverses[i]);
-    const error = Math.max(...matrix.elements.map((v, j) => Math.abs(v - identity.elements[j])));
-    assert.ok(error < 1e-6, 'Bind mismatch: ' + skeleton.bones[i].name);
-  }
-  for (let i = 0; i < position.count; i++) {
-    let sum = 0;
-    for (let j = 0; j < 4; j++) {
-      sum += skinWeight.getComponent(i, j);
-      assert.ok(skinIndex.getComponent(i, j) < skeleton.bones.length);
+function validateMesh(layer, cage) {
+  const {mesh, weights, nodes, link, rest} = layer;
+  const {geometry} = mesh;
+  const {position, normal, frame, color} = geometry.attributes;
+  const cells = new Set();
+  const key = (a,b,c,d) => [a,b,c,d].sort((x,y)=>x-y).join(',');
+  const t = cage.tetrahedra;
+  for (let j=0;j<t.length;j+=4) cells.add(key(t[j],t[j+1],t[j+2],t[j+3]));
+  for (let i=0;i<weights.length;i+=4) {
+    assert.ok(cells.has(key(nodes[i],nodes[i+1],nodes[i+2],nodes[i+3])), 'binding outside cage');
+    let sum=0;
+    for (let j=0; j<4; j++) {
+      assert.ok(weights[i+j]>=0 && weights[i+j]<=1 && nodes[i+j]*3<cage.positions.length);
+      sum+=weights[i+j];
     }
-    assert.ok(Math.abs(sum - 1) < 1e-6);
-    assert.ok(Number.isFinite(check.fromBufferAttribute(normal, i).lengthSq()));
-    assert.equal(color.getW(i), 1);
+    assert.equal(sum,1);
   }
+  assert.equal(link.length,position.count);
+  for (let i=0;i<position.count;i++) {
+    const b=link[i]*4;
+    for (let k=0;k<4;k++) assert.equal(frame.getComponent(i,k),nodes[b+k]);
+    for (let d=0;d<3;d++) {
+      let value=0;
+      for (let k=0;k<4;k++) value+=weights[b+k]*cage.rest[nodes[b+k]*3+d];
+      assert.ok(Math.abs(rest[3*i+d]-value)<2e-7, 'rest mismatch');
+    }
+    assert.ok(Math.abs(check.fromBufferAttribute(normal,i).lengthSq()-1)<1e-4);
+    assert.ok(color.getX(i)>0 && color.getY(i)>0 && color.getZ(i)>0);
+  }
+  assert.equal(mesh.material.transparent,false);
+  assert.equal(mesh.material.opacity,1);
   for (const vertex of geometry.index.array) assert.ok(vertex < position.count);
   assert.ok(geometry.index.count % 3 === 0);
 }
@@ -68,7 +81,11 @@ async function validate(mobile) {
   const suffix = mobile ? '-mobile.bin' : '.bin';
   const files = new Map();
   globalThis.fetch = async url => {
+    const requestURL = new URL(url,'https://localhost');
+    assert.equal(requestURL.searchParams.get('atlas'),'2');
+    url = requestURL.pathname;
     urls.push(url);
+    if (url === '/anatomy/cage.bin') return new Response(await readFile('public' + url));
     assert.ok(url.endsWith(suffix));
     const bytes = await readFile('public' + url);
     const buffer = gunzipSync(bytes);
@@ -79,6 +96,9 @@ async function validate(mobile) {
   // Run both browser decode paths, testing the fallback on the smaller set.
   if (mobile) globalThis.DecompressionStream = undefined;
   const rig = new HumanRig();
+  const file = await readFile('src/assets/human.glb');
+  assert.ok(rig.attachSurface(await loadHumanSurface(Promise.resolve(file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength)))));
+  rig.applyPose({});
   const atlas = new AnatomyAtlas(rig, mobile);
   const group = rig.root.getObjectByName('AnatomyAtlas');
   assert.equal(group.visible, false);
@@ -87,12 +107,12 @@ async function validate(mobile) {
   await atlas.show('skin', exercises[0]);
   await stale;
   assert.equal(group.visible, false);
-  assert.deepEqual(urls, ['/anatomy/skeleton' + suffix]);
+  assert.deepEqual(urls, ['/anatomy/skeleton' + suffix, '/anatomy/cage.bin']);
   await atlas.show('muscle', exercises[0]);
   const skeleton = group.getObjectByName('AtlasSkeleton');
   const muscle = group.getObjectByName('AtlasMuscles');
   assert.ok(group.visible && skeleton.visible && muscle.visible);
-  for (const mesh of [skeleton, muscle]) validateMesh(mesh);
+  for (const layer of atlas.layers.values()) validateMesh(layer,atlas.cage);
   assert.deepEqual(Object.keys(files.get('muscle').targets).sort(), exercises.map(e => e.slug).sort());
 
   const hand = skeleton.geometry.attributes.position;
@@ -126,6 +146,20 @@ async function validate(mobile) {
   assert.ok(hand.array.every((p,i)=>Math.abs(p-open[i])<1e-6));
   assert.ok(muscle.geometry.attributes.position.array.every((x,i)=>Math.abs(x-tissue[i])<1e-6));
   console.log(suffix,'interlaced finger joints, max gap (mm)',(1000*gap).toFixed(2));
+  // A first seek into the compensated fold used to prime the support cache
+  // in the middle of the IK solve. Compare all production positions with
+  // continuous playback through the same instant, including both wrists.
+  const fold = t => {
+    rig.applyPose(sampleTransition(exercises[26],'setup','mistake',t));
+    atlas.update();
+  };
+  fold(.52);
+  const firstSeek = atlas.cage.positions.slice();
+  fold(.51);
+  fold(.52);
+  assert.ok(atlas.cage.midpoint);
+  assert.deepEqual(atlas.cage.positions, firstSeek, 'First seek changed the posed boundary');
+
   let poses = 0;
   for (const spec of exercises) {
     await atlas.show('muscle', spec);
@@ -142,9 +176,19 @@ async function validate(mobile) {
       rig.applyPose(pose);
       atlas.update();
       rig.root.updateMatrixWorld(true);
+      const skin=rig.root.getObjectByName('HumanSurface');
+      // Cross-check production boundary batching against Three's scalar path.
+      for (let i=poses%31;i<atlas.cage.surfaceCount;i+=31) {
+        const point=skin.getVertexPosition(i,check);
+        assert.equal(atlas.cage.positions[3*i],point.x);
+        assert.equal(atlas.cage.positions[3*i+1],point.y);
+        assert.equal(atlas.cage.positions[3*i+2],point.z);
+      }
       for (const mesh of [skeleton, muscle]) {
-        mesh.skeleton.update();
-        assert.ok(mesh.skeleton.boneMatrices.every(Number.isFinite), spec.slug);
+        const xyz=mesh.geometry.attributes.position.array;
+        for (let i=0; i<xyz.length; i++) {
+          if (!Number.isFinite(xyz[i]) || Math.abs(xyz[i])>4) assert.fail(spec.slug + ' has an invalid vertex');
+        }
       }
       for (const [start, count] of hits) {
         for (let i = start; i < start + count; i++) {
@@ -160,7 +204,7 @@ async function validate(mobile) {
   const hiding = atlas.show('skin', exercises[1]);
   assert.ok(!group.visible);
   await hiding;
-  assert.deepEqual(urls, ['/anatomy/skeleton' + suffix, '/anatomy/muscle' + suffix]);
+  assert.deepEqual(urls, ['/anatomy/skeleton' + suffix, '/anatomy/cage.bin', '/anatomy/muscle' + suffix]);
   atlas.dispose();
   assert.ok(!rig.root.getObjectByName('AnatomyAtlas'));
 

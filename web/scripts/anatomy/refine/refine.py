@@ -1,0 +1,144 @@
+"""Reconstruct the two conforming atlases from neutral tissue surfaces.
+
+Run after cage/build.py and tissues.py. --verify takes directories containing
+the unmodified production evaluator's poses.f64 and index.json. The optional
+--fit mode derives a new cut list when source geometry changes. It additionally
+uses scan/faces.u32 written by cage/build.py. The reference recipes preserve
+the results of the offline search, including the fitted neutral coordinates.
+
+Examples (run from web):
+    python scripts/anatomy/refine/refine.py WORK 5.1 WORK/desktop.npz
+    python scripts/anatomy/refine/refine.py WORK 6.7 WORK/mobile.npz --verify POSES EXTRA
+    python scripts/anatomy/refine/refine.py WORK 6.7 WORK/test.npz --fit --recipe WORK/test-cuts.npz --verify POSES EXTRA
+"""
+
+import argparse
+import hashlib
+import json
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+from partition import Cage, Search, Selection, SubCage, build_tools
+
+HERE = Path(__file__).resolve().parent
+
+
+def fingerprint(mesh):
+    h = hashlib.sha256()
+    for k, t in [("v", "<f8"), ("v0", "<f8"), ("f", "<i4"), ("ids", "<i4")]:
+        h.update(np.ascontiguousarray(mesh[k], dtype=t))
+    return h.hexdigest()
+
+
+def save_recipe(path, source, mesh):
+    """Store only changed neutral locations and the set of source faces to clip."""
+    v = mesh["v"][: len(source["v"])]
+    idx = np.flatnonzero(np.any(v != source["v"], axis=1))
+    np.savez_compressed(
+        path,
+        fingerprint=fingerprint(source),
+        vertices=idx.astype("<i4"),
+        fit=v[idx],
+        faces=np.packbits(mesh["split"]),
+    )
+
+
+def restore(mesh, cage, path):
+    with np.load(path) as data:
+        if str(data["fingerprint"]) != fingerprint(mesh):
+            raise ValueError(
+                "Neutral tissue mesh differs from the registration used to build " + str(path)
+            )
+        v = mesh["v"].copy()
+        if data["faces"].size != (len(mesh["f"]) + 7) // 8:
+            raise ValueError("Inconsistent source-face selection")
+        v[data["vertices"]] = data["fit"]
+        selected = np.unpackbits(data["faces"], count=len(mesh["f"])).astype(bool)
+    cut = Selection(cage, v, mesh["f"], mesh["ids"])
+    cut.split = selected
+    return cut.assemble()
+
+
+def samples(folders):
+    seen = set()
+    for folder in folders:
+        labels = json.loads((folder / "index.json").read_text())["frames"]
+        if not labels:
+            raise ValueError(f"Empty pose sequence in {folder}")
+        data = np.memmap(folder / "poses.f64", mode="r", dtype="<f8").reshape(len(labels), -1, 3)
+        if data.shape[1] not in (26291, 26292):
+            raise ValueError(f"Unexpected node count in {folder}")
+        for name, pose in zip(labels, data):
+            digest = hashlib.sha256(pose).digest()
+            if digest not in seen:
+                seen.add(digest)
+                yield name, pose
+
+
+def verify(mesh, frames, jobs):
+    search = Search(mesh)
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        results = pool.map(search.scan, [p for _, p in frames])
+        bad = [(name, len(h)) for (name, _), h in zip(frames, results) if len(h)]
+    if bad:
+        raise ValueError(f"{len(bad)} poses have transverse intersections: {bad[:12]}")
+    print("Verified", len(frames), "different poses including self contacts")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("work", type=Path, help="Directory with final.npz and tissues-<spacing>.npz")
+    parser.add_argument("spacing", choices=("5.1", "6.7"))
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--verify", type=Path, nargs="+", metavar="POSE_DIR")
+    parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--recipe", type=Path)
+    parser.add_argument("--fit", action="store_true")
+    args = parser.parse_args()
+    if args.jobs <= 0:
+        parser.error("--jobs must be positive")
+    if args.fit and (not args.verify or not args.recipe):
+        parser.error("--fit needs --recipe OUTPUT.npz and --verify POSE_DIR ...")
+    source = dict(np.load(args.work / f"tissues-{args.spacing}.npz"))
+    v, f = source["v"], source["f"]
+    if (
+        v.ndim != 2
+        or v.shape[1] != 3
+        or not np.isfinite(v).all()
+        or f.ndim != 2
+        or f.shape[1] != 3
+        or not np.issubdtype(f.dtype, np.integer)
+        or f.min() < 0
+        or f.max() >= len(v)
+        or source["ids"].shape != (len(f), 2)
+    ):
+        raise ValueError("Invalid source mesh")
+    if not np.array_equal(np.unique(source["ids"]), np.arange(601)):
+        raise ValueError("Expected all 600 tissues and exterior label zero")
+    recipe = args.recipe or HERE / f"cuts-{args.spacing}.npz"
+    if args.fit and recipe.resolve() == args.out.resolve():
+        parser.error("Choose separate output files for the recipe and mesh")
+    frames = list(samples(args.verify)) if args.verify else []
+    cage = SubCage(Cage(args.work / "final.npz"))
+    with tempfile.TemporaryDirectory() as tmp:
+        build_tools(Path(tmp))
+        if args.fit:
+            from fit import fit
+
+            mesh = fit(cage, args.work, source, frames, args.jobs)
+        else:
+            mesh = restore(source, cage, recipe)
+        if not np.array_equal(np.unique(mesh["ids"]), np.arange(601)):
+            raise ValueError("Lost material during subdivision")
+        if frames:
+            verify(mesh, frames, args.jobs)
+        if args.fit:
+            save_recipe(recipe, source, mesh)
+    np.savez(args.out, **mesh)
+    print(args.out, len(mesh["v"]), "vertices", len(mesh["f"]), "triangles")
+
+
+if __name__ == "__main__":
+    main()

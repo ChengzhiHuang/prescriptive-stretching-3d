@@ -179,7 +179,7 @@ async function compose(page, dt = 0, progress = 0) {
 
 async function video(page, closeup) {
   const fps = 30, speed = closeup ? 1 : 3;
-  const file = path.join(output, layers ? '四期-手指和肩带.mp4' : contacts ? '三期-接触动态对照.mp4' : closeup ? '二期-局部关节动态对照.mp4' : '二期-14-坐姿背阔肌动态对照.mp4');
+  const file = path.join(output, layers ? '五期-手指和肩带.mp4' : contacts ? '三期-接触动态对照.mp4' : closeup ? '二期-局部关节动态对照.mp4' : '二期-14-坐姿背阔肌动态对照.mp4');
   const clips = layers ? ['枕下肌群','坐姿背阔肌','指骨','腋下'].map(title => ({ ...views.find(v => v.title===title), closeup: true }))
     : contacts ? views.filter(v => [4, 14, 23, 26].includes(v.id)).map(v => ({ ...v, closeup: true }))
     : closeup ? views.filter(view => view.id !== 14).map(view => ({ ...view, closeup: true })) : [motion];
@@ -357,7 +357,7 @@ async function threeViews(page) {
     for (const view of views) {
       if (only && view.id !== only) continue;
       await prepare(page, view);
-      const file = path.join(output, (layers ? '四期-' : contacts ? '三期-' : '二期-') + String(view.id).padStart(2, '0') + '-' + view.title + '.jpg');
+      const file = path.join(output, (layers ? '五期-' : contacts ? '三期-' : '二期-') + String(view.id).padStart(2, '0') + '-' + view.title + '.jpg');
       writeFileSync(file, await compose(page));
       console.log(file);
     }

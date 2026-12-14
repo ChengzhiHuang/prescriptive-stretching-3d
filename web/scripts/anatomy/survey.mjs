@@ -2,7 +2,8 @@
 // No scanner or runtime readback is shipped with the web viewer.
 import assert from 'node:assert/strict';
 import { execFile, execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, writeSync, openSync, closeSync, unlinkSync, mkdtempSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, readSync, writeSync, openSync, closeSync, unlinkSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { parseArgs, promisify } from 'node:util';
 import { gunzipSync } from 'node:zlib';
@@ -16,7 +17,7 @@ import { posePaths } from '../../src/scripts/posePaths.mjs';
 const {values} = parseArgs({options: {
   ids:{type:'string'}, steps:{type:'string', default:'10'}, jobs:{type:'string', default:'3'},
   output:{type:'string', default:'atlas-survey.json'}, lod:{type:'string', default:'both'},
-  detail:{type:'boolean'}, strict:{type:'boolean'}, baseline:{type:'string'},
+  extraFold:{type:'boolean'}, detail:{type:'boolean'}, strict:{type:'boolean'}, baseline:{type:'string'},
 }});
 const steps = Number(values.steps), jobs = Number(values.jobs);
 const ids = values.ids ? values.ids.split(',').map(Number) : exercises.map((_, i) => i+1);
@@ -29,21 +30,14 @@ const run = promisify(execFile);
 const point = new Vector3(), other = new Vector3();
 
 function deform(mesh, out, base, sample) {
-  mesh.skeleton.update();
-  const M = mesh.skeleton.boneMatrices;
-  const {position, skinIndex, skinWeight} = mesh.geometry.attributes;
-  const p = position.array, w = skinWeight.array, j = skinIndex.array;
-  for (let i=0; i<position.count; ++i) {
-    const x=p[3*i], y=p[3*i+1], z=p[3*i+2];
-    let a=0, b=0, c=0;
-    for (let k=4*i; k<4*i+4; ++k) {
-      if (!w[k]) continue;
-      const o=16*j[k], t=w[k]/255;
-      a+=t*(x*M[o]+y*M[o+4]+z*M[o+8]+M[o+12]);
-      b+=t*(x*M[o+1]+y*M[o+5]+z*M[o+9]+M[o+13]);
-      c+=t*(x*M[o+2]+y*M[o+6]+z*M[o+10]+M[o+14]);
-    }
-    out[base+3*i]=a; out[base+3*i+1]=b; out[base+3*i+2]=c;
+  const {position} = mesh.geometry.attributes;
+  assert.equal(position.itemSize, 3);
+  if (mesh.isSkinnedMesh) {
+    // Keep historical atlas files measurable through the same geometry API.
+    for (let i=0; i<position.count; i++) mesh.getVertexPosition(i,point).toArray(out,base+3*i);
+  } else {
+    assert.ok(position.array instanceof Float32Array && !position.isInterleavedBufferAttribute);
+    out.set(position.array,base);
   }
   // Cross-check the fast path against Three, varying the chosen vertices by frame.
   for (let i=sample%101; i<position.count; i+=1009) {
@@ -51,48 +45,71 @@ function deform(mesh, out, base, sample) {
   }
 }
 
+// For the skinned reference atlas only. The cage decoder has no skeleton
+// and exports the hand assignments of the entire structure, tendons included.
+function boundHand(mesh, first, end) {
+  const {skinIndex,skinWeight} = mesh.geometry.attributes;
+  for (let i=first; i<end; i++) for (let j=0; j<4; j++) {
+    if (!skinWeight.getComponent(i,j)) continue;
+    const bone=mesh.skeleton.bones[skinIndex.getComponent(i,j)].name;
+    if (bone==='wristL' || bone==='wristR') return bone;
+  }
+}
+
 function topology(layers) {
-  const parts=[], faces=[], offsets=[0];
-  let nv=0;
+  const parts=[], offsets=[0];
+  const faces=new Uint32Array(layers.reduce((size,[mesh]) => size+mesh.geometry.index.count,0));
+  let nv=0, cursor=0;
   for (const [mesh, meta] of layers) {
     const idx=mesh.geometry.index.array;
+    assert.equal(idx.length,meta.indices);
+    assert.equal(idx.length%3,0);
+    assert.equal(meta.vertices,mesh.geometry.attributes.position.count);
+    assert.ok(meta.hands || mesh.isSkinnedMesh, 'Missing hand metadata');
+    const hands=new Set();
     let pos=0, start=0;
     for (const [first, count, segment, name] of meta.parts) {
       assert.ok(name && segment && first===start && count>0);
       start+=count;
-      // Classify opposing digital tissues by the actual bind influences,
-      // including long multi-digit tendons that start in the forearm.
-      const {skinIndex,skinWeight} = mesh.geometry.attributes;
-      let hand;
-      for (let i=first;i<start && !hand;i++) for (let j=0;j<4;j++) {
-        if (!skinWeight.getComponent(i,j)) continue;
-        const bone=mesh.skeleton.bones[skinIndex.getComponent(i,j)].name;
-        if (bone==='wristL' || bone==='wristR') hand=bone;
+      const hand=meta.hands ? meta.hands[name] : boundHand(mesh,first,start);
+      if (hand) {
+        assert.ok(hand==='wristL' || hand==='wristR', 'Unexpected hand assignment for '+name);
+        hands.add(hand);
       }
       parts.push({name,segment,hand});
       while (pos<idx.length && idx[pos]<start) {
         for (let j=0;j<3;++j) {
           const v=idx[pos++];
-          assert.ok(v>=first && v<start, name+' has mixed faces');
-          faces.push(nv+v);
+          if (v<first || v>=start) throw Error(name+' has mixed faces');
+          faces[cursor++]=nv+v;
         }
       }
-      assert.ok(faces.length/3 > offsets.at(-1), name);
-      offsets.push(faces.length/3);
+      assert.ok(cursor/3 > offsets.at(-1), name);
+      offsets.push(cursor/3);
     }
     assert.equal(start,meta.vertices); assert.equal(pos,idx.length);
+    assert.equal(hands.size,2,'Expected tissue labels for both hands in '+meta.layer);
     nv+=start;
   }
-  return {parts, nv, faces:Uint32Array.from(faces), offsets:Uint32Array.from(offsets)};
+  assert.equal(cursor,faces.length);
+  return {parts, nv, faces, offsets:Uint32Array.from(offsets)};
 }
 
 async function survey(mobile) {
   const files = new Map();
   globalThis.fetch = async url => {
+    const requestURL = new URL(url,'https://localhost');
+    assert.equal(requestURL.searchParams.get('atlas'),'2');
+    url = requestURL.pathname;
     const bytes=readFileSync('public'+url);
-    const b=gunzipSync(bytes);
-    const meta=JSON.parse(b.subarray(4,4+b.readUInt32LE()));
-    files.set(meta.layer,meta);
+    // cage.bin is a binary solver payload without a JSON header.
+    const match=/\/(muscle|skeleton)(?:-mobile)?\.bin$/.exec(url);
+    if (match) {
+      const b=gunzipSync(bytes);
+      const meta=JSON.parse(b.subarray(4,4+b.readUInt32LE()));
+      assert.equal(meta.layer,match[1]);
+      files.set(meta.layer,meta);
+    }
     return new Response(bytes);
   };
   const rig = new HumanRig();
@@ -100,41 +117,78 @@ async function survey(mobile) {
   rig.attachSurface(await loadHumanSurface(Promise.resolve(file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength))));
   const atlas=new AnatomyAtlas(rig,mobile);
   await atlas.show('muscle',exercises[0]);
-  const layers = [['AtlasMuscles','muscle'],['AtlasSkeleton','skeleton']].map(([key,layer]) =>
-    [rig.root.getObjectByName(key),files.get(layer)]);
+  const layers = ['muscle','skeleton'].map(key => [atlas.layers.get(key).mesh,files.get(key)]);
   const {parts, nv, faces, offsets}=topology(layers);
   const nm=files.get('muscle').parts.length;
   const out=new Float32Array(nv*3);
+  const bytes=Buffer.from(out.buffer), prior=Buffer.allocUnsafe(bytes.length);
   const reference = new Map();
   async function check(id) {
     const spec=exercises[id-1], labels=[];
     const paths=id ? posePaths(spec) : [];
     const file=dir+'/'+id;
-    const fd=openSync(file,'w');
+    const fd=openSync(file,'w+');
+    const header=Uint32Array.of(nv,faces.length/3,nm,parts.length,0);
+    const start=header.byteLength+offsets.byteLength+faces.byteLength;
+    const lookup=new Map(), slots=[];
+    // Every authored sample still runs through the real rig. Reuse a scan
+    // only after a byte comparison of both fully posed meshes. Offsets
+    // point into this exercise's file to keep memory bounded on long paths.
+    function sameFrame(slot) {
+      let pos=0;
+      while (pos<prior.length) {
+        const n=readSync(fd,prior,pos,prior.length-pos,start+slot*prior.length+pos);
+        assert.ok(n>0);
+        pos+=n;
+      }
+      return bytes.equals(prior);
+    }
     function record(pose,tag) {
       rig.applyPose(pose);
       atlas.update();
       rig.root.updateMatrixWorld(true);
+      assert.ok(layers[0][0].matrixWorld.equals(layers[1][0].matrixWorld), 'Different atlas coordinate frames');
       let base=0;
       for (const [mesh,meta] of layers) {
         deform(mesh,out,base,labels.length);
         base+=3*meta.vertices;
       }
-      writeFileSync(fd,out);
+      const digest=createHash('sha256').update(bytes).digest('hex');
+      let slot=lookup.get(digest);
+      if (slot===undefined || !sameFrame(slot)) {
+        slot=header[4]++;
+        writeFileSync(fd,bytes);
+        lookup.set(digest,slot);
+      }
+      slots.push(slot);
       labels.push(tag);
     }
     try {
-      writeSync(fd,Uint32Array.of(nv,faces.length/3,nm,parts.length,id?paths.length*(steps+1):1));
-      writeSync(fd,offsets); writeFileSync(fd,faces);
+      writeFileSync(fd,header);
+      writeFileSync(fd,offsets);
+      writeFileSync(fd,faces);
       if (!id) record({},'neutral');
       else for (const [a,b] of paths) for (let s=0;s<=steps;s++)
         record(sampleTransition(spec,a,b,s/steps),a+'-'+b+'/'+s);
+      assert.equal(labels.length,id?paths.length*(steps+1):1);
+      if (id===27 && values.extraFold) {
+        // At 52–58% of the compensated fold a local cell needs a free
+        // midpoint. Exercise the alternate solve on the packaged geometry.
+        for (let i=52;i<=58;i++) {
+          record(sampleTransition(spec,'setup','mistake',i/100),'setup-mistake/'+i+'%');
+          assert.ok(atlas.cage.midpoint, 'Adaptive cell was not exercised');
+        }
+      }
+      assert.equal(writeSync(fd,header,0,header.byteLength,0),header.byteLength);
     } finally {closeSync(fd);}
     const {stdout}=await run(scan,id===4 ? [file,'--bones'] : [file],{maxBuffer:128<<20});
     unlinkSync(file);
-    const frames=stdout.split('-\n');
-    assert.equal(frames.pop(),''); assert.equal(frames.length,labels.length);
-    const row={paths:paths.length,frames:frames.length};
+    const unique=stdout.split('-\n');
+    assert.equal(unique.pop(),''); assert.equal(unique.length,header[4]);
+    // Restore the original frame multiplicity, order and labels before
+    // computing means, peaks, per-pair maxima and hand contacts.
+    const frames=slots.map(slot => unique[slot]);
+    const row={paths:paths.length,frames:frames.length,scannedFrames:unique.length};
     const handPairs=new Map(), fingerContacts=new Map();
     const maps=[new Map(),new Map()];
     for (const [k,type] of ['muscleMuscle','muscleBone'].entries())
@@ -149,8 +203,9 @@ async function survey(mobile) {
           fingerContacts.set(key,{a:parts[i].name,b:parts[j].name,mm,at:labels[f]});
         if (i>=nm) {
           const a=parts[i], b=parts[j];
-          if (a.segment==='wrist' && b.segment==='wrist' && a.name.includes('left')!==b.name.includes('left')
-              && (handPairs.get(key)?.mm??0)<mm)
+          const opposite=a.hand && b.hand && a.hand!==b.hand;
+          const wrists=a.segment==='wrist' && b.segment==='wrist' && a.name.includes('left')!==b.name.includes('left');
+          if ((opposite || wrists) && (handPairs.get(key)?.mm??0)<mm)
             handPairs.set(key,{a:a.name,b:b.name,mm,at:labels[f]});
           continue;
         }
@@ -178,7 +233,7 @@ async function survey(mobile) {
       row.crossHandBones=[...handPairs.values()];
       row.crossHandTissues=[...fingerContacts.values()];
     }
-    console.log(mobile?'mobile':'desktop',id,labels.length,row.muscleMuscle.peakTriangles,row.muscleBone.peakTriangles);
+    console.log(mobile?'mobile':'desktop',id,labels.length,'scanned',unique.length,row.muscleMuscle.peakTriangles,row.muscleBone.peakTriangles);
     return row;
   }
   const neutral=await check(0), queue=ids.slice(), results={};
@@ -193,6 +248,10 @@ async function survey(mobile) {
   return {muscles:nm,bones:parts.length-nm,neutral,exercises:results};
 }
 const report={steps};
+if (values.extraFold) {
+  assert.ok(ids.includes(27), 'The additional fold samples require exercise 27');
+  report.extraFold={id:27, path:'setup-mistake', percent:[52,53,54,55,56,57,58]};
+}
 try {
   execFileSync(process.env.CXX || 'c++',['-std=c++17','-O3','scripts/anatomy/intersections.cpp','-o',scan]);
   for (const lod of ['desktop','mobile']) if (values.lod==='both' || values.lod===lod)
@@ -210,12 +269,14 @@ const baseline=values.baseline && JSON.parse(readFileSync(values.baseline));
 if (baseline) assert.equal(baseline.steps,steps);
 if (baseline || values.strict) {
   const errors=[];
-  for (const lod of ['desktop','mobile']) if (report[lod]) for (const id of ids) {
-    const ref=baseline?.[lod]?.exercises[id], row=report[lod].exercises[id];
+  const checks=values.strict ? [0,...ids] : ids;
+  for (const lod of ['desktop','mobile']) if (report[lod]) for (const id of checks) {
+    const ref=id ? baseline?.[lod]?.exercises[id] : baseline?.[lod]?.neutral;
+    const row=id ? report[lod].exercises[id] : report[lod].neutral;
     if (baseline) assert.equal(ref?.frames,row.frames);
     for (const type of ['muscleMuscle','muscleBone']) for (const stat of ['peakTriangles','peakPairs','peakContourMM']) {
       const limit=values.strict ? 0 : ref[type][stat];
-      if (row[type][stat]>limit) errors.push([lod,id,type,stat,row[type][stat],limit].join(' '));
+      if (row[type][stat]>limit) errors.push([lod,id||'neutral',type,stat,row[type][stat],limit].join(' '));
     }
   }
   assert.equal(errors.length,0,errors.join('\n'));

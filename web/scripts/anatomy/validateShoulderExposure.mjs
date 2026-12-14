@@ -4,7 +4,6 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { loadHumanSurface } from '../../src/engine/HumanSurface';
-import { gunzipSync } from 'node:zlib';
 import { Matrix4, Vector3 } from 'three';
 import { AnatomyAtlas } from '../../src/engine/AnatomyAtlas';
 import { HumanRig } from '../../src/engine/HumanRig';
@@ -60,8 +59,30 @@ function project(mesh, xyz, x, y, z, depth, visible, labels) {
   }
 }
 
-function measure(mesh, skin, labels, inverse) {
-  const bones = positions(mesh, inverse), muscles = positions(skin, inverse);
+// Projected recess area, independent of bone labels. In a fixed 120 x 125 mm
+// window below the shoulder, test for a trough at least 18 mm behind BOTH
+// flanks at ~12 mm radius. Reject ordinary silhouettes and large depth
+// steps between unrelated surfaces. A through-gap between two comparable
+// flanks counts too. This estimates visible grooves, not mesh intersections.
+function recessArea(depth) {
+  let area = 0;
+  const offsets = [12, width * 12, (width + 1) * 8, (width - 1) * 8];
+  for (let y = height / 2 - 100; y < height / 2 + 25; y++) {
+    for (let x = width / 2 - 60; x < width / 2 + 60; x++) {
+      const i = y * width + x;
+      for (const d of offsets) {
+        const left = depth[i - d], right = depth[i + d];
+        if (Math.abs(left - right) < 35 && Math.min(left, right) - depth[i] > 18) {
+          area++;
+          break;
+        }
+      }
+    }
+  }
+  return area;
+}
+
+function measure(mesh, skin, labels, bones, muscles) {
   const results = [];
   for (const direction of Object.values(views)) {
     const z = new Vector3(...direction).normalize();
@@ -72,13 +93,13 @@ function measure(mesh, skin, labels, inverse) {
     project(skin, muscles, x, y, z, depth, visible);
     const counts = [0,0,0,0];
     for (const id of visible) counts[id]++;
-    results.push(counts.slice(1));
+    results.push([...counts.slice(1), recessArea(depth)]);
   }
   return results;
 }
 
-function maxEdgeRatio(skin, xyz, deltoids) {
-  const { index, attributes: { position } } = skin.geometry;
+function maxEdgeRatio(skin, rest, xyz, deltoids) {
+  const { index } = skin.geometry;
   let max = 0;
   const a = new Vector3(), b = new Vector3();
   for (let k = 0; k < index.count; k += 3) {
@@ -86,7 +107,7 @@ function maxEdgeRatio(skin, xyz, deltoids) {
     if (!deltoids.some(([start, n]) => first >= start && first < start + n)) continue;
     for (let edge = 0; edge < 3; edge++) {
       const i = index.array[k + edge], j = index.array[k + (edge + 1) % 3];
-      const length = a.fromBufferAttribute(position, i).distanceTo(b.fromBufferAttribute(position, j)) * 1000;
+      const length = a.fromArray(rest, 3 * i).distanceTo(b.fromArray(rest, 3 * j)) * 1000;
       if (length < 1) continue;
       max = Math.max(max, a.fromArray(xyz, i*3).distanceTo(b.fromArray(xyz, j*3)) / length);
     }
@@ -97,53 +118,81 @@ function maxEdgeRatio(skin, xyz, deltoids) {
 const report = {};
 const bytes = await readFile('src/assets/human.glb');
 const old = globalThis.fetch;
-let deltoids;
-globalThis.fetch = async url => {
-  const response = await readFile('public' + url);
-  if (url.includes('muscle')) {
-    const header = gunzipSync(response);
-    deltoids = JSON.parse(header.subarray(4, 4 + header.readUInt32LE())).deltoids.R;
-  }
-  return new Response(response);
-};
+globalThis.fetch = async url => new Response(await readFile('public' + new URL(url,'https://localhost').pathname));
 for (const mobile of [false, true]) {
-  const rig = new HumanRig(), atlas = new AnatomyAtlas(rig, mobile);
+  const rig = new HumanRig();
   rig.attachSurface(await loadHumanSurface(Promise.resolve(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength))));
+  const atlas = new AnatomyAtlas(rig, mobile);
   await atlas.show('muscle', exercises[13]);
-  const mesh = rig.root.getObjectByName('AtlasSkeleton'), skin = rig.root.getObjectByName('AtlasMuscles');
-  const {position, skinIndex} = mesh.geometry.attributes;
-  const labels = new Uint8Array(position.count);
-  for (let i = 0; i < position.count; i++) {
-    const bone = mesh.skeleton.bones[skinIndex.getX(i)].name;
-    if (bone === 'atlasScapulaR') labels[i] = 1;
-    if (bone === 'shoulderR' && position.getY(i) > 1.30) labels[i] = 2;
-    if (bone === 'clavicleR' && position.getX(i) < -.090) labels[i] = 3;
+  const bones = atlas.layers.get('skeleton'), muscles = atlas.layers.get('muscle');
+  const mesh = bones.mesh, skin = muscles.mesh;
+  // Use neutral coordinates for the anatomical cut planes and original edge
+  // lengths. The CPU atlas writes the displayed pose into position, while
+  // the older skinned atlas keeps its rest coordinates in that attribute.
+  const boneRest = bones.rest ?? mesh.geometry.attributes.position.array;
+  const muscleRest = muscles.rest ?? skin.geometry.attributes.position.array;
+  assert.equal(boneRest.length, 3 * mesh.geometry.attributes.position.count);
+  assert.equal(muscleRest.length, 3 * skin.geometry.attributes.position.count);
+  const deltoids = muscles.parts.filter(([, , segment, name]) =>
+    segment === 'arm' && name.endsWith('deltoid muscle.r'));
+  assert.ok(deltoids.length, 'Missing right deltoid');
+  const labels = new Uint8Array(boneRest.length / 3);
+  for (const [first, count, segment, name] of bones.parts) {
+    if (segment === 'scapula' && name === 'right scapula') labels.fill(1, first, first + count);
+    if (segment === 'shoulder' && name === 'right humerus') {
+      for (let i = first; i < first + count; i++) if (boneRest[3 * i + 1] > 1.30) labels[i] = 2;
+    }
+    if (segment === 'clavicle' && name === 'right clavicle') {
+      for (let i = first; i < first + count; i++) if (boneRest[3 * i] < -.090) labels[i] = 3;
+    }
   }
   for (const id of [1,2,3]) assert.ok(labels.includes(id), 'Missing shoulder region ' + id);
   const total = [0,0,0];
   const poses = {};
+  // Keep the original 30-view #13/#14 measurements and limits comparable.
+  // Also report all 45 views including #4, with the fourth column in mm².
+  const byView = Object.fromEntries(Object.keys(views).map(view => [view, [0, 0, 0, 0]]));
+  const extended = { byView, poses: {}, longest: 0 };
   let longest = 0;
   const inv = new Matrix4();
-  for (const id of [13,14]) for (const phase of ['setup','stretch','deepen']) {
+  for (const id of [13,14,4]) for (const phase of ['setup','stretch','deepen']) {
     rig.applyPose(exercises[id-1].poses[phase]);
     atlas.update();
     rig.root.updateMatrixWorld(true);
     inv.makeTranslation(.145,-.238,-.005).multiply(new Matrix4().copy(rig.joints.thoracic.matrixWorld).invert());
-    const results = measure(mesh, skin, labels, inv);
-    poses[id + '/' + phase] = Object.fromEntries(Object.keys(views).map((view, i) => [view, results[i]]));
-    longest = Math.max(longest, maxEdgeRatio(skin, positions(skin, inv), deltoids));
-    for (const values of results) for (let i = 0; i < values.length; i++) total[i] += values[i];
+    const deformed = positions(skin, inv);
+    const results = measure(mesh, skin, labels, positions(mesh, inv), deformed);
+    const key = id + '/' + phase;
+    const ratio = maxEdgeRatio(skin, muscleRest, deformed, deltoids);
+    extended.longest = Math.max(extended.longest, ratio);
+    extended.poses[key] = Object.fromEntries(Object.keys(views).map((view, i) => [view, results[i]]));
+    for (const [view, values] of Object.entries(extended.poses[key])) {
+      for (let i = 0; i < values.length; i++) byView[view][i] += values[i];
+    }
+    if (id === 4) continue;
+    poses[key] = Object.fromEntries(Object.keys(views).map((view, i) => [view, results[i].slice(0, 3)]));
+    longest = Math.max(longest, ratio);
+    for (const values of results) for (let i = 0; i < total.length; i++) total[i] += values[i];
   }
   const lod = mobile ? 'mobile' : 'desktop';
-  report[lod] = { total, longest, poses };
+  report[lod] = { total, longest, poses, extended };
   console.log(lod, '30 views, summed exposed mm² (scapula/humerus/clavicle)', total,
     'maximum deltoid edge ratio', longest.toFixed(2));
+  console.log(lod, '45 views by angle, summed mm² (scapula/humerus/clavicle/recess)', byView);
   atlas.dispose();
 }
 globalThis.fetch = old;
 const output = process.argv[2];
 if (output) await writeFile(output, JSON.stringify(report, null, 2) + '\n');
-for (const [lod, {total, longest}] of Object.entries(report)) {
+for (const [lod, {total, longest, extended}] of Object.entries(report)) {
   assert.ok(total[0] < 4000 && total[1] < 2800 && total[2] < 1300, lod + ' shoulder exposure');
   assert.ok(longest > 0 && longest < 4, lod + ' deltoid fold stretched');
+  const { front, rear, axilla } = extended.byView;
+  const scapula4 = Object.entries(extended.poses).filter(([key]) => key.startsWith('4/'))
+    .flatMap(([, values]) => Object.values(values)).reduce((sum, row) => sum + row[0], 0);
+  assert.ok(scapula4 < 1200, lod + ' #4 exposed scapula');
+  assert.ok(front[0] < 1100 && front[1] < (lod === 'desktop' ? 310 : 425) && front[2] < 200,
+    lod + ' anterior oblique shoulder exposure');
+  assert.ok(rear[3] + axilla[3] < (lod === 'desktop' ? 7200 : 6600), lod + ' posterior axillary recess');
+  assert.ok(extended.longest > 0 && extended.longest < 4, lod + ' #4 deltoid fold stretched');
 }

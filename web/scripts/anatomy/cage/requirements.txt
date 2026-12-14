@@ -1,0 +1,7 @@
+# Build environment: CPython 3.12 on Apple Silicon.
+numpy==2.5.5
+scipy==1.18.1
+libigl==2.6.3
+pymetis==2025.2.2
+tetgen==0.8.4
+ziglang==0.13.0
