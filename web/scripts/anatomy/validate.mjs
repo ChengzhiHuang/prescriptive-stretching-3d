@@ -4,15 +4,40 @@ import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { Vector3 } from 'three';
 import { AnatomyAtlas } from '../../src/engine/AnatomyAtlas.ts';
+import { TissueCage } from '../../src/engine/TissueCage.ts';
 import { HumanRig, sampleTransition } from '../../src/engine/HumanRig.ts';
 import { ALL_STRETCH_3D_LIST as exercises } from '../../src/data/stretches/index.ts';
 
 import { loadHumanSurface } from '../../src/engine/HumanSurface.ts';
+import { replayFold } from './cage/foldRegression.mjs';
 
 const request = globalThis.fetch;
 const decompress = globalThis.DecompressionStream;
 const check = new Vector3();
 const urls = [];
+
+async function checkCageTransport() {
+  const bytes = gunzipSync(await readFile('public/anatomy/cage.bin'));
+  const start = bytes.readUInt32LE(12);
+  assert.equal(bytes.readUInt32LE(4), 2);
+  const packed = Uint8Array.from(bytes).buffer;
+  await assert.rejects(TissueCage.decode(packed.slice(0, -1)), /Unrecognized tissue cage/);
+  const cage = await TissueCage.decode(packed);
+  // Reconstruct the pre-pack file a byte at a time, independently of the
+  // word-level decoder. Include the solver's sparse factors and region tables.
+  const legacy = Uint8Array.from(bytes);
+  legacy[4] = 1;
+  const first = start + 32;
+  const count = (bytes.length - first) / 4;
+  for (let b = 0; b < 4; b++) {
+    for (let i = 0; i < count; i++) legacy[first + 4 * i + b] = bytes[first + b * count + i];
+  }
+  const reference = await TissueCage.decode(legacy.buffer);
+  const length = bytes.length - start - 288; // 32-byte header and 256 bytes of live pointers
+  const tables = model => Buffer.from(model.rest.buffer, model.rest.byteOffset, length);
+  assert.ok(tables(cage).equals(tables(reference)), 'Cage table bytes changed in transport');
+  assert.ok(tables(cage).equals(legacy.subarray(start + 288)), 'Cage tables differ from the build output');
+}
 
 function validateMesh(layer, cage) {
   const {mesh, weights, nodes, link, rest} = layer;
@@ -32,7 +57,10 @@ function validateMesh(layer, cage) {
     assert.equal(sum,1);
   }
   assert.equal(link.length,position.count);
+  let nextBinding = 0;
   for (let i=0;i<position.count;i++) {
+    assert.ok(link[i] <= nextBinding, 'Binding table is not in first-use order');
+    if (link[i] === nextBinding) nextBinding++;
     const b=link[i]*4;
     for (let k=0;k<4;k++) assert.equal(frame.getComponent(i,k),nodes[b+k]);
     for (let d=0;d<3;d++) {
@@ -43,6 +71,7 @@ function validateMesh(layer, cage) {
     assert.ok(Math.abs(check.fromBufferAttribute(normal,i).lengthSq()-1)<1e-4);
     assert.ok(color.getX(i)>0 && color.getY(i)>0 && color.getZ(i)>0);
   }
+  assert.equal(nextBinding * 4, nodes.length, 'Unused bindings');
   assert.equal(mesh.material.transparent,false);
   assert.equal(mesh.material.opacity,1);
   for (const vertex of geometry.index.array) assert.ok(vertex < position.count);
@@ -82,7 +111,7 @@ async function validate(mobile) {
   const files = new Map();
   globalThis.fetch = async url => {
     const requestURL = new URL(url,'https://localhost');
-    assert.equal(requestURL.searchParams.get('atlas'),'5');
+    assert.equal(requestURL.searchParams.get('atlas'),'6');
     url = requestURL.pathname;
     urls.push(url);
     if (url === '/anatomy/cage.bin') return new Response(await readFile('public' + url));
@@ -119,6 +148,11 @@ async function validate(mobile) {
   // the actual rounded positions in the Wasm-backed WebGL production path.
   const compareMapping = () => {
     for (const {nodes, weights, points} of atlas.layers.values()) {
+      // A larger cut set must still fit the reserved fast path. Otherwise
+      // this comparison would silently exercise the scalar mapper twice.
+      for (const array of [nodes, weights, points]) {
+        assert.ok(array.buffer === atlas.cage.positions.buffer, 'Atlas binding exceeded the Wasm allocation');
+      }
       const expected = new Float32Array(points.length);
       atlas.cage.map(nodes, weights, expected);
       for (let i=0; i<points.length; ++i) {
@@ -173,10 +207,17 @@ async function validate(mobile) {
   };
   fold(.52);
   const firstSeek = atlas.cage.positions.slice();
+  const firstSplit = atlas.cage.midpoint?.slice();
   fold(.51);
   fold(.52);
-  assert.ok(atlas.cage.midpoint);
+  assert.deepEqual(atlas.cage.midpoint, firstSplit);
   assert.deepEqual(atlas.cage.positions, firstSeek, 'First seek changed the posed boundary');
+  for (const sample of replayFold(atlas.cage)) {
+    atlas.updateLayers(atlas.cage, atlas.nodes, atlas.surface);
+    assert.ok(muscle.geometry.attributes.position.array.every(Number.isFinite), sample.name);
+  }
+  fold(.52);
+  assert.deepEqual(atlas.cage.positions, firstSeek, 'Adaptive replay changed the live fold');
 
   let poses = 0;
   for (const spec of exercises) {
@@ -239,6 +280,7 @@ async function validate(mobile) {
 }
 
 try {
+  await checkCageTransport();
   await validate(false);
   await validate(true);
 } finally {

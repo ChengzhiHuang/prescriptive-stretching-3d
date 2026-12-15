@@ -195,7 +195,7 @@ def initialize(path):
     global lib
     lib = ct.CDLL(str(path))
     i, p = ct.c_int, ct.c_void_p
-    lib.buildSearch.argtypes = [i, i, i, p, p, p, p]
+    lib.buildSearch.argtypes = [i, i, i, i, i, p, p, p, p]
     lib.buildSearch.restype = p
     lib.execute.argtypes = [p, p, ct.c_double, i, p, i]
     lib.execute.restype = i
@@ -204,7 +204,7 @@ def initialize(path):
 
 
 class Search:
-    def __init__(self, m, dirty=0, q=23):
+    def __init__(self, m, dirty=0, q=23, boundary=None):
         attrs = [
             np.ascontiguousarray(m[k], dtype=t)
             for k, t in [("v", "f8"), ("f", "i4"), ("nodes", "i4"), ("weights", "f8")]
@@ -221,9 +221,21 @@ class Search:
             or not np.isfinite(weights).all()
         ):
             raise ValueError("Invalid positions, triangle indices or bindings")
-        self.s = lib.buildSearch(len(attrs[0]), len(attrs[1]), dirty, *(a.ctypes.data for a in attrs))
+        nv, nf = len(xyz), len(faces)
+        if not 0 <= dirty <= nf:
+            raise ValueError("Invalid changed face range")
+        self.count = nodes.max()
+        if boundary is not None:
+            skin, surface = boundary
+            if not len(surface) or surface.min() < 0 or surface.max() >= len(skin):
+                raise ValueError("Invalid skin topology")
+            # Both streams use the same pose. Skin nodes are its leading
+            # coordinates, independent of the four-weight tissue binding.
+            attrs[0] = np.ascontiguousarray(np.vstack((xyz, skin)), dtype="f8")
+            attrs[1] = np.ascontiguousarray(np.vstack((faces, surface + nv)), dtype="i4")
+            self.count = max(self.count, len(skin) - 1)
+        self.s = lib.buildSearch(len(attrs[0]), len(attrs[1]), dirty, nv, nf, *(a.ctypes.data for a in attrs))
         self.scale = 2**q
-        self.count = attrs[2].max()
 
     def __del__(self):
         if hasattr(self, "s"):

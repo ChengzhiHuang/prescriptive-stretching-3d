@@ -1,0 +1,138 @@
+{
+  "baseline": "8f7f38a85106d00ec0ef2dcef9a67b11822b5215",
+  "method": [
+    "保留全书原空间路径的 1% 网格。第 18 项额外按时间 0.1% 取样，比较新版实际回程和旧版沿原路径到达对应进度时的关节矩阵。复测脚本用顺序查找独立核对播放时的二分查找。时长和起终姿态不变。",
+    "两版使用相同的 Node、Three.js 和人体 GLB。按网页的 sampleTransition 逐路径以 1% 间隔取样，含正误示范和回程。每段包含两个端点。",
+    "调用 HumanRig.applyPose、updateFolds、updateMatrixWorld 后，按关节名排序，对全部运动关节及辅助骨的世界矩阵按原始浮点字节逐姿态计算 SHA-256。肌束附着点属于显示标记，不属于运动关节。",
+    "比较教学肌束的名称、角色、半径、肌腱比例和所属区域。独立比对控制姿势、支撑与时长、道具参数与几何、各姿态下道具的世界矩阵、显示状态、透明度、绘制顺序和辅助带实例矩阵。道具按桌面首选镜头计算。",
+    "镜头逐项比对所有预设和三个画布尺寸下实际 Stage3D.sampleAction、setCameraPreset 与 OrbitControls 求得的矩阵、投影和焦点。未使用浏览器渲染器。",
+    "各项摘要为各动作记录的 SHA-256 二次汇总。changed 列出差异动作编号。另核对镜头、道具、播放与采样代码及 GLB 的原始文件散列。"
+  ],
+  "node": "v26.0.0",
+  "three": "172",
+  "matrixFormat": "Float64LE",
+  "joints": [
+    "ankleL",
+    "ankleR",
+    "clavicleL",
+    "clavicleR",
+    "elbowFoldL",
+    "elbowFoldR",
+    "elbowL",
+    "elbowR",
+    "head",
+    "hipFoldL",
+    "hipFoldR",
+    "hipL",
+    "hipR",
+    "kneeFoldL",
+    "kneeFoldR",
+    "kneeL",
+    "kneeR",
+    "lumbar",
+    "neck",
+    "pelvis",
+    "root",
+    "scapulaL",
+    "scapulaR",
+    "shoulderL",
+    "shoulderR",
+    "thoracic",
+    "ulnaL",
+    "ulnaR",
+    "wristL",
+    "wristR"
+  ],
+  "viewports": [
+    [
+      1280,
+      694,
+      false
+    ],
+    [
+      390,
+      460,
+      true
+    ],
+    [
+      844,
+      300,
+      true
+    ]
+  ],
+  "steps": 100,
+  "totals": {
+    "exercises": 40,
+    "paths": 211,
+    "frames": 21311,
+    "returnSamples": 1001,
+    "returnMatrices": 30030,
+    "jointMatrices": 639330,
+    "propSpecs": 40,
+    "propNodeMatrices": 125947,
+    "propInstances": 9595,
+    "cameraPresets": 120,
+    "framedCameraChecks": 360
+  },
+  "sourceDigests": {
+    "src/engine/Stage3D.ts": "82310623b852e2ac8b2596cfd3f796baf149b5014dcd33fcf95ab491f0cb061b",
+    "src/engine/PropSystem.ts": "5e9706921aaddc0ec36b4a70cef310c1d69ecbffcb621a92bf910dc2a5ecea7e",
+    "src/engine/PhasePlayback.ts": "2fd462789bf8fb540a4e2eefee2eb0387ee1cd724222eedbfd1e16b029864af4",
+    "src/scripts/posePaths.mjs": "9076e5aec5a90c71029acb62cd6a1c1f1a66e2e000ac78b248065888dd33f53b",
+    "src/assets/human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438"
+  },
+  "changedFiles": [],
+  "checks": {
+    "slug": {
+      "baseline": "afc9b4020e209e22c1303b2641f5618bc343f502960da95b422b21416c75e30d",
+      "current": "afc9b4020e209e22c1303b2641f5618bc343f502960da95b422b21416c75e30d",
+      "changed": []
+    },
+    "authoredMotion": {
+      "baseline": "1bce2ed137ce939322e620e211436bfa7f30e001137d8a1858aef6a8748cdc29",
+      "current": "1bce2ed137ce939322e620e211436bfa7f30e001137d8a1858aef6a8748cdc29",
+      "changed": []
+    },
+    "jointMatrices": {
+      "baseline": "bc4dcd559dacf229f6a70c07e651d19ba6147f58c430a4cd0b0e19a2b3195bdf",
+      "current": "bc4dcd559dacf229f6a70c07e651d19ba6147f58c430a4cd0b0e19a2b3195bdf",
+      "changed": []
+    },
+    "pacedReturnMatrices": {
+      "baseline": "d0ba051db74b97a2f02e82ec08089fa227e45d97483df38cfc1cf777fae252eb",
+      "current": "d0ba051db74b97a2f02e82ec08089fa227e45d97483df38cfc1cf777fae252eb",
+      "changed": []
+    },
+    "fascicles": {
+      "baseline": "67c1f3ff43f0fe72dfdcfc1ee19fff1084d32b25e9b529b1f8d41fec04df215a",
+      "current": "67c1f3ff43f0fe72dfdcfc1ee19fff1084d32b25e9b529b1f8d41fec04df215a",
+      "changed": []
+    },
+    "propSettings": {
+      "baseline": "7e647b8e6ab5acb0c2a36e91b9f5b2e565fb53b2333ec4274d9ac2c34918206d",
+      "current": "7e647b8e6ab5acb0c2a36e91b9f5b2e565fb53b2333ec4274d9ac2c34918206d",
+      "changed": []
+    },
+    "propGeometry": {
+      "baseline": "0f5a7fe27763099d96b51cc261259b765d3ac7a49d262656f3cef0444c1d29e0",
+      "current": "0f5a7fe27763099d96b51cc261259b765d3ac7a49d262656f3cef0444c1d29e0",
+      "changed": []
+    },
+    "propTransforms": {
+      "baseline": "b042592bb23add12b0166d88b7dd76eb2e0c3e6f339e666204996383b1408743",
+      "current": "b042592bb23add12b0166d88b7dd76eb2e0c3e6f339e666204996383b1408743",
+      "changed": []
+    },
+    "cameraSettings": {
+      "baseline": "2ed74fc2bc2b16fe38748ea5fe31f1ca77db9e2c525077538c864e3c1dfbe4a6",
+      "current": "2ed74fc2bc2b16fe38748ea5fe31f1ca77db9e2c525077538c864e3c1dfbe4a6",
+      "changed": []
+    },
+    "framedCameras": {
+      "baseline": "95277d83ab34a7580001982ef04e859da19e29ff6d3a59a5acf4d8eb61ed01cd",
+      "current": "95277d83ab34a7580001982ef04e859da19e29ff6d3a59a5acf4d8eb61ed01cd",
+      "changed": []
+    }
+  },
+  "pass": true
+}

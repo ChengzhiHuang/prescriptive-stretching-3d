@@ -43,8 +43,9 @@ export const neckExtraSpecs: Stretch3DSpec[] = [
         id: 'scm-sternal',
         window: 'frontNeckR',
         label: '胸锁乳突肌（胸骨头）',
-        origin: 'sternum_upper',
-        insertion: 'mastoidR',
+        origin: 'scm_sternum_upper',
+        via: ['scm_innerR'],
+      insertion: 'scm_mastoidR',
         radius: 0.014,
         tendonRatio: 0.2,
       },
@@ -52,8 +53,9 @@ export const neckExtraSpecs: Stretch3DSpec[] = [
         id: 'scm-clavicular',
         window: 'frontNeckR',
         label: '胸锁乳突肌（锁骨头）',
-        origin: 'clavicle_medR',
-        insertion: 'mastoidR',
+        origin: 'scm_clavicle_medR',
+        via: ['scm_outerR'],
+      insertion: 'scm_mastoidR',
         radius: 0.015,
         tendonRatio: 0.18,
       },
@@ -191,8 +193,8 @@ export const neckExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'clavicle_medR', label: '手指按住锁骨内侧下段 2.5cm 锚定', kind: 'lock', offset: [-0.08, -0.02, 0.05] },
-      { socket: 'sternum_upper', label: '起点：胸骨柄与锁骨内侧端', kind: 'origin', offset: [0.06, -0.03, 0.05] },
-      { socket: 'mastoidR', label: '止点：耳后颞骨乳突', kind: 'insertion', offset: [-0.08, 0.02, 0] },
+      { socket: 'scm_sternum_upper', label: '起点：胸骨柄与锁骨内侧端', kind: 'origin', offset: [0.06, -0.03, 0.05] },
+      { socket: 'scm_mastoidR', label: '止点：耳后颞骨乳突', kind: 'insertion', offset: [-0.08, 0.02, 0] },
     ],
     mistakeCallouts: [
       { socket: 'clavicle_medR', label: '手指未压稳 · 锁骨随头上提泄力', kind: 'warning', offset: [-0.08, 0.02, 0.05] },
@@ -248,8 +250,8 @@ export const neckExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'chair', position: [0, 0, -0.04], scale: [1, 0.8, 1] }],
     fascicles: [
-      { id: 'scalene-ant', window: 'frontNeckR', label: '前斜角肌（颈椎横突 → 第1肋）', origin: 'c_transverseR', insertion: 'rib1R', radius: 0.013, tendonRatio: 0.18 },
-      { id: 'scalene-mid', window: 'frontNeckR', label: '中后斜角肌（颈椎横突 → 第1–2肋）', origin: 'c_transverse_upperR', insertion: 'rib2R', radius: 0.015, tendonRatio: 0.18 },
+      { id: 'scalene-ant', window: 'frontNeckR', label: '前斜角肌（颈椎横突 → 第1肋）', origin: 'scalene_c_transverseR', via: ['scalene_ant_wrapR'], insertion: 'scalene_rib1R', radius: 0.013, tendonRatio: 0.18 },
+      { id: 'scalene-mid', window: 'frontNeckR', label: '中后斜角肌（颈椎横突 → 第1–2肋）', origin: 'scalene_c_transverse_upperR', via: ['scalene_mid_wrapR'], insertion: 'scalene_rib2R', radius: 0.015, tendonRatio: 0.18 },
     ],
     poses: {
       setup: {
@@ -416,8 +418,8 @@ export const neckExtraSpecs: Stretch3DSpec[] = [
       },
     ],
     callouts: [
-      { socket: 'rib1R', label: '止点：第1–2肋（沉肩锁稳）', kind: 'insertion', offset: [-0.08, -0.02, 0.04] },
-      { socket: 'c_transverse_upperR', label: '起点：颈椎横突（纯侧倾不转头）', kind: 'origin', offset: [-0.08, 0.03, 0] },
+      { socket: 'scalene_rib1R', label: '止点：第1–2肋（沉肩锁稳）', kind: 'insertion', offset: [-0.08, -0.02, 0.04] },
+      { socket: 'scalene_c_transverse_upperR', label: '起点：颈椎横突（纯侧倾不转头）', kind: 'origin', offset: [-0.08, 0.03, 0] },
       { socket: 'acromionR', label: '右手抓椅后沿沉肩锚定', kind: 'lock', offset: [-0.09, -0.02, 0] },
     ],
     mistakeCallouts: [
@@ -476,8 +478,8 @@ export const neckExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'chair', position: [0, 0, -0.04], scale: [1, 0.8, 1] }],
     fascicles: [
-      { id: 'suboccip-r', window: 'occipitalR', label: '右侧枕下肌群（C1/C2 → 颅底）', origin: 'c1_arch', insertion: 'occiputR', radius: 0.012, tendonRatio: 0.15 },
-      { id: 'suboccip-l', window: 'occipitalL', label: '左侧枕下肌群（C1/C2 → 颅底）', origin: 'c1_arch', insertion: 'occiputL', radius: 0.012, tendonRatio: 0.15 },
+      { id: 'suboccip-r', window: 'occipitalR', label: '右侧枕下肌群（C1/C2 → 颅底）', origin: 'c1_arch', insertion: 'suboccipital_occiputR', radius: 0.012, tendonRatio: 0.15 },
+      { id: 'suboccip-l', window: 'occipitalL', label: '左侧枕下肌群（C1/C2 → 颅底）', origin: 'c1_arch', insertion: 'suboccipital_occiputL', radius: 0.012, tendonRatio: 0.15 },
     ],
     poses: {
       setup: {
@@ -684,8 +686,8 @@ export const neckExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'chair', position: [0, 0, -0.04], scale: [1, 0.8, 1] }],
     fascicles: [
-      { id: 'lev-scap-sup', window: 'napeR', label: '肩胛提肌（C1–C2 上束）', origin: 'c_transverse_upperR', insertion: 'scapula_sup_angleR', radius: 0.014, tendonRatio: 0.2 },
-      { id: 'lev-scap-inf', window: 'napeR', label: '肩胛提肌（C3–C4 下束）', origin: 'c_transverseR', insertion: 'scapula_sup_angleR', radius: 0.015, tendonRatio: 0.2 },
+      { id: 'lev-scap-sup', window: 'napeR', label: '肩胛提肌（C1–C2 上束）', origin: 'levator_c_transverse_upperR', via: ['levator_upper_wrapR'], insertion: 'levator_scapula_sup_angleR', radius: 0.014, tendonRatio: 0.2 },
+      { id: 'lev-scap-inf', window: 'napeR', label: '肩胛提肌（C3–C4 下束）', origin: 'levator_c_transverseR', via: ['levator_lower_wrapR'], insertion: 'levator_scapula_sup_angleR', radius: 0.015, tendonRatio: 0.2 },
     ],
     poses: {
       setup: {
@@ -854,8 +856,8 @@ export const neckExtraSpecs: Stretch3DSpec[] = [
       },
     ],
     callouts: [
-      { socket: 'scapula_sup_angleR', label: '止点：肩胛骨内上角（抓椅沉肩稳住）', kind: 'insertion', offset: [-0.08, -0.02, -0.05] },
-      { socket: 'c_transverse_upperR', label: '起点：第1–4颈椎横突', kind: 'origin', offset: [-0.07, 0.03, -0.02] },
+      { socket: 'levator_scapula_sup_angleR', label: '止点：肩胛骨内上角（抓椅沉肩稳住）', kind: 'insertion', offset: [-0.08, -0.02, -0.05] },
+      { socket: 'levator_c_transverse_upperR', label: '起点：第1–4颈椎横突', kind: 'origin', offset: [-0.07, 0.03, -0.02] },
       { socket: 'forehead', label: '先左转 45° 让鼻尖对准左膝', kind: 'lock', offset: [0.06, 0.04, 0.04] },
     ],
     mistakeCallouts: [
@@ -918,8 +920,8 @@ export const neckExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'chair', position: [0, 0, -0.04], scale: [1, 0.8, 1] }],
     fascicles: [
-      { id: 'lev2-sup', window: 'napeR', label: '肩胛提肌（上束）', origin: 'c_transverse_upperR', insertion: 'scapula_sup_angleR', radius: 0.014, tendonRatio: 0.2 },
-      { id: 'lev2-inf', window: 'napeR', label: '肩胛提肌（下束）', origin: 'c_transverseR', insertion: 'scapula_sup_angleR', radius: 0.015, tendonRatio: 0.2 },
+      { id: 'lev2-sup', window: 'napeR', label: '肩胛提肌（上束）', origin: 'levator_c_transverse_upperR', via: ['levator_upper_wrapR'], insertion: 'levator_scapula_sup_angleR', radius: 0.014, tendonRatio: 0.2 },
+      { id: 'lev2-inf', window: 'napeR', label: '肩胛提肌（下束）', origin: 'levator_c_transverseR', via: ['levator_lower_wrapR'], insertion: 'levator_scapula_sup_angleR', radius: 0.015, tendonRatio: 0.2 },
     ],
     poses: {
       setup: {
@@ -1073,8 +1075,8 @@ export const neckExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'elbow_jointR', label: '右臂高举屈肘 · 右手贴后颈稳定', kind: 'lock', offset: [-0.08, 0.04, 0] },
-      { socket: 'scapula_sup_angleR', label: '止点：肩胛骨内上角（上回旋旋低）', kind: 'insertion', offset: [-0.08, -0.02, -0.05] },
-      { socket: 'c_transverse_upperR', label: '起点：上段颈椎横突', kind: 'origin', offset: [-0.06, 0.02, -0.03] },
+      { socket: 'levator_scapula_sup_angleR', label: '止点：肩胛骨内上角（上回旋旋低）', kind: 'insertion', offset: [-0.08, -0.02, -0.05] },
+      { socket: 'levator_c_transverse_upperR', label: '起点：上段颈椎横突', kind: 'origin', offset: [-0.06, 0.02, -0.03] },
     ],
     mistakeCallouts: [
       { socket: 'elbow_jointR', label: '右肘外飘过低 + 驼背前塌', kind: 'warning', offset: [-0.08, 0.02, 0.04] },

@@ -1,0 +1,140 @@
+{
+  "steps": 100,
+  "breaths": [
+    0,
+    1
+  ],
+  "minimum": 0.7,
+  "maxThroughArm": 0.05,
+  "results": [
+    {
+      "slug": "latissimus-dorsi-standing",
+      "preset": "back",
+      "poses": 1010,
+      "samples": 58580,
+      "min": 0.9855661666840184,
+      "failed": 0,
+      "worst": {
+        "breath": 1,
+        "from": "resist",
+        "to": "deepen",
+        "step": 100,
+        "bundle": "lat-iliac-r",
+        "fraction": 0
+      }
+    },
+    {
+      "slug": "latissimus-dorsi-seated",
+      "preset": "backRight",
+      "poses": 1010,
+      "samples": 58580,
+      "min": 0.890454824852626,
+      "failed": 0,
+      "worst": {
+        "breath": 0,
+        "from": "setup",
+        "to": "mistake",
+        "step": 63,
+        "bundle": "lat-seat-thor",
+        "fraction": 0.9642857142857143
+      }
+    },
+    {
+      "slug": "teres-major",
+      "preset": "back",
+      "poses": 1010,
+      "samples": 29290,
+      "min": 0.790574217328995,
+      "failed": 0,
+      "worst": {
+        "breath": 0,
+        "from": "resist",
+        "to": "deepen",
+        "step": 100,
+        "bundle": "teres-major-r",
+        "fraction": 0
+      }
+    }
+  ],
+  "shoulderAndHip": [
+    {
+      "slug": "supraspinatus-1",
+      "preset": "scapulaTop",
+      "poses": 1010,
+      "samples": 29290,
+      "min": 1,
+      "failed": 0
+    },
+    {
+      "slug": "supraspinatus-2",
+      "preset": "scapulaBack",
+      "poses": 1010,
+      "samples": 29290,
+      "min": 1,
+      "failed": 0
+    },
+    {
+      "slug": "gluteus-maximus",
+      "preset": "sideRight",
+      "poses": 1010,
+      "samples": 58580,
+      "min": 0.9675062382008713,
+      "failed": 0,
+      "worst": {
+        "breath": 1,
+        "from": "setup",
+        "to": "mistake",
+        "step": 100,
+        "bundle": "glut-max-sup",
+        "fraction": 0.5357142857142857
+      }
+    }
+  ],
+  "neck": [
+    {
+      "slug": "levator-scapulae-1",
+      "preset": "backRight",
+      "poses": 1010,
+      "samples": 58580,
+      "min": 0.9391306636119748,
+      "failed": 0,
+      "occluded": 0,
+      "maxLeak": 0,
+      "worst": {
+        "breath": 0,
+        "from": "setup",
+        "to": "mistake",
+        "step": 100,
+        "bundle": "lev-scap-inf",
+        "fraction": 0.9285714285714286
+      }
+    },
+    {
+      "slug": "levator-scapulae-2",
+      "preset": "backRight",
+      "poses": 1010,
+      "samples": 58580,
+      "min": 0.9901416800363807,
+      "failed": 0,
+      "occluded": 130,
+      "maxLeak": 0,
+      "worst": {
+        "breath": 0,
+        "from": "setup",
+        "to": "mistake",
+        "step": 100,
+        "bundle": "lev2-sup",
+        "fraction": 1
+      }
+    },
+    {
+      "slug": "levator-scapulae-2",
+      "preset": "side",
+      "poses": 1010,
+      "samples": 43078,
+      "failed": 0,
+      "occluded": 43078,
+      "maxLeak": 0.0010182716813410303
+    }
+  ]
+}

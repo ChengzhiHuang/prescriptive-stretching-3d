@@ -6,10 +6,11 @@ import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { Vector3 } from 'three';
 import { posePaths } from '../../../src/scripts/posePaths.mjs';
+import { jointGrid } from '../../../src/scripts/contourGrid.mjs';
 import { HumanRig, sampleTransition } from '../../../src/engine/HumanRig';
 import { loadHumanSurface } from '../../../src/engine/HumanSurface';
 import { ALL_STRETCH_3D_LIST } from '../../../src/data/stretches/index';
-import { check, topology } from './checks.mjs';
+import { check, jointVolumes, retryMargins, topology } from './checks.mjs';
 
 const hash = b => createHash('sha256').update(b).digest('hex');
 function summary(values) {
@@ -29,12 +30,15 @@ export async function stress(cage, root, asset, reference, priorAsset) {
   const mesh = rig.root.getObjectByName('HumanSurface'), point = new Vector3();
   const skin = new Float64Array(cage.surfaceCount * 3);
   const regular = topology(cage, false), split = topology(cage, true);
+  const margins = retryMargins(regular, split);
+  const fineMargins = retryMargins(regular, split);
+  const volumes = jointVolumes(regular, split);
   const runs = [];
 
-  function sweep(steps, breath, id, segment) {
+  function sweep(steps, breath, ids, segment) {
     // The optional A/B test includes all standard poses plus the two
     // high-compression sweeps. Alternate execution order to reduce cache bias.
-    const compare = reference && (steps === 10 || steps >= 1000 || id === 27);
+    const compare = reference && (steps === 10 || steps >= 1000 || (ids?.length === 1 && ids[0] === 27));
     const times = [], previous = [];
     const measure = (kernel, elapsed) => {
       const start = performance.now();
@@ -67,6 +71,10 @@ export async function stress(cage, root, asset, reference, priorAsset) {
       if (cage.midpoint) adaptive++;
       cells += shape.rest.length;
       const j = check(cage, shape, label);
+      if (label !== 'neutral' && ((steps === 100 && !ids) || steps === 200)) {
+        (steps === 100 ? margins : fineMargins).sample(shape, label);
+        volumes.sample(shape, label, amount, steps);
+      }
       if (j < minimum) {
         minimum = j;
         minFrame = label;
@@ -74,7 +82,7 @@ export async function stress(cage, root, asset, reference, priorAsset) {
     };
     record({}, 'neutral');
     for (const [i, spec] of ALL_STRETCH_3D_LIST.entries()) {
-      if (id && id !== i + 1) continue;
+      if (ids && !ids.includes(i + 1)) continue;
       for (const [a, b] of posePaths(spec)) {
         if (segment && (a !== 'setup' || b !== 'mistake')) continue;
         const [first, last, increment] = segment || [0, steps, 1];
@@ -84,7 +92,7 @@ export async function stress(cage, root, asset, reference, priorAsset) {
       }
     }
     const result = {
-      motions: id ? [id] : '1-40', steps, breath,
+      motions: ids ?? '1-40', steps, breath,
       ...(segment && { path: 'setup-mistake', from: segment[0], through: segment[1], increment: segment[2] }),
       framesIncludingNeutral: times.length, adaptiveFrames: adaptive,
       everyCellChecked: true, cellChecks: cells, nonPositiveOrInvalidCells: 0,
@@ -102,14 +110,16 @@ export async function stress(cage, root, asset, reference, priorAsset) {
   sweep(10, 0);
   sweep(100, 0);
   sweep(10, 1);
-  sweep(100, 1, 7);
-  sweep(100, 1, 8);
-  sweep(100, 1, 27);
-  sweep(1000, 0, 27, [450, 650, 1]);
-  sweep(10000, 'wave', 27, [4500, 6500, 3]);
+  sweep(100, 1);
+  for (const breath of [0, .5, 1]) sweep(200, breath, jointGrid);
+  sweep(100, 1, [7]);
+  sweep(100, 1, [8]);
+  sweep(100, 1, [27]);
+  sweep(1000, 0, [27], [450, 650, 1]);
+  sweep(10000, 'wave', [27], [4500, 6500, 3]);
   return {
     recorded: new Date().toISOString(),
-    commandFromWeb: 'node scripts/anatomy/cage/verify.mjs --report ../docs/八期-体积求解.json',
+    commandFromWeb: 'node scripts/anatomy/cage/verify.mjs --report ../docs/九期-体积求解.json',
     platform: { node: process.version, os: process.platform, arch: process.arch, cpu: cpus()[0].model },
     ...(reference && {
       referenceSHA256: hash(readFileSync(priorAsset)),
@@ -121,10 +131,12 @@ export async function stress(cage, root, asset, reference, priorAsset) {
     method: [
       '调用网页的 sampleTransition、HumanRig、最终体表顶点和 TissueCage.solve。各组都包含一帧中立位，动作过渡按有向路径取样并保留两端。',
       'minJacobian 为各四面体有向体积除以中立位对应体积后的全局最小值。自适应细分帧按子四面体逐格复算。',
+      'jointVolumes 按绑定位置汇总两侧肩臂、腋下、髋和膝的分区体积，用各区单元有向体积之和除以中立位总量。maxChange 折算成每 1% 进度的变化，路径切换处重新计量。',
+      'retryMargins 另统计两档呼吸下第 13、27、29 项的双手与双肩最小单元体积比。fineMargins 统计同一条件下每 0.5% 的三个呼吸档位。区域保护门槛用于拦截局部重试导致的远端挤压。',
       'solveMs 只计 Node 中的生产求解器运行时间，不含姿势采样、组织顶点映射、绘制和逐格检查。各组样本存在重合。',
       'wave 使用 0.5 + 0.5 × sin(组内从零起算的帧号 × 2.513274)，每帧在 applyPose 前设置。',
       '通过表示受测样本的体表坐标保持不变，内部单元无倒置。组织三角面相交与相邻采样之间的连续运动需要专门检查。'
     ],
-    runs,
+    jointVolumes: volumes.report(), retryMargins: margins.report(), fineMargins: fineMargins.report(), runs,
   };
 }

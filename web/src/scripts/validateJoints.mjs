@@ -1,9 +1,40 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { Matrix3, Matrix4, Vector3 } from 'three';
+import { Matrix3, Matrix4, Triangle, Vector3 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { ALL_STRETCH_3D_LIST } from '../data/stretches/index.ts';
 import { HumanRig, sampleTransition } from '../engine/HumanRig.ts';
+import { CreaseAngle } from '../engine/CreaseAngle.ts';
+
+// Exercise the signed squared-cosine fast path on both sides of 90°.
+// An inactive edge must be bit-stable. A correction must preserve the
+// centroid and must not move a point outside the four-vertex stencil.
+for (const limit of [52, 122]) {
+  for (const direction of [-1, 1]) {
+    for (const delta of [-15, 35]) {
+      const angle = (limit + delta) * Math.PI / 180;
+      const edge = new CreaseAngle();
+      edge.add(0, 1, 2, 3, limit);
+      const xyz = new Float64Array([
+        -0.01, 0, 0, 0.01, 0, 0, 0.002, 0.01, 0,
+        0, -0.008 * Math.cos(angle), direction * 0.008 * Math.sin(angle), 1, 2, 3,
+      ]);
+      const initial = xyz.slice();
+      const points = () => [0, 3, 6, 9].map(i => new Vector3().fromArray(xyz, i));
+      const centre = () => points().reduce((sum, p) => sum.add(p), new Vector3()).multiplyScalar(0.25);
+      const before = centre();
+      edge.solve(xyz);
+      if (delta < 0) assert.deepEqual(xyz, initial);
+      assert.deepEqual(xyz.subarray(12), initial.subarray(12));
+      assert(centre().distanceTo(before) < 1e-12);
+      const [a, b, c, d] = points();
+      const left = Triangle.getNormal(a, b, c, new Vector3());
+      const right = Triangle.getNormal(b, a, d, new Vector3());
+      assert(left.lengthSq() > 0.99 && right.lengthSq() > 0.99);
+      assert(left.angleTo(right) * 180 / Math.PI < limit + 0.2);
+    }
+  }
+}
 
 // Measure the posed skin after FK, IK and support constraints, including the hidden side.
 const rig = new HumanRig();
@@ -14,6 +45,16 @@ scene.updateMatrixWorld(true);
 const geometry = source.geometry.applyMatrix4(source.bindMatrix);
 rig.attachSurface({ geometry, jointNames: source.skeleton.bones.map(b => b.name) });
 const mesh = rig.root.getObjectByName('HumanSurface');
+// A halo may read its neighbour's boundary. Two folds writing the same
+// delta would make the visible seam depend on lazy wrist creation order.
+for (const side of ['L', 'R']) mesh.prepareWrist(rig.joints['wrist' + side]);
+const writers = new Map();
+for (const fold of mesh.folds) {
+  for (const id of fold.vertices.slice(0, fold.active)) {
+    assert(!writers.has(id), `Overlapping joint corrections: ${writers.get(id)} / ${fold.bone.name}`);
+    writers.set(id, fold.bone.name);
+  }
+}
 const names = mesh.skeleton.bones.map(b => b.name);
 const { position, skinIndex, skinWeight } = geometry.attributes;
 const rest = Array.from({ length: position.count }, (_, i) => new Vector3().fromBufferAttribute(position, i));
@@ -213,6 +254,27 @@ for (const [slug,joint] of [['pectoralis-minor-standing','shoulderR'],['tensor-f
 }
 if (!process.env.JOINT_BASELINE) {
   assert.equal(all.length, 40);
+  // The fast boundary reader drives the tissue solver and the profile
+  // checks. Compare it to Three's independent skinned vertex accessor at
+  // every authored endpoint, including breathing while the pose is held.
+  const xyz = new Float64Array(position.count * 3);
+  const fast = new Vector3(), rendered = new Vector3();
+  let maxError = 0;
+  for (const spec of ALL_STRETCH_3D_LIST) for (const phase of poses) {
+    rig.setBreathing(0);
+    rig.applyPose(spec.poses[phase]);
+    for (const breath of [0, 0.5, 1]) {
+      rig.setBreathing(breath);
+      mesh.writeBoundary(xyz, fast);
+      for (let i = 0; i < position.count; i++) {
+        mesh.getVertexPosition(i, rendered);
+        maxError = Math.max(maxError, fast.fromArray(xyz, i * 3).distanceToSquared(rendered));
+      }
+      assert(maxError < 1e-18, spec.slug + ' boundary diverged at ' + phase + ' breath ' + breath);
+    }
+  }
+  rig.setBreathing(0);
+  console.log('Maximum difference between boundary readers (m)', Math.sqrt(maxError));
   const folds = geometry.userData.folds;
   assert.deepEqual(folds.map(p => p.joint).sort(), ['elbowL','elbowR','kneeL','kneeR','pelvis']);
   const affected = [...folds, ...geometry.userData.posteriorCaps].flatMap(patch =>

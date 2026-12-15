@@ -1,0 +1,3570 @@
+{
+  "desktop": {
+    "total": [
+      0,
+      0,
+      0
+    ],
+    "longest": 3.8353952186366476,
+    "poses": {
+      "13/setup": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      },
+      "13/stretch": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      },
+      "13/deepen": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      },
+      "14/setup": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      },
+      "14/stretch": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      },
+      "14/deepen": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "extended": {
+      "byView": {
+        "back": [
+          0,
+          0,
+          0,
+          164
+        ],
+        "rear": [
+          0,
+          0,
+          0,
+          445
+        ],
+        "axilla": [
+          0,
+          0,
+          0,
+          644
+        ],
+        "side": [
+          0,
+          0,
+          0,
+          26
+        ],
+        "front": [
+          0,
+          0,
+          0,
+          150
+        ]
+      },
+      "poses": {
+        "13/setup": {
+          "back": [
+            0,
+            0,
+            0,
+            11
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            84
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            128
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            48
+          ]
+        },
+        "13/stretch": {
+          "back": [
+            0,
+            0,
+            0,
+            24
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            51
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            81
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            49
+          ]
+        },
+        "13/deepen": {
+          "back": [
+            0,
+            0,
+            0,
+            25
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            45
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            38
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            34
+          ]
+        },
+        "14/setup": {
+          "back": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            47
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            88
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            5
+          ]
+        },
+        "14/stretch": {
+          "back": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            37
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            62
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            8
+          ]
+        },
+        "14/deepen": {
+          "back": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            18
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            43
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            6
+          ]
+        },
+        "4/setup": {
+          "back": [
+            0,
+            0,
+            0,
+            40
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            49
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            49
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "4/stretch": {
+          "back": [
+            0,
+            0,
+            0,
+            34
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            48
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            64
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            12
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "4/deepen": {
+          "back": [
+            0,
+            0,
+            0,
+            27
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            66
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            91
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            11
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "longest": 3.8353952186366476
+    },
+    "entryViews": {
+      "right": {
+        "back": [
+          0,
+          0,
+          0,
+          213
+        ],
+        "rear": [
+          0,
+          0,
+          0,
+          177
+        ],
+        "axilla": [
+          0,
+          0,
+          0,
+          16
+        ],
+        "side": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "left": {
+        "back": [
+          0,
+          0,
+          0,
+          116
+        ],
+        "rear": [
+          0,
+          0,
+          0,
+          105
+        ],
+        "axilla": [
+          0,
+          0,
+          0,
+          82
+        ],
+        "side": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0,
+          24
+        ]
+      }
+    },
+    "catalogue": {
+      "paths": 211,
+      "frames": 493,
+      "views": 4930,
+      "exposed": [],
+      "exercises": [
+        {
+          "id": 1,
+          "slug": "upper-trapezius",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.9514985233836115,
+            "largestRecessMM2": 358,
+            "edgePose": "mistake",
+            "recessView": "deepen-setup/0.75/rear"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.5895583416567725,
+            "largestRecessMM2": 315,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 2,
+          "slug": "sternocleidomastoid",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5",
+            "stretch-deepen/0.5",
+            "resist-stretch/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.1294698522904643,
+            "largestRecessMM2": 216,
+            "edgePose": "mistake",
+            "recessView": "deepen-setup/0.75/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.079756797295206,
+            "largestRecessMM2": 147,
+            "edgePose": "setup",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 3,
+          "slug": "scalenes",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.517350775889644,
+            "largestRecessMM2": 342,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.470904181607932,
+            "largestRecessMM2": 368,
+            "edgePose": "stretch",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 4,
+          "slug": "suboccipitals",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.519041699074559,
+            "largestRecessMM2": 91,
+            "edgePose": "mistake",
+            "recessView": "deepen/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.689997315896054,
+            "largestRecessMM2": 69,
+            "edgePose": "mistake",
+            "recessView": "setup/axilla"
+          }
+        },
+        {
+          "id": 5,
+          "slug": "levator-scapulae-1",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.908683329361568,
+            "largestRecessMM2": 383,
+            "edgePose": "mistake",
+            "recessView": "setup-mistake/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.589894334622501,
+            "largestRecessMM2": 259,
+            "edgePose": "stretch",
+            "recessView": "setup-mistake/0.5/axilla"
+          }
+        },
+        {
+          "id": 6,
+          "slug": "levator-scapulae-2",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.774409312601621,
+            "largestRecessMM2": 191,
+            "edgePose": "mistake",
+            "recessView": "deepen/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.60332925881399,
+            "largestRecessMM2": 290,
+            "edgePose": "mistake",
+            "recessView": "deepen-setup/0.75/axilla"
+          }
+        },
+        {
+          "id": 7,
+          "slug": "pectoralis-major-1",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 5.778261043802558,
+            "largestRecessMM2": 200,
+            "edgePose": "setup-stretch/0.5",
+            "recessView": "mistake/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.810270341563461,
+            "largestRecessMM2": 492,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 8,
+          "slug": "pectoralis-major-2",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 6.021899419767813,
+            "largestRecessMM2": 157,
+            "edgePose": "setup",
+            "recessView": "deepen-setup/0.5/front"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.467567549697034,
+            "largestRecessMM2": 168,
+            "edgePose": "setup-stretch/0.5",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 9,
+          "slug": "pectoralis-minor-standing",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.284290048894068,
+            "largestRecessMM2": 159,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "setup-mistake/0.5/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.8116628548673974,
+            "largestRecessMM2": 496,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 10,
+          "slug": "pectoralis-minor-seated",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5",
+            "stretch-deepen/0.5",
+            "resist-stretch/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.7155354517746866,
+            "largestRecessMM2": 367,
+            "edgePose": "mistake",
+            "recessView": "setup-stretch/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.0437961083010627,
+            "largestRecessMM2": 363,
+            "edgePose": "deepen",
+            "recessView": "setup-stretch/0.5/back"
+          }
+        },
+        {
+          "id": 11,
+          "slug": "middle-trapezius-rhomboids-standing",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.620513022365991,
+            "largestRecessMM2": 155,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "setup/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.70721521392844,
+            "largestRecessMM2": 229,
+            "edgePose": "setup",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 12,
+          "slug": "middle-trapezius-rhomboids-seated",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.8828002741721996,
+            "largestRecessMM2": 116,
+            "edgePose": "deepen-setup/0.25",
+            "recessView": "setup/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.2443599062067445,
+            "largestRecessMM2": 343,
+            "edgePose": "mistake",
+            "recessView": "deepen/back"
+          }
+        },
+        {
+          "id": 13,
+          "slug": "latissimus-dorsi-standing",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 5.465288215402543,
+            "largestRecessMM2": 179,
+            "edgePose": "mistake",
+            "recessView": "mistake/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.191323535991852,
+            "largestRecessMM2": 162,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "mistake/axilla"
+          }
+        },
+        {
+          "id": 14,
+          "slug": "latissimus-dorsi-seated",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.8353952186366476,
+            "largestRecessMM2": 207,
+            "edgePose": "deepen",
+            "recessView": "mistake/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.658747325743727,
+            "largestRecessMM2": 289,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 15,
+          "slug": "infraspinatus-1",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.319891967808574,
+            "largestRecessMM2": 104,
+            "edgePose": "mistake",
+            "recessView": "setup-mistake/0.5/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.8817975846626673,
+            "largestRecessMM2": 180,
+            "edgePose": "mistake",
+            "recessView": "setup/axilla"
+          }
+        },
+        {
+          "id": 16,
+          "slug": "infraspinatus-2",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.4238695893366557,
+            "largestRecessMM2": 211,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.809972035289512,
+            "largestRecessMM2": 497,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 17,
+          "slug": "teres-major",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 5.2007075965439045,
+            "largestRecessMM2": 175,
+            "edgePose": "deepen",
+            "recessView": "setup-mistake/0.5/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.53251656230052,
+            "largestRecessMM2": 320,
+            "edgePose": "deepen",
+            "recessView": "mistake/axilla"
+          }
+        },
+        {
+          "id": 18,
+          "slug": "supraspinatus-1",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.289330174858289,
+            "largestRecessMM2": 175,
+            "edgePose": "deepen",
+            "recessView": "setup-mistake/0.5/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.495344411710046,
+            "largestRecessMM2": 285,
+            "edgePose": "stretch",
+            "recessView": "stretch/axilla"
+          }
+        },
+        {
+          "id": 19,
+          "slug": "supraspinatus-2",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.163884537825103,
+            "largestRecessMM2": 141,
+            "edgePose": "stretch",
+            "recessView": "setup/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.257301438272707,
+            "largestRecessMM2": 235,
+            "edgePose": "setup",
+            "recessView": "deepen/back"
+          }
+        },
+        {
+          "id": 20,
+          "slug": "gluteus-maximus",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.6456885838238433,
+            "largestRecessMM2": 481,
+            "edgePose": "setup",
+            "recessView": "deepen/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.127279985012816,
+            "largestRecessMM2": 247,
+            "edgePose": "deepen",
+            "recessView": "deepen/back"
+          }
+        },
+        {
+          "id": 21,
+          "slug": "gluteus-medius-minimus",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.523478718943606,
+            "largestRecessMM2": 237,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.6469903095751928,
+            "largestRecessMM2": 248,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 22,
+          "slug": "piriformis-standing",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.5279769175170586,
+            "largestRecessMM2": 237,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.6460158547638524,
+            "largestRecessMM2": 248,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 23,
+          "slug": "piriformis-seated",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.527420982071551,
+            "largestRecessMM2": 242,
+            "edgePose": "setup",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.711523475597254,
+            "largestRecessMM2": 252,
+            "edgePose": "deepen",
+            "recessView": "deepen-setup/0.5/back"
+          }
+        },
+        {
+          "id": 24,
+          "slug": "quadratus-lumborum-lying",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.520347135417811,
+            "largestRecessMM2": 528,
+            "edgePose": "setup",
+            "recessView": "deepen-setup/0.25/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.744088918293779,
+            "largestRecessMM2": 199,
+            "edgePose": "deepen",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 25,
+          "slug": "quadratus-lumborum-seated",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5",
+            "stretch-deepen/0.5",
+            "resist-stretch/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.4179080421953816,
+            "largestRecessMM2": 187,
+            "edgePose": "deepen",
+            "recessView": "mistake/rear"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.0749241241978815,
+            "largestRecessMM2": 441,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 26,
+          "slug": "psoas-iliacus",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.049954993132681,
+            "largestRecessMM2": 228,
+            "edgePose": "mistake",
+            "recessView": "setup-mistake/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.271181819316921,
+            "largestRecessMM2": 280,
+            "edgePose": "deepen",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 27,
+          "slug": "rectus-femoris-supine",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.8384187129685925,
+            "largestRecessMM2": 94,
+            "edgePose": "setup",
+            "recessView": "stretch/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.540718752262734,
+            "largestRecessMM2": 157,
+            "edgePose": "deepen",
+            "recessView": "mistake/axilla"
+          }
+        },
+        {
+          "id": 28,
+          "slug": "rectus-femoris-kneeling",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.967467303162766,
+            "largestRecessMM2": 186,
+            "edgePose": "deepen",
+            "recessView": "mistake/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.865574390648471,
+            "largestRecessMM2": 522,
+            "edgePose": "setup",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 29,
+          "slug": "tensor-fasciae-latae",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.686722959149407,
+            "largestRecessMM2": 189,
+            "edgePose": "deepen",
+            "recessView": "stretch/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.502988901993329,
+            "largestRecessMM2": 350,
+            "edgePose": "setup",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 30,
+          "slug": "hamstrings",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.1967363527150776,
+            "largestRecessMM2": 334,
+            "edgePose": "setup-stretch/0.5",
+            "recessView": "deepen/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.8599495256289957,
+            "largestRecessMM2": 273,
+            "edgePose": "deepen-setup/0.25",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 31,
+          "slug": "short-adductors",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.6984896883146674,
+            "largestRecessMM2": 354,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.5972617596503875,
+            "largestRecessMM2": 238,
+            "edgePose": "setup",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 32,
+          "slug": "gracilis",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5",
+            "stretch-deepen/0.5",
+            "resist-stretch/0.5",
+            "stretch-setup/0.25",
+            "stretch-setup/0.5",
+            "stretch-setup/0.75"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.1567000733637993,
+            "largestRecessMM2": 196,
+            "edgePose": "setup-stretch/0.5",
+            "recessView": "setup-mistake/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.90339736578312,
+            "largestRecessMM2": 234,
+            "edgePose": "stretch",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 33,
+          "slug": "gastrocnemius",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5",
+            "stretch-deepen/0.5",
+            "resist-stretch/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.674392270955871,
+            "largestRecessMM2": 413,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.7811981398971626,
+            "largestRecessMM2": 430,
+            "edgePose": "deepen",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 34,
+          "slug": "soleus",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.7437494210630335,
+            "largestRecessMM2": 132,
+            "edgePose": "setup",
+            "recessView": "deepen-setup/0.25/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.693932345730049,
+            "largestRecessMM2": 128,
+            "edgePose": "setup",
+            "recessView": "deepen/axilla"
+          }
+        },
+        {
+          "id": 35,
+          "slug": "tibialis-anterior",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.1324414251579293,
+            "largestRecessMM2": 235,
+            "edgePose": "setup",
+            "recessView": "mistake/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.8122246871333556,
+            "largestRecessMM2": 502,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 36,
+          "slug": "biceps-brachii",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.2507096791731867,
+            "largestRecessMM2": 293,
+            "edgePose": "deepen",
+            "recessView": "resist-deepen/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.812455405414325,
+            "largestRecessMM2": 500,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 37,
+          "slug": "triceps-brachii",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.882666837229753,
+            "largestRecessMM2": 183,
+            "edgePose": "deepen",
+            "recessView": "setup-mistake/0.5/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.106340484697997,
+            "largestRecessMM2": 233,
+            "edgePose": "deepen",
+            "recessView": "mistake/axilla"
+          }
+        },
+        {
+          "id": 38,
+          "slug": "forearm-flexors",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.200939434587342,
+            "largestRecessMM2": 772,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 6.779149005437424,
+            "largestRecessMM2": 207,
+            "edgePose": "deepen",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 39,
+          "slug": "forearm-extensors",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.6320844720381213,
+            "largestRecessMM2": 717,
+            "edgePose": "deepen",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 6.80535669937126,
+            "largestRecessMM2": 216,
+            "edgePose": "deepen",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 40,
+          "slug": "extensor-carpi-radialis",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.630562993755002,
+            "largestRecessMM2": 175,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.425728120393839,
+            "largestRecessMM2": 275,
+            "edgePose": "setup",
+            "recessView": "deepen-setup/0.75/back"
+          }
+        }
+      ]
+    }
+  },
+  "mobile": {
+    "total": [
+      0,
+      0,
+      0
+    ],
+    "longest": 3.9741396899376067,
+    "poses": {
+      "13/setup": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      },
+      "13/stretch": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      },
+      "13/deepen": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      },
+      "14/setup": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      },
+      "14/stretch": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      },
+      "14/deepen": {
+        "back": [
+          0,
+          0,
+          0
+        ],
+        "rear": [
+          0,
+          0,
+          0
+        ],
+        "axilla": [
+          0,
+          0,
+          0
+        ],
+        "side": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "extended": {
+      "byView": {
+        "back": [
+          0,
+          0,
+          0,
+          218
+        ],
+        "rear": [
+          0,
+          0,
+          0,
+          470
+        ],
+        "axilla": [
+          0,
+          0,
+          0,
+          528
+        ],
+        "side": [
+          0,
+          0,
+          0,
+          29
+        ],
+        "front": [
+          0,
+          0,
+          0,
+          226
+        ]
+      },
+      "poses": {
+        "13/setup": {
+          "back": [
+            0,
+            0,
+            0,
+            24
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            67
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            115
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            58
+          ]
+        },
+        "13/stretch": {
+          "back": [
+            0,
+            0,
+            0,
+            34
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            55
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            74
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            57
+          ]
+        },
+        "13/deepen": {
+          "back": [
+            0,
+            0,
+            0,
+            33
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            45
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            39
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            51
+          ]
+        },
+        "14/setup": {
+          "back": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            70
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            67
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        "14/stretch": {
+          "back": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            50
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            41
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            18
+          ]
+        },
+        "14/deepen": {
+          "back": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            31
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            15
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            19
+          ]
+        },
+        "4/setup": {
+          "back": [
+            0,
+            0,
+            0,
+            41
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            50
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            40
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            8
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            5
+          ]
+        },
+        "4/stretch": {
+          "back": [
+            0,
+            0,
+            0,
+            46
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            47
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            60
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            7
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        "4/deepen": {
+          "back": [
+            0,
+            0,
+            0,
+            39
+          ],
+          "rear": [
+            0,
+            0,
+            0,
+            55
+          ],
+          "axilla": [
+            0,
+            0,
+            0,
+            77
+          ],
+          "side": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "front": [
+            0,
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "longest": 3.9741396899376067
+    },
+    "entryViews": {
+      "right": {
+        "back": [
+          0,
+          0,
+          0,
+          170
+        ],
+        "rear": [
+          0,
+          0,
+          0,
+          176
+        ],
+        "axilla": [
+          0,
+          0,
+          0,
+          26
+        ],
+        "side": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "front": [
+          0,
+          0,
+          0,
+          20
+        ]
+      },
+      "left": {
+        "back": [
+          0,
+          0,
+          0,
+          114
+        ],
+        "rear": [
+          0,
+          0,
+          0,
+          99
+        ],
+        "axilla": [
+          0,
+          0,
+          0,
+          95
+        ],
+        "side": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "front": [
+          0,
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    "catalogue": {
+      "paths": 211,
+      "frames": 493,
+      "views": 4930,
+      "exposed": [],
+      "exercises": [
+        {
+          "id": 1,
+          "slug": "upper-trapezius",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.9609862313071673,
+            "largestRecessMM2": 336,
+            "edgePose": "mistake",
+            "recessView": "deepen-setup/0.75/rear"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.744961921640425,
+            "largestRecessMM2": 294,
+            "edgePose": "stretch",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 2,
+          "slug": "sternocleidomastoid",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5",
+            "stretch-deepen/0.5",
+            "resist-stretch/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.0076084856845795,
+            "largestRecessMM2": 225,
+            "edgePose": "mistake",
+            "recessView": "setup-mistake/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.012180524568836,
+            "largestRecessMM2": 146,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 3,
+          "slug": "scalenes",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.541956021098182,
+            "largestRecessMM2": 371,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.94605849530375,
+            "largestRecessMM2": 354,
+            "edgePose": "stretch",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 4,
+          "slug": "suboccipitals",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.5250170634775846,
+            "largestRecessMM2": 80,
+            "edgePose": "mistake",
+            "recessView": "deepen-setup/0.25/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.209268992752169,
+            "largestRecessMM2": 66,
+            "edgePose": "setup",
+            "recessView": "stretch/axilla"
+          }
+        },
+        {
+          "id": 5,
+          "slug": "levator-scapulae-1",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.9437878797954697,
+            "largestRecessMM2": 350,
+            "edgePose": "mistake",
+            "recessView": "setup-mistake/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.107488891016461,
+            "largestRecessMM2": 222,
+            "edgePose": "deepen-setup/0.25",
+            "recessView": "setup-mistake/0.5/axilla"
+          }
+        },
+        {
+          "id": 6,
+          "slug": "levator-scapulae-2",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.772112604631849,
+            "largestRecessMM2": 176,
+            "edgePose": "mistake",
+            "recessView": "deepen/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.054870833683365,
+            "largestRecessMM2": 238,
+            "edgePose": "deepen-setup/0.25",
+            "recessView": "deepen-setup/0.75/axilla"
+          }
+        },
+        {
+          "id": 7,
+          "slug": "pectoralis-major-1",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.929856923697638,
+            "largestRecessMM2": 170,
+            "edgePose": "setup-stretch/0.5",
+            "recessView": "mistake/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.933232834265376,
+            "largestRecessMM2": 490,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 8,
+          "slug": "pectoralis-major-2",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 6.129608338634605,
+            "largestRecessMM2": 171,
+            "edgePose": "setup",
+            "recessView": "mistake/front"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.342249308986111,
+            "largestRecessMM2": 182,
+            "edgePose": "setup-stretch/0.5",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 9,
+          "slug": "pectoralis-minor-standing",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.324653714219949,
+            "largestRecessMM2": 124,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "setup-mistake/0.5/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.9351947891670522,
+            "largestRecessMM2": 493,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 10,
+          "slug": "pectoralis-minor-seated",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5",
+            "stretch-deepen/0.5",
+            "resist-stretch/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.8140789683031793,
+            "largestRecessMM2": 332,
+            "edgePose": "deepen",
+            "recessView": "setup-stretch/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.073036820283784,
+            "largestRecessMM2": 331,
+            "edgePose": "deepen",
+            "recessView": "setup-stretch/0.5/back"
+          }
+        },
+        {
+          "id": 11,
+          "slug": "middle-trapezius-rhomboids-standing",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.2692668549001045,
+            "largestRecessMM2": 189,
+            "edgePose": "mistake",
+            "recessView": "setup/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.669187297408793,
+            "largestRecessMM2": 211,
+            "edgePose": "deepen",
+            "recessView": "setup-mistake/0.5/back"
+          }
+        },
+        {
+          "id": 12,
+          "slug": "middle-trapezius-rhomboids-seated",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.3050538727190157,
+            "largestRecessMM2": 147,
+            "edgePose": "deepen",
+            "recessView": "setup/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.7431765453664996,
+            "largestRecessMM2": 341,
+            "edgePose": "mistake",
+            "recessView": "deepen/back"
+          }
+        },
+        {
+          "id": 13,
+          "slug": "latissimus-dorsi-standing",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.41830722992046,
+            "largestRecessMM2": 150,
+            "edgePose": "mistake",
+            "recessView": "mistake/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.5934014633932065,
+            "largestRecessMM2": 147,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "mistake/axilla"
+          }
+        },
+        {
+          "id": 14,
+          "slug": "latissimus-dorsi-seated",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.8588562399198523,
+            "largestRecessMM2": 181,
+            "edgePose": "deepen",
+            "recessView": "mistake/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.3778362332896115,
+            "largestRecessMM2": 278,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 15,
+          "slug": "infraspinatus-1",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.7185891136850455,
+            "largestRecessMM2": 120,
+            "edgePose": "mistake",
+            "recessView": "setup-mistake/0.5/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.102618352422546,
+            "largestRecessMM2": 196,
+            "edgePose": "mistake",
+            "recessView": "resist-deepen/0.5/axilla"
+          }
+        },
+        {
+          "id": 16,
+          "slug": "infraspinatus-2",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.5460950990013886,
+            "largestRecessMM2": 236,
+            "edgePose": "mistake",
+            "recessView": "setup-mistake/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.936367169230836,
+            "largestRecessMM2": 492,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 17,
+          "slug": "teres-major",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 5.2669854325153596,
+            "largestRecessMM2": 144,
+            "edgePose": "deepen",
+            "recessView": "setup-mistake/0.5/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.042758518139708,
+            "largestRecessMM2": 362,
+            "edgePose": "deepen-setup/0.5",
+            "recessView": "mistake/axilla"
+          }
+        },
+        {
+          "id": 18,
+          "slug": "supraspinatus-1",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.885850890658932,
+            "largestRecessMM2": 192,
+            "edgePose": "deepen",
+            "recessView": "mistake/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.157395650575716,
+            "largestRecessMM2": 291,
+            "edgePose": "setup",
+            "recessView": "stretch/axilla"
+          }
+        },
+        {
+          "id": 19,
+          "slug": "supraspinatus-2",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.7656054938269645,
+            "largestRecessMM2": 151,
+            "edgePose": "stretch",
+            "recessView": "setup/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.9507404690541774,
+            "largestRecessMM2": 198,
+            "edgePose": "setup",
+            "recessView": "deepen/back"
+          }
+        },
+        {
+          "id": 20,
+          "slug": "gluteus-maximus",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.260067365899823,
+            "largestRecessMM2": 459,
+            "edgePose": "setup",
+            "recessView": "resist-deepen/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.8481511147472784,
+            "largestRecessMM2": 199,
+            "edgePose": "setup",
+            "recessView": "deepen/back"
+          }
+        },
+        {
+          "id": 21,
+          "slug": "gluteus-medius-minimus",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.6268269001671802,
+            "largestRecessMM2": 269,
+            "edgePose": "mistake",
+            "recessView": "mistake/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.376439194659024,
+            "largestRecessMM2": 234,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 22,
+          "slug": "piriformis-standing",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.6318427857575624,
+            "largestRecessMM2": 267,
+            "edgePose": "mistake",
+            "recessView": "mistake/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.375320578227891,
+            "largestRecessMM2": 234,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 23,
+          "slug": "piriformis-seated",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.4601571972186322,
+            "largestRecessMM2": 225,
+            "edgePose": "deepen",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.4791293420506677,
+            "largestRecessMM2": 246,
+            "edgePose": "setup",
+            "recessView": "deepen-setup/0.5/back"
+          }
+        },
+        {
+          "id": 24,
+          "slug": "quadratus-lumborum-lying",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.226665143778853,
+            "largestRecessMM2": 508,
+            "edgePose": "setup",
+            "recessView": "deepen-setup/0.25/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.5251966610041383,
+            "largestRecessMM2": 195,
+            "edgePose": "deepen",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 25,
+          "slug": "quadratus-lumborum-seated",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5",
+            "stretch-deepen/0.5",
+            "resist-stretch/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.4839620390845285,
+            "largestRecessMM2": 173,
+            "edgePose": "setup",
+            "recessView": "mistake/rear"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.9135803461054124,
+            "largestRecessMM2": 435,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "setup-mistake/0.5/back"
+          }
+        },
+        {
+          "id": 26,
+          "slug": "psoas-iliacus",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.743399789133613,
+            "largestRecessMM2": 194,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.5541677538725747,
+            "largestRecessMM2": 251,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 27,
+          "slug": "rectus-femoris-supine",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.8355498465637323,
+            "largestRecessMM2": 104,
+            "edgePose": "setup",
+            "recessView": "stretch/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 6.166794331686766,
+            "largestRecessMM2": 158,
+            "edgePose": "deepen",
+            "recessView": "setup/axilla"
+          }
+        },
+        {
+          "id": 28,
+          "slug": "rectus-femoris-kneeling",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.9754954737860255,
+            "largestRecessMM2": 182,
+            "edgePose": "deepen",
+            "recessView": "mistake/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.0279876460941795,
+            "largestRecessMM2": 501,
+            "edgePose": "deepen",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 29,
+          "slug": "tensor-fasciae-latae",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.2110468773806553,
+            "largestRecessMM2": 156,
+            "edgePose": "deepen",
+            "recessView": "mistake/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.738970687656105,
+            "largestRecessMM2": 351,
+            "edgePose": "deepen",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 30,
+          "slug": "hamstrings",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.9819965894646936,
+            "largestRecessMM2": 325,
+            "edgePose": "setup-stretch/0.5",
+            "recessView": "deepen/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.5715948033361804,
+            "largestRecessMM2": 257,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 31,
+          "slug": "short-adductors",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.679594927710691,
+            "largestRecessMM2": 348,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.4373479718162683,
+            "largestRecessMM2": 238,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 32,
+          "slug": "gracilis",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5",
+            "stretch-deepen/0.5",
+            "resist-stretch/0.5",
+            "stretch-setup/0.25",
+            "stretch-setup/0.5",
+            "stretch-setup/0.75"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.145988219849426,
+            "largestRecessMM2": 199,
+            "edgePose": "stretch",
+            "recessView": "mistake/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.194802402630778,
+            "largestRecessMM2": 221,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 33,
+          "slug": "gastrocnemius",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5",
+            "stretch-deepen/0.5",
+            "resist-stretch/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.647869809062231,
+            "largestRecessMM2": 393,
+            "edgePose": "mistake",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.9107849834108483,
+            "largestRecessMM2": 387,
+            "edgePose": "deepen-setup/0.25",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 34,
+          "slug": "soleus",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.717223780933689,
+            "largestRecessMM2": 142,
+            "edgePose": "setup",
+            "recessView": "deepen/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 3.5059282060415993,
+            "largestRecessMM2": 118,
+            "edgePose": "setup",
+            "recessView": "deepen/axilla"
+          }
+        },
+        {
+          "id": 35,
+          "slug": "tibialis-anterior",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 2.133427871021989,
+            "largestRecessMM2": 288,
+            "edgePose": "setup",
+            "recessView": "mistake/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.930306849262922,
+            "largestRecessMM2": 507,
+            "edgePose": "mistake",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 36,
+          "slug": "biceps-brachii",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.8006521227661776,
+            "largestRecessMM2": 294,
+            "edgePose": "setup",
+            "recessView": "deepen-setup/0.25/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 2.9373773849214344,
+            "largestRecessMM2": 489,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "mistake/back"
+          }
+        },
+        {
+          "id": 37,
+          "slug": "triceps-brachii",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 4.935494982680849,
+            "largestRecessMM2": 162,
+            "edgePose": "deepen",
+            "recessView": "mistake/axilla"
+          },
+          "left": {
+            "maxDeltoidRatio": 5.635466375798373,
+            "largestRecessMM2": 302,
+            "edgePose": "deepen",
+            "recessView": "mistake/axilla"
+          }
+        },
+        {
+          "id": 38,
+          "slug": "forearm-flexors",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.9852958621069763,
+            "largestRecessMM2": 779,
+            "edgePose": "setup-mistake/0.5",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 6.951674441163485,
+            "largestRecessMM2": 215,
+            "edgePose": "deepen",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 39,
+          "slug": "forearm-extensors",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.2848789678221073,
+            "largestRecessMM2": 697,
+            "edgePose": "deepen",
+            "recessView": "setup/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 6.977508954153851,
+            "largestRecessMM2": 209,
+            "edgePose": "deepen",
+            "recessView": "setup/back"
+          }
+        },
+        {
+          "id": 40,
+          "slug": "extensor-carpi-radialis",
+          "samples": [
+            "setup",
+            "stretch",
+            "resist",
+            "deepen",
+            "mistake",
+            "setup-stretch/0.5",
+            "stretch-resist/0.5",
+            "resist-deepen/0.5",
+            "deepen-setup/0.25",
+            "deepen-setup/0.5",
+            "deepen-setup/0.75",
+            "setup-mistake/0.5"
+          ],
+          "right": {
+            "maxDeltoidRatio": 3.4457033527635574,
+            "largestRecessMM2": 152,
+            "edgePose": "mistake",
+            "recessView": "setup-mistake/0.5/back"
+          },
+          "left": {
+            "maxDeltoidRatio": 4.680388957643981,
+            "largestRecessMM2": 262,
+            "edgePose": "mistake",
+            "recessView": "mistake/rear"
+          }
+        }
+      ]
+    }
+  }
+}

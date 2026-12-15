@@ -1,6 +1,7 @@
 import './styles.css';
 import { upperTrapeziusSpec } from './data/stretches/upperTrapezius';
 import { fetchModelBytes } from './engine/modelBytes';
+import SurfaceParser from './engine/surface.worker?worker&inline';
 import type { AnatomyMode, AnatomyState, Stage3D, StageTelemetry } from './engine/Stage3D';
 import type { BookIndexData, BookStretchEntry, PnfPhaseId, Stretch3DSpec } from './engine/types';
 
@@ -18,6 +19,21 @@ const SPEEDS = [1.0, 0.5, 1.5];
 const LAST_STRETCH_PAGE = 117;
 
 const regions = import.meta.glob<{ default: Stretch3DSpec[] }>('./data/stretches/regions/*.ts');
+
+// On a warm module download the import can resolve inside the document's
+// load task. Let navigation and input finish before creating WebGL. A slow
+// unrelated resource must not make the renderer wait for the whole page.
+function yieldDuringLoad(): Promise<void> {
+  return new Promise(resolve => {
+    const fallback = window.setTimeout(ready, 16);
+    window.addEventListener('load', ready);
+    function ready() {
+      window.clearTimeout(fallback);
+      window.removeEventListener('load', ready);
+      window.setTimeout(resolve, 0);
+    }
+  });
+}
 
 // Keep icon metrics stable across platforms without requesting an emoji font.
 const icons = {
@@ -114,7 +130,7 @@ class Pure3DCompanionApp {
 
   public init(): void {
     // Start parsing the renderer alongside the model and the first DOM pass.
-    const model = fetchModelBytes();
+    const model = fetchModelBytes(SurfaceParser);
     const engine = import('./engine/Stage3D');
     this.buildShell();
     this.applyLayout();
@@ -129,13 +145,14 @@ class Pure3DCompanionApp {
     if (!this.mobileMedia.matches || this.mobilePanel === 'directory') this.buildSidebarList();
   }
 
-  private async prepareStage(model = fetchModelBytes(), engine = import('./engine/Stage3D')): Promise<void> {
+  private async prepareStage(model = fetchModelBytes(SurfaceParser), engine = import('./engine/Stage3D')): Promise<void> {
     const request = ++this.stageRequest;
     this.stage3D?.dispose();
     this.stage3D = undefined;
     this.setStageState('loading');
     try {
       const { Stage3D } = await engine;
+      if (document.readyState === 'interactive' && !document.hidden) await yieldDuringLoad();
       if (request !== this.stageRequest) return;
       const stage = new Stage3D(
         document.getElementById('stage3d-canvas')!,

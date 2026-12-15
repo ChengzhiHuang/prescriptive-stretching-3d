@@ -51,7 +51,7 @@ export class HipContact {
         const onSide = x * center.x > 0;
         // The two ramps meet the unmodified thigh and iliac crest with
         // zero derivative. Keep the unmodified joint weights elsewhere.
-        const release = ramp(y, .70, .75) * (1 - ramp(y, .886, .96));
+        const release = ramp(y, .62, .787) * (1 - ramp(y, .886, .96));
         let thigh = 0, fold = 0;
         if (release) for (let k = 0; k < 4; k++) {
           const index = skinIndex.getComponent(id, k);

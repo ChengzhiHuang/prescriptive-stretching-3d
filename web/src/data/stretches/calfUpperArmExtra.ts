@@ -33,7 +33,7 @@ export const calfUpperArmExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'doorframe', position: [0.15, 0, 0.26] }],
     fascicles: [
-      { id: 'soleus-main', window: 'calfBackR', label: '比目鱼肌（胫腓骨上段后面 → 跟腱 → 跟骨）', origin: 'tibia_post_upperR', via: ['achilles_midR'], insertion: 'calcaneusR', radius: 0.022, tendonRatio: 0.3 },
+      { id: 'soleus-main', window: 'calfBackR', label: '比目鱼肌（胫腓骨上段后面 → 跟腱 → 跟骨）', origin: 'tibia_post_upperR', via: ['soleus_achilles_midR'], insertion: 'soleus_calcaneusR', radius: 0.022, tendonRatio: 0.3 },
     ],
     poses: {
       setup: {
@@ -154,7 +154,7 @@ export const calfUpperArmExtraSpecs: Stretch3DSpec[] = [
     callouts: [
       { socket: 'knee_jointR', label: '全程保持右膝弯曲（屏蔽腓肠肌）', kind: 'lock', offset: [-0.12, 0.03, 0.04] },
       { socket: 'tibia_post_upperR', label: '起点：胫腓骨后上方（不跨膝）', kind: 'origin', offset: [-0.1, 0, -0.05] },
-      { socket: 'calcaneusR', label: '止点：跟骨结节（脚跟留地）', kind: 'insertion', offset: [-0.1, 0.02, -0.05] },
+      { socket: 'soleus_calcaneusR', label: '止点：跟骨结节（脚跟留地）', kind: 'insertion', offset: [-0.1, 0.02, -0.05] },
     ],
     mistakeCallouts: [
       { socket: 'knee_jointR', label: '右膝伸得太直（张力被腓肠肌抢走）', kind: 'warning', offset: [-0.12, 0.03, 0.04] },
@@ -212,7 +212,7 @@ export const calfUpperArmExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'bench', position: [-0.14, 0, -0.54], rotationY: 90, scale: [1.06, 1.531, 0.65] }],
     fascicles: [
-      { id: 'tib-ant-main', window: 'shinR', label: '胫骨前肌（胫骨外侧 → 跨踝前 → 第1跖骨底）', origin: 'tibia_lat_shaftR', via: ['ankle_ant_retinaculumR'], insertion: 'medial_cuneiformR', radius: 0.017, tendonRatio: 0.32 },
+      { id: 'tib-ant-main', window: 'shinR', label: '胫骨前肌（胫骨外侧 → 跨踝前 → 第1跖骨底）', origin: 'tibialis_lateral_shaftR', via: ['tibialis_ankle_ant_retinaculumR'], insertion: 'tibialis_medial_cuneiformR', radius: 0.017, tendonRatio: 0.32 },
     ],
     poses: {
       setup: {
@@ -345,8 +345,8 @@ export const calfUpperArmExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'calcaneusR', label: '右手握脚跟向前下方推压', kind: 'lock', offset: [-0.1, 0.05, -0.04] },
-      { socket: 'tibia_lat_shaftR', label: '起点：胫骨外侧面', kind: 'origin', offset: [-0.1, 0.02, 0.04] },
-      { socket: 'medial_cuneiformR', label: '止点：内侧楔骨与第1跖骨底（搁软垫）', kind: 'insertion', offset: [-0.1, -0.04, 0.04] },
+      { socket: 'tibialis_lateral_shaftR', label: '起点：胫骨外侧面', kind: 'origin', offset: [-0.1, 0.02, 0.04] },
+      { socket: 'tibialis_medial_cuneiformR', label: '止点：内侧楔骨与第1跖骨底（搁软垫）', kind: 'insertion', offset: [-0.1, -0.04, 0.04] },
     ],
     mistakeCallouts: [
       { socket: 'knee_jointR', label: '凳面过低导致过度屈膝挤压关节', kind: 'warning', offset: [-0.1, 0.04, 0.04] },
@@ -402,8 +402,8 @@ export const calfUpperArmExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'bar', position: [0, 0.16, -0.56] }],
     fascicles: [
-      { id: 'biceps-long', window: 'upperArmFrontR', label: '肱二头肌（长头：盂上结节 → 桡骨粗隆）', origin: 'supraglenoid_tubercleR', via: ['shoulder_ant_capsuleR', 'humerus_bicipital_ridgeR'], insertion: 'radial_tuberosityR', radius: 0.017, tendonRatio: 0.26 },
-      { id: 'biceps-short', window: 'upperArmFrontR', label: '肱二头肌（短头：喙突 → 桡骨粗隆）', origin: 'coracoidR', via: ['shoulder_ant_capsuleR'], insertion: 'radial_tuberosityR', radius: 0.017, tendonRatio: 0.24 },
+      { id: 'biceps-long', window: 'upperArmFrontR', label: '肱二头肌（长头：盂上结节 → 桡骨粗隆）', origin: 'biceps_supraglenoid_tubercleR', via: ['biceps_shoulder_ant_capsuleR', 'biceps_humerus_bicipital_ridgeR'], insertion: 'biceps_radial_tuberosityR', radius: 0.017, tendonRatio: 0.26 },
+      { id: 'biceps-short', window: 'upperArmFrontR', label: '肱二头肌（短头：喙突 → 桡骨粗隆）', origin: 'biceps_coracoidR', via: ['biceps_shoulder_ant_capsuleR'], insertion: 'biceps_radial_tuberosityR', radius: 0.017, tendonRatio: 0.24 },
     ],
     poses: {
       setup: {
@@ -537,8 +537,8 @@ export const calfUpperArmExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'handR', label: '右臂内旋：手背搁杆 · 拇指朝身体', kind: 'lock', offset: [0, 0.05, -0.04] },
-      { socket: 'coracoidR', label: '起点：盂上结节与喙突（上身直立）', kind: 'origin', offset: [-0.08, 0.04, 0.04] },
-      { socket: 'radial_tuberosityR', label: '止点：桡骨粗隆（右臂后伸）', kind: 'insertion', offset: [-0.09, -0.02, -0.04] },
+      { socket: 'biceps_coracoidR', label: '起点：盂上结节与喙突（上身直立）', kind: 'origin', offset: [-0.08, 0.04, 0.04] },
+      { socket: 'biceps_radial_tuberosityR', label: '止点：桡骨粗隆（右臂后伸）', kind: 'insertion', offset: [-0.09, -0.02, -0.04] },
     ],
     mistakeCallouts: [
       { socket: 'handR', label: '手臂外旋转向错误 + 上身弯腰前倾', kind: 'warning', offset: [0, 0.05, -0.04] },
@@ -597,8 +597,8 @@ export const calfUpperArmExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'wall', position: [-0.67, 0, -0.14], rotationY: 8 }],
     fascicles: [
-      { id: 'triceps-long', window: 'upperArmBackR', label: '肱三头肌（长头：盂下结节 → 尺骨鹰嘴）', origin: 'infraglenoid_tubercleR', via: ['shoulder_inf_capsuleR', 'humerus_post_shaftR', 'elbow_post_wrapR'], insertion: 'olecranonR', radius: 0.019, tendonRatio: 0.24 },
-      { id: 'triceps-lat', window: 'upperArmBackR', label: '肱三头肌（外侧头：肱骨后面 → 尺骨鹰嘴）', origin: 'humerus_post_shaftR', via: ['elbow_post_wrapR'], insertion: 'olecranonR', radius: 0.018, tendonRatio: 0.22 },
+      { id: 'triceps-long', window: 'upperArmBackR', label: '肱三头肌（长头：盂下结节 → 尺骨鹰嘴）', origin: 'triceps_infraglenoid_tubercleR', via: ['triceps_proximalR', 'triceps_humerus_post_shaftR', 'triceps_elbow_post_wrapR'], insertion: 'triceps_olecranonR', radius: 0.019, tendonRatio: 0.24 },
+      { id: 'triceps-lat', window: 'upperArmBackR', label: '肱三头肌（外侧头：肱骨后面 → 尺骨鹰嘴）', origin: 'triceps_humerus_post_shaftR', via: ['triceps_elbow_post_wrapR'], insertion: 'triceps_olecranonR', radius: 0.018, tendonRatio: 0.22 },
     ],
     poses: {
       setup: {
@@ -732,9 +732,9 @@ export const calfUpperArmExtraSpecs: Stretch3DSpec[] = [
       },
     ],
     callouts: [
-      { socket: 'olecranonR', label: '止点：尺骨鹰嘴（尽量深屈右肘并上顶）', kind: 'insertion', offset: [-0.08, 0.05, 0] },
+      { socket: 'triceps_olecranonR', label: '止点：尺骨鹰嘴（尽量深屈右肘并上顶）', kind: 'insertion', offset: [-0.08, 0.05, 0] },
       { socket: 'infraglenoid_tubercleR', label: '起点：肩胛骨盂下结节（贴墙固定）', kind: 'lock', offset: [-0.08, -0.02, -0.05] },
-      { socket: 'humerus_post_shaftR', label: '上臂后侧三头肌腹', kind: 'origin', offset: [-0.1, 0, -0.04] },
+      { socket: 'triceps_humerus_post_shaftR', label: '上臂后侧三头肌腹', kind: 'origin', offset: [-0.1, 0, -0.04] },
     ],
     mistakeCallouts: [
       { socket: 'olecranonR', label: '右肘弯曲不足 + 低头塌腰代偿', kind: 'warning', offset: [-0.09, 0.04, 0] },

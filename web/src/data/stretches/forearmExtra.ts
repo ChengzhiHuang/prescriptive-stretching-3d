@@ -33,8 +33,8 @@ export const forearmExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'table', position: [0, 0, 0.59], scale: [1, 1.171, 1] }],
     fascicles: [
-      { id: 'flex-superficial', window: 'forearmPalmR', label: '指浅/深屈肌与桡侧腕屈肌', origin: 'humerus_med_epicondyleR', via: ['wrist_palmarR'], insertion: 'palm_fingersR', radius: 0.016, tendonRatio: 0.32 },
-      { id: 'flex-ulnaris', window: 'forearmPalmR', label: '尺侧腕屈肌与掌长肌', origin: 'humerus_med_epicondyleR', via: ['wrist_palmarR'], insertion: 'handR', radius: 0.014, tendonRatio: 0.28 },
+      { id: 'flex-superficial', window: 'forearmPalmR', label: '指浅/深屈肌与桡侧腕屈肌', origin: 'flexor_humerus_med_epicondyleR', via: ['flexor_midR', 'flexor_distalR', 'flexor_carpal_tunnelR', 'palm_wrapR'], insertion: 'palm_fingers_flexorR', radius: 0.016, tendonRatio: 0.32 },
+      { id: 'flex-ulnaris', window: 'forearmPalmR', label: '尺侧腕屈肌与掌长肌', origin: 'flexor_humerus_med_epicondyleR', via: ['ulnaris_midR', 'ulnaris_distalR', 'ulnaris_wrapR'], insertion: 'flexor_pisiformR', radius: 0.014, tendonRatio: 0.28 },
     ],
     poses: {
       setup: {
@@ -178,7 +178,7 @@ export const forearmExtraSpecs: Stretch3DSpec[] = [
     callouts: [
       { socket: 'elbow_jointR', label: '右肘 180° 完全伸直稳住', kind: 'lock', offset: [-0.1, 0.03, 0] },
       { socket: 'palm_fingersR', label: '指尖朝自己平贴桌 · 左手盖住手指', kind: 'lock', offset: [0, 0.05, 0.04] },
-      { socket: 'humerus_med_epicondyleR', label: '起点：肱骨内上髁（肘内侧）', kind: 'origin', offset: [0.08, 0.02, 0] },
+      { socket: 'flexor_humerus_med_epicondyleR', label: '起点：肱骨内上髁（肘内侧）', kind: 'origin', offset: [0.08, 0.02, 0] },
     ],
     mistakeCallouts: [
       { socket: 'elbow_jointR', label: '右肘弯曲 + 桌面过高手指翘起', kind: 'warning', offset: [-0.1, 0.03, 0] },
@@ -243,8 +243,8 @@ export const forearmExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'table', position: [0, 0, 0.59], scale: [1, 1.197, 1] }],
     fascicles: [
-      { id: 'ext-digitorum', window: 'forearmBackR', label: '指伸肌与小指伸肌（外上髁 → 手背指腱）', origin: 'humerus_lat_epicondyleR', via: ['wrist_dorsalR'], insertion: 'dorsal_fingersR', radius: 0.016, tendonRatio: 0.34 },
-      { id: 'ext-ulnaris', window: 'forearmBackR', label: '尺侧腕伸肌（外上髁 → 腕背尺侧）', origin: 'humerus_lat_epicondyleR', via: ['wrist_ulnarR'], insertion: 'metacarpal_5R', radius: 0.014, tendonRatio: 0.28 },
+      { id: 'ext-digitorum', window: 'forearmBackR', label: '指伸肌与小指伸肌（外上髁 → 手背指腱）', origin: 'extensor_humerus_lat_epicondyleR', via: ['extensor_midR', 'extensor_wrist_dorsalR', 'metacarpal_midR'], insertion: 'dorsal_fingers_extensorR', radius: 0.016, tendonRatio: 0.34 },
+      { id: 'ext-ulnaris', window: 'forearmBackR', label: '尺侧腕伸肌（外上髁 → 腕背尺侧）', origin: 'extensor_humerus_lat_epicondyleR', via: ['extensor_midR', 'extensor_wrist_ulnarR'], insertion: 'metacarpal_5_extensorR', radius: 0.014, tendonRatio: 0.28 },
     ],
     poses: {
       setup: {
@@ -387,7 +387,7 @@ export const forearmExtraSpecs: Stretch3DSpec[] = [
     callouts: [
       { socket: 'handR', label: '右手紧握拳头 · 手背贴软垫（左手包握）', kind: 'lock', offset: [0, 0.05, 0.04] },
       { socket: 'elbow_jointR', label: '右肘 180° 完全伸直稳住', kind: 'lock', offset: [-0.1, 0.03, 0] },
-      { socket: 'humerus_lat_epicondyleR', label: '起点：肱骨外上髁（网球肘附着点）', kind: 'origin', offset: [-0.1, 0.02, -0.03] },
+      { socket: 'extensor_humerus_lat_epicondyleR', label: '起点：肱骨外上髁（网球肘附着点）', kind: 'origin', offset: [-0.1, 0.02, -0.03] },
     ],
     mistakeCallouts: [
       { socket: 'handR', label: '拳头松开未握紧 + 屈肘泄力', kind: 'warning', offset: [0, 0.05, 0.04] },
@@ -444,8 +444,8 @@ export const forearmExtraSpecs: Stretch3DSpec[] = [
     },
     props: [],
     fascicles: [
-      { id: 'ecrl-belly', window: 'forearmBackR', label: '桡侧腕长伸肌（外上髁上嵴 → 第2掌骨底）', origin: 'humerus_lat_epicondyleR', via: ['wrist_radialR'], insertion: 'metacarpal_2_3R', radius: 0.015, tendonRatio: 0.34 },
-      { id: 'ecrb-belly', window: 'forearmBackR', label: '桡侧腕短伸肌（外上髁 → 第3掌骨底）', origin: 'humerus_lat_epicondyleR', via: ['wrist_dorsalR'], insertion: 'metacarpal_3R', radius: 0.015, tendonRatio: 0.32 },
+      { id: 'ecrl-belly', window: 'forearmBackR', label: '桡侧腕长伸肌（外上髁上嵴 → 第2掌骨底）', origin: 'carpi_humerus_lat_epicondyleR', via: ['carpi_radial_midR', 'carpi_wrist_radialR'], insertion: 'metacarpal_radialR', radius: 0.015, tendonRatio: 0.34 },
+      { id: 'ecrb-belly', window: 'forearmBackR', label: '桡侧腕短伸肌（外上髁 → 第3掌骨底）', origin: 'carpi_humerus_lat_epicondyleR', via: ['carpi_radial_midR', 'carpi_wrist_dorsalR'], insertion: 'metacarpal_centralR', radius: 0.015, tendonRatio: 0.32 },
     ],
     poses: {
       setup: {
@@ -579,8 +579,8 @@ export const forearmExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'handR', label: '紧握拳 · 前臂内旋 + 左手包握深屈腕', kind: 'lock', offset: [0, -0.05, 0.05] },
-      { socket: 'humerus_lat_epicondyleR', label: '起点：肱骨外上髁上嵴', kind: 'origin', offset: [-0.1, 0.03, 0] },
-      { socket: 'metacarpal_2_3R', label: '止点：第2、第3掌骨底（鼠标手靶区）', kind: 'insertion', offset: [-0.1, 0.04, 0.04] },
+      { socket: 'carpi_humerus_lat_epicondyleR', label: '起点：肱骨外上髁上嵴', kind: 'origin', offset: [-0.1, 0.03, 0] },
+      { socket: 'metacarpal_radialR', label: '止点：第2、第3掌骨底（鼠标手靶区）', kind: 'insertion', offset: [-0.1, 0.04, 0.04] },
     ],
     mistakeCallouts: [
       { socket: 'elbow_jointR', label: '前臂未充分内旋 + 右肘未伸直', kind: 'warning', offset: [-0.1, 0.03, 0] },

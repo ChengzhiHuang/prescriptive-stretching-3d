@@ -1,4 +1,5 @@
 import { hipSwing } from './HipSwing';
+import { tissueLandmarks } from './TissueLandmarks';
 import { AnatomicalWindow } from './AnatomicalWindow';
 import type { MuscleWindowPass } from './MuscleWindowPass';
 import { JointSurface } from './JointSurface';
@@ -129,9 +130,27 @@ export function interpolatePoses(a: PoseAngles, b: PoseAngles, t: number): PoseA
   };
 }
 
+/** A nearly straight supporting arm amplifies millimetres of wrist travel
+ * into centimetres at the elbow. Allocate time by the solved arm's travel.
+ * A single parameter for the entire pose preserves both hands' contact
+ * and follows the same geometric path when interrupted or reversed. */
+export function pathProgress(spec: Stretch3DSpec, from: PoseId, to: PoseId, t: number): number {
+  const knots = spec.returnPace;
+  if (!knots || from !== 'deepen' || to !== 'setup' || t <= 0 || t >= 1) return t;
+  let lo = 0, hi = knots.length - 1;
+  while (hi > lo + 1) {
+    const mid = (lo + hi) >>> 1;
+    if (knots[mid][0] > t) hi = mid;
+    else lo = mid;
+  }
+  const [start, a] = knots[lo], [end, b] = knots[hi];
+  return a + (b - a) * ((t - start) / (end - start));
+}
+
 /** Sample the same authored path in the renderer and offline clearance tests. */
 export function sampleTransition(spec: Stretch3DSpec, from: keyof Stretch3DSpec['poses'],
   to: keyof Stretch3DSpec['poses'], t: number): PoseAngles {
+  t = pathProgress(spec, from, to, t);
   if (from === 'stretch' && to === 'resist' && spec.technique.resistance === 'hold') return spec.poses.resist;
   if (t <= 0) return spec.poses[from];
   if (t >= 1) return spec.poses[to];
@@ -176,7 +195,9 @@ export function sampleTransition(spec: Stretch3DSpec, from: keyof Stretch3DSpec[
 export class HumanRig {
   public readonly root = new THREE.Group();
   public readonly joints: Record<string, THREE.Bone> = {};
-  public readonly sockets: Record<string, THREE.Object3D> = {};
+  // Landmarks have a parent transform and a local point. Keeping them out
+  // of the scene graph avoids hundreds of unused world matrices per frame.
+  public readonly sockets: Record<string, { parent: THREE.Object3D; position: THREE.Vector3 }> = {};
   private shoulderShapes: { bone: THREE.Bone; index: number }[] = [];
   private readonly breathingRibs = new THREE.Group();
   private breathAmount = -1;
@@ -215,18 +236,19 @@ export class HumanRig {
 
   constructor(private readonly windowPass?: MuscleWindowPass) {
     this.buildHierarchy();
+    for (const [name, joint, x, y, z] of tissueLandmarks) {
+      if (!this.joints[joint] || this.sockets[name] || this.joints[name]) {
+        throw new Error(`Invalid tissue landmark ${name} on ${joint}`);
+      }
+      this.addSocket(name, this.joints[joint], x / 1000, y / 1000, z / 1000);
+    }
     this.root.updateMatrixWorld(true);
     for (const joint of Object.values(this.joints)) {
       this.inverseRestMatrices.set(joint, joint.matrixWorld.clone().invert());
     }
-    // Sockets are fixed offset markers. Only the joints carry actual motion.
-    for (const socket of Object.values(this.sockets)) {
-      socket.updateMatrix();
-      socket.matrixAutoUpdate = false;
-    }
   }
 
-  public attachSurface({ geometry, jointNames }: HumanSurface): boolean {
+  public attachSurface({ geometry, jointNames, rings }: HumanSurface): boolean {
     if (this.surface) return false;
     const bones = jointNames.map((name) => this.joints[name]);
     const assists: Record<string, number[]> = geometry.userData.assistWeights ?? {};
@@ -254,7 +276,7 @@ export class HumanRig {
     const crown = new THREE.Vector3().fromBufferAttribute(position, crownVertex)
       .applyMatrix4(this.inverseRestMatrices.get(this.joints.head)!);
 
-    const window = new AnatomicalWindow(geometry, jointNames);
+    const window = new AnatomicalWindow(geometry, jointNames, rings);
     const material = new THREE.MeshStandardMaterial({ color: 0xe0b79b, roughness: 0.66 });
     this.windowPass?.configureSkin(material, jointNames);
     const colorPass = new JointSurface(geometry, material, this.joints, window.neighbors);
@@ -318,7 +340,6 @@ export class HumanRig {
     this.xray = xray;
     const crown = xray && !this.atlasVisible ? this.skullCrown : (this.surface?.crown ?? this.fallbackCrown);
     this.sockets.head_crown.position.copy(crown);
-    this.sockets.head_crown.updateMatrix();
     this.skinMat.opacity = xray ? 0.1 : 0.34;
     this.syncSurfaceVisibility();
   }
@@ -344,13 +365,10 @@ export class HumanRig {
     return joint;
   }
 
-  private addSocket(name: string, parent: THREE.Object3D, x: number, y: number, z: number): THREE.Object3D {
-    const s = new THREE.Object3D();
-    s.name = name;
-    s.position.set(x, y, z);
-    parent.add(s);
-    this.sockets[name] = s;
-    return s;
+  private addSocket(name: string, parent: THREE.Object3D, x: number, y: number, z: number) {
+    const socket = { parent, position: new THREE.Vector3(x, y, z) };
+    this.sockets[name] = socket;
+    return socket;
   }
 
   private addLimbSegment(

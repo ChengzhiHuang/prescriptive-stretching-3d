@@ -1,0 +1,374 @@
+{
+  "notes": [
+    "两次求解使用同一份体表边界。只替换 WebAssembly 内部节点重试逻辑。",
+    "每个动作有 211 段全书路径中的 5 段，按每段进度 1% 和呼吸参数 0、1 取样。v8 另列七个旧版自适应回放。",
+    "按绑定姿态四面体中心的坐标划分检测区域，min 是区域内最小有向体积比，under001 与 under01 分别统计低于 0.1% 和 1% 的次数。",
+    "右手等区域按中立位材料坐标选取，包含内部支撑及很小的四面体。before 使用八期求解器，after 使用九期求解器。ridge-0 和 ridge-1 分别表示两档呼吸，historical 为七个历史复播姿态。每次输入完全相同的九期体表边界。"
+  ],
+  "actions": {
+    "13": {
+      "poses": 1010,
+      "before": {
+        "other": {
+          "checks": 69343570,
+          "min": 0.0006145465936822633,
+          "under001": 2,
+          "under01": 42,
+          "worst": "ridge-0/dense/13/setup-mistake/38"
+        },
+        "handR": {
+          "checks": 14157170,
+          "min": 0.00020000043892854277,
+          "under001": 3166,
+          "under01": 6446,
+          "worst": "ridge-0/dense/13/setup-mistake/37"
+        },
+        "handL": {
+          "checks": 14030920,
+          "min": 0.4482363255340742,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-1/dense/13/setup-mistake/100"
+        },
+        "shoulderR": {
+          "checks": 3893550,
+          "min": 0.00020021587114680457,
+          "under001": 432,
+          "under01": 853,
+          "worst": "ridge-1/dense/13/setup-mistake/37"
+        },
+        "shoulderL": {
+          "checks": 3927890,
+          "min": 0.00020024827333374825,
+          "under001": 36,
+          "under01": 82,
+          "worst": "ridge-0/dense/13/setup-mistake/38"
+        },
+        "pelvis": {
+          "checks": 16724590,
+          "min": 0.00032672870622274227,
+          "under001": 5,
+          "under01": 45,
+          "worst": "ridge-1/dense/13/setup-mistake/52"
+        }
+      },
+      "after": {
+        "other": {
+          "checks": 69343570,
+          "min": 0.010037965514288982,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-1/dense/13/resist-deepen/91"
+        },
+        "handR": {
+          "checks": 14157170,
+          "min": 0.001004071382539887,
+          "under001": 0,
+          "under01": 498,
+          "worst": "ridge-0/dense/13/setup-mistake/41"
+        },
+        "handL": {
+          "checks": 14030920,
+          "min": 0.4482363255340742,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-1/dense/13/setup-mistake/100"
+        },
+        "shoulderR": {
+          "checks": 3893550,
+          "min": 0.00020021587114680457,
+          "under001": 80,
+          "under01": 138,
+          "worst": "ridge-1/dense/13/setup-mistake/37"
+        },
+        "shoulderL": {
+          "checks": 3927890,
+          "min": 0.01000008488703725,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-1/dense/13/deepen-setup/18"
+        },
+        "pelvis": {
+          "checks": 16724590,
+          "min": 0.01001654462326279,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/13/setup-mistake/89"
+        }
+      }
+    },
+    "27": {
+      "poses": 1010,
+      "before": {
+        "other": {
+          "checks": 69343570,
+          "min": 0.001662035212144372,
+          "under001": 0,
+          "under01": 4804,
+          "worst": "ridge-1/dense/27/setup-mistake/15"
+        },
+        "handR": {
+          "checks": 14157170,
+          "min": 0.0005021693243293561,
+          "under001": 172,
+          "under01": 132966,
+          "worst": "ridge-0/dense/27/setup-mistake/15"
+        },
+        "handL": {
+          "checks": 14030920,
+          "min": 0.00011065032519182736,
+          "under001": 144,
+          "under01": 91198,
+          "worst": "ridge-0/dense/27/setup-mistake/15"
+        },
+        "shoulderR": {
+          "checks": 3893550,
+          "min": 0.0005000240671211225,
+          "under001": 30,
+          "under01": 18689,
+          "worst": "ridge-0/dense/27/setup-mistake/15"
+        },
+        "shoulderL": {
+          "checks": 3927890,
+          "min": 0.0005097533289235034,
+          "under001": 4,
+          "under01": 8510,
+          "worst": "ridge-1/dense/27/setup-mistake/15"
+        },
+        "pelvis": {
+          "checks": 16724590,
+          "min": 0.0005004464246515516,
+          "under001": 106,
+          "under01": 77362,
+          "worst": "ridge-1/dense/27/setup-mistake/15"
+        }
+      },
+      "after": {
+        "other": {
+          "checks": 69343570,
+          "min": 0.010100805454942423,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-1/dense/27/resist-deepen/53"
+        },
+        "handR": {
+          "checks": 14157170,
+          "min": 0.010000441363580716,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/27/setup-mistake/35"
+        },
+        "handL": {
+          "checks": 14030920,
+          "min": 0.0005005729744081105,
+          "under001": 274,
+          "under01": 90896,
+          "worst": "ridge-0/dense/27/setup-mistake/8"
+        },
+        "shoulderR": {
+          "checks": 3893550,
+          "min": 0.010000014060755465,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/27/deepen-setup/10"
+        },
+        "shoulderL": {
+          "checks": 3927890,
+          "min": 0.010000064266392836,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-1/dense/27/deepen-setup/8"
+        },
+        "pelvis": {
+          "checks": 16724590,
+          "min": 0.0100000978597521,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/27/setup-stretch/75"
+        }
+      }
+    },
+    "29": {
+      "poses": 1010,
+      "before": {
+        "other": {
+          "checks": 69343570,
+          "min": 0.002003491998156789,
+          "under001": 0,
+          "under01": 35,
+          "worst": "ridge-1/dense/29/resist-deepen/5"
+        },
+        "handR": {
+          "checks": 14157170,
+          "min": 0.06095867441683937,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/29/setup-stretch/0"
+        },
+        "handL": {
+          "checks": 14030920,
+          "min": 0.3658156987870964,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/29/setup-mistake/46"
+        },
+        "shoulderR": {
+          "checks": 3893550,
+          "min": 0.002011858449316402,
+          "under001": 0,
+          "under01": 65,
+          "worst": "ridge-0/dense/29/resist-deepen/5"
+        },
+        "shoulderL": {
+          "checks": 3927890,
+          "min": 0.010529290170332044,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/29/setup-stretch/41"
+        },
+        "pelvis": {
+          "checks": 16724590,
+          "min": 0.0021112146998058866,
+          "under001": 0,
+          "under01": 22,
+          "worst": "ridge-0/dense/29/resist-deepen/5"
+        }
+      },
+      "after": {
+        "other": {
+          "checks": 69343570,
+          "min": 0.002003491998156789,
+          "under001": 0,
+          "under01": 19,
+          "worst": "ridge-1/dense/29/resist-deepen/5"
+        },
+        "handR": {
+          "checks": 14157170,
+          "min": 0.06095867441683937,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/29/setup-stretch/0"
+        },
+        "handL": {
+          "checks": 14030920,
+          "min": 0.3658156987870964,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/29/setup-mistake/46"
+        },
+        "shoulderR": {
+          "checks": 3893550,
+          "min": 0.010000042202709468,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/29/deepen-setup/32"
+        },
+        "shoulderL": {
+          "checks": 3927890,
+          "min": 0.010529290170332044,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/29/setup-stretch/41"
+        },
+        "pelvis": {
+          "checks": 16724590,
+          "min": 0.01000331144216073,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/dense/29/setup-mistake/91"
+        }
+      }
+    },
+    "v8": {
+      "poses": 7,
+      "before": {
+        "other": {
+          "checks": 480599,
+          "min": 0.0009330697767993408,
+          "under001": 4,
+          "under01": 35,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/58"
+        },
+        "handR": {
+          "checks": 98119,
+          "min": 0.00050030369071408,
+          "under001": 301,
+          "under01": 589,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/58"
+        },
+        "handL": {
+          "checks": 97244,
+          "min": 0.0005001214333109242,
+          "under001": 432,
+          "under01": 793,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/53"
+        },
+        "shoulderR": {
+          "checks": 26985,
+          "min": 0.0005011729139365955,
+          "under001": 98,
+          "under01": 133,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/58"
+        },
+        "shoulderL": {
+          "checks": 27223,
+          "min": 0.0005001949833914102,
+          "under001": 42,
+          "under01": 56,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/53"
+        },
+        "pelvis": {
+          "checks": 115941,
+          "min": 0.0000025321389957675736,
+          "under001": 910,
+          "under01": 1782,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/54"
+        }
+      },
+      "after": {
+        "other": {
+          "checks": 480599,
+          "min": 0.01417807377775478,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/58"
+        },
+        "handR": {
+          "checks": 98119,
+          "min": 0.010000546683545067,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/54"
+        },
+        "handL": {
+          "checks": 97244,
+          "min": 0.0005003405591606163,
+          "under001": 166,
+          "under01": 339,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/52"
+        },
+        "shoulderR": {
+          "checks": 26985,
+          "min": 0.010157041195679747,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/58"
+        },
+        "shoulderL": {
+          "checks": 27223,
+          "min": 0.010161961418690257,
+          "under001": 0,
+          "under01": 0,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/53"
+        },
+        "pelvis": {
+          "checks": 115941,
+          "min": 0.00008775662100519088,
+          "under001": 882,
+          "under01": 1708,
+          "worst": "ridge-0/historical/v8/27/setup-mistake/55"
+        }
+      }
+    }
+  }
+}

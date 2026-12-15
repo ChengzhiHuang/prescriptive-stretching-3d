@@ -226,8 +226,8 @@ export const chestExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'doorframe', position: [0.086, 0, 0.145], scale: [1, 1.075, 1] }],
     fascicles: [
-      { id: 'pec-min-3', window: 'chestR', label: '胸小肌（第3肋 → 喙突）', origin: 'ribs_3_5R', insertion: 'coracoidR', radius: 0.015, tendonRatio: 0.2 },
-      { id: 'pec-min-5', window: 'chestR', label: '胸小肌（第5肋 → 喙突）', origin: 'sternum_lower', insertion: 'coracoidR', radius: 0.014, tendonRatio: 0.22 },
+      { id: 'pec-min-3', window: 'chestR', label: '胸小肌（第3肋 → 喙突）', origin: 'pecMinor_ribs_3_5R', insertion: 'pecMinor_coracoidR', radius: 0.015, tendonRatio: 0.2 },
+      { id: 'pec-min-5', window: 'chestR', label: '胸小肌（第5肋 → 喙突）', origin: 'sternum_lower', insertion: 'pecMinor_coracoidR', radius: 0.014, tendonRatio: 0.22 },
     ],
     poses: {
       setup: {
@@ -360,8 +360,8 @@ export const chestExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'elbow_jointR', label: '肘与眼同高 · 躯干夹角约 130°', kind: 'lock', offset: [-0.09, 0.04, 0] },
-      { socket: 'ribs_3_5R', label: '起点：第3–5肋骨前面', kind: 'origin', offset: [-0.06, -0.03, 0.05] },
-      { socket: 'coracoidR', label: '止点：肩胛骨喙突（深层）', kind: 'insertion', offset: [-0.08, 0.02, 0.04] },
+      { socket: 'pecMinor_ribs_3_5R', label: '起点：第3–5肋骨前面', kind: 'origin', offset: [-0.06, -0.03, 0.05] },
+      { socket: 'pecMinor_coracoidR', label: '止点：肩胛骨喙突（深层）', kind: 'insertion', offset: [-0.08, 0.02, 0.04] },
     ],
     mistakeCallouts: [
       { socket: 'elbow_jointR', label: '肘部过低（未能针对胸小肌斜行束）', kind: 'warning', offset: [-0.09, -0.03, 0] },
@@ -418,8 +418,8 @@ export const chestExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'bench', position: [0, 0, -0.275], rotationY: 90, scale: [1, 0.8, 1] }],
     fascicles: [
-      { id: 'pec-min-seat-r', window: 'chestR', label: '右侧胸小肌', origin: 'ribs_3_5R', insertion: 'coracoidR', radius: 0.016, tendonRatio: 0.2 },
-      { id: 'pec-min-seat-l', window: 'chestL', label: '左侧胸小肌', origin: 'ribs_3_5L', insertion: 'coracoidL', radius: 0.016, tendonRatio: 0.2 },
+      { id: 'pec-min-seat-r', window: 'chestR', label: '右侧胸小肌', origin: 'pecMinor_ribs_3_5R', insertion: 'pecMinor_coracoidR', radius: 0.016, tendonRatio: 0.2 },
+      { id: 'pec-min-seat-l', window: 'chestL', label: '左侧胸小肌', origin: 'pecMinor_ribs_3_5L', insertion: 'pecMinor_coracoidL', radius: 0.016, tendonRatio: 0.2 },
     ],
     poses: {
       // The athletic surface has its thumb-side along wrist-local Z, so the
@@ -565,8 +565,8 @@ export const chestExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'elbow_jointR', label: '双臂完全伸直稳住（手指朝前撑凳）', kind: 'lock', offset: [-0.1, 0, -0.04] },
-      { socket: 'coracoidR', label: '止点：喙突随躯干下沉而相对上移', kind: 'insertion', offset: [-0.08, 0.04, 0.04] },
-      { socket: 'ribs_3_5R', label: '起点：第3–5肋随躯干下沉拉开', kind: 'origin', offset: [-0.08, -0.03, 0.05] },
+      { socket: 'pecMinor_coracoidR', label: '止点：喙突随躯干下沉而相对上移', kind: 'insertion', offset: [-0.08, 0.04, 0.04] },
+      { socket: 'pecMinor_ribs_3_5R', label: '起点：第3–5肋随躯干下沉拉开', kind: 'origin', offset: [-0.08, -0.03, 0.05] },
     ],
     mistakeCallouts: [
       { socket: 'elbow_jointR', label: '错误屈肘变成肱三头肌支撑', kind: 'warning', offset: [-0.1, 0.02, -0.04] },

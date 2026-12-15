@@ -5,3 +5,4 @@ libigl==2.6.3
 pymetis==2025.2.2
 tetgen==0.8.4
 ziglang==0.13.0
+zopfli==0.2.3.post1

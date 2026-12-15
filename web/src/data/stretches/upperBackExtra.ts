@@ -36,8 +36,8 @@ export const upperBackExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'chair', position: [-0.169, 0, 0.36], rotationY: 180 }],
     fascicles: [
-      { id: 'mid-trap-r', window: 'scapulaR', label: '斜方肌中部（胸椎棘突 → 肩峰/肩胛冈）', origin: 't1_spinous', insertion: 'acromionR', radius: 0.017, tendonRatio: 0.18 },
-      { id: 'rhomboid-major-r', window: 'scapulaR', label: '大小菱形肌（棘突 → 肩胛骨内缘）', origin: 't4_spinous', insertion: 'scapula_medial_borderR', radius: 0.019, tendonRatio: 0.16 },
+      { id: 'mid-trap-r', window: 'scapulaR', label: '斜方肌中部（胸椎棘突 → 肩峰/肩胛冈）', origin: 'rhomboid_t1_spinous', insertion: 'rhomboid_acromionR', radius: 0.017, tendonRatio: 0.18 },
+      { id: 'rhomboid-major-r', window: 'scapulaR', label: '大小菱形肌（棘突 → 肩胛骨内缘）', origin: 'rhomboid_t4_spinous', insertion: 'scapula_medial_borderR', radius: 0.019, tendonRatio: 0.16 },
     ],
     poses: {
       setup: {
@@ -185,7 +185,7 @@ export const upperBackExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'handR', label: '右手交叉抓牢椅左侧沿（固定远端）', kind: 'lock', offset: [0.08, 0.02, 0.04] },
-      { socket: 't4_spinous', label: '起点：胸椎棘突（背部保持水平）', kind: 'origin', offset: [0.06, 0.04, -0.05] },
+      { socket: 'rhomboid_t4_spinous', label: '起点：胸椎棘突（背部保持水平）', kind: 'origin', offset: [0.06, 0.04, -0.05] },
       { socket: 'scapula_medial_borderR', label: '止点：右肩胛内缘向外拉开', kind: 'insertion', offset: [-0.1, 0.03, -0.05] },
     ],
     mistakeCallouts: [
@@ -249,8 +249,8 @@ export const upperBackExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'bench', position: [0, 0, 0.12], scale: [0.85, 0.8, 1] }],
     fascicles: [
-      { id: 'mtr-seat-trap', window: 'scapulaR', label: '斜方肌中部', origin: 't1_spinous', insertion: 'acromionR', radius: 0.017, tendonRatio: 0.18 },
-      { id: 'mtr-seat-rhom', window: 'scapulaR', label: '大小菱形肌', origin: 't4_spinous', insertion: 'scapula_medial_borderR', radius: 0.019, tendonRatio: 0.16 },
+      { id: 'mtr-seat-trap', window: 'scapulaR', label: '斜方肌中部', origin: 'rhomboid_t1_spinous', insertion: 'rhomboid_acromionR', radius: 0.017, tendonRatio: 0.18 },
+      { id: 'mtr-seat-rhom', window: 'scapulaR', label: '大小菱形肌', origin: 'rhomboid_t4_spinous', insertion: 'scapula_medial_borderR', radius: 0.019, tendonRatio: 0.16 },
     ],
     poses: {
       setup: {
@@ -392,7 +392,7 @@ export const upperBackExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'forefootL', label: '右手抓牢左脚外侧固定锚点', kind: 'lock', offset: [0.08, 0.04, 0.04] },
-      { socket: 't4_spinous', label: '起点：胸椎棘突', kind: 'origin', offset: [0.05, 0.04, -0.05] },
+      { socket: 'rhomboid_t4_spinous', label: '起点：胸椎棘突', kind: 'origin', offset: [0.05, 0.04, -0.05] },
       { socket: 'scapula_medial_borderR', label: '止点：肩胛骨内缘被向前拽开', kind: 'insertion', offset: [-0.1, 0.03, -0.05] },
     ],
     mistakeCallouts: [
@@ -453,8 +453,8 @@ export const upperBackExtraSpecs: Stretch3DSpec[] = [
       { type: 'wall', position: [0.12, 0, 0.943] },
     ],
     fascicles: [
-      { id: 'lat-iliac-r', window: 'backR', label: '背阔肌（髂嵴—腋下外侧束）', origin: 'lat_posterior_crestR', via: ['lat_lumbar_wrapR', 'lat_iliac_wrapR', 'lat_lateral_foldR', 'lat_axillaR'], insertion: 'humerus_grooveR', radius: 0.02, tendonRatio: 0.22 },
-      { id: 'lat-thoracic-r', window: 'backR', label: '背阔肌（胸腰筋膜—肱骨束）', origin: 'lat_aponeurosisR', via: ['lat_vertebral_wrapR', 'lat_medial_foldR', 'lat_axillaR'], insertion: 'humerus_grooveR', radius: 0.022, tendonRatio: 0.2 },
+      { id: 'lat-iliac-r', window: 'backR', label: '背阔肌（髂嵴—腋下外侧束）', origin: 'lat_posterior_crestR', via: ['lat_lumbar_wrapR', 'lat_iliac_wrapR', 'lat_lateral_foldR', 'lat_axillary_centerR'], insertion: 'humerus_grooveR', radius: 0.02, tendonRatio: 0.22 },
+      { id: 'lat-thoracic-r', window: 'backR', label: '背阔肌（胸腰筋膜—肱骨束）', origin: 'lat_aponeurosisR', via: ['lat_vertebral_wrapR', 'lat_medial_centerR', 'lat_axillary_centerR'], insertion: 'humerus_grooveR', radius: 0.022, tendonRatio: 0.2 },
     ],
     poses: {
       setup: {
@@ -674,8 +674,8 @@ export const upperBackExtraSpecs: Stretch3DSpec[] = [
       { type: 'table', position: [-0.54, 0, 0.18], scale: [1, 0.928, 1] },
     ],
     fascicles: [
-      { id: 'lat-seat-iliac', window: 'backR', label: '背阔肌（髂嵴外侧束）', origin: 'lat_posterior_crestR', via: ['lat_lumbar_wrapR', 'lat_iliac_wrapR', 'lat_lateral_foldR', 'lat_axillaR'], insertion: 'humerus_grooveR', radius: 0.02, tendonRatio: 0.22 },
-      { id: 'lat-seat-thor', window: 'backR', label: '背阔肌（胸腰束）', origin: 'lat_aponeurosisR', via: ['lat_vertebral_wrapR', 'lat_medial_foldR', 'lat_axillaR'], insertion: 'humerus_grooveR', radius: 0.021, tendonRatio: 0.2 },
+      { id: 'lat-seat-iliac', window: 'backR', label: '背阔肌（髂嵴外侧束）', origin: 'lat_posterior_crestR', via: ['lat_lumbar_wrapR', 'lat_iliac_wrapR', 'lat_lateral_foldR', 'lat_axillary_centerR'], insertion: 'humerus_grooveR', radius: 0.02, tendonRatio: 0.22 },
+      { id: 'lat-seat-thor', window: 'backR', label: '背阔肌（胸腰束）', origin: 'lat_aponeurosisR', via: ['lat_vertebral_wrapR', 'lat_medial_centerR', 'lat_axillary_centerR'], insertion: 'humerus_grooveR', radius: 0.021, tendonRatio: 0.2 },
     ],
     poses: {
       setup: {

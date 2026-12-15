@@ -76,6 +76,7 @@ verify('sternocleidomastoid', {
   hands,
 }, true);
 verify('suboccipitals', measureInterlacedHands(rig, mesh, regions, scalp), true);
+verify('supraspinatus-1', { hands });
 
 // Both knee supports are required throughout the correct exercise and reset.
 // The mistake demos leave that stance to show incomplete support or placement.

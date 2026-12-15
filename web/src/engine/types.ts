@@ -142,6 +142,8 @@ export type PlantedLimb = 'ankleR' | 'ankleL' | 'wristR' | 'wristL';
 export interface Stretch3DSpec {
   /** Right leg folds before returning from the wall slide (book p. 100). */
   returnBend?: { kneeFlex: number; hipFlex: number };
+  /** Monotone [elapsed time, path progress] pairs for the return stroke. */
+  returnPace?: readonly (readonly [number, number])[];
   /** End effectors that retain contact during transitions between the authored poses. */
   planted?: PlantedLimb[];
   /** Interpolate this contact in a moving bone's frame, e.g. a hand on the nape. */

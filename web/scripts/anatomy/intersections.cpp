@@ -171,20 +171,38 @@ struct Geometry {
             }
         }
     }
+    template<bool samePart=false>
     void visit(int i,int j,Contact& c) const {
         const Node &a=nodes[i], &b=nodes[j];
         if (!a.box.touches(b.box)) return;
+        if constexpr (samePart) {
+            if (i==j && a.left>=0) {
+                visit<true>(a.left,a.left,c);
+                visit<true>(a.left,a.right,c);
+                visit<true>(a.right,a.right,c);
+                return;
+            }
+        }
         if (a.left<0 && b.left<0) {
-            for(int s=a.first;s<a.first+a.count;s++) for(int t=b.first;t<b.first+b.count;t++) {
+            for(int s=a.first;s<a.first+a.count;s++)
+              for(int t=(samePart && i==j ? s+1 : b.first);t<b.first+b.count;t++) {
                 if (!bounds[s].touches(bounds[t])) continue;
+                if constexpr (samePart) {
+                    // Edge neighbours meet along that edge or are coplanar.
+                    // Sharing just a vertex still permits a proper crossing.
+                    const auto& f=faces[s];
+                    const auto& g=faces[t];
+                    auto shared=[&](uint32_t v) { return (v==g.a) | (v==g.b) | (v==g.c); };
+                    if (shared(f.a)+shared(f.b)+shared(f.c)>1) continue;
+                }
                 const double line=standaloneSkeleton
                     ? alignedCrossing(tri(s),tri(t)) : crossing(tri(s),tri(t));
                 if (line>(standaloneSkeleton ? 0.0 : 1e-9)) { c.length+=line; ++c.pairs; }
             }
         } else if (a.count>b.count) {
-            visit(a.left,j,c); visit(a.right,j,c);
+            visit<samePart>(a.left,j,c); visit<samePart>(a.right,j,c);
         } else {
-            visit(i,b.left,c); visit(i,b.right,c);
+            visit<samePart>(i,b.left,c); visit<samePart>(i,b.right,c);
         }
     }
 };
@@ -231,18 +249,52 @@ void selfTest() {
     g.refit();
     g.visit(i,j,c);
     if(c.pairs!=1 || abs(c.length-.75)>1e-10) throw runtime_error("BVH lost a crossing");
+
+    // Count a single pair exactly once, both inside a leaf and across
+    // children. The two triangles on the left share only the origin.
+    for(int n:{2,6}) {
+        Geometry folded;
+        folded.points={{1,0,0},{0,1,0},{0,0,0},{1,1,-1},{0,0,1},
+                       {3,0,0},{4,0,0},{3,1,0},{-3,0,0},{-4,0,0},{-3,1,0}};
+        folded.faces={{0,1,2},{3,2,4}};
+        folded.faces.resize(n,{5,6,7});
+        if(n==6) folded.faces[4]=folded.faces[5]={8,9,10};
+        folded.order.resize(n);
+        iota(folded.order.begin(),folded.order.end(),0);
+        folded.bounds.resize(n);
+        folded.updateFaces();
+        int root=folded.build(0,n);
+        folded.pack();
+        folded.refit();
+        Contact self;
+        folded.visit<true>(root,root,self);
+        if (self.pairs!=1) throw runtime_error("Internal fold missed or counted twice");
+        folded.points[3]={-1,-1,-1};
+        folded.updateFaces();
+        folded.refit();
+        self={};
+        folded.visit<true>(root,root,self);
+        if (self.pairs) throw runtime_error("Shared point mistaken for internal fold");
+    }
 }
 int main(int argc,char** argv) {
     selfTest();
     if (argc==2 && string(argv[1])=="--self-test") return 0;
-    const bool bonePairs=argc==3 && string(argv[2])=="--bones";
+    const bool atlas=argc==3 && string(argv[2])=="--atlas";
+    const bool bonePairs=atlas || (argc==3 && string(argv[2])=="--bones");
     if (argc!=2 && !bonePairs) return 2;
-    ifstream in(argv[1],ios::binary);
+    // The atlas survey streams each complete posed mesh directly. Keep
+    // the counted file format for standalone skeletons and diagnostics.
+    const bool stream=string(argv[1])=="-";
+    ifstream file;
+    if (!stream) file.open(argv[1],ios::binary);
+    istream& in=stream ? cin : file;
     in.exceptions(ios::failbit|ios::badbit);
     auto read=[&](auto& v){ in.read(reinterpret_cast<char*>(v.data()),v.size()*sizeof(v[0])); };
     array<uint32_t,5> h;
     read(h);
     auto [nv,nf,nm,np,nframes]=h;
+    if (atlas && (!nm || nm+1>=np)) throw runtime_error("Missing muscle, bone or skin layer");
     Geometry g;
     g.standaloneSkeleton=bonePairs && nm==0;
     g.points.resize(nv); g.faces.resize(nf); g.bounds.resize(nf); g.order.resize(nf);
@@ -251,11 +303,16 @@ int main(int argc,char** argv) {
     read(offsets);
     read(g.faces);
     for (const auto& f:g.faces) if(max({f.a,f.b,f.c})>=nv) throw runtime_error("Bad face");
-    if(offsets.front()!=0 || offsets.back()!=nf || nm>=np || (!nm && !bonePairs) || !nframes)
+    if(offsets.front()!=0 || offsets.back()!=nf || nm>=np || (!nm && !bonePairs) || (stream ? nframes!=0 : !nframes))
         throw runtime_error("Bad parts or missing frames");
     for (unsigned i=0;i<np;i++) if(offsets[i]>=offsets[i+1]) throw runtime_error("Empty structure");
     g.nodes.reserve(nf);
-    for (unsigned s=0;s<nframes;s++) {
+    for (unsigned s=0;stream || s<nframes;s++) {
+        // EOF only at a frame boundary. read() still rejects partial data.
+        if (stream && in.peek()==istream::traits_type::eof()) {
+            if (!s) throw runtime_error("Missing streamed frames");
+            break;
+        }
         read(g.points);
         for (const auto& p:g.points)
             if(!isfinite(p.x) || !isfinite(p.y) || !isfinite(p.z)) throw runtime_error("Invalid posed vertex");
@@ -265,7 +322,14 @@ int main(int argc,char** argv) {
             g.pack();
         }
         g.refit();
-        // Muscle-muscle (unordered) and muscle-bone, including cartilages.
+        // In an atlas the last label is the closed skin. Its internal
+        // collisions are tested independently by IPC.
+        if(atlas) for(unsigned i=0;i+1<np;i++) {
+            Contact c;
+            g.visit<true>(g.roots[i],g.roots[i],c);
+            if(c.pairs) cout<<i<<' '<<i<<' '<<c.pairs<<' '<<c.length*1000<<'\n';
+        }
+        // Unordered pairs of distinct structures, including cartilages.
         for(unsigned i=0;i<(bonePairs?np:nm);i++) for(unsigned j=i+1;j<np;j++) {
             Contact c;
             g.visit(g.roots[i],g.roots[j],c);

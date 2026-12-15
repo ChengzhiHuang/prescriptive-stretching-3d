@@ -1,12 +1,11 @@
-import { Bone, BufferGeometry, MathUtils, Triangle, Vector3 } from 'three';
-import type { SkinRings } from './AnatomicalWindow';
+import { Bone, MathUtils, Triangle, Vector3 } from 'three';
+import { CreaseAngle } from './CreaseAngle';
+import type { ShoulderBinding } from './ShoulderBinding';
 
 const { smoothstep } = MathUtils;
 // Superior shoulder-to-arm heights (m), starting at the joint pivot.
 const STATION_M = .030;
 const UPPER_PROFILE = [.045, .048, .047, .044, .041, .040];
-const BEND = MathUtils.degToRad(48);
-const COS_SQUARED = Math.cos(BEND) ** 2;
 
 /**
  * Recover the outer deltoid and proximal arm after axillary contact fitting.
@@ -19,15 +18,16 @@ export class ShoulderEnvelope {
   private readonly wrist: Bone;
   private readonly supportWrist = new Vector3();
   private support = 0;
-  private readonly slide: number[] = [];
-  private readonly ring: number[] = [];
-  private readonly capFaces: number[] = [];
+  private readonly slide: Float64Array;
+  private readonly axillary: Float64Array;
+  private readonly ring: Float64Array;
+  private readonly capFaces: Float64Array;
   // Per row: position offset, neighbour count, bind weight, posed weight,
   // then the position offsets of the adjacent vertices in winding order.
-  private readonly cap: number[] = [];
-  private readonly front: number[] = [];
-  private readonly hinges: number[] = [];
-  private readonly posteriorEdges: number[] = [];
+  private readonly cap: Float64Array;
+  private readonly front: Float64Array;
+  private readonly bends: CreaseAngle;
+  private readonly posteriorEdges: Float64Array;
   private readonly heights = new Float64Array(UPPER_PROFILE.length);
 
   private readonly tri = new Triangle();
@@ -40,90 +40,19 @@ export class ShoulderEnvelope {
   constructor(
     private readonly shoulder: Bone,
     private readonly sign: number,
-    geometry: BufferGeometry,
-    vertices: number[],
-    rings: SkinRings,
+    binding: ShoulderBinding,
   ) {
     const chest = shoulder.parent!.parent!;
     this.elbow = shoulder.getObjectByName('elbow' + shoulder.name.at(-1)) as Bone;
     this.wrist = chest.getObjectByName(sign > 0 ? 'wristR' : 'wristL') as Bone;
-    const { position } = geometry.attributes;
-    const local = new Int32Array(position.count).fill(-1);
-    vertices.forEach((id, i) => local[id] = i);
-
-    for (const id of vertices) {
-      const x = sign * position.getX(id), y = position.getY(id), z = position.getZ(id);
-      // Move the facing chest wall along with the arm. A narrow band across
-      // the compressed pectoral sheet can turn its triangles inside out.
-      this.slide.push(smoothstep(x, .033, .142) * smoothstep(y, 1.18, 1.275) * (1 - smoothstep(y, 1.448, 1.473)));
-      const shape = smoothstep(x, .12, .176) * smoothstep(y, 1.208, 1.253);
-      if (shape) {
-        const index = this.cap.length;
-        this.cap.push(3 * local[id], 0, shape, 0);
-        for (let j = rings.offsets[id]; j < rings.offsets[id + 1]; j += 2) {
-          const other = local[rings.ids[j]];
-          if (other >= 0) this.cap.push(3 * other);
-        }
-        const n = this.cap.length - index - 4;
-        if (n) this.cap[index + 1] = n;
-        else this.cap.length = index;
-      }
-      const weight = smoothstep(x, .15, .2) * smoothstep(y, 1.298, 1.344)
-        * (1 - smoothstep(y, 1.383, 1.438)) * smoothstep(z, -.012, .042);
-      if (!weight) continue;
-      const row = this.front.length;
-      this.front.push(3 * local[id], weight, 0);
-      for (let j = rings.offsets[id]; j < rings.offsets[id + 1]; j += 2) {
-        const other = local[rings.ids[j]];
-        if (other >= 0) this.front.push(3 * other);
-      }
-      const count = this.front.length - row - 3;
-      if (count) this.front[row + 2] = count;
-      else this.front.length = row;
-    }
-
-    // Pair oriented half-edges on the exposed cap, excluding the natural
-    // crease on the inside of the axilla. Keep winding order for the normals.
-    const links = new Map<number, number>();
-    const indices = geometry.index!.array;
-    for (let i = 0; i < indices.length; i += 3) {
-      const a = indices[i], b = indices[i + 1], c = indices[i + 2];
-      if (local[a] < 0 || local[b] < 0 || local[c] < 0) continue;
-      for (let j = 0; j < 3; j++) {
-        const l = indices[i + j], r = indices[i + (j + 1) % 3], tip = indices[i + (j + 2) % 3];
-        const x = sign * (position.getX(l) + position.getX(r)) / 2;
-        const y = (position.getY(l) + position.getY(r)) / 2;
-        const z = (position.getZ(l) + position.getZ(r)) / 2;
-        // The posterior axillary fold spans the boundary between the moving
-        // upper arm and the chest. Store one copy of each edge in that band.
-        if (l < r && x > .11 && x < .20 && y > 1.24 && y < 1.36 && z < .01) {
-          const rest = this.p.fromBufferAttribute(position, l).distanceTo(this.v.fromBufferAttribute(position, r));
-          this.posteriorEdges.push(3 * local[l], 3 * local[r], rest);
-        }
-        const anterior = x > .17 && y > 1.298 && z > .02;
-        if (x < .161 || y < 1.25 || (y < 1.40 && x < .189 && !anterior)) continue;
-        const wing = links.get(local[r] + local[l] * vertices.length);
-        if (wing === undefined) links.set(local[l] + local[r] * vertices.length, local[tip]);
-        else this.hinges.push(3 * local[l], 3 * local[r], 3 * local[tip], 3 * wing);
-      }
-      const x = (position.getX(a) + position.getX(b) + position.getX(c)) / 3;
-      const y = (position.getY(a) + position.getY(b) + position.getY(c)) / 3;
-      if (sign * x > .117 && y > 1.302) this.capFaces.push(3 * local[a], 3 * local[b], 3 * local[c]);
-    }
-
-    // Sample an ellipse at the bind mesh's deltoid insertion. Equal angular
-    // spacing avoids bias toward the densely triangulated inner arm.
-    const samples = 28;
-    for (let j = 0; j < samples; j++) {
-      const angle = 2 * Math.PI * j / samples;
-      this.p.set(sign * (.204 + .043 * Math.cos(angle)), 1.301, .05 * Math.sin(angle));
-      let min = Infinity, best = 0;
-      for (let i = 0; i < vertices.length; i++) {
-        const d = this.v.fromBufferAttribute(position, vertices[i]).distanceToSquared(this.p);
-        if (d < min) { min = d; best = i; }
-      }
-      this.ring.push(3 * best);
-    }
+    this.slide = binding.slide;
+    this.axillary = binding.axillary;
+    this.ring = binding.ring;
+    this.capFaces = binding.capFaces;
+    this.cap = binding.cap.slice(); // contains a writable per-pose weight
+    this.front = binding.front;
+    this.posteriorEdges = binding.posteriorEdges;
+    this.bends = new CreaseAngle(Array.from(binding.hinges));
   }
 
   /** A hand resting on the opposite shoulder can move independently of
@@ -148,8 +77,30 @@ export class ShoulderEnvelope {
     this.coverPivot(points, center, lift);
     if (lift) this.softenFront(points, lift);
     this.shapeAbductedArm(points, center, axis);
-    this.limitBends(points);
+    this.softenAxilla(points, axis, support);
+    this.balanceShaft(points, center, axis);
+    this.balanceRoot(points, center, axis);
+    this.bends.solve(points);
     this.limitPosteriorStretch(points);
+  }
+
+  // Spread the load over the axillary wall as the arm rises. Keep the
+  // correction small under a supported hand to retain palm contact.
+  private softenAxilla(points: Float64Array, axis: Vector3, support: number) {
+    const { p, v, cap } = this;
+    const up = p.set(0, 1, 0).transformDirection(this.shoulder.parent!.parent!.matrixWorld);
+    const lift = smoothstep(axis.dot(up), -.22, .56);
+    if (!lift && !support) return;
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i < cap.length; i += 4 + cap[i + 1]) {
+        const k = cap[i], count = cap[i + 1], weight = cap[i + 2];
+        const w = weight * (support * .045 + lift * .22 * this.axillary[k / 3]);
+        if (!w) continue;
+        p.setScalar(0);
+        for (let j = 0; j < count; j++) p.add(v.fromArray(points, cap[i + 4 + j]));
+        v.fromArray(points, k).lerp(p.multiplyScalar(1 / count), w).toArray(points, k);
+      }
+    }
   }
 
   /** The crease relaxation can flatten the superior deltoid when the
@@ -194,6 +145,69 @@ export class ShoulderEnvelope {
       const j = Math.min(heights.length - 2, Math.floor(t));
       const offset = MathUtils.lerp(heights[j], heights[j + 1], t - j);
       p.addScaledVector(up, w * offset).add(center).toArray(points, k);
+    }
+  }
+
+  /** A rolled arm can lose width opposite a projecting deltoid. Measure
+   * the radius about the solved shaft, in the ribcage frame, so the
+   * exposed side and the compressed side share a smooth correction.
+   * Taper out before the elbow, axillary seam and supporting hand. */
+  private balanceShaft(points: Float64Array, center: Vector3, axis: Vector3) {
+    const { p, v, cap } = this;
+    const ribs = this.shoulder.parent!.parent!.matrixWorld;
+    const forward = v.set(0, 0, 1).transformDirection(ribs).dot(axis);
+    const inward = v.set(-this.sign, 0, 0).transformDirection(ribs).dot(axis);
+    const height = v.set(0, 1, 0).transformDirection(ribs).dot(axis);
+    const behind = smoothstep(-forward, .21, .54) * smoothstep(height, -.26, -.04)
+      * (1 - smoothstep(-inward, .33, .44));
+    const across = smoothstep(forward, .23, .56) * smoothstep(inward, .04, .23);
+    if ((!behind && !across) || this.support === 1) return;
+    for (let i = 0; i < cap.length; i += 4 + cap[i + 1]) {
+      const k = cap[i], h = p.fromArray(points, k).sub(center).dot(axis);
+      const fade = cap[i + 2] * smoothstep(h, 0, .038) * (1 - smoothstep(h, .112, .161));
+      if (!fade) continue;
+      const radial = v.copy(p).addScaledVector(axis, -h);
+      const radius = radial.length();
+      const loss = Math.min(radius * .56, .013, Math.max(0, .048 - radius));
+      const excess = (1 - smoothstep(radius, .072, .100)) * Math.max(0, radius - .056);
+      const relief = behind * (.90 * loss - .76 * excess) + across * (.37 * loss - .33 * excess);
+      p.addScaledVector(radial, (1 - this.support) * fade * relief / Math.max(radius, 1e-6))
+        .add(center).toArray(points, k);
+    }
+  }
+
+
+  // Overhead external rotation and wide abduction can squeeze the root
+  // of the deltoid, even with a normal shaft diameter further down the
+  // humerus. Restore its proximal cross section in the thoracic frame.
+  private balanceRoot(points: Float64Array, center: Vector3, axis: Vector3) {
+    if (this.support === 1) return;
+    const { p, v, shift, slide } = this;
+    const ribs = this.shoulder.parent!.parent!.matrixWorld;
+    const lateral = v.set(this.sign, 0, 0).transformDirection(ribs).dot(axis);
+    if (lateral <= .12) return;
+    const up = v.set(0, 1, 0).transformDirection(ribs);
+    const height = up.dot(axis);
+    const turn = shift.set(0, 0, 1).transformDirection(this.shoulder.matrixWorld);
+    const roll = turn.dot(up);
+    const forward = v.set(0, 0, 1).transformDirection(ribs);
+    const rear = -forward.dot(axis);
+    const high = smoothstep(height, .18, .56) * smoothstep(lateral, .12, .265) *
+      smoothstep(rear, .005, .30) * smoothstep(turn.dot(forward), .12, .38);
+    const wide = smoothstep(lateral, .81, .95) * smoothstep(height, -.12, .14) *
+      smoothstep(rear, 0, .14) * smoothstep(roll, .93, .97);
+    const blend = (.36 * high + .34 * wide) * (1 - this.support);
+    if (!blend) return;
+    for (let i = 0; i < slide.length; ++i) {
+      if (!slide[i]) continue;
+      const k = 3 * i;
+      p.fromArray(points, k).sub(center);
+      const h = p.dot(axis);
+      const fade = smoothstep(h, -.083, -.002) * (1 - smoothstep(h, .014, .094));
+      if (!fade) continue;
+      const radial = v.copy(p).addScaledVector(axis, -h);
+      const weight = blend * slide[i] * fade * (1 - smoothstep(radial.length(), .028, .086));
+      if (weight) p.addScaledVector(radial, weight).add(center).toArray(points, k);
     }
   }
 
@@ -319,18 +333,29 @@ export class ShoulderEnvelope {
     }
     nudge.multiplyScalar(clearance - depth);
 
-    const lateral = this.shift, up = this.v;
-    let riseWithHand = 0;
+    const lateral = this.shift, up = this.v, anterior = tri.a;
+    let riseWithHand = 0, floor = 0, roll = 0, transfer = 0;
     if (support) {
       const clavicle = this.shoulder.parent!.matrixWorld;
       lateral.set(this.sign, 0, 0).transformDirection(clavicle);
+      anterior.set(0, 0, 1).transformDirection(clavicle);
       up.set(0, 1, 0).transformDirection(clavicle);
       // During side flexion the supporting wrist rises and the heel of
       // the oblique palm rolls medially. Track this in clavicle space
       // and smoothly release up to 23 mm of local tissue compression.
       const wristY = p.subVectors(this.supportWrist, center).dot(up);
+      // Load moves from the lateral cap onto the clavicle beneath the
+      // palm, then releases as the hand rises off the contact plane.
+      transfer = 1 - smoothstep(wristY, .066, .070);
+      roll = 1 - smoothstep(wristY, .063, .067);
       const travel = (wristY - .0735) * 2.17;
       riseWithHand = .5 * (.023 + Math.hypot(travel, .0004) - Math.hypot(travel - .023, .0004));
+      // Use the wrist's lateral travel to unload the shoulder as the
+      // heel of the palm rolls away from the clavicle.
+      const travelAcross = Math.abs(lateral.dot(this.supportWrist) - lateral.dot(center));
+      floor = -.012 - .004 * smoothstep(riseWithHand, 0, .023)
+        - .0035 * smoothstep(wristY, .069, .073) * (1 - smoothstep(wristY, .074, .081))
+        + .003 * smoothstep(travelAcross, .036, .044) * (1 - smoothstep(riseWithHand, 0, .008));
     }
     for (let i = 0; i < slide.length; i++) {
       const k = 3 * i;
@@ -342,11 +367,18 @@ export class ShoulderEnvelope {
         p.addScaledVector(lateral, .035 * support * gain * slide[i]);
         const x = lateral.dot(p) - lateral.dot(center);
         const y = up.dot(p) - up.dot(center);
-        const rise = .026 * gain * slide[i];
-        const limit = Math.max(-.016, .012 + 1.09 * x) + riseWithHand;
+        const rise = .025 * gain * slide[i];
+        const offset = .0105 + .002 * transfer + 1.02 * x;
+        const limit = .5 * (offset + floor + Math.hypot(offset-floor,.003)) + riseWithHand;
         const excess = y + rise - limit;
         const pressure = .5 * (excess + Math.sqrt(excess * excess + .000012));
-        p.addScaledVector(up, support * (rise - pressure * smoothstep(x, -.095, -.057)));
+        // As the wrist rolls down, carry a portion of the load across
+        // the crest. Keep the posterior thumb contact out of this band.
+        const fore = anterior.dot(p) - anterior.dot(center);
+        const load = roll * smoothstep(fore, -.023, -.005) * smoothstep(x, -.081, -.039)
+          * smoothstep(y + rise, -.040, .001);
+        const release = load * (.013 - .017 * smoothstep(x, -.021, .003));
+        p.addScaledVector(up, support * (rise - pressure * smoothstep(x, -.120, -.042) + release));
       }
       p.addScaledVector(nudge, (1 - support) * gain * slide[i]).toArray(points, k);
     }
@@ -364,48 +396,6 @@ export class ShoulderEnvelope {
         p.multiplyScalar(1 / count);
         v.fromArray(points, index).lerp(p, weight * .6 * lift).toArray(points, index);
       }
-    }
-  }
-
-  /** Project a dihedral-angle constraint at each over-bent edge. The four
-   * gradients sum to zero, so this step does not translate the patch.
-   * Edges below the bend limit skip the trigonometric evaluation. */
-  private limitBends(points: Float64Array) {
-    const { hinges, tri: { a, b, c }, pivot: d, p: edge, v: gradB, shift: gradC, nudge: gradD } = this;
-    for (let pass = 0; pass < 15; pass++) {
-      let changed = false;
-      for (let j = 0; j < hinges.length; j += 4) {
-        const ia = hinges[j], ib = hinges[j + 1], ic = hinges[j + 2], id = hinges[j + 3];
-        a.fromArray(points, ia);
-        b.fromArray(points, ib);
-        c.fromArray(points, ic);
-        d.fromArray(points, id);
-        edge.subVectors(b, a);
-        gradC.subVectors(c, a).cross(edge);
-        gradD.subVectors(a, d).cross(edge);
-        const dot = gradC.dot(gradD);
-        if (dot >= 0 && dot * dot > COS_SQUARED * gradC.lengthSq() * gradD.lengthSq()) continue;
-        const h = gradC.length(), k = gradD.length();
-        if (!h || !k) continue;
-        const angle = Math.acos(MathUtils.clamp(dot / (h * k), -1, 1));
-        const length = edge.length();
-        const x = gradB.subVectors(c, a).dot(edge) / (length * length);
-        const y = gradB.subVectors(d, a).dot(edge) / (length * length);
-        const sign = gradB.dot(gradC) < 0 ? -1 : 1;
-        gradC.multiplyScalar(length / (h * h));
-        gradD.multiplyScalar(length / (k * k));
-        // The edge vector is no longer needed. Reuse its storage for gradA.
-        const gradA = edge.copy(gradC).multiplyScalar(x - 1).addScaledVector(gradD, y - 1);
-        gradB.copy(gradC).multiplyScalar(-x).addScaledVector(gradD, -y);
-        const denom = gradC.lengthSq() + gradD.lengthSq() + gradA.lengthSq() + gradB.lengthSq();
-        const step = -sign * .86 * (angle - BEND) / denom;
-        a.addScaledVector(gradA, step).toArray(points, ia);
-        b.addScaledVector(gradB, step).toArray(points, ib);
-        c.addScaledVector(gradC, step).toArray(points, ic);
-        d.addScaledVector(gradD, step).toArray(points, id);
-        if (angle > BEND + .014) changed = true;
-      }
-      if (!changed) break;
     }
   }
 }

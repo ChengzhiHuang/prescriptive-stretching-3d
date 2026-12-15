@@ -1,0 +1,6879 @@
+{
+  "temporal": [
+    {
+      "slug": "scalenes",
+      "target": "mistake",
+      "start": 0.3,
+      "end": 0.35,
+      "sampleStep": 0.0005,
+      "at": 0.34500000000000003,
+      "peakMM": 0.5230037017521866
+    },
+    {
+      "slug": "levator-scapulae-1",
+      "target": "stretch",
+      "start": 0.23,
+      "end": 0.3,
+      "sampleStep": 0.0005,
+      "at": 0.278,
+      "peakMM": 0.9040177201049502
+    }
+  ],
+  "steps": 100,
+  "paths": 211,
+  "samples": 21311,
+  "sectionMM": 100.00009999999999,
+  "limits": {
+    "min": {
+      "shoulderMM": 5,
+      "areaRatio": 0.7,
+      "elbowMM": 0,
+      "wristMM": 0,
+      "hipMM": 0,
+      "kneeMM": 0,
+      "ankleMM": 0
+    },
+    "max": {
+      "offsetMM": 25,
+      "bendDeg": 60,
+      "mixed": 0
+    },
+    "entry": {
+      "shoulderMM": 12,
+      "areaRatio": 0.75,
+      "offsetMM": 18,
+      "bendDeg": 52
+    },
+    "maxStepMM": 2
+  },
+  "raw": {
+    "R": {
+      "shoulderMM": 37.77533010645659,
+      "sectionMM2": 7356.459410591162,
+      "areaRatio": 1,
+      "offsetMM": 13.16867195282777,
+      "mixed": false,
+      "bendDeg": 61.68706982498833,
+      "bendAtMM": [
+        -204,
+        1409,
+        -51
+      ],
+      "elbowMM": 17.574527401863346,
+      "wristMM": 8.38862224681954,
+      "hipMM": 58.992844872658324,
+      "kneeMM": 41.703633908401336,
+      "ankleMM": 25.212193275212574
+    },
+    "L": {
+      "shoulderMM": 37.77533010645659,
+      "sectionMM2": 7356.459410591162,
+      "areaRatio": 1,
+      "offsetMM": 13.168671952827774,
+      "mixed": false,
+      "bendDeg": 61.68706982498833,
+      "bendAtMM": [
+        204,
+        1409,
+        -51
+      ],
+      "elbowMM": 17.574527401863346,
+      "wristMM": 8.38862224681954,
+      "hipMM": 58.99284487265833,
+      "kneeMM": 41.703633908401336,
+      "ankleMM": 25.212193275212574
+    }
+  },
+  "neutral": {
+    "R": {
+      "shoulderMM": 15.372704205680764,
+      "sectionMM2": 6553.91611134969,
+      "areaRatio": 0.8909063104343317,
+      "offsetMM": 8.106390535833796,
+      "mixed": false,
+      "bendDeg": 42.67824139208229,
+      "bendAtMM": [
+        -199,
+        1401,
+        -56
+      ],
+      "elbowMM": 17.574538759852153,
+      "wristMM": 8.388625460445086,
+      "hipMM": 58.992847802653046,
+      "kneeMM": 41.70363782199742,
+      "ankleMM": 25.21219262525611
+    },
+    "L": {
+      "shoulderMM": 15.379400896822794,
+      "sectionMM2": 6553.923809521637,
+      "areaRatio": 0.8909073568850109,
+      "offsetMM": 8.106348197053503,
+      "mixed": false,
+      "bendDeg": 42.67388678618731,
+      "bendAtMM": [
+        199,
+        1401,
+        -56
+      ],
+      "elbowMM": 17.574538759852153,
+      "wristMM": 8.388625460445086,
+      "hipMM": 58.992847802653046,
+      "kneeMM": 41.70363782199742,
+      "ankleMM": 25.21219262525611
+    }
+  },
+  "neutralOK": true,
+  "rejected": [],
+  "summary": {
+    "all": {
+      "poses": 21311,
+      "rejectedPoses": 0,
+      "outsidePoses": 0,
+      "stats": {
+        "shoulderMM": {
+          "failures": 0,
+          "value": 5.568551096548222,
+          "frame": "25/setup>mistake@58/L"
+        },
+        "areaRatio": {
+          "failures": 0,
+          "value": 0.7323158351362505,
+          "frame": "17/resist>deepen@100/R"
+        },
+        "elbowMM": {
+          "failures": 0,
+          "value": 2.733311930481974,
+          "frame": "7/setup>mistake@23/R"
+        },
+        "wristMM": {
+          "failures": 0,
+          "value": 4.641034687501403,
+          "frame": "10/resist>deepen@100/R"
+        },
+        "hipMM": {
+          "failures": 0,
+          "value": 20.88897285749777,
+          "frame": "26/setup>mistake@25/L"
+        },
+        "kneeMM": {
+          "failures": 0,
+          "value": 22.657056724188465,
+          "frame": "35/setup>mistake@100/R"
+        },
+        "ankleMM": {
+          "failures": 0,
+          "value": 23.504683092237105,
+          "frame": "34/setup>stretch@100/R"
+        },
+        "offsetMM": {
+          "failures": 0,
+          "value": 21.425538252773762,
+          "frame": "38/setup>mistake@4/R"
+        },
+        "bendDeg": {
+          "failures": 0,
+          "value": 56.423739604263886,
+          "frame": "6/deepen>setup@27/L",
+          "atMM": [
+            210,
+            1279,
+            51
+          ]
+        },
+        "mixed": {
+          "failures": 0,
+          "value": false,
+          "frame": "1/setup>stretch@0/R"
+        }
+      }
+    },
+    "correct": {
+      "poses": 17271,
+      "rejectedPoses": 0,
+      "outsidePoses": 0,
+      "stats": {
+        "shoulderMM": {
+          "failures": 0,
+          "value": 6.546309129907947,
+          "frame": "25/setup>stretch@0/L"
+        },
+        "areaRatio": {
+          "failures": 0,
+          "value": 0.7323158351362505,
+          "frame": "17/resist>deepen@100/R"
+        },
+        "elbowMM": {
+          "failures": 0,
+          "value": 3.014912077299619,
+          "frame": "7/setup>stretch@1/R"
+        },
+        "wristMM": {
+          "failures": 0,
+          "value": 4.641034687501403,
+          "frame": "10/resist>deepen@100/R"
+        },
+        "hipMM": {
+          "failures": 0,
+          "value": 20.96278819343698,
+          "frame": "26/resist>deepen@100/L"
+        },
+        "kneeMM": {
+          "failures": 0,
+          "value": 26.502123104626634,
+          "frame": "35/resist>deepen@50/R"
+        },
+        "ankleMM": {
+          "failures": 0,
+          "value": 23.504683092237105,
+          "frame": "34/setup>stretch@100/R"
+        },
+        "offsetMM": {
+          "failures": 0,
+          "value": 21.41671120581191,
+          "frame": "38/setup>stretch@0/R"
+        },
+        "bendDeg": {
+          "failures": 0,
+          "value": 56.423739604263886,
+          "frame": "6/deepen>setup@27/L",
+          "atMM": [
+            210,
+            1279,
+            51
+          ]
+        },
+        "mixed": {
+          "failures": 0,
+          "value": false,
+          "frame": "1/setup>stretch@0/R"
+        }
+      }
+    },
+    "intermediate": {
+      "poses": 20889,
+      "rejectedPoses": 0,
+      "outsidePoses": 0,
+      "stats": {
+        "shoulderMM": {
+          "failures": 0,
+          "value": 5.568551096548222,
+          "frame": "25/setup>mistake@58/L"
+        },
+        "areaRatio": {
+          "failures": 0,
+          "value": 0.7323304398270809,
+          "frame": "17/resist>deepen@99/R"
+        },
+        "elbowMM": {
+          "failures": 0,
+          "value": 2.733311930481974,
+          "frame": "7/setup>mistake@23/R"
+        },
+        "wristMM": {
+          "failures": 0,
+          "value": 4.64114453772312,
+          "frame": "10/deepen>setup@1/R"
+        },
+        "hipMM": {
+          "failures": 0,
+          "value": 20.88897285749777,
+          "frame": "26/setup>mistake@25/L"
+        },
+        "kneeMM": {
+          "failures": 0,
+          "value": 22.658481708166487,
+          "frame": "35/setup>mistake@99/R"
+        },
+        "ankleMM": {
+          "failures": 0,
+          "value": 23.504683092237105,
+          "frame": "34/stretch>resist@1/R"
+        },
+        "offsetMM": {
+          "failures": 0,
+          "value": 21.425538252773762,
+          "frame": "38/setup>mistake@4/R"
+        },
+        "bendDeg": {
+          "failures": 0,
+          "value": 56.423739604263886,
+          "frame": "6/deepen>setup@27/L",
+          "atMM": [
+            210,
+            1279,
+            51
+          ]
+        },
+        "mixed": {
+          "failures": 0,
+          "value": false,
+          "frame": "1/setup>stretch@1/R"
+        }
+      }
+    },
+    "stretch": {
+      "poses": 40,
+      "rejectedPoses": 0,
+      "outsidePoses": 0,
+      "stats": {
+        "shoulderMM": {
+          "failures": 0,
+          "value": 12.627465651328992,
+          "frame": "18/setup>stretch@100/L"
+        },
+        "areaRatio": {
+          "failures": 0,
+          "value": 0.763048277159191,
+          "frame": "14/setup>stretch@100/R"
+        },
+        "elbowMM": {
+          "failures": 0,
+          "value": 6.094289622250941,
+          "frame": "1/setup>stretch@100/L"
+        },
+        "wristMM": {
+          "failures": 0,
+          "value": 5.172430536372273,
+          "frame": "10/setup>stretch@100/R"
+        },
+        "hipMM": {
+          "failures": 0,
+          "value": 21.038329697117703,
+          "frame": "26/setup>stretch@100/L"
+        },
+        "kneeMM": {
+          "failures": 0,
+          "value": 26.50246996641492,
+          "frame": "35/setup>stretch@100/R"
+        },
+        "ankleMM": {
+          "failures": 0,
+          "value": 23.504683092237105,
+          "frame": "34/setup>stretch@100/R"
+        },
+        "offsetMM": {
+          "failures": 0,
+          "value": 16.188467915537082,
+          "frame": "26/setup>stretch@100/R"
+        },
+        "bendDeg": {
+          "failures": 0,
+          "value": 52.27558382817758,
+          "frame": "9/setup>stretch@100/R",
+          "atMM": [
+            -234,
+            1401,
+            4
+          ]
+        },
+        "mixed": {
+          "failures": 0,
+          "value": false,
+          "frame": "1/setup>stretch@100/R"
+        }
+      }
+    },
+    "mistake": {
+      "poses": 4040,
+      "rejectedPoses": 0,
+      "outsidePoses": 0,
+      "stats": {
+        "shoulderMM": {
+          "failures": 0,
+          "value": 5.568551096548222,
+          "frame": "25/setup>mistake@58/L"
+        },
+        "areaRatio": {
+          "failures": 0,
+          "value": 0.7539669943651469,
+          "frame": "36/setup>mistake@15/R"
+        },
+        "elbowMM": {
+          "failures": 0,
+          "value": 2.733311930481974,
+          "frame": "7/setup>mistake@23/R"
+        },
+        "wristMM": {
+          "failures": 0,
+          "value": 4.958669616107057,
+          "frame": "10/setup>mistake@0/R"
+        },
+        "hipMM": {
+          "failures": 0,
+          "value": 20.88897285749777,
+          "frame": "26/setup>mistake@25/L"
+        },
+        "kneeMM": {
+          "failures": 0,
+          "value": 22.657056724188465,
+          "frame": "35/setup>mistake@100/R"
+        },
+        "ankleMM": {
+          "failures": 0,
+          "value": 23.635816758861537,
+          "frame": "34/setup>mistake@100/R"
+        },
+        "offsetMM": {
+          "failures": 0,
+          "value": 21.425538252773762,
+          "frame": "38/setup>mistake@4/R"
+        },
+        "bendDeg": {
+          "failures": 0,
+          "value": 53.70838396774024,
+          "frame": "9/setup>mistake@35/R",
+          "atMM": [
+            -241,
+            1379,
+            24
+          ]
+        },
+        "mixed": {
+          "failures": 0,
+          "value": false,
+          "frame": "1/setup>mistake@0/R"
+        }
+      }
+    }
+  },
+  "exercises": [
+    {
+      "id": 1,
+      "slug": "upper-trapezius",
+      "name": "斜方肌上部",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.396124856152216,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8448551483021025,
+            "frame": "setup>stretch@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 16.799119733951848,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.33351431067925,
+            "frame": "setup>stretch@1"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 47.844366374780385,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69863288088724,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21219023992057,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 10.550959287096553,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 43.442095488014814,
+            "frame": "resist>deepen@100",
+            "atMM": [
+              -199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.943831516716791,
+            "frame": "deepen>setup@61"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8549355181099554,
+            "frame": "deepen>setup@66"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 4.632978876425944,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.387654857888071,
+            "frame": "setup>stretch@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 46.04693709354227,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69863288088724,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21219023992057,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.639137563602127,
+            "frame": "deepen>setup@70"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 49.788331293717675,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              227,
+              1219,
+              -20
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 28.428589532655614,
+          "sectionMM2": 6215.142606313394,
+          "areaRatio": 0.8448551483021025,
+          "offsetMM": 9.223846982431764,
+          "mixed": false,
+          "bendDeg": 42.01566434491634,
+          "bendAtMM": [
+            -199,
+            1401,
+            -56
+          ],
+          "elbowMM": 17.348003774075615,
+          "wristMM": 8.361625623073188,
+          "hipMM": 47.96910188468083,
+          "kneeMM": 38.69863288088724,
+          "ankleMM": 25.2121902722235
+        },
+        "L": {
+          "shoulderMM": 14.902613627776105,
+          "sectionMM2": 6767.949204949345,
+          "areaRatio": 0.9200008899941005,
+          "offsetMM": 7.964758981416392,
+          "mixed": false,
+          "bendDeg": 48.077108302341124,
+          "bendAtMM": [
+            227,
+            1219,
+            -20
+          ],
+          "elbowMM": 6.094289622250941,
+          "wristMM": 8.387654857888071,
+          "hipMM": 46.31032699685038,
+          "kneeMM": 38.69863288088724,
+          "ankleMM": 25.2121902722235
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 2,
+      "slug": "sternocleidomastoid",
+      "name": "胸锁乳突肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.4703168283635,
+            "frame": "setup>stretch@74"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.823522707244844,
+            "frame": "setup>mistake@20"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 7.328953690756823,
+            "frame": "setup>mistake@67"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.376007629659574,
+            "frame": "setup>mistake@53"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 47.10498431442527,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.6990496513985,
+            "frame": "setup>mistake@16"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212190265502848,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.483796184552657,
+            "frame": "setup>mistake@47"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.591872324919755,
+            "frame": "setup>mistake@69",
+            "atMM": [
+              -223,
+              1248,
+              46
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.736181000613431,
+            "frame": "deepen>setup@99"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7951495852598086,
+            "frame": "setup>mistake@99"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 10.167646307543464,
+            "frame": "setup>mistake@54"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.392365147844293,
+            "frame": "setup>mistake@68"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 46.96090628206502,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.6990496513985,
+            "frame": "setup>mistake@16"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212190265502848,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.02373818858443,
+            "frame": "setup>mistake@99"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 39.757118341834676,
+            "frame": "stretch>resist@100",
+            "atMM": [
+              217,
+              1263,
+              48
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 16.587879533821678,
+          "sectionMM2": 6062.033690903697,
+          "areaRatio": 0.8240422943374269,
+          "offsetMM": 11.742125858662575,
+          "mixed": false,
+          "bendDeg": 41.85575168718588,
+          "bendAtMM": [
+            -223,
+            1248,
+            46
+          ],
+          "elbowMM": 7.611606263849073,
+          "wristMM": 8.385747983896941,
+          "hipMM": 47.10498431442527,
+          "kneeMM": 38.699049652253755,
+          "ankleMM": 25.212190295865508
+        },
+        "L": {
+          "shoulderMM": 15.76600942459808,
+          "sectionMM2": 5961.941156716911,
+          "areaRatio": 0.8104362199203397,
+          "offsetMM": 13.21999215193649,
+          "mixed": false,
+          "bendDeg": 39.756582582967916,
+          "bendAtMM": [
+            217,
+            1263,
+            48
+          ],
+          "elbowMM": 10.277428467353063,
+          "wristMM": 8.394176386657836,
+          "hipMM": 46.96090628206502,
+          "kneeMM": 38.699049652253755,
+          "ankleMM": 25.212190295865508
+        }
+      },
+      "failures": [],
+      "entry": {
+        "R": {
+          "shoulderMM": 16.639513517177328,
+          "sectionMM2": 6066.566614466586,
+          "areaRatio": 0.8246584771109448,
+          "offsetMM": 11.212888821591589,
+          "mixed": false,
+          "bendDeg": 41.98326204898101,
+          "bendAtMM": [
+            -223,
+            1248,
+            46
+          ],
+          "elbowMM": 7.532757760057046,
+          "wristMM": 8.384637005325187,
+          "hipMM": 47.10498431442527,
+          "kneeMM": 38.699049652253755,
+          "ankleMM": 25.212190295865508
+        },
+        "L": {
+          "shoulderMM": 15.73797325305033,
+          "sectionMM2": 5969.083853672635,
+          "areaRatio": 0.8114071621300446,
+          "offsetMM": 13.12824521558,
+          "mixed": false,
+          "bendDeg": 39.75594035433996,
+          "bendAtMM": [
+            217,
+            1263,
+            48
+          ],
+          "elbowMM": 10.242862127842667,
+          "wristMM": 8.394233285776806,
+          "hipMM": 46.96090628206502,
+          "kneeMM": 38.699049652253755,
+          "ankleMM": 25.212190295865508
+        }
+      }
+    },
+    {
+      "id": 3,
+      "slug": "scalenes",
+      "name": "斜角肌群",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.326611163566067,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8476805281634114,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 17.102198970144077,
+            "frame": "setup>mistake@86"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.340013651399888,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 46.99692524163934,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69863288088724,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212190254853624,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.60622659651336,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 41.38109231016467,
+            "frame": "resist>deepen@100",
+            "atMM": [
+              -199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.923829597445888,
+            "frame": "resist>deepen@52"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.827118487228616,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 10.22061057005716,
+            "frame": "setup>stretch@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.23058019572196,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 46.557022659093946,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69863288088724,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212190254853624,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.238479196558036,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.21629377666097,
+            "frame": "deepen>setup@63",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 27.749737334746314,
+          "sectionMM2": 6241.663058345899,
+          "areaRatio": 0.8484602048316504,
+          "offsetMM": 8.729127180063305,
+          "mixed": false,
+          "bendDeg": 41.00459172486081,
+          "bendAtMM": [
+            -199,
+            1401,
+            -56
+          ],
+          "elbowMM": 17.36031833834199,
+          "wristMM": 8.349951749085042,
+          "hipMM": 47.77653119855339,
+          "kneeMM": 38.69863288088724,
+          "ankleMM": 25.2121902722235
+        },
+        "L": {
+          "shoulderMM": 14.157824158096002,
+          "sectionMM2": 6745.068089025877,
+          "areaRatio": 0.9168905464651842,
+          "offsetMM": 7.710422438575135,
+          "mixed": false,
+          "bendDeg": 40.98563958574681,
+          "bendAtMM": [
+            211,
+            1426,
+            43
+          ],
+          "elbowMM": 10.22061057005716,
+          "wristMM": 8.388720265287626,
+          "hipMM": 46.67372987463556,
+          "kneeMM": 38.69863288088724,
+          "ankleMM": 25.2121902722235
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 4,
+      "slug": "suboccipitals",
+      "name": "枕下肌群",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.08849280711729,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8429096573324467,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 7.040711266187215,
+            "frame": "setup>mistake@99"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.356822293579343,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 47.00475272541765,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69904964772289,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212190254104975,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.612014079546555,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 41.288613014431256,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              -227,
+              1219,
+              -20
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.022611917872982,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8428617380692461,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 7.453607681674671,
+            "frame": "setup>mistake@99"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.377909840482673,
+            "frame": "setup>mistake@52"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 46.859392419556755,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69904964772289,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212190254104975,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.744489520045803,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 40.49457625569348,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              227,
+              1219,
+              -20
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 16.757262830944924,
+          "sectionMM2": 6354.08213108582,
+          "areaRatio": 0.8637418867475555,
+          "offsetMM": 13.229599901176366,
+          "mixed": false,
+          "bendDeg": 38.542103045402754,
+          "bendAtMM": [
+            -227,
+            1219,
+            -20
+          ],
+          "elbowMM": 8.606640745618723,
+          "wristMM": 8.397819535739938,
+          "hipMM": 47.00475272541765,
+          "kneeMM": 38.69904964772289,
+          "ankleMM": 25.212190298489887
+        },
+        "L": {
+          "shoulderMM": 16.727296664432913,
+          "sectionMM2": 6365.242343266495,
+          "areaRatio": 0.8652589497200782,
+          "offsetMM": 13.41101225261376,
+          "mixed": false,
+          "bendDeg": 38.57174123795821,
+          "bendAtMM": [
+            227,
+            1219,
+            -20
+          ],
+          "elbowMM": 8.832930561174226,
+          "wristMM": 8.394554503159751,
+          "hipMM": 46.859392419556755,
+          "kneeMM": 38.69904964772289,
+          "ankleMM": 25.212190298489887
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 5,
+      "slug": "levator-scapulae-1",
+      "name": "肩胛提肌（版本1）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.833227730701337,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8472961448143912,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 16.80248699573115,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.342014614819753,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 47.844366374780385,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69863288088724,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21219023992057,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 11.667544274327886,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 40.32311205608256,
+            "frame": "resist>deepen@100",
+            "atMM": [
+              -199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.430285827661685,
+            "frame": "deepen>setup@72"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8458131635239301,
+            "frame": "setup>mistake@55"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 9.702527941275193,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.3356576684806,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 46.31032699685038,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69863288088724,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21219023992057,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.225001141482268,
+            "frame": "setup>stretch@31"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 52.682761754038566,
+            "frame": "deepen>setup@27",
+            "atMM": [
+              210,
+              1279,
+              51
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 25.91660854486861,
+          "sectionMM2": 6244.453746592529,
+          "areaRatio": 0.8488395569208649,
+          "offsetMM": 9.200612150518962,
+          "mixed": false,
+          "bendDeg": 39.732901393572746,
+          "bendAtMM": [
+            -199,
+            1401,
+            -56
+          ],
+          "elbowMM": 17.36644442982166,
+          "wristMM": 8.347036303852743,
+          "hipMM": 47.90854598698785,
+          "kneeMM": 38.69863288088724,
+          "ankleMM": 25.2121902722235
+        },
+        "L": {
+          "shoulderMM": 14.856269844769658,
+          "sectionMM2": 6660.061583130578,
+          "areaRatio": 0.9053351906682209,
+          "offsetMM": 6.839439075835171,
+          "mixed": false,
+          "bendDeg": 48.02435293973016,
+          "bendAtMM": [
+            203,
+            1435,
+            -12
+          ],
+          "elbowMM": 11.255214328426543,
+          "wristMM": 8.35193604217259,
+          "hipMM": 46.435905075773725,
+          "kneeMM": 38.69863288088724,
+          "ankleMM": 25.2121902722235
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 6,
+      "slug": "levator-scapulae-2",
+      "name": "肩胛提肌（版本2）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.10886734503004,
+            "frame": "resist>deepen@19"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9058968842745244,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 5.553019950408962,
+            "frame": "setup>mistake@99"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 5.1596705163626035,
+            "frame": "setup>mistake@40"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 47.27765625404962,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.698632877243305,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21219023698813,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 10.034686730821845,
+            "frame": "resist>deepen@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.6058772083174,
+            "frame": "setup>stretch@84",
+            "atMM": [
+              -221,
+              1427,
+              24
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.483643790679757,
+            "frame": "setup>stretch@27"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8421410298783436,
+            "frame": "setup>mistake@55"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 8.575104141123603,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.376094780891329,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 47.085012718588985,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.698632877243305,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21219023698813,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.047745151112967,
+            "frame": "setup>stretch@30"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 56.423739604263886,
+            "frame": "deepen>setup@27",
+            "atMM": [
+              210,
+              1279,
+              51
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 13.111682034362026,
+          "sectionMM2": 7356.853428845649,
+          "areaRatio": 1.000053560854821,
+          "offsetMM": 9.122256095272249,
+          "mixed": false,
+          "bendDeg": 45.239285886222866,
+          "bendAtMM": [
+            -221,
+            1427,
+            24
+          ],
+          "elbowMM": 7.835846652627,
+          "wristMM": 8.355968373372674,
+          "hipMM": 47.27765625404962,
+          "kneeMM": 38.698632877243305,
+          "ankleMM": 25.212190274500205
+        },
+        "L": {
+          "shoulderMM": 14.754161063603933,
+          "sectionMM2": 6681.212209565119,
+          "areaRatio": 0.9082103001813776,
+          "offsetMM": 7.174115782596342,
+          "mixed": false,
+          "bendDeg": 45.80116161152915,
+          "bendAtMM": [
+            203,
+            1435,
+            -12
+          ],
+          "elbowMM": 10.245338017319096,
+          "wristMM": 8.377991338510475,
+          "hipMM": 47.085012718588985,
+          "kneeMM": 38.698632877243305,
+          "ankleMM": 25.212190274500205
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 7,
+      "slug": "pectoralis-major-1",
+      "name": "胸大肌（版本1）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 19.10866262305529,
+            "frame": "deepen>setup@43"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7668016617282539,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 2.733311930481974,
+            "frame": "setup>mistake@23"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 7.358822564720819,
+            "frame": "deepen>setup@54"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 45.21276624833729,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 40.79407027722967,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.09287847752983,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 16.00009310795193,
+            "frame": "setup>mistake@15"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 51.72406498218584,
+            "frame": "setup>mistake@26",
+            "atMM": [
+              -227,
+              1219,
+              -20
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.382274412766911,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8911649124963409,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 17.12492158567917,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388624061547032,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 39.160882359257045,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.635782959847,
+            "frame": "deepen>setup@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.05542188409673,
+            "frame": "deepen>setup@24"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 10.010694579197091,
+            "frame": "resist>deepen@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 42.697842634627435,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 25.43647521041416,
+          "sectionMM2": 6717.471819070687,
+          "areaRatio": 0.9131392486716479,
+          "offsetMM": 4.076667120257858,
+          "mixed": false,
+          "bendDeg": 39.112970242901845,
+          "bendAtMM": [
+            -227,
+            1219,
+            -20
+          ],
+          "elbowMM": 9.285223568038289,
+          "wristMM": 7.838805904165625,
+          "hipMM": 45.31508435869235,
+          "kneeMM": 41.1293811744938,
+          "ankleMM": 25.17116777734689
+        },
+        "L": {
+          "shoulderMM": 16.141100811129224,
+          "sectionMM2": 6677.074686079552,
+          "areaRatio": 0.9076478661007096,
+          "offsetMM": 9.937173985502366,
+          "mixed": false,
+          "bendDeg": 38.62303274291564,
+          "bendAtMM": [
+            199,
+            1401,
+            -56
+          ],
+          "elbowMM": 17.124921876908118,
+          "wristMM": 8.388626866363461,
+          "hipMM": 40.258775531509464,
+          "kneeMM": 41.70363410584336,
+          "ankleMM": 25.118222669383908
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 8,
+      "slug": "pectoralis-major-2",
+      "name": "胸大肌（版本2）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.360682550661746,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7649878077909348,
+            "frame": "setup>mistake@54"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 11.372181404526641,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.384650884141431,
+            "frame": "setup>mistake@51"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 45.53751910482942,
+            "frame": "resist>deepen@43"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 40.87942727474468,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.09473967792866,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 16.76854962990103,
+            "frame": "setup>mistake@10"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.30714492851751,
+            "frame": "setup>stretch@32",
+            "atMM": [
+              -210,
+              1279,
+              51
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.360446999743477,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7649878013872853,
+            "frame": "setup>mistake@54"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 11.372181404526641,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.384650884141431,
+            "frame": "setup>mistake@51"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 40.9992433086089,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.63665761746109,
+            "frame": "deepen>setup@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.068880222889845,
+            "frame": "deepen>setup@24"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 16.76865843114557,
+            "frame": "setup>mistake@10"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.068381295230346,
+            "frame": "setup>stretch@33",
+            "atMM": [
+              210,
+              1279,
+              51
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 26.41951191572377,
+          "sectionMM2": 6790.542554167967,
+          "areaRatio": 0.9230721159681192,
+          "offsetMM": 14.704388398100686,
+          "mixed": false,
+          "bendDeg": 44.68337630149907,
+          "bendAtMM": [
+            -210,
+            1279,
+            51
+          ],
+          "elbowMM": 13.603245084167101,
+          "wristMM": 8.388617689359242,
+          "hipMM": 45.74503445375844,
+          "kneeMM": 41.18461825359916,
+          "ankleMM": 25.171722906974242
+        },
+        "L": {
+          "shoulderMM": 26.419510602516077,
+          "sectionMM2": 6790.541920467486,
+          "areaRatio": 0.9230720298260711,
+          "offsetMM": 14.70439150284899,
+          "mixed": false,
+          "bendDeg": 44.68337874031345,
+          "bendAtMM": [
+            210,
+            1279,
+            51
+          ],
+          "elbowMM": 13.603245084167101,
+          "wristMM": 8.388617689359242,
+          "hipMM": 41.76703567327871,
+          "kneeMM": 41.703634616169296,
+          "ankleMM": 25.129091886303122
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 9,
+      "slug": "pectoralis-minor-standing",
+      "name": "胸小肌（站姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.38990103766417,
+            "frame": "setup>mistake@74"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7964639265047776,
+            "frame": "setup>mistake@19"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 7.751487634365088,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 7.042992068735486,
+            "frame": "setup>mistake@54"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 45.53415447774926,
+            "frame": "setup>stretch@79"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 40.80149704240941,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.101137799442697,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 16.37117795888188,
+            "frame": "setup>stretch@42"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 53.70838396774024,
+            "frame": "setup>mistake@35",
+            "atMM": [
+              -241,
+              1379,
+              24
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.379408584093216,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.890907349067473,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 17.12492205391481,
+            "frame": "setup>stretch@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.38862450770488,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 40.792403683794504,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.63708637838333,
+            "frame": "deepen>setup@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.0555385095985,
+            "frame": "deepen>setup@23"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 9.867024043066978,
+            "frame": "resist>deepen@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 42.67369375263503,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 24.577907063192928,
+          "sectionMM2": 6390.884593192707,
+          "areaRatio": 0.868744627883312,
+          "offsetMM": 14.124166803436184,
+          "mixed": false,
+          "bendDeg": 52.27558382817758,
+          "bendAtMM": [
+            -234,
+            1401,
+            4
+          ],
+          "elbowMM": 16.682968449168744,
+          "wristMM": 8.06374539665115,
+          "hipMM": 45.559102485668596,
+          "kneeMM": 41.13452784149329,
+          "ankleMM": 25.17172216051522
+        },
+        "L": {
+          "shoulderMM": 16.134790653164842,
+          "sectionMM2": 6674.163647774837,
+          "areaRatio": 0.9072521542314205,
+          "offsetMM": 9.816869867727382,
+          "mixed": false,
+          "bendDeg": 38.59621049473549,
+          "bendAtMM": [
+            199,
+            1401,
+            -56
+          ],
+          "elbowMM": 17.12492205391481,
+          "wristMM": 8.388626402196838,
+          "hipMM": 41.21410020345212,
+          "kneeMM": 41.703633526397674,
+          "ankleMM": 25.119050020647624
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 10,
+      "slug": "pectoralis-minor-seated",
+      "name": "胸小肌（坐姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.427682076226947,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8417967032483722,
+            "frame": "resist>deepen@56"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 13.361696023504749,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 4.641034687501403,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 45.77910428258127,
+            "frame": "resist>deepen@94"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 29.657993422425385,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.1541654239987,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.283851574684181,
+            "frame": "stretch>deepen@81"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 45.471417962778936,
+            "frame": "deepen>setup@41",
+            "atMM": [
+              -210,
+              1279,
+              51
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.428964450804191,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8417941503944474,
+            "frame": "resist>deepen@56"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 13.361696023504749,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 4.641034687501403,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 45.687082050683536,
+            "frame": "resist>deepen@77"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 29.657993422425385,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.1541654239987,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.284635446079594,
+            "frame": "stretch>deepen@81"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 45.471116812728546,
+            "frame": "deepen>setup@41",
+            "atMM": [
+              210,
+              1279,
+              51
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.614044395297492,
+          "sectionMM2": 6272.001452747665,
+          "areaRatio": 0.8525842531962873,
+          "offsetMM": 10.5989212601153,
+          "mixed": false,
+          "bendDeg": 44.00142720456078,
+          "bendAtMM": [
+            -210,
+            1279,
+            51
+          ],
+          "elbowMM": 14.570312682475755,
+          "wristMM": 5.172430536372273,
+          "hipMM": 45.91958766339748,
+          "kneeMM": 30.55344733869183,
+          "ankleMM": 25.16805218014822
+        },
+        "L": {
+          "shoulderMM": 15.620806903800032,
+          "sectionMM2": 6271.969453130133,
+          "areaRatio": 0.8525799033296264,
+          "offsetMM": 10.599357707364552,
+          "mixed": false,
+          "bendDeg": 44.00106500443723,
+          "bendAtMM": [
+            210,
+            1279,
+            51
+          ],
+          "elbowMM": 14.570312682475755,
+          "wristMM": 5.172430536372273,
+          "hipMM": 45.78510560305546,
+          "kneeMM": 30.55344733869182,
+          "ankleMM": 25.16805218014822
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 11,
+      "slug": "middle-trapezius-rhomboids-standing",
+      "name": "斜方肌中部和菱形肌（站姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 11.629108794002398,
+            "frame": "setup>mistake@50"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9073326707710448,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 12.702664362951214,
+            "frame": "deepen>setup@74"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.298430697195034,
+            "frame": "setup>mistake@83"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 23.55412023986394,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 33.95860623514948,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.95712024993408,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.483213000385621,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 49.02126510495065,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              -221,
+              1270,
+              -38
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.158435516409426,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8982734039215967,
+            "frame": "setup>mistake@32"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 14.416342194443725,
+            "frame": "setup>mistake@83"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.033764776542725,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 43.432330596680465,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.67926083872361,
+            "frame": "setup>mistake@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.189812938508062,
+            "frame": "setup>mistake@22"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 15.263935643305809,
+            "frame": "resist>deepen@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 45.60440275149194,
+            "frame": "resist>deepen@100",
+            "atMM": [
+              226,
+              1291,
+              -40
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 14.309846440930016,
+          "sectionMM2": 7259.25009875534,
+          "areaRatio": 0.9867858562917008,
+          "offsetMM": 10.392898376810765,
+          "mixed": false,
+          "bendDeg": 48.4597902915544,
+          "bendAtMM": [
+            -208,
+            1274,
+            -46
+          ],
+          "elbowMM": 12.83107302055237,
+          "wristMM": 8.325594164257339,
+          "hipMM": 26.962909220997165,
+          "kneeMM": 35.4006382230494,
+          "ankleMM": 24.960897342360486
+        },
+        "L": {
+          "shoulderMM": 16.587268147505952,
+          "sectionMM2": 6678.902536086158,
+          "areaRatio": 0.9078963348143375,
+          "offsetMM": 14.366751799496289,
+          "mixed": false,
+          "bendDeg": 44.07816016649878,
+          "bendAtMM": [
+            223,
+            1248,
+            46
+          ],
+          "elbowMM": 15.58193696857851,
+          "wristMM": 8.142156592246002,
+          "hipMM": 45.67411723398819,
+          "kneeMM": 41.70363542972385,
+          "ankleMM": 25.20311852280954
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 12,
+      "slug": "middle-trapezius-rhomboids-seated",
+      "name": "斜方肌中部和菱形肌（坐姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.970973160482222,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8839186083168978,
+            "frame": "resist>deepen@57"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 11.67331820024392,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.304988294151704,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 47.08573919504263,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69750754617807,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212190063007235,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 15.6800012095796,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 49.37474938214771,
+            "frame": "setup>mistake@43",
+            "atMM": [
+              -226,
+              1291,
+              -40
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 25.130227608519018,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8870409774159979,
+            "frame": "resist>deepen@99"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 10.699518194099682,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.009805155850145,
+            "frame": "deepen>setup@50"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 21.44576374323704,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 31.935866733833695,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.880353773265547,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 6.9178196442241475,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 41.87215809921194,
+            "frame": "resist>deepen@54",
+            "atMM": [
+              223,
+              1248,
+              46
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 18.051651541483572,
+          "sectionMM2": 6583.066622266302,
+          "areaRatio": 0.8948688839074679,
+          "offsetMM": 12.479379840803848,
+          "mixed": false,
+          "bendDeg": 48.61568436588842,
+          "bendAtMM": [
+            -226,
+            1291,
+            -40
+          ],
+          "elbowMM": 12.284859137900384,
+          "wristMM": 8.349344836906418,
+          "hipMM": 48.50014431915815,
+          "kneeMM": 38.69753966747354,
+          "ankleMM": 25.21219007225453
+        },
+        "L": {
+          "shoulderMM": 25.823685033998355,
+          "sectionMM2": 6547.240173174301,
+          "areaRatio": 0.8899988170597638,
+          "offsetMM": 6.1522111441162854,
+          "mixed": false,
+          "bendDeg": 41.802425909399496,
+          "bendAtMM": [
+            223,
+            1248,
+            46
+          ],
+          "elbowMM": 11.290982123508739,
+          "wristMM": 8.036042951023337,
+          "hipMM": 23.043311088817447,
+          "kneeMM": 34.12784910129078,
+          "ankleMM": 24.888292108826224
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 13,
+      "slug": "latissimus-dorsi-standing",
+      "name": "背阔肌（站姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 12.264633562169456,
+            "frame": "setup>mistake@82"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8258797419696745,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 15.042273560868026,
+            "frame": "setup>mistake@35"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.07219203670369,
+            "frame": "setup>mistake@44"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 39.52115962510292,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.39696640679009,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.818450359894765,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 10.135507163799463,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.91564638047692,
+            "frame": "setup>mistake@2",
+            "atMM": [
+              -231,
+              1403,
+              -17
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 12.86165595038169,
+            "frame": "deepen>setup@9"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7912271802309343,
+            "frame": "setup>mistake@94"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 12.65875794849792,
+            "frame": "setup>mistake@19"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.356737830370646,
+            "frame": "setup>stretch@1"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 44.4331435890798,
+            "frame": "setup>mistake@20"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.035230617404295,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.925869763016124,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.555360495755647,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.44831227974388,
+            "frame": "setup>mistake@8",
+            "atMM": [
+              225,
+              1332,
+              49
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 14.80119189678185,
+          "sectionMM2": 6113.304923581046,
+          "areaRatio": 0.8310118471910094,
+          "offsetMM": 8.561386001867719,
+          "mixed": false,
+          "bendDeg": 48.68266497823686,
+          "bendAtMM": [
+            -203,
+            1435,
+            -12
+          ],
+          "elbowMM": 17.191710999459342,
+          "wristMM": 8.389730117242891,
+          "hipMM": 40.19944315248789,
+          "kneeMM": 41.70363218168783,
+          "ankleMM": 25.163655317190656
+        },
+        "L": {
+          "shoulderMM": 15.941345702119413,
+          "sectionMM2": 5959.496082464639,
+          "areaRatio": 0.810103848854885,
+          "offsetMM": 10.3340591499294,
+          "mixed": false,
+          "bendDeg": 48.02182710288047,
+          "bendAtMM": [
+            196,
+            1340,
+            53
+          ],
+          "elbowMM": 14.943252947244188,
+          "wristMM": 8.37637196074924,
+          "hipMM": 45.604323374957076,
+          "kneeMM": 41.70279982933718,
+          "ankleMM": 25.194009409167602
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 14,
+      "slug": "latissimus-dorsi-seated",
+      "name": "背阔肌（坐姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.44996784948088,
+            "frame": "setup>mistake@69"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7452160628362692,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 15.33497823999476,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388621931844819,
+            "frame": "setup>mistake@17"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 41.26907840513736,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 34.071491416791325,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21219540036548,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.945689045665667,
+            "frame": "resist>deepen@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.30761171592921,
+            "frame": "deepen>setup@15",
+            "atMM": [
+              -216,
+              1340,
+              54
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.281430562195094,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9049653930747893,
+            "frame": "setup>mistake@38"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 15.542735748415103,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388621782542657,
+            "frame": "setup>stretch@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 43.098529271244594,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69707032825741,
+            "frame": "setup>mistake@11"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212190330588744,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 10.98545576287995,
+            "frame": "resist>deepen@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 38.85550050279228,
+            "frame": "resist>deepen@100",
+            "atMM": [
+              223,
+              1248,
+              46
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 16.39937023418685,
+          "sectionMM2": 5613.333679243104,
+          "areaRatio": 0.763048277159191,
+          "offsetMM": 12.81053507770966,
+          "mixed": false,
+          "bendDeg": 48.13414861672335,
+          "bendAtMM": [
+            -216,
+            1340,
+            54
+          ],
+          "elbowMM": 17.187268632928383,
+          "wristMM": 8.38862339805066,
+          "hipMM": 41.4745898267143,
+          "kneeMM": 34.071491622833705,
+          "ankleMM": 25.21219551429218
+        },
+        "L": {
+          "shoulderMM": 16.471155764392606,
+          "sectionMM2": 6719.394480437366,
+          "areaRatio": 0.9134006055635123,
+          "offsetMM": 10.04987744050916,
+          "mixed": false,
+          "bendDeg": 38.64489922032615,
+          "bendAtMM": [
+            223,
+            1248,
+            46
+          ],
+          "elbowMM": 15.7313183542677,
+          "wristMM": 8.388621782542657,
+          "hipMM": 44.176904722650576,
+          "kneeMM": 38.69707033127375,
+          "ankleMM": 25.212190382784982
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 15,
+      "slug": "infraspinatus-1",
+      "name": "冈下肌（版本1）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.132429640341293,
+            "frame": "setup>mistake@80"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8867923047649846,
+            "frame": "setup>mistake@39"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 10.212905937469314,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388634782071566,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.97234008402898,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.69856798280194,
+            "frame": "setup>mistake@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20592652446118,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.883151333370261,
+            "frame": "resist>deepen@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.76978169239892,
+            "frame": "setup>mistake@49",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.913068286751288,
+            "frame": "setup>mistake@37"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9081226020911147,
+            "frame": "setup>mistake@58"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 10.577875867026036,
+            "frame": "resist>deepen@99"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.38076188287309,
+            "frame": "deepen>setup@99"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.97045772496926,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.69856798280194,
+            "frame": "setup>mistake@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.205926524461177,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.990845622658187,
+            "frame": "setup>mistake@62"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 46.95830995983216,
+            "frame": "setup>mistake@37",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.432909649239038,
+          "sectionMM2": 6590.622452403434,
+          "areaRatio": 0.8958959853587793,
+          "offsetMM": 14.021961494412151,
+          "mixed": false,
+          "bendDeg": 46.85062447305177,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 10.468286088574136,
+          "wristMM": 8.388883911047765,
+          "hipMM": 59.02374448700142,
+          "kneeMM": 41.70363850044907,
+          "ankleMM": 25.207944819372422
+        },
+        "L": {
+          "shoulderMM": 14.059271060201544,
+          "sectionMM2": 6864.632002891097,
+          "areaRatio": 0.933143462058395,
+          "offsetMM": 13.396308460820574,
+          "mixed": false,
+          "bendDeg": 46.24231949006032,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 11.305834081075991,
+          "wristMM": 8.385179739629882,
+          "hipMM": 59.02374448700142,
+          "kneeMM": 41.70363850044907,
+          "ankleMM": 25.207944819372422
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 16,
+      "slug": "infraspinatus-2",
+      "name": "冈下肌（版本2）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.449787493920674,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8068396257288226,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 11.409071663273856,
+            "frame": "setup>stretch@65"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.38764834091443,
+            "frame": "deepen>setup@26"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.56003770318179,
+            "frame": "setup>mistake@90"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.686265797297764,
+            "frame": "deepen>setup@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.207301802905004,
+            "frame": "setup>mistake@39"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 9.478422945772827,
+            "frame": "setup>mistake@39"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.55316009480158,
+            "frame": "resist>deepen@53",
+            "atMM": [
+              -199,
+              1301,
+              -51
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.379406037008497,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8909073554739466,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 17.23946993389944,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.3886256272577,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.47853923336183,
+            "frame": "setup>mistake@89"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.68627115193655,
+            "frame": "setup>mistake@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.188507690354612,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 9.312642199569819,
+            "frame": "setup>stretch@72"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 42.67376132775542,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 16.866195780563007,
+          "sectionMM2": 6380.71866318825,
+          "areaRatio": 0.8673627226165171,
+          "offsetMM": 8.738603642970933,
+          "mixed": false,
+          "bendDeg": 48.26451419683964,
+          "bendAtMM": [
+            -226,
+            1291,
+            -40
+          ],
+          "elbowMM": 11.784356667833238,
+          "wristMM": 8.388614043895519,
+          "hipMM": 58.99907833193337,
+          "kneeMM": 41.703360947813735,
+          "ankleMM": 25.212467687953573
+        },
+        "L": {
+          "shoulderMM": 15.96191209427375,
+          "sectionMM2": 6656.93805479877,
+          "areaRatio": 0.9049105939760527,
+          "offsetMM": 9.312642132263917,
+          "mixed": false,
+          "bendDeg": 39.34059051780001,
+          "bendAtMM": [
+            199,
+            1401,
+            -56
+          ],
+          "elbowMM": 17.239470593336165,
+          "wristMM": 8.388627474541027,
+          "hipMM": 58.95262263806058,
+          "kneeMM": 41.70363992740852,
+          "ankleMM": 25.19552208346436
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 17,
+      "slug": "teres-major",
+      "name": "大圆肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.79267621390441,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7323158351362505,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 10.888623708485898,
+            "frame": "deepen>setup@38"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.376805377197721,
+            "frame": "setup>mistake@48"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.21733624975927,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.67333100480978,
+            "frame": "setup>mistake@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.181155188383116,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 11.216753244327437,
+            "frame": "resist>deepen@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 52.510347229591744,
+            "frame": "deepen>setup@40",
+            "atMM": [
+              -197,
+              1350,
+              58
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 12.934500671728006,
+            "frame": "resist>deepen@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8973417537192078,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 12.446341530813104,
+            "frame": "deepen>setup@42"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.381064746501195,
+            "frame": "deepen>setup@72"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.9121899528312,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.6831594338688,
+            "frame": "setup>mistake@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.13747485034503,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.752943113063813,
+            "frame": "setup>mistake@53"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.00028804159944,
+            "frame": "deepen>setup@1",
+            "atMM": [
+              221,
+              1427,
+              24
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.628992394461457,
+          "sectionMM2": 5692.564193491209,
+          "areaRatio": 0.7738184737749756,
+          "offsetMM": 9.613826894955867,
+          "mixed": false,
+          "bendDeg": 48.18487537842496,
+          "bendAtMM": [
+            -216,
+            1340,
+            54
+          ],
+          "elbowMM": 11.562792834154576,
+          "wristMM": 8.388623614180435,
+          "hipMM": 58.32675968981463,
+          "kneeMM": 41.70364217019229,
+          "ankleMM": 25.190802793558316
+        },
+        "L": {
+          "shoulderMM": 13.755100647645826,
+          "sectionMM2": 6833.965646308982,
+          "areaRatio": 0.9289748321685918,
+          "offsetMM": 6.426112542326733,
+          "mixed": false,
+          "bendDeg": 46.584343931441786,
+          "bendAtMM": [
+            221,
+            1427,
+            24
+          ],
+          "elbowMM": 13.738510744068222,
+          "wristMM": 8.388933909794723,
+          "hipMM": 59.603694746361725,
+          "kneeMM": 41.70364000765673,
+          "ankleMM": 25.190803596654558
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 18,
+      "slug": "supraspinatus-1",
+      "name": "冈上肌（版本1）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.911793014441278,
+            "frame": "resist>deepen@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8775597892560423,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 9.737681802005662,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.386390993577663,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 59.02812504579348,
+            "frame": "setup>stretch@1"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.70315623580203,
+            "frame": "setup>stretch@1"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20011644122285,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.879456471164026,
+            "frame": "setup>stretch@53"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 49.70452317613563,
+            "frame": "resist>deepen@100",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 10.833388555042347,
+            "frame": "deepen>setup@53"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8530772839079755,
+            "frame": "resist>deepen@1"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 13.349652889014596,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.245438378669894,
+            "frame": "resist>deepen@44"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 59.02812504579348,
+            "frame": "setup>stretch@1"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.70315623580203,
+            "frame": "setup>stretch@1"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20011644122285,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 17.091879834770555,
+            "frame": "resist>deepen@46"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 50.72376441361475,
+            "frame": "resist>deepen@23",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 14.001943870724793,
+          "sectionMM2": 6527.288205743875,
+          "areaRatio": 0.8872866472078237,
+          "offsetMM": 14.686101073130349,
+          "mixed": false,
+          "bendDeg": 49.370191119584106,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 14.92813079533041,
+          "wristMM": 8.386929786479229,
+          "hipMM": 59.028205068702,
+          "kneeMM": 41.70363958955241,
+          "ankleMM": 25.20011644122285
+        },
+        "L": {
+          "shoulderMM": 12.627465651328992,
+          "sectionMM2": 6276.692305542871,
+          "areaRatio": 0.8532219040733453,
+          "offsetMM": 15.74518439971475,
+          "mixed": false,
+          "bendDeg": 50.58975918207736,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 16.496913116364937,
+          "wristMM": 8.305777312058717,
+          "hipMM": 59.028205068702,
+          "kneeMM": 41.70363958955241,
+          "ankleMM": 25.20011644122285
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 19,
+      "slug": "supraspinatus-2",
+      "name": "冈上肌（版本2）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.064458094864829,
+            "frame": "resist>deepen@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8803742044299796,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 9.596511760433136,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388628756796864,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 59.02812504579348,
+            "frame": "setup>stretch@1"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.70315623580203,
+            "frame": "setup>stretch@1"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20011644122285,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.44525709389304,
+            "frame": "setup>stretch@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 49.28507713165468,
+            "frame": "resist>deepen@100",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.366122439101472,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.925273143875249,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 14.502407141733384,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388617890545133,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 59.02812504579348,
+            "frame": "setup>stretch@1"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.70315623580203,
+            "frame": "setup>stretch@1"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20011644122285,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.943797080062769,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 46.60584571544853,
+            "frame": "setup>stretch@0",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 14.125403357624869,
+          "sectionMM2": 6566.629904335106,
+          "areaRatio": 0.8926345593480839,
+          "offsetMM": 14.44525709389304,
+          "mixed": false,
+          "bendDeg": 49.0388713354116,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 11.580766898480492,
+          "wristMM": 8.388859852115543,
+          "hipMM": 59.028205068702,
+          "kneeMM": 41.70363958955241,
+          "ankleMM": 25.20011644122285
+        },
+        "L": {
+          "shoulderMM": 15.688786004200352,
+          "sectionMM2": 6898.790694485027,
+          "areaRatio": 0.9377868223608731,
+          "offsetMM": 13.107577141214499,
+          "mixed": false,
+          "bendDeg": 40.586921403935726,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 15.475665665942204,
+          "wristMM": 8.388624172470758,
+          "hipMM": 59.028205068702,
+          "kneeMM": 41.70363958955241,
+          "ankleMM": 25.20011644122285
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 20,
+      "slug": "gluteus-maximus",
+      "name": "臀大肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.799961083828443,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8868335177108768,
+            "frame": "resist>deepen@62"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 11.826047151112991,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.359590180927803,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 43.365347522486225,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 36.005294178123336,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.193894087905935,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.814550362839453,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 46.00079391599239,
+            "frame": "setup>stretch@0",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.145653788726916,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8863762947924919,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 14.60762729689525,
+            "frame": "setup>mistake@59"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 7.990748764803233,
+            "frame": "setup>mistake@78"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 42.31738178330918,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.22056621363056,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.069532235481027,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 19.319791414548487,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.025202206030734,
+            "frame": "setup>mistake@89",
+            "atMM": [
+              242,
+              1302,
+              -26
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.3065879517063,
+          "sectionMM2": 6573.813122695508,
+          "areaRatio": 0.8936110098332262,
+          "offsetMM": 8.647457703143132,
+          "mixed": false,
+          "bendDeg": 42.40732234935234,
+          "bendAtMM": [
+            -199,
+            1401,
+            -56
+          ],
+          "elbowMM": 14.920528829610923,
+          "wristMM": 8.39804869924088,
+          "hipMM": 43.69268933826302,
+          "kneeMM": 38.154294439482946,
+          "ankleMM": 25.210667149178704
+        },
+        "L": {
+          "shoulderMM": 14.384231372552376,
+          "sectionMM2": 6785.805938445366,
+          "areaRatio": 0.922428244309454,
+          "offsetMM": 13.9853034352584,
+          "mixed": false,
+          "bendDeg": 46.121574848348544,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 15.393151048338394,
+          "wristMM": 8.138546587524528,
+          "hipMM": 46.08859507758199,
+          "kneeMM": 41.54482814681063,
+          "ankleMM": 25.1571199818584
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 21,
+      "slug": "gluteus-medius-minimus",
+      "name": "臀中肌和臀小肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.380189390192387,
+            "frame": "setup>mistake@92"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.861601514270758,
+            "frame": "setup>mistake@75"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 16.692058461805043,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.287325899085626,
+            "frame": "setup>mistake@52"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 35.91696309782988,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 31.12730885403944,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.764668326522244,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.906152236109408,
+            "frame": "setup>mistake@64"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.30283778675074,
+            "frame": "setup>mistake@73",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.366188743910328,
+            "frame": "setup>mistake@76"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8606302816105578,
+            "frame": "setup>mistake@64"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 16.692058461805043,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388625223195566,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 38.6965906542497,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.680694123388875,
+            "frame": "setup>mistake@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.28852362493182,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.043324460874063,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.528948336557086,
+            "frame": "setup>mistake@64",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.929040893022686,
+          "sectionMM2": 6761.668219593372,
+          "areaRatio": 0.9191470845143977,
+          "offsetMM": 11.644364530283612,
+          "mixed": false,
+          "bendDeg": 39.8692641017934,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 16.85612603107413,
+          "wristMM": 8.388625520980336,
+          "hipMM": 36.91460337826559,
+          "kneeMM": 33.626738673659986,
+          "ankleMM": 25.21051955059043
+        },
+        "L": {
+          "shoulderMM": 15.934693950240453,
+          "sectionMM2": 6761.676703383344,
+          "areaRatio": 0.9191482377580302,
+          "offsetMM": 11.644260602846126,
+          "mixed": false,
+          "bendDeg": 39.8687317373007,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 16.85612603107413,
+          "wristMM": 8.388625520980336,
+          "hipMM": 45.87855568675018,
+          "kneeMM": 41.703637485279934,
+          "ankleMM": 24.293820151045935
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 22,
+      "slug": "piriformis-standing",
+      "name": "梨状肌（站姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.373853396993294,
+            "frame": "setup>mistake@90"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8609711223976757,
+            "frame": "setup>mistake@72"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 16.692058661430103,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388625145649343,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 37.03476662139335,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 30.650034499923752,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.16206605924293,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.218218652945142,
+            "frame": "setup>mistake@61"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.5469096993823,
+            "frame": "setup>mistake@71",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.366554801156054,
+            "frame": "setup>mistake@76"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8606347372073628,
+            "frame": "setup>mistake@64"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 16.692058661430103,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388625145649343,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 40.95767306472581,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.651834359509586,
+            "frame": "setup>mistake@69"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.29557364142316,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.04273792714981,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.53245462757756,
+            "frame": "setup>mistake@64",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.9188903043865,
+          "sectionMM2": 6759.039789065089,
+          "areaRatio": 0.9187897889212897,
+          "offsetMM": 11.73930945092949,
+          "mixed": false,
+          "bendDeg": 40.13597938730923,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 16.856126127972626,
+          "wristMM": 8.388625468995757,
+          "hipMM": 38.324816760643124,
+          "kneeMM": 31.262587354402807,
+          "ankleMM": 25.18972477974499
+        },
+        "L": {
+          "shoulderMM": 15.924574903575694,
+          "sectionMM2": 6759.0485606221355,
+          "areaRatio": 0.9187909812825272,
+          "offsetMM": 11.739201086963373,
+          "mixed": false,
+          "bendDeg": 40.13548996517494,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 16.856126127972626,
+          "wristMM": 8.388625468995757,
+          "hipMM": 45.90180793793061,
+          "kneeMM": 41.70363754484937,
+          "ankleMM": 24.302527743758155
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 23,
+      "slug": "piriformis-seated",
+      "name": "梨状肌（坐姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.70144330787788,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8895502252573119,
+            "frame": "setup>mistake@78"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 8.931901946901267,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.381326168228053,
+            "frame": "setup>mistake@62"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 38.78343503440062,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 34.0714904277943,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.189250787810593,
+            "frame": "setup>stretch@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 11.824834313928907,
+            "frame": "setup>stretch@29"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 39.5580890122791,
+            "frame": "setup>stretch@100",
+            "atMM": [
+              -223,
+              1248,
+              46
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.31282968082732,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8613218744927256,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 13.149229997244786,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 7.841151533087156,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 42.350034854953876,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.6970956317519,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212190335072318,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.160188755262368,
+            "frame": "setup>mistake@76"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.048521936964285,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 17.147137100388942,
+          "sectionMM2": 6727.796764921654,
+          "areaRatio": 0.9145427697508375,
+          "offsetMM": 9.907234346121408,
+          "mixed": false,
+          "bendDeg": 39.5580890122791,
+          "bendAtMM": [
+            -223,
+            1248,
+            46
+          ],
+          "elbowMM": 12.286209449372974,
+          "wristMM": 8.39791397922681,
+          "hipMM": 40.061523308526105,
+          "kneeMM": 34.07149279814086,
+          "ankleMM": 25.189250787810593
+        },
+        "L": {
+          "shoulderMM": 16.639282947498213,
+          "sectionMM2": 6654.268550928567,
+          "areaRatio": 0.9045477150799413,
+          "offsetMM": 10.84461129739008,
+          "mixed": false,
+          "bendDeg": 40.11521678779545,
+          "bendAtMM": [
+            223,
+            1248,
+            46
+          ],
+          "elbowMM": 14.94766304356185,
+          "wristMM": 8.051283488066785,
+          "hipMM": 43.06007528602085,
+          "kneeMM": 38.697107670713514,
+          "ankleMM": 25.212190476964867
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 24,
+      "slug": "quadratus-lumborum-lying",
+      "name": "腰方肌（卧姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.675366921545592,
+            "frame": "setup>mistake@78"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8432275089407548,
+            "frame": "setup>mistake@67"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 12.750531214943097,
+            "frame": "setup>stretch@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.164441490643512,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 30.97712979531387,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.62554030742915,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.102458677824913,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.33610114112254,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.526055856094835,
+            "frame": "setup>mistake@65",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.908872089027007,
+            "frame": "resist>deepen@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9094340885267831,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 16.055263023440066,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.3886205428932,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 36.56343227965597,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 34.472828409479625,
+            "frame": "setup>stretch@0"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212186998992557,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 16.28448872619442,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 45.57256276060918,
+            "frame": "setup>mistake@5",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.859727484012549,
+          "sectionMM2": 6527.163686571772,
+          "areaRatio": 0.8872697206994107,
+          "offsetMM": 10.477755259840977,
+          "mixed": false,
+          "bendDeg": 40.56478485689986,
+          "bendAtMM": [
+            -223,
+            1248,
+            46
+          ],
+          "elbowMM": 12.750531214943097,
+          "wristMM": 8.33062453816716,
+          "hipMM": 34.42446736185952,
+          "kneeMM": 41.62554030742915,
+          "ankleMM": 25.102458677824913
+        },
+        "L": {
+          "shoulderMM": 14.909263363988321,
+          "sectionMM2": 6722.731256553952,
+          "areaRatio": 0.9138541900843189,
+          "offsetMM": 16.014703289940645,
+          "mixed": false,
+          "bendDeg": 45.498522832807346,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 17.239457093064274,
+          "wristMM": 8.388620968250914,
+          "hipMM": 37.45780606432965,
+          "kneeMM": 34.472828409479625,
+          "ankleMM": 25.212187968680524
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 25,
+      "slug": "quadratus-lumborum-seated",
+      "name": "腰方肌（坐姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.90322654713436,
+            "frame": "setup>mistake@75"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8753074111551605,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 11.633548602642595,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388631575221906,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 41.39762734522323,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 34.071491393694394,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21219539072396,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 7.5340525353814,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.000016956604014,
+            "frame": "setup>mistake@59",
+            "atMM": [
+              -221,
+              1427,
+              24
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 5.568551096548222,
+            "frame": "setup>mistake@58"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7664270388076868,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 15.542737579643134,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388624077503227,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 41.73120596808621,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.69707044697561,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21219032577615,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.12743172480207,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.11271056526438,
+            "frame": "setup>mistake@63",
+            "atMM": [
+              211,
+              1426,
+              43
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.133748340585193,
+          "sectionMM2": 6482.303856119277,
+          "areaRatio": 0.881171701537107,
+          "offsetMM": 6.411527890574499,
+          "mixed": false,
+          "bendDeg": 46.178415907793685,
+          "bendAtMM": [
+            -221,
+            1427,
+            24
+          ],
+          "elbowMM": 12.014153314252015,
+          "wristMM": 8.394169637155992,
+          "hipMM": 41.56203099016146,
+          "kneeMM": 34.071491633951574,
+          "ankleMM": 25.21219552192699
+        },
+        "L": {
+          "shoulderMM": 19.515124946648967,
+          "sectionMM2": 5892.841140859673,
+          "areaRatio": 0.8010431121764494,
+          "offsetMM": 10.712129275946497,
+          "mixed": false,
+          "bendDeg": 37.32427714519901,
+          "bendAtMM": [
+            226,
+            1409,
+            -27
+          ],
+          "elbowMM": 15.731320499203466,
+          "wristMM": 8.388624378197637,
+          "hipMM": 43.05708870726589,
+          "kneeMM": 38.697240961949184,
+          "ankleMM": 25.21219041797227
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 26,
+      "slug": "psoas-iliacus",
+      "name": "腰大肌和髂肌（髋屈肌）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.430034812822234,
+            "frame": "setup>mistake@72"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8861649201670212,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 13.434230506009943,
+            "frame": "setup>mistake@92"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 7.987461865288332,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 39.04640661449727,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 39.531535643507326,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212187524780834,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 17.078688238438037,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.2483925833662,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.404310812981894,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9072839250512644,
+            "frame": "setup>mistake@77"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 14.069828149261408,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.240470355735061,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 20.88897285749777,
+            "frame": "setup>mistake@25"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 27.82898558183843,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21218580289171,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 11.702736337421578,
+            "frame": "setup>mistake@59"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 41.75415850292722,
+            "frame": "resist>deepen@100",
+            "atMM": [
+              223,
+              1248,
+              46
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 14.600255641321974,
+          "sectionMM2": 6914.281353874615,
+          "areaRatio": 0.9398925444922677,
+          "offsetMM": 16.188467915537082,
+          "mixed": false,
+          "bendDeg": 45.285010294262705,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 14.442143059610505,
+          "wristMM": 8.05459769257925,
+          "hipMM": 41.12501095509127,
+          "kneeMM": 39.792387441096935,
+          "ankleMM": 25.212189985023418
+        },
+        "L": {
+          "shoulderMM": 20.671328881394118,
+          "sectionMM2": 6811.834743879262,
+          "areaRatio": 0.9259664688793363,
+          "offsetMM": 7.445278888919509,
+          "mixed": false,
+          "bendDeg": 41.52328278039014,
+          "bendAtMM": [
+            223,
+            1248,
+            46
+          ],
+          "elbowMM": 14.226382470247925,
+          "wristMM": 8.250564485320492,
+          "hipMM": 21.038329697117703,
+          "kneeMM": 28.477335832028462,
+          "ankleMM": 25.212185834141042
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 27,
+      "slug": "rectus-femoris-supine",
+      "name": "股直肌（凳上俯身）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.02849548650795,
+            "frame": "setup>stretch@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8173613349998828,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 13.65407510133234,
+            "frame": "setup>mistake@96"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.324230187579982,
+            "frame": "setup>stretch@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 43.45540165236224,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 27.828979870718094,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212186850859588,
+            "frame": "resist>deepen@41"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 15.34683076882321,
+            "frame": "setup>mistake@89"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.2773673739079,
+            "frame": "deepen>setup@45",
+            "atMM": [
+              -216,
+              1340,
+              54
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.786868756829426,
+            "frame": "resist>deepen@96"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8193090090293602,
+            "frame": "deepen>setup@12"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 14.718184509427099,
+            "frame": "setup>mistake@30"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.347941822237155,
+            "frame": "setup>mistake@30"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 26.653088887689556,
+            "frame": "setup>mistake@42"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 39.08869620625663,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.144367580337597,
+            "frame": "setup>mistake@43"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 10.744955519248181,
+            "frame": "deepen>setup@51"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 54.19928301882937,
+            "frame": "resist>deepen@100",
+            "atMM": [
+              216,
+              1411,
+              -35
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 16.02849548650795,
+          "sectionMM2": 6084.97340931629,
+          "areaRatio": 0.8271606039932332,
+          "offsetMM": 10.49305865069507,
+          "mixed": false,
+          "bendDeg": 48.009673844546576,
+          "bendAtMM": [
+            -197,
+            1350,
+            58
+          ],
+          "elbowMM": 16.670971941780085,
+          "wristMM": 8.324230187579982,
+          "hipMM": 43.75404961999405,
+          "kneeMM": 32.85050669115466,
+          "ankleMM": 25.212186864875697
+        },
+        "L": {
+          "shoulderMM": 15.800622784947551,
+          "sectionMM2": 6172.858171573735,
+          "areaRatio": 0.8391072154475038,
+          "offsetMM": 9.288991011456995,
+          "mixed": false,
+          "bendDeg": 48.036229374394196,
+          "bendAtMM": [
+            197,
+            1350,
+            58
+          ],
+          "elbowMM": 16.066288731598547,
+          "wristMM": 8.384486195257207,
+          "hipMM": 26.955102260988788,
+          "kneeMM": 39.11666731805135,
+          "ankleMM": 25.203900486336323
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 28,
+      "slug": "rectus-femoris-kneeling",
+      "name": "股直肌（跪姿版）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.705370511504817,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9132536475273756,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 15.54274032134534,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.38862378796763,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 40.03685104066255,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 30.796084807041936,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.932823363606392,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.153227645911489,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 42.17328973798381,
+            "frame": "setup>stretch@0",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.085216449461132,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8855082416855687,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 11.754191925277807,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.39768482612441,
+            "frame": "setup>mistake@48"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 42.210187086350125,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.29460588727806,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.211789370743155,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 9.513644710032962,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 44.158219476766455,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.74375913769907,
+          "sectionMM2": 6774.090326871131,
+          "areaRatio": 0.9208356831437704,
+          "offsetMM": 11.661623265473956,
+          "mixed": false,
+          "bendDeg": 40.49358959283482,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 17.285364729938465,
+          "wristMM": 8.38862464822116,
+          "hipMM": 41.372125169913915,
+          "kneeMM": 35.65943446992916,
+          "ankleMM": 25.03799461483053
+        },
+        "L": {
+          "shoulderMM": 15.309668379650965,
+          "sectionMM2": 6602.644899708746,
+          "areaRatio": 0.8975302562266377,
+          "offsetMM": 8.87645907023622,
+          "mixed": false,
+          "bendDeg": 42.50099857481971,
+          "bendAtMM": [
+            199,
+            1401,
+            -56
+          ],
+          "elbowMM": 15.103533076616497,
+          "wristMM": 8.398982944026038,
+          "hipMM": 47.51722431951142,
+          "kneeMM": 38.484575655160945,
+          "ankleMM": 25.21234621042251
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 29,
+      "slug": "tensor-fasciae-latae",
+      "name": "阔筋膜张肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.292312061359834,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8576092238814612,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 16.231931511922454,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.03221737219727,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 29.275935709892135,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 30.20185441517373,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.207160472863556,
+            "frame": "setup>mistake@52"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 19.196038039527462,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 50.73277633651177,
+            "frame": "setup>mistake@44",
+            "atMM": [
+              -226,
+              1291,
+              -40
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.15147393923603,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8798004772892705,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 6.300591797345679,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.333141229270822,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 42.51533201393057,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.521899081044346,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.21219080903183,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 10.852089650140966,
+            "frame": "resist>deepen@83"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 40.489382492739,
+            "frame": "setup>stretch@0",
+            "atMM": [
+              227,
+              1219,
+              -20
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.527255894438015,
+          "sectionMM2": 6407.5273059010015,
+          "areaRatio": 0.8710069543340409,
+          "offsetMM": 16.171831499059998,
+          "mixed": false,
+          "bendDeg": 48.92937940144415,
+          "bendAtMM": [
+            -226,
+            1291,
+            -40
+          ],
+          "elbowMM": 16.494383620112163,
+          "wristMM": 8.08124788407199,
+          "hipMM": 32.9076724881069,
+          "kneeMM": 31.412751210879428,
+          "ankleMM": 25.212188815263932
+        },
+        "L": {
+          "shoulderMM": 16.54349172636331,
+          "sectionMM2": 6527.450858295416,
+          "areaRatio": 0.8873087573755637,
+          "offsetMM": 10.611894428040362,
+          "mixed": false,
+          "bendDeg": 38.98041398976498,
+          "bendAtMM": [
+            223,
+            1248,
+            46
+          ],
+          "elbowMM": 8.351806008093876,
+          "wristMM": 8.390050292459556,
+          "hipMM": 45.91182641102071,
+          "kneeMM": 38.52190085676867,
+          "ankleMM": 25.212192793653774
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 30,
+      "slug": "hamstrings",
+      "name": "腘绳肌群",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.822273574635,
+            "frame": "setup>stretch@62"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9021773372674086,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 12.887033951718756,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.358558514832097,
+            "frame": "setup>stretch@63"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 42.1532351214056,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.70364848301676,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.512768688333615,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.839348896901543,
+            "frame": "setup>stretch@66"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 45.98823949471995,
+            "frame": "setup>stretch@62",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.658228268539991,
+            "frame": "setup>mistake@61"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8594972179952554,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 16.995019477288846,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.38862435209259,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 49.408975419435436,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 40.8861910194749,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.659532711436103,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.800584990618418,
+            "frame": "setup>mistake@75"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.43117073186594,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 14.959896765645167,
+          "sectionMM2": 6806.588133943122,
+          "areaRatio": 0.9252532711787432,
+          "offsetMM": 13.602163796277868,
+          "mixed": false,
+          "bendDeg": 45.75428598688504,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 16.986000977076657,
+          "wristMM": 8.386429199615415,
+          "hipMM": 43.02162714233515,
+          "kneeMM": 41.70364850864516,
+          "ankleMM": 24.649105128411858
+        },
+        "L": {
+          "shoulderMM": 15.867947235685488,
+          "sectionMM2": 6771.489017596209,
+          "areaRatio": 0.920482074277095,
+          "offsetMM": 11.3265387697896,
+          "mixed": false,
+          "bendDeg": 39.474268855871664,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 17.06083559535555,
+          "wristMM": 8.388625101537407,
+          "hipMM": 51.44386059062422,
+          "kneeMM": 41.08193795126725,
+          "ankleMM": 24.67498896872082
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 31,
+      "slug": "short-adductors",
+      "name": "耻骨肌、长收肌和短收肌（短内收肌群）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.09555486469457,
+            "frame": "resist>deepen@58"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9052959002208599,
+            "frame": "deepen>setup@1"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 16.563756898920172,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388623190325069,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 47.619780424852124,
+            "frame": "setup>stretch@0"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 30.796083745896922,
+            "frame": "resist>deepen@90"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.06021950199244,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 9.729839646101366,
+            "frame": "setup>mistake@96"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 38.699907007061185,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              -223,
+              1248,
+              46
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.582706422284552,
+            "frame": "resist>deepen@27"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9075626742653543,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 15.901720276859294,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388625962670947,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 49.13438144302979,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 31.932354074438507,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.43948884158157,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 8.788325862029076,
+            "frame": "setup>stretch@0"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 39.19302264384232,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              223,
+              1248,
+              46
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 16.095555679977668,
+          "sectionMM2": 6659.77256460048,
+          "areaRatio": 0.9052959029465104,
+          "offsetMM": 9.441459531671432,
+          "mixed": false,
+          "bendDeg": 38.540160521277244,
+          "bendAtMM": [
+            -199,
+            1401,
+            -56
+          ],
+          "elbowMM": 16.563757876895536,
+          "wristMM": 8.388623837516384,
+          "hipMM": 52.290991044674584,
+          "kneeMM": 30.79608396704096,
+          "ankleMM": 25.06021999933938
+        },
+        "L": {
+          "shoulderMM": 16.582707140952337,
+          "sectionMM2": 6684.6119925448265,
+          "areaRatio": 0.9086724495374676,
+          "offsetMM": 8.788293509042587,
+          "mixed": false,
+          "bendDeg": 38.72186169632273,
+          "bendAtMM": [
+            223,
+            1248,
+            46
+          ],
+          "elbowMM": 16.103970216352636,
+          "wristMM": 8.388627294898294,
+          "hipMM": 50.126666906289685,
+          "kneeMM": 34.59266603895648,
+          "ankleMM": 24.552117076722347
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 32,
+      "slug": "gracilis",
+      "name": "股薄肌（长内收肌）",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 18.600289710928816,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9295162731926214,
+            "frame": "setup>stretch@21"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 17.57453977827665,
+            "frame": "setup>stretch@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388626987326642,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 44.978002972189095,
+            "frame": "deepen>setup@75"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.06018952058882,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.203042988641748,
+            "frame": "deepen>setup@75"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 8.178126567736953,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 39.189625179311754,
+            "frame": "setup>stretch@100",
+            "atMM": [
+              -223,
+              1248,
+              46
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 18.596077748159395,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9295162694132945,
+            "frame": "setup>stretch@20"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 17.57453977827665,
+            "frame": "setup>stretch@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388626987326642,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 45.512051794884904,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 38.90771282440867,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.212188222615758,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 8.178126624558338,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 39.18962517931174,
+            "frame": "setup>stretch@100",
+            "atMM": [
+              223,
+              1248,
+              46
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 20.940588091694885,
+          "sectionMM2": 6837.9487416127,
+          "areaRatio": 0.9295162740608672,
+          "offsetMM": 6.859667182028041,
+          "mixed": false,
+          "bendDeg": 39.189625179311754,
+          "bendAtMM": [
+            -223,
+            1248,
+            46
+          ],
+          "elbowMM": 17.57453977827665,
+          "wristMM": 8.388626990472014,
+          "hipMM": 52.11499974621355,
+          "kneeMM": 41.7036371929898,
+          "ankleMM": 25.203044872942694
+        },
+        "L": {
+          "shoulderMM": 20.93393212769602,
+          "sectionMM2": 6837.948712886272,
+          "areaRatio": 0.9295162701559414,
+          "offsetMM": 6.859667281859917,
+          "mixed": false,
+          "bendDeg": 39.18962517931174,
+          "bendAtMM": [
+            223,
+            1248,
+            46
+          ],
+          "elbowMM": 17.57453977827665,
+          "wristMM": 8.388626990472014,
+          "hipMM": 48.26782031131817,
+          "kneeMM": 39.79068096473339,
+          "ankleMM": 25.212188228731506
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 33,
+      "slug": "gastrocnemius",
+      "name": "腓肠肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.884887884387435,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9031288956682564,
+            "frame": "deepen>setup@27"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 17.262560834378085,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388626843493753,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 51.84040404948639,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.21348654260294,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.102931614377322,
+            "frame": "deepen>setup@4"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 9.534079428286976,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 39.77049389522573,
+            "frame": "stretch>resist@100",
+            "atMM": [
+              -199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.890122932773368,
+            "frame": "deepen>setup@73"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.903129688700164,
+            "frame": "stretch>deepen@89"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 17.262560834378085,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388626843493732,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 52.00276001015804,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 40.87943501937026,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.205542771990874,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 9.534040709203335,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 39.76703350325001,
+            "frame": "resist>deepen@1",
+            "atMM": [
+              199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.88488798078054,
+          "sectionMM2": 6643.831068992196,
+          "areaRatio": 0.9031288964127243,
+          "offsetMM": 9.211791213258003,
+          "mixed": false,
+          "bendDeg": 39.7704899477802,
+          "bendAtMM": [
+            -199,
+            1401,
+            -56
+          ],
+          "elbowMM": 17.285366319058344,
+          "wristMM": 8.388626895861295,
+          "hipMM": 57.19507555482959,
+          "kneeMM": 41.703637468086846,
+          "ankleMM": 25.157411292466005
+        },
+        "L": {
+          "shoulderMM": 15.890123006074951,
+          "sectionMM2": 6643.836903638117,
+          "areaRatio": 0.9031296895450717,
+          "offsetMM": 9.211749198659083,
+          "mixed": false,
+          "bendDeg": 39.76702741489655,
+          "bendAtMM": [
+            199,
+            1401,
+            -56
+          ],
+          "elbowMM": 17.285366319058344,
+          "wristMM": 8.388626895861295,
+          "hipMM": 57.040610449836294,
+          "kneeMM": 40.87943605748356,
+          "ankleMM": 25.20764903171022
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 34,
+      "slug": "soleus",
+      "name": "比目鱼肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.309002445111489,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8898750649459314,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 14.773838492774551,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388621928517626,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 47.93307109050874,
+            "frame": "setup>mistake@23"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 39.30806705187053,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 23.504683092237105,
+            "frame": "setup>stretch@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.558651618297796,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 46.25669486711119,
+            "frame": "resist>deepen@51",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.681847287521904,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8898770878550414,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 14.773838492774551,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388623305014333,
+            "frame": "deepen>setup@75"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 39.904295433900245,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 39.96713385828426,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.709470164809126,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.506196440486088,
+            "frame": "deepen>setup@44"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 46.257111056360095,
+            "frame": "resist>deepen@51",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.73378096316546,
+          "sectionMM2": 6599.124549823532,
+          "areaRatio": 0.8970517176133279,
+          "offsetMM": 12.498086902572785,
+          "mixed": false,
+          "bendDeg": 46.114769482827356,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 15.334991892742748,
+          "wristMM": 8.388623589349198,
+          "hipMM": 48.16181585795101,
+          "kneeMM": 40.70846809304476,
+          "ankleMM": 23.504683092237105
+        },
+        "L": {
+          "shoulderMM": 15.740057745736305,
+          "sectionMM2": 6599.139284463775,
+          "areaRatio": 0.8970537205660285,
+          "offsetMM": 12.497876043702258,
+          "mixed": false,
+          "bendDeg": 46.115465850277374,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 15.334991892742748,
+          "wristMM": 8.388623589349198,
+          "hipMM": 40.01684970658497,
+          "kneeMM": 41.70336049861663,
+          "ankleMM": 25.062610254458143
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 35,
+      "slug": "tibialis-anterior",
+      "name": "胫骨前肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 16.10476232547165,
+            "frame": "setup>stretch@0"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7980727832109922,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 15.189590783392001,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.373003356576605,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 42.944846657493365,
+            "frame": "setup>mistake@8"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 22.657056724188465,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.781670864975347,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 7.862721618879163,
+            "frame": "setup>mistake@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 46.24930513791625,
+            "frame": "setup>stretch@0",
+            "atMM": [
+              -199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.370827862025607,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8893385245828146,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 17.187278663783882,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388626857030454,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 45.42162518537813,
+            "frame": "setup>stretch@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 39.669963397365,
+            "frame": "setup>mistake@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 24.933890902864103,
+            "frame": "setup>mistake@38"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 9.161010346549237,
+            "frame": "deepen>setup@74"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 42.681615566054184,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 16.20055500868668,
+          "sectionMM2": 5980.397287579876,
+          "areaRatio": 0.8129450532915119,
+          "offsetMM": 7.716072428134185,
+          "mixed": false,
+          "bendDeg": 44.655334528076324,
+          "bendAtMM": [
+            -199,
+            1401,
+            -56
+          ],
+          "elbowMM": 15.724426220950102,
+          "wristMM": 8.383379312084658,
+          "hipMM": 43.390621121521406,
+          "kneeMM": 26.50246996641492,
+          "ankleMM": 24.961605796537835
+        },
+        "L": {
+          "shoulderMM": 15.9526576039709,
+          "sectionMM2": 6645.191438717187,
+          "areaRatio": 0.9033138182139692,
+          "offsetMM": 9.161010333223784,
+          "mixed": false,
+          "bendDeg": 39.372769176287456,
+          "bendAtMM": [
+            199,
+            1401,
+            -56
+          ],
+          "elbowMM": 17.187279024989763,
+          "wristMM": 8.388628104873003,
+          "hipMM": 45.42162518537813,
+          "kneeMM": 40.2089038509009,
+          "ankleMM": 24.936240636020454
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 36,
+      "slug": "biceps-brachii",
+      "name": "肱二头肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.701510123515776,
+            "frame": "setup>stretch@31"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7539669943651469,
+            "frame": "setup>mistake@15"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 12.798287085632184,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 7.999496379885305,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 45.591934049705074,
+            "frame": "setup>mistake@88"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.23687765592075,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.195129930035552,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 9.25539358743337,
+            "frame": "setup>mistake@57"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 48.35308717954654,
+            "frame": "resist>deepen@16",
+            "atMM": [
+              -208,
+              1274,
+              -46
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.376312425229127,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8906655767637559,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 17.23946892670598,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.388626462794706,
+            "frame": "setup>mistake@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 45.491293840714285,
+            "frame": "setup>mistake@88"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.11116832064961,
+            "frame": "resist>deepen@100"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.119282973184355,
+            "frame": "resist>deepen@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 9.31264216873469,
+            "frame": "setup>stretch@44"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 42.66214271656462,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              199,
+              1401,
+              -56
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 16.42005497404029,
+          "sectionMM2": 5628.2631612169935,
+          "areaRatio": 0.7650777156622289,
+          "offsetMM": 7.750885473395836,
+          "mixed": false,
+          "bendDeg": 48.338520446693,
+          "bendAtMM": [
+            -208,
+            1274,
+            -46
+          ],
+          "elbowMM": 13.37310930989337,
+          "wristMM": 8.333268133667211,
+          "hipMM": 53.47900581367175,
+          "kneeMM": 41.487196727305346,
+          "ankleMM": 25.21044386805891
+        },
+        "L": {
+          "shoulderMM": 15.961911465806056,
+          "sectionMM2": 6656.938036943617,
+          "areaRatio": 0.9049105915489131,
+          "offsetMM": 9.312642167469438,
+          "mixed": false,
+          "bendDeg": 39.340588402530095,
+          "bendAtMM": [
+            199,
+            1401,
+            -56
+          ],
+          "elbowMM": 17.239469263637943,
+          "wristMM": 8.388626556915332,
+          "hipMM": 53.41194387411874,
+          "kneeMM": 41.36267172580895,
+          "ankleMM": 25.15994135697394
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 37,
+      "slug": "triceps-brachii",
+      "name": "肱三头肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.348887170273635,
+            "frame": "setup>mistake@84"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.746719493702362,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 7.10570290431964,
+            "frame": "resist>deepen@62"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.373328341438203,
+            "frame": "setup>mistake@60"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.10438970864317,
+            "frame": "resist>deepen@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.680429717471746,
+            "frame": "setup>mistake@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.181154742054474,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.972307867634512,
+            "frame": "resist>deepen@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 51.466550382415136,
+            "frame": "resist>deepen@66",
+            "atMM": [
+              -203,
+              1281,
+              50
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.184277390992614,
+            "frame": "deepen>setup@56"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8968884575613132,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 12.788404029534272,
+            "frame": "setup>mistake@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 7.912446761778158,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.510043216805755,
+            "frame": "setup>mistake@100"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.68677270787795,
+            "frame": "setup>mistake@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.148967608153804,
+            "frame": "setup>mistake@100"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 13.698840713587002,
+            "frame": "setup>mistake@83"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 49.10985115417423,
+            "frame": "deepen>setup@1",
+            "atMM": [
+              231,
+              1403,
+              -17
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 16.24478155528534,
+          "sectionMM2": 5632.285611663658,
+          "areaRatio": 0.7656245072942025,
+          "offsetMM": 13.470855743351374,
+          "mixed": false,
+          "bendDeg": 48.090495051328766,
+          "bendAtMM": [
+            -216,
+            1340,
+            54
+          ],
+          "elbowMM": 7.90226488771555,
+          "wristMM": 8.388624443551109,
+          "hipMM": 58.21583310122368,
+          "kneeMM": 41.703642431435156,
+          "ankleMM": 25.190802705663238
+        },
+        "L": {
+          "shoulderMM": 14.27782532145684,
+          "sectionMM2": 6803.788401622005,
+          "areaRatio": 0.9248726896836443,
+          "offsetMM": 5.798868614884865,
+          "mixed": false,
+          "bendDeg": 48.00004195568324,
+          "bendAtMM": [
+            221,
+            1427,
+            24
+          ],
+          "elbowMM": 15.435931552393349,
+          "wristMM": 8.209989061147581,
+          "hipMM": 59.676555092084484,
+          "kneeMM": 41.703640494836165,
+          "ankleMM": 25.190803424853907
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 38,
+      "slug": "forearm-flexors",
+      "name": "前臂屈肌群",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.055455656684597,
+            "frame": "setup>mistake@28"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.7853092429020972,
+            "frame": "setup>mistake@14"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 13.689286321089599,
+            "frame": "resist>deepen@100"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 6.50721641852803,
+            "frame": "setup>mistake@69"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.70244543371094,
+            "frame": "deepen>setup@16"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.67596725333891,
+            "frame": "deepen>setup@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20317198118373,
+            "frame": "setup>mistake@70"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 21.425538252773762,
+            "frame": "setup>mistake@4"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 47.05944325369876,
+            "frame": "setup>stretch@24",
+            "atMM": [
+              -227,
+              1219,
+              -20
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.537677514251001,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9773322891925343,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 9.63413378872862,
+            "frame": "setup>stretch@54"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 7.95457280984084,
+            "frame": "setup>mistake@91"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.69473858060333,
+            "frame": "deepen>setup@16"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.67596725333891,
+            "frame": "deepen>setup@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20317198118373,
+            "frame": "setup>mistake@70"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 12.788653937444337,
+            "frame": "resist>deepen@21"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 45.80744017137475,
+            "frame": "setup>mistake@53",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.54635763356807,
+          "sectionMM2": 6340.730305610989,
+          "areaRatio": 0.8619269069142393,
+          "offsetMM": 14.9404721235203,
+          "mixed": false,
+          "bendDeg": 45.96874604370528,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 13.850476302710119,
+          "wristMM": 6.65679766319664,
+          "hipMM": 58.954643920860036,
+          "kneeMM": 41.70363464260183,
+          "ankleMM": 25.212862355732177
+        },
+        "L": {
+          "shoulderMM": 14.80650104568765,
+          "sectionMM2": 7339.618176746692,
+          "areaRatio": 0.9977106875869901,
+          "offsetMM": 12.319499727111934,
+          "mixed": false,
+          "bendDeg": 45.103562330900445,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 10.497107608966203,
+          "wristMM": 8.093909266834155,
+          "hipMM": 58.95431859263711,
+          "kneeMM": 41.70363464260183,
+          "ankleMM": 25.212862355732177
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 39,
+      "slug": "forearm-extensors",
+      "name": "前臂伸肌群",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 14.38961409040301,
+            "frame": "setup>mistake@12"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8779605400819266,
+            "frame": "setup>stretch@0"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 14.157654274053936,
+            "frame": "setup>mistake@52"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 7.752868010698166,
+            "frame": "resist>deepen@61"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.70244543371094,
+            "frame": "deepen>setup@16"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.67596725333891,
+            "frame": "deepen>setup@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20317198118373,
+            "frame": "setup>mistake@70"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 14.23674646033055,
+            "frame": "deepen>setup@47"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 43.89587618071909,
+            "frame": "resist>deepen@46",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.903541118542325,
+            "frame": "setup>mistake@100"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.850163964698017,
+            "frame": "setup>mistake@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 8.909996279100422,
+            "frame": "deepen>setup@83"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.082059586726244,
+            "frame": "resist>deepen@100"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 58.69473858060333,
+            "frame": "deepen>setup@16"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.67596725333891,
+            "frame": "deepen>setup@50"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20317198118373,
+            "frame": "setup>mistake@70"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 17.678402224772903,
+            "frame": "setup>mistake@98"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 49.661932124382496,
+            "frame": "setup>mistake@100",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.62318539414895,
+          "sectionMM2": 6873.701105513895,
+          "areaRatio": 0.9343762701412808,
+          "offsetMM": 13.321613582656871,
+          "mixed": false,
+          "bendDeg": 43.59029266677802,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 14.569209179570926,
+          "wristMM": 7.779593411694029,
+          "hipMM": 58.954643920860036,
+          "kneeMM": 41.70363464260183,
+          "ankleMM": 25.212862355732177
+        },
+        "L": {
+          "shoulderMM": 14.80336366145738,
+          "sectionMM2": 7337.7577948639355,
+          "areaRatio": 0.9974577966541484,
+          "offsetMM": 12.515917537998885,
+          "mixed": false,
+          "bendDeg": 45.21826533989379,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 10.650665153574876,
+          "wristMM": 8.084284104549743,
+          "hipMM": 58.95431859263711,
+          "kneeMM": 41.70363464260183,
+          "ankleMM": 25.212862355732177
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": 40,
+      "slug": "extensor-carpi-radialis",
+      "name": "桡侧腕长伸肌和桡侧腕短伸肌",
+      "stats": {
+        "R": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 15.125831950694492,
+            "frame": "setup>mistake@9"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.9001594929472869,
+            "frame": "resist>deepen@100"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 4.6284477209255375,
+            "frame": "setup>stretch@0"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.225532522291788,
+            "frame": "setup>mistake@37"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 59.02812504579348,
+            "frame": "setup>stretch@1"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.70315623580203,
+            "frame": "setup>stretch@1"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20011644122285,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 15.290880990275339,
+            "frame": "setup>stretch@100"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 46.89118340451593,
+            "frame": "resist>deepen@100",
+            "atMM": [
+              -220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        },
+        "L": {
+          "shoulderMM": {
+            "failures": 0,
+            "value": 13.731243816687195,
+            "frame": "setup>mistake@93"
+          },
+          "areaRatio": {
+            "failures": 0,
+            "value": 0.8321790086452098,
+            "frame": "setup>mistake@88"
+          },
+          "elbowMM": {
+            "failures": 0,
+            "value": 10.899636985868847,
+            "frame": "deepen>setup@59"
+          },
+          "wristMM": {
+            "failures": 0,
+            "value": 8.262135094762845,
+            "frame": "setup>stretch@0"
+          },
+          "hipMM": {
+            "failures": 0,
+            "value": 59.02812504579348,
+            "frame": "setup>stretch@1"
+          },
+          "kneeMM": {
+            "failures": 0,
+            "value": 41.70315623580203,
+            "frame": "setup>stretch@1"
+          },
+          "ankleMM": {
+            "failures": 0,
+            "value": 25.20011644122285,
+            "frame": "setup>stretch@0"
+          },
+          "offsetMM": {
+            "failures": 0,
+            "value": 19.049548785971506,
+            "frame": "setup>mistake@87"
+          },
+          "bendDeg": {
+            "failures": 0,
+            "value": 50.29827208334414,
+            "frame": "setup>mistake@96",
+            "atMM": [
+              220,
+              1380,
+              -52
+            ]
+          },
+          "mixed": {
+            "failures": 0,
+            "value": false,
+            "frame": "setup>stretch@0"
+          }
+        }
+      },
+      "stretch": {
+        "R": {
+          "shoulderMM": 15.402813638634997,
+          "sectionMM2": 6680.474184664499,
+          "areaRatio": 0.90810997679761,
+          "offsetMM": 15.290880990275339,
+          "mixed": false,
+          "bendDeg": 46.746735629844196,
+          "bendAtMM": [
+            -220,
+            1380,
+            -52
+          ],
+          "elbowMM": 12.730966009333192,
+          "wristMM": 8.47149179443925,
+          "hipMM": 59.028205068702,
+          "kneeMM": 41.70363958955241,
+          "ankleMM": 25.20011644122285
+        },
+        "L": {
+          "shoulderMM": 15.135382206261424,
+          "sectionMM2": 6958.459105273572,
+          "areaRatio": 0.9458978452671696,
+          "offsetMM": 13.477796104036905,
+          "mixed": false,
+          "bendDeg": 42.02786598437853,
+          "bendAtMM": [
+            220,
+            1380,
+            -52
+          ],
+          "elbowMM": 14.352790469531042,
+          "wristMM": 8.395272797905397,
+          "hipMM": 59.028205068702,
+          "kneeMM": 41.70363958955241,
+          "ankleMM": 25.20011644122285
+        }
+      },
+      "failures": []
+    }
+  ]
+}

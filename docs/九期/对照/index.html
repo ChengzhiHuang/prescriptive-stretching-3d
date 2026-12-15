@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>40 个动作的同机位复测 · 精准拉伸</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="review.css">
+  <script defer src="data.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
+          <path d="M4 16 Q19 19 28 4 M18 15 Q16 23 7 30 M16 21 Q25 22 30 30"/>
+          <circle cx="15" cy="7" r="3.7" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>精准拉伸</span>
+        <span class="tag">动作复测</span>
+      </div>
+      <a href="https://github.com/ChengzhiHuang/prescriptive-stretching-3d/blob/main/docs/全动作轮廓与肌束复测.md" target="_blank" rel="noopener">验收方法与数据 ↗</a>
+    </div>
+  </header>
+  <noscript>请打开 JavaScript 以切换动作和查看测量结果。</noscript>
+  <div class="layout">
+    <nav aria-label="40 个拉伸动作">
+      <div class="nav-title"><strong>动作目录</strong><span id="count">40 项</span></div>
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="m12 12 5 5"/></svg>
+        <input type="search" id="search" aria-label="搜索编号、中文或英文动作" placeholder="编号、中文或英文">
+      </label>
+      <div id="list"></div>
+    </nav>
+    <main>
+      <div class="choose">
+        <select id="mobile" aria-label="按动作名称切换"></select>
+        <div class="title" aria-live="polite">
+          <span id="number"></span>
+          <div><h1 id="name"></h1><p id="english" lang="en"></p></div>
+        </div>
+        <div class="actions">
+          <button type="button" id="prev" aria-label="上一个动作" title="上一个动作（←）">‹</button>
+          <button type="button" id="next" aria-label="下一个动作" title="下一个动作（→）">›</button>
+        </div>
+      </div>
+
+      <section class="viewer" aria-label="同机位体表视图">
+        <div class="controls">
+          <div class="modes" role="group" aria-label="对照方式">
+            <button type="button" id="both">并排</button>
+            <button type="button" id="split">滑动</button>
+          </div>
+          <div id="stages" role="group" aria-label="对照时刻">
+            <button type="button">定姿</button><button type="button">加深</button>
+            <button type="button">回程 50%</button><button type="button">错误示范</button>
+          </div>
+          <button type="button" id="expand" title="放大对照图" aria-label="放大对照图" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </button>
+        </div>
+        <div id="canvas" style="--divider:50%">
+          <div class="frame new"></div>
+          <div class="frame old"></div>
+          <div class="captions"><span>修复前</span><span>修复后</span></div>
+          <div id="line" aria-hidden="true"><span>‹ ›</span></div>
+          <input id="divider" type="range" min="0" max="100" step=".1" value="50" aria-label="修复前的画面宽度" hidden>
+          <div id="message" role="status" hidden></div>
+        </div>
+        <div class="foot">
+          <span id="hint"></span>
+          <a id="live" href="https://chengzhihuang.github.io/prescriptive-stretching-3d/" rel="noopener" target="_blank">打开 3D 示范 ↗</a>
+        </div>
+      </section>
+      <section class="results">
+        <div class="line-title">
+          <h2>整段动作测量</h2>
+          <span id="scope"></span>
+        </div>
+        <table>
+          <caption>两版均按进度每 1% 采样，含正误示范、过渡与回程。切换上方画面时，整段结果保持不变。</caption>
+          <thead><tr><th scope="col">检查项目</th><th scope="col">修复前</th><th scope="col">修复后</th><th scope="col">通过条件</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+        <details id="byRegion">
+          <summary>查看各部位的截面、隆起、凹陷和折角</summary>
+          <div class="filters">
+            <label>部位 <select id="region">
+              <option value="arm">肩膀与大臂</option>
+              <option value="cuts">肩根与臂径</option>
+              <option value="axilla">腋下</option>
+              <option value="hip">髋外侧</option>
+              <option value="hipFront">髋前侧</option>
+              <option value="groin">腹股沟</option>
+              <option value="knee">膝前</option>
+              <option value="kneeBack">膝窝</option>
+            </select></label>
+            <label>侧别 <select id="side">
+              <option value="both">双侧极值</option>
+              <option value="R">右侧</option>
+              <option value="L">左侧</option>
+            </select></label>
+          </div>
+          <table>
+            <caption id="regionCaption"></caption>
+            <thead><tr><th scope="col">局部轮廓</th><th scope="col">修复前</th><th scope="col">修复后</th><th scope="col">通过条件</th></tr></thead>
+            <tbody id="locations"></tbody>
+          </table>
+        </details>
+        <details>
+          <summary>查看 0.5% 间隔的加密复测</summary>
+          <p id="fine"></p>
+        </details>
+        <details id="cycle">
+          <summary>查看整轮播放和解剖图谱检查</summary>
+          <p id="playback"></p>
+          <p id="atlas"></p>
+        </details>
+      </section>
+      <footer>
+        <span>体表画面使用各动作的首个预设机位。测量值仅用于检查三维模型。</span>
+        <span class="keys">← → 切换动作　1–4 切换时刻</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

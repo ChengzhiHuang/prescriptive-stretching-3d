@@ -1,0 +1,5144 @@
+{
+  "knots": [
+    [
+      0,
+      0
+    ],
+    [
+      0.005416,
+      0.01112
+    ],
+    [
+      0.009298,
+      0.01616
+    ],
+    [
+      0.0143064,
+      0.02134
+    ],
+    [
+      0.0254626,
+      0.03064
+    ],
+    [
+      0.05335,
+      0.0507
+    ],
+    [
+      0.0661093,
+      0.0607
+    ],
+    [
+      0.078568,
+      0.07216
+    ],
+    [
+      0.0898415,
+      0.08476
+    ],
+    [
+      0.0993113,
+      0.09728
+    ],
+    [
+      0.1076388,
+      0.10986
+    ],
+    [
+      0.1493518,
+      0.17938
+    ],
+    [
+      0.1705809,
+      0.21092
+    ],
+    [
+      0.1895734,
+      0.2375
+    ],
+    [
+      0.1972706,
+      0.24726
+    ],
+    [
+      0.2054257,
+      0.25552
+    ],
+    [
+      0.2471002,
+      0.30678
+    ],
+    [
+      0.2867336,
+      0.35208
+    ],
+    [
+      0.2927167,
+      0.35748
+    ],
+    [
+      0.2975865,
+      0.3608
+    ],
+    [
+      0.3033125,
+      0.3634
+    ],
+    [
+      0.3101593,
+      0.36532
+    ],
+    [
+      0.314413,
+      0.36612
+    ],
+    [
+      0.3190942,
+      0.36678
+    ],
+    [
+      0.3244596,
+      0.36734
+    ],
+    [
+      0.3305271,
+      0.3678
+    ],
+    [
+      0.3376243,
+      0.36818
+    ],
+    [
+      0.3452745,
+      0.36846
+    ],
+    [
+      0.3536503,
+      0.36866
+    ],
+    [
+      0.3586933,
+      0.36874
+    ],
+    [
+      0.3641913,
+      0.3688
+    ],
+    [
+      0.4034262,
+      0.40904
+    ],
+    [
+      0.4658143,
+      0.46896
+    ],
+    [
+      0.4733272,
+      0.47506
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.5158836,
+      0.51522
+    ],
+    [
+      0.5794134,
+      0.57366
+    ],
+    [
+      0.583268,
+      0.57382
+    ],
+    [
+      0.5869284,
+      0.57406
+    ],
+    [
+      0.5945292,
+      0.57486
+    ],
+    [
+      0.6025436,
+      0.57614
+    ],
+    [
+      0.6087377,
+      0.57752
+    ],
+    [
+      0.6152253,
+      0.5794
+    ],
+    [
+      0.6214929,
+      0.58168
+    ],
+    [
+      0.6277882,
+      0.58448
+    ],
+    [
+      0.6331902,
+      0.58738
+    ],
+    [
+      0.6453837,
+      0.5952
+    ],
+    [
+      0.6643379,
+      0.61078
+    ],
+    [
+      0.6755461,
+      0.62078
+    ],
+    [
+      0.688035,
+      0.62958
+    ],
+    [
+      0.6936645,
+      0.63464
+    ],
+    [
+      0.7001255,
+      0.63894
+    ],
+    [
+      0.7071779,
+      0.6453
+    ],
+    [
+      0.7129034,
+      0.64926
+    ],
+    [
+      0.7290276,
+      0.663
+    ],
+    [
+      0.7348122,
+      0.66654
+    ],
+    [
+      0.7474987,
+      0.6725
+    ],
+    [
+      0.755084,
+      0.67424
+    ],
+    [
+      0.7594142,
+      0.67486
+    ],
+    [
+      0.7714814,
+      0.687
+    ],
+    [
+      0.7794104,
+      0.6963
+    ],
+    [
+      0.7879027,
+      0.7042
+    ],
+    [
+      0.8193321,
+      0.74486
+    ],
+    [
+      0.8225522,
+      0.745
+    ],
+    [
+      0.8257659,
+      0.74528
+    ],
+    [
+      0.8331152,
+      0.74638
+    ],
+    [
+      0.8340693,
+      0.7475
+    ],
+    [
+      0.8385172,
+      0.74916
+    ],
+    [
+      0.8411664,
+      0.75148
+    ],
+    [
+      0.8487909,
+      0.75588
+    ],
+    [
+      0.8511067,
+      0.7584
+    ],
+    [
+      0.85416,
+      0.76046
+    ],
+    [
+      0.8563292,
+      0.7628
+    ],
+    [
+      0.8610991,
+      0.76652
+    ],
+    [
+      0.8643685,
+      0.7705
+    ],
+    [
+      0.8761674,
+      0.78168
+    ],
+    [
+      0.8887146,
+      0.79552
+    ],
+    [
+      0.9062801,
+      0.81714
+    ],
+    [
+      0.925253,
+      0.84344
+    ],
+    [
+      0.9413539,
+      0.86878
+    ],
+    [
+      0.9575918,
+      0.89798
+    ],
+    [
+      0.971443,
+      0.92686
+    ],
+    [
+      0.984389,
+      0.9575
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "runs": [
+    {
+      "steps": 100,
+      "limits": {
+        "mm": 30,
+        "deg": 5,
+        "returnMM": 8,
+        "returnDeg": 3
+      },
+      "before": {
+        "slug": "supraspinatus-1",
+        "from": "deepen",
+        "to": "setup",
+        "steps": 100,
+        "maxMM": 37.78140530272325,
+        "maxDeg": 9.223632369477714,
+        "moving": "elbowL",
+        "atMM": 0.37,
+        "rotating": "elbowL",
+        "atDeg": 0.37
+      },
+      "after": {
+        "slug": "supraspinatus-1",
+        "from": "deepen",
+        "to": "setup",
+        "steps": 100,
+        "maxMM": 6.666021234806895,
+        "maxDeg": 2.37166933434105,
+        "maxHandGapMM": 4.732825561841687,
+        "minHandGapMM": 2.2437926787558777,
+        "moving": "elbowL",
+        "atMM": 0.59,
+        "rotating": "wristL",
+        "atDeg": 0.8
+      },
+      "paths": [
+        {
+          "slug": "upper-trapezius",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 26.816332954204277,
+          "maxDeg": 4.6655289590569025,
+          "moving": "wristL",
+          "atMM": 0.24,
+          "rotating": "wristL",
+          "atDeg": 0.28
+        },
+        {
+          "slug": "upper-trapezius",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "upper-trapezius",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.7466088262542698,
+          "maxDeg": 0.5899298282050203,
+          "moving": "wristL",
+          "atMM": 0.5,
+          "rotating": "elbowL",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "upper-trapezius",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 25.820708991555502,
+          "maxDeg": 4.658496546642212,
+          "moving": "wristL",
+          "atMM": 0.77,
+          "rotating": "wristL",
+          "atDeg": 0.73
+        },
+        {
+          "slug": "upper-trapezius",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 21.500484620385954,
+          "maxDeg": 3.844061317100355,
+          "moving": "wristL",
+          "atMM": 0.23,
+          "rotating": "wristL",
+          "atDeg": 0.27
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.256311081064479,
+          "maxDeg": 0.05083127296104213,
+          "moving": "wristL",
+          "atMM": 0.01,
+          "rotating": "elbowL",
+          "atDeg": 0.01
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0.1753568235752697,
+          "maxDeg": 0.03434541354418931,
+          "moving": "wristL",
+          "atMM": 0.01,
+          "rotating": "elbowL",
+          "atDeg": 0.01
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.5759964403280919,
+          "maxDeg": 0.11230505490222323,
+          "moving": "wristL",
+          "atMM": 1,
+          "rotating": "elbowL",
+          "atDeg": 1
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 0.575507470837879,
+          "maxDeg": 0.11225297445440466,
+          "moving": "wristL",
+          "atMM": 0.01,
+          "rotating": "elbowL",
+          "atDeg": 0.01
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 2.713961127752641,
+          "maxDeg": 0.5578691692054975,
+          "moving": "elbowR",
+          "atMM": 0.55,
+          "rotating": "shoulderR",
+          "atDeg": 0.57
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "stretch",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.5762788566419911,
+          "maxDeg": 0.11234264981323562,
+          "moving": "wristL",
+          "atMM": 1,
+          "rotating": "elbowL",
+          "atDeg": 1
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "resist",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.1753568235752697,
+          "maxDeg": 0.03434541354418931,
+          "moving": "wristL",
+          "atMM": 0.01,
+          "rotating": "elbowL",
+          "atDeg": 0.01
+        },
+        {
+          "slug": "scalenes",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 27.05177863573158,
+          "maxDeg": 4.291383075944668,
+          "moving": "wristL",
+          "atMM": 0.29,
+          "rotating": "wristL",
+          "atDeg": 0.33
+        },
+        {
+          "slug": "scalenes",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "scalenes",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.4538198458630174,
+          "maxDeg": 0.08344488868741713,
+          "moving": "wristL",
+          "atMM": 0.51,
+          "rotating": "shoulderL",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "scalenes",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 24.515371342923125,
+          "maxDeg": 4.304638559561515,
+          "moving": "wristL",
+          "atMM": 0.74,
+          "rotating": "wristL",
+          "atDeg": 0.68
+        },
+        {
+          "slug": "scalenes",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 28.22348853881811,
+          "maxDeg": 4.148287252108478,
+          "moving": "wristL",
+          "atMM": 0.29,
+          "rotating": "elbowL",
+          "atDeg": 0.31
+        },
+        {
+          "slug": "suboccipitals",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 1.503619316121267,
+          "maxDeg": 0.5399211887887464,
+          "moving": "elbowL",
+          "atMM": 0.52,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "suboccipitals",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "suboccipitals",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.9287968247831848,
+          "maxDeg": 0.19180204301029882,
+          "moving": "elbowR",
+          "atMM": 0.49,
+          "rotating": "shoulderR",
+          "atDeg": 0.49
+        },
+        {
+          "slug": "suboccipitals",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 2.2943680068139627,
+          "maxDeg": 0.7199055426588065,
+          "moving": "elbowR",
+          "atMM": 0.51,
+          "rotating": "wristL",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "suboccipitals",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 8.151142918445192,
+          "maxDeg": 1.1998335198315764,
+          "moving": "elbowR",
+          "atMM": 0.52,
+          "rotating": "wristL",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "levator-scapulae-1",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 27.99228386927289,
+          "maxDeg": 4.777684699322312,
+          "moving": "wristL",
+          "atMM": 0.26,
+          "rotating": "wristL",
+          "atDeg": 0.28
+        },
+        {
+          "slug": "levator-scapulae-1",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "levator-scapulae-1",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.2364325440704689,
+          "maxDeg": 0.3439302478919658,
+          "moving": "wristL",
+          "atMM": 0.51,
+          "rotating": "wristL",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "levator-scapulae-1",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 27.917999700749252,
+          "maxDeg": 4.594071068334009,
+          "moving": "wristL",
+          "atMM": 0.76,
+          "rotating": "wristL",
+          "atDeg": 0.73
+        },
+        {
+          "slug": "levator-scapulae-1",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 19.972761753584727,
+          "maxDeg": 3.4361343938488327,
+          "moving": "wristL",
+          "atMM": 0.23,
+          "rotating": "wristL",
+          "atDeg": 0.27
+        },
+        {
+          "slug": "levator-scapulae-2",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 26.76998262005861,
+          "maxDeg": 4.598405764016251,
+          "moving": "wristL",
+          "atMM": 0.25,
+          "rotating": "wristL",
+          "atDeg": 0.28
+        },
+        {
+          "slug": "levator-scapulae-2",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "levator-scapulae-2",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.48710600837773604,
+          "maxDeg": 0.5430159621335127,
+          "moving": "wristL",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "levator-scapulae-2",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 26.73305359058597,
+          "maxDeg": 4.693294620513389,
+          "moving": "wristL",
+          "atMM": 0.76,
+          "rotating": "wristL",
+          "atDeg": 0.73
+        },
+        {
+          "slug": "levator-scapulae-2",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 19.348809752127593,
+          "maxDeg": 3.5494084680077465,
+          "moving": "wristL",
+          "atMM": 0.22,
+          "rotating": "wristL",
+          "atDeg": 0.27
+        },
+        {
+          "slug": "pectoralis-major-1",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 3.473894895218619,
+          "maxDeg": 1.0943753591478291,
+          "moving": "elbowR",
+          "atMM": 0.72,
+          "rotating": "shoulderR",
+          "atDeg": 0.68
+        },
+        {
+          "slug": "pectoralis-major-1",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "pectoralis-major-1",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.8149927922265954,
+          "maxDeg": 0.44923840329217646,
+          "moving": "shoulderR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.59
+        },
+        {
+          "slug": "pectoralis-major-1",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 10.343566652915882,
+          "maxDeg": 4.582963014253411,
+          "moving": "elbowR",
+          "atMM": 0.45,
+          "rotating": "elbowR",
+          "atDeg": 0.45
+        },
+        {
+          "slug": "pectoralis-major-1",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 3.83699063591508,
+          "maxDeg": 0.7340182729027672,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "shoulderR",
+          "atDeg": 0.59
+        },
+        {
+          "slug": "pectoralis-major-2",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 1.9605998167692906,
+          "maxDeg": 0.2653239509229255,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "pectoralis-major-2",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "pectoralis-major-2",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.9975489046220765,
+          "maxDeg": 0.13542003837648092,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "shoulderR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "pectoralis-major-2",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 2.950856977443914,
+          "maxDeg": 0.4007201802571477,
+          "moving": "shoulderR",
+          "atMM": 0.5,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "pectoralis-major-2",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 1.2567808138381142,
+          "maxDeg": 0.42912211490266816,
+          "moving": "shoulderR",
+          "atMM": 0.44,
+          "rotating": "shoulderR",
+          "atDeg": 0.46
+        },
+        {
+          "slug": "pectoralis-minor-standing",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.2394303751505293,
+          "maxDeg": 0.6960314026565217,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "wristR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "pectoralis-minor-standing",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "pectoralis-minor-standing",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.206671786156882,
+          "maxDeg": 0.3081852905256098,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "shoulderR",
+          "atDeg": 0.44
+        },
+        {
+          "slug": "pectoralis-minor-standing",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 3.438282258772065,
+          "maxDeg": 0.7442712788809113,
+          "moving": "shoulderR",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "pectoralis-minor-standing",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 8.488315865389803,
+          "maxDeg": 2.0749132891600297,
+          "moving": "elbowR",
+          "atMM": 0.79,
+          "rotating": "elbowR",
+          "atDeg": 0.37
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.6857649842030542,
+          "maxDeg": 0.32152405079750956,
+          "moving": "shoulderR",
+          "atMM": 0.53,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0.3316246006070382,
+          "maxDeg": 0.04765587441722751,
+          "moving": "shoulderR",
+          "atMM": 0.4,
+          "rotating": "wristR",
+          "atDeg": 0.47
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.6876280788561029,
+          "maxDeg": 0.18191232033937096,
+          "moving": "shoulderR",
+          "atMM": 0.6,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 0.8371896036319858,
+          "maxDeg": 0.3550399473001677,
+          "moving": "shoulderR",
+          "atMM": 0.43,
+          "rotating": "shoulderR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 0.6105701618598306,
+          "maxDeg": 0.42005828644105475,
+          "moving": "elbowR",
+          "atMM": 0.51,
+          "rotating": "shoulderR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "stretch",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.5548471499990605,
+          "maxDeg": 0.22960444018314882,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "wristR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "resist",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.3316246006070382,
+          "maxDeg": 0.04765587441722644,
+          "moving": "shoulderR",
+          "atMM": 0.61,
+          "rotating": "wristR",
+          "atDeg": 0.54
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-standing",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 1.290114428850699,
+          "maxDeg": 0.47916354989795057,
+          "moving": "shoulderR",
+          "atMM": 0.52,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-standing",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-standing",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.705529016530849,
+          "maxDeg": 0.17092800889042695,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "wristL",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-standing",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 1.9874011896166113,
+          "maxDeg": 0.584931494126625,
+          "moving": "shoulderR",
+          "atMM": 0.49,
+          "rotating": "wristR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-standing",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 1.9219458787477348,
+          "maxDeg": 1.1117157023338384,
+          "moving": "shoulderR",
+          "atMM": 0.55,
+          "rotating": "shoulderR",
+          "atDeg": 0.48
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-seated",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.8637442164317175,
+          "maxDeg": 0.2636303211053549,
+          "moving": "elbowR",
+          "atMM": 0.45,
+          "rotating": "elbowR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-seated",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-seated",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.4904029588046738,
+          "maxDeg": 0.1968423867422361,
+          "moving": "shoulderL",
+          "atMM": 0.51,
+          "rotating": "wristL",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-seated",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 1.2917411809699895,
+          "maxDeg": 0.30976209646900665,
+          "moving": "elbowR",
+          "atMM": 0.61,
+          "rotating": "elbowR",
+          "atDeg": 0.42
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-seated",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 1.1156156370450572,
+          "maxDeg": 0.3194141212124079,
+          "moving": "elbowL",
+          "atMM": 0.49,
+          "rotating": "wristL",
+          "atDeg": 0.49
+        },
+        {
+          "slug": "latissimus-dorsi-standing",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 1.930150415604073,
+          "maxDeg": 0.39054895154327557,
+          "moving": "shoulderL",
+          "atMM": 0.53,
+          "rotating": "wristL",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "latissimus-dorsi-standing",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "latissimus-dorsi-standing",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.3151261773104312,
+          "maxDeg": 0.33618807597523637,
+          "moving": "shoulderL",
+          "atMM": 0.51,
+          "rotating": "shoulderL",
+          "atDeg": 0.6
+        },
+        {
+          "slug": "latissimus-dorsi-standing",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 3.2632256026917807,
+          "maxDeg": 0.7041066941126709,
+          "moving": "shoulderL",
+          "atMM": 0.48,
+          "rotating": "shoulderL",
+          "atDeg": 0.33
+        },
+        {
+          "slug": "latissimus-dorsi-standing",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 7.05168655430695,
+          "maxDeg": 2.0600701347828188,
+          "moving": "shoulderL",
+          "atMM": 0.54,
+          "rotating": "elbowR",
+          "atDeg": 0.41
+        },
+        {
+          "slug": "latissimus-dorsi-seated",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 7.131448596835696,
+          "maxDeg": 0.48575923183695036,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "elbowL",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "latissimus-dorsi-seated",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "latissimus-dorsi-seated",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 2.1328380755084444,
+          "maxDeg": 0.13387303095675296,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "shoulderR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "latissimus-dorsi-seated",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 9.27893786718431,
+          "maxDeg": 0.5293848281919102,
+          "moving": "wristR",
+          "atMM": 0.5,
+          "rotating": "shoulderR",
+          "atDeg": 0.49
+        },
+        {
+          "slug": "latissimus-dorsi-seated",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 11.859881307734602,
+          "maxDeg": 1.4601455670115602,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "shoulderR",
+          "atDeg": 0.52
+        },
+        {
+          "slug": "infraspinatus-1",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.0748729480315733,
+          "maxDeg": 0.4566705375480511,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "infraspinatus-1",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "infraspinatus-1",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.6463687545369001,
+          "maxDeg": 0.14201692074714292,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "infraspinatus-1",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 2.7200634584254986,
+          "maxDeg": 0.5974021534901547,
+          "moving": "wristR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "infraspinatus-1",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 6.103558261875236,
+          "maxDeg": 1.305571064917575,
+          "moving": "wristR",
+          "atMM": 0.54,
+          "rotating": "elbowR",
+          "atDeg": 0.54
+        },
+        {
+          "slug": "infraspinatus-2",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 1.9709604467365078,
+          "maxDeg": 0.6241109016270943,
+          "moving": "elbowR",
+          "atMM": 0.95,
+          "rotating": "elbowR",
+          "atDeg": 0.94
+        },
+        {
+          "slug": "infraspinatus-2",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "infraspinatus-2",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.6171544743447699,
+          "maxDeg": 0.26969463455105247,
+          "moving": "elbowR",
+          "atMM": 0.47,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "infraspinatus-2",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 2.1414332525464808,
+          "maxDeg": 0.8592617923388128,
+          "moving": "elbowR",
+          "atMM": 0.54,
+          "rotating": "shoulderR",
+          "atDeg": 0.49
+        },
+        {
+          "slug": "infraspinatus-2",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 3.46469671131084,
+          "maxDeg": 1.0082829279322025,
+          "moving": "shoulderL",
+          "atMM": 0.5,
+          "rotating": "shoulderR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "teres-major",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.734673968211778,
+          "maxDeg": 0.7854432284263663,
+          "moving": "wristR",
+          "atMM": 0.54,
+          "rotating": "elbowR",
+          "atDeg": 0.49
+        },
+        {
+          "slug": "teres-major",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "teres-major",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.5680736611948867,
+          "maxDeg": 0.33984824461194496,
+          "moving": "wristL",
+          "atMM": 0.69,
+          "rotating": "elbowR",
+          "atDeg": 0.39
+        },
+        {
+          "slug": "teres-major",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 4.048528031391522,
+          "maxDeg": 1.1743100267135065,
+          "moving": "wristR",
+          "atMM": 0.48,
+          "rotating": "elbowR",
+          "atDeg": 0.53
+        },
+        {
+          "slug": "teres-major",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 3.2499762126058993,
+          "maxDeg": 0.747292324305926,
+          "moving": "wristR",
+          "atMM": 0.69,
+          "rotating": "elbowR",
+          "atDeg": 0.66
+        },
+        {
+          "slug": "supraspinatus-1",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 12.609171258342965,
+          "maxDeg": 2.8615078328661974,
+          "moving": "elbowL",
+          "atMM": 0.95,
+          "rotating": "elbowL",
+          "atDeg": 0.95
+        },
+        {
+          "slug": "supraspinatus-1",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "supraspinatus-1",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 2.070468492625295,
+          "maxDeg": 0.7036999017494975,
+          "moving": "elbowL",
+          "atMM": 0.42,
+          "rotating": "elbowL",
+          "atDeg": 0.01
+        },
+        {
+          "slug": "supraspinatus-1",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 6.666021234806895,
+          "maxDeg": 2.37166933434105,
+          "maxHandGapMM": 4.732825561841687,
+          "minHandGapMM": 2.2437926787558777,
+          "moving": "elbowL",
+          "atMM": 0.59,
+          "rotating": "wristL",
+          "atDeg": 0.8
+        },
+        {
+          "slug": "supraspinatus-1",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 4.087915969420272,
+          "maxDeg": 1.1375728025689644,
+          "moving": "wristL",
+          "atMM": 0.53,
+          "rotating": "elbowR",
+          "atDeg": 0.49
+        },
+        {
+          "slug": "supraspinatus-2",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.991533894152161,
+          "maxDeg": 0.6056173978359001,
+          "moving": "wristL",
+          "atMM": 0.54,
+          "rotating": "elbowR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "supraspinatus-2",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "supraspinatus-2",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.551375913838232,
+          "maxDeg": 0.22777445368258115,
+          "moving": "wristL",
+          "atMM": 0.52,
+          "rotating": "elbowL",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "supraspinatus-2",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 4.601802459792914,
+          "maxDeg": 0.7966398972480094,
+          "moving": "wristL",
+          "atMM": 0.46,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "supraspinatus-2",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 3.978177894214652,
+          "maxDeg": 0.9802244307504431,
+          "moving": "elbowR",
+          "atMM": 0.57,
+          "rotating": "shoulderR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "gluteus-maximus",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.62708657152108,
+          "maxDeg": 0.5444829695308397,
+          "moving": "elbowR",
+          "atMM": 0.11,
+          "rotating": "shoulderR",
+          "atDeg": 0.11
+        },
+        {
+          "slug": "gluteus-maximus",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gluteus-maximus",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.0402492977255,
+          "maxDeg": 0.354178182242641,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "wristL",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "gluteus-maximus",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 3.263066025378625,
+          "maxDeg": 0.680367390075561,
+          "moving": "elbowR",
+          "atMM": 0.91,
+          "rotating": "shoulderR",
+          "atDeg": 0.43
+        },
+        {
+          "slug": "gluteus-maximus",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 3.91155898671361,
+          "maxDeg": 0.9363555881856985,
+          "moving": "shoulderR",
+          "atMM": 0.54,
+          "rotating": "shoulderR",
+          "atDeg": 0.55
+        },
+        {
+          "slug": "gluteus-medius-minimus",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 1.8753940363760058,
+          "maxDeg": 0.07515296415156841,
+          "moving": "elbowR",
+          "atMM": 0.48,
+          "rotating": "elbowR",
+          "atDeg": 0.31
+        },
+        {
+          "slug": "gluteus-medius-minimus",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gluteus-medius-minimus",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.9864594840011357,
+          "maxDeg": 0.09202759852753516,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.46
+        },
+        {
+          "slug": "gluteus-medius-minimus",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 2.787533840235198,
+          "maxDeg": 0.19851026511472142,
+          "moving": "elbowR",
+          "atMM": 0.54,
+          "rotating": "elbowR",
+          "atDeg": 0.69
+        },
+        {
+          "slug": "gluteus-medius-minimus",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 6.293909660531529,
+          "maxDeg": 0.8302508608564565,
+          "moving": "wristR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.34
+        },
+        {
+          "slug": "piriformis-standing",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.0267262655476763,
+          "maxDeg": 0.06819125900039819,
+          "moving": "elbowR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.52
+        },
+        {
+          "slug": "piriformis-standing",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "piriformis-standing",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.9849376738327218,
+          "maxDeg": 0.07654699895738445,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "piriformis-standing",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 2.9625250741983726,
+          "maxDeg": 0.1359357114122655,
+          "moving": "elbowR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "piriformis-standing",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 4.684023828320582,
+          "maxDeg": 0.46347231459590166,
+          "moving": "wristL",
+          "atMM": 0.46,
+          "rotating": "shoulderL",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "piriformis-seated",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.835932659175127,
+          "maxDeg": 0.7267336735736956,
+          "moving": "elbowL",
+          "atMM": 0.01,
+          "rotating": "shoulderL",
+          "atDeg": 0.4
+        },
+        {
+          "slug": "piriformis-seated",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "piriformis-seated",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.971907185839268,
+          "maxDeg": 0.2112594220717893,
+          "moving": "shoulderR",
+          "atMM": 0.5,
+          "rotating": "shoulderR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "piriformis-seated",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 3.555200482653736,
+          "maxDeg": 0.8781094844097633,
+          "moving": "elbowL",
+          "atMM": 1,
+          "rotating": "shoulderL",
+          "atDeg": 0.63
+        },
+        {
+          "slug": "piriformis-seated",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 3.872253691313984,
+          "maxDeg": 0.9222505038543658,
+          "moving": "shoulderR",
+          "atMM": 0.52,
+          "rotating": "elbowL",
+          "atDeg": 0.38
+        },
+        {
+          "slug": "quadratus-lumborum-lying",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 4.735648256483298,
+          "maxDeg": 2.257776525391736,
+          "moving": "shoulderR",
+          "atMM": 0.54,
+          "rotating": "wristR",
+          "atDeg": 0.48
+        },
+        {
+          "slug": "quadratus-lumborum-lying",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "quadratus-lumborum-lying",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.9904149285668821,
+          "maxDeg": 0.32805050611860215,
+          "moving": "shoulderR",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "quadratus-lumborum-lying",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 5.6310757497497805,
+          "maxDeg": 2.079596003210688,
+          "moving": "shoulderR",
+          "atMM": 0.47,
+          "rotating": "elbowR",
+          "atDeg": 0.52
+        },
+        {
+          "slug": "quadratus-lumborum-lying",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 5.098260500104204,
+          "maxDeg": 2.333612163486738,
+          "moving": "wristL",
+          "atMM": 0.44,
+          "rotating": "wristR",
+          "atDeg": 0.53
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 3.8652570331489775,
+          "maxDeg": 0.5759411575391181,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0.35947507052672095,
+          "maxDeg": 0.04686951515050476,
+          "moving": "elbowR",
+          "atMM": 0.51,
+          "rotating": "wristR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.4856716894077586,
+          "maxDeg": 0.2241073060167238,
+          "moving": "wristR",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 5.053683846900477,
+          "maxDeg": 0.7558069650742982,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "wristR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 5.725162713589266,
+          "maxDeg": 0.8161565639028318,
+          "moving": "elbowR",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "stretch",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.1774114206318111,
+          "maxDeg": 0.17965047885502464,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "resist",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.35947507052672095,
+          "maxDeg": 0.04686951515050476,
+          "moving": "elbowR",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "psoas-iliacus",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.47837896026605436,
+          "maxDeg": 0.1356666938332853,
+          "moving": "wristR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "psoas-iliacus",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0.04599441660861296,
+          "maxDeg": 0.010021514502722213,
+          "moving": "wristR",
+          "atMM": 0.01,
+          "rotating": "elbowR",
+          "atDeg": 0.01
+        },
+        {
+          "slug": "psoas-iliacus",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.4033186218789517,
+          "maxDeg": 0.10261747862790456,
+          "moving": "wristL",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "psoas-iliacus",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 0.8637274074457975,
+          "maxDeg": 0.23817372304261636,
+          "moving": "wristL",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.52
+        },
+        {
+          "slug": "psoas-iliacus",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 5.806891766725407,
+          "maxDeg": 1.7345708548594787,
+          "moving": "wristR",
+          "atMM": 0.46,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "rectus-femoris-supine",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.558829301323784,
+          "maxDeg": 1.0176319322227667,
+          "moving": "elbowR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.56
+        },
+        {
+          "slug": "rectus-femoris-supine",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "rectus-femoris-supine",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 2.037504715027388,
+          "maxDeg": 0.8050972992470972,
+          "moving": "elbowL",
+          "atMM": 0.91,
+          "rotating": "wristR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "rectus-femoris-supine",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 4.784953425524144,
+          "maxDeg": 1.2134304914741336,
+          "moving": "elbowL",
+          "atMM": 0.06,
+          "rotating": "elbowL",
+          "atDeg": 0.06
+        },
+        {
+          "slug": "rectus-femoris-supine",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 2.3865473129543604,
+          "maxDeg": 0.1968070388796714,
+          "moving": "wristL",
+          "atMM": 0.51,
+          "rotating": "shoulderL",
+          "atDeg": 0.49
+        },
+        {
+          "slug": "rectus-femoris-kneeling",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.8081914117383553,
+          "maxDeg": 0.5658953587891471,
+          "moving": "wristR",
+          "atMM": 0.57,
+          "rotating": "shoulderL",
+          "atDeg": 0.46
+        },
+        {
+          "slug": "rectus-femoris-kneeling",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "rectus-femoris-kneeling",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.1778735371247284,
+          "maxDeg": 0.18031625049685754,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "rectus-femoris-kneeling",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 4.004664310066384,
+          "maxDeg": 0.6701186329289334,
+          "moving": "wristR",
+          "atMM": 0.44,
+          "rotating": "shoulderL",
+          "atDeg": 0.56
+        },
+        {
+          "slug": "rectus-femoris-kneeling",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 3.98094674936879,
+          "maxDeg": 0.8379222004993977,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "shoulderL",
+          "atDeg": 0.4
+        },
+        {
+          "slug": "tensor-fasciae-latae",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.9355874855623956,
+          "maxDeg": 0.4131660730273807,
+          "moving": "shoulderR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "tensor-fasciae-latae",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "tensor-fasciae-latae",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.3505257553185293,
+          "maxDeg": 0.2865369930692964,
+          "moving": "shoulderR",
+          "atMM": 0.52,
+          "rotating": "wristL",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "tensor-fasciae-latae",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 4.226134855052564,
+          "maxDeg": 0.5770791297989724,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.49
+        },
+        {
+          "slug": "tensor-fasciae-latae",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 2.8678437630514124,
+          "maxDeg": 0.6046301937732866,
+          "moving": "shoulderR",
+          "atMM": 0.47,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "hamstrings",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 3.8005942297204016,
+          "maxDeg": 0.8454930021826808,
+          "moving": "elbowR",
+          "atMM": 0.4,
+          "rotating": "shoulderR",
+          "atDeg": 0.4
+        },
+        {
+          "slug": "hamstrings",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "hamstrings",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 2.7432315990872094,
+          "maxDeg": 0.6116706940235922,
+          "moving": "elbowR",
+          "atMM": 0.1,
+          "rotating": "elbowR",
+          "atDeg": 0.1
+        },
+        {
+          "slug": "hamstrings",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 2.7175362732925223,
+          "maxDeg": 0.753441669056441,
+          "moving": "elbowL",
+          "atMM": 0.5,
+          "rotating": "shoulderR",
+          "atDeg": 0.6
+        },
+        {
+          "slug": "hamstrings",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 4.068370665120142,
+          "maxDeg": 0.8661986680582027,
+          "moving": "wristL",
+          "atMM": 0.61,
+          "rotating": "shoulderR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "short-adductors",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 1.7039288050235946,
+          "maxDeg": 0.06000140966429003,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "shoulderL",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "short-adductors",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "short-adductors",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.87266154031995,
+          "maxDeg": 0.014998000000000912,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "short-adductors",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 2.5758020848514613,
+          "maxDeg": 0.07500176138846654,
+          "moving": "wristR",
+          "atMM": 0.5,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "short-adductors",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 1.7332972218622806,
+          "maxDeg": 0.2572051431977826,
+          "moving": "wristR",
+          "atMM": 0.52,
+          "rotating": "shoulderL",
+          "atDeg": 0.52
+        },
+        {
+          "slug": "gracilis",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.029996000000004353,
+          "maxDeg": 0,
+          "moving": "shoulderR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gracilis",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gracilis",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gracilis",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 0.05996799999999358,
+          "maxDeg": 0,
+          "moving": "shoulderR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gracilis",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 3.8648815362947566,
+          "maxDeg": 0.17490521981945026,
+          "moving": "shoulderR",
+          "atMM": 0.5,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "gracilis",
+          "from": "stretch",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gracilis",
+          "from": "resist",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gracilis",
+          "from": "stretch",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 0.05996799999999358,
+          "maxDeg": 0,
+          "moving": "shoulderR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.5142564664667753,
+          "maxDeg": 0,
+          "moving": "elbowR",
+          "atMM": 0.51
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0.4969591317120532,
+          "maxDeg": 0,
+          "moving": "elbowR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.7028559515184664,
+          "maxDeg": 0,
+          "moving": "elbowR",
+          "atMM": 0.51
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 0.7668144609071199,
+          "maxDeg": 0,
+          "moving": "shoulderR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 3.802074746940341,
+          "maxDeg": 0.33131664531889327,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "stretch",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.25706589500572397,
+          "maxDeg": 0,
+          "moving": "shoulderR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "resist",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.4969591317120532,
+          "maxDeg": 0,
+          "moving": "elbowR",
+          "atMM": 0.51
+        },
+        {
+          "slug": "soleus",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 2.0529979305411006,
+          "maxDeg": 0.24275290902019328,
+          "moving": "elbowR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "soleus",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "soleus",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.3884051984663903,
+          "maxDeg": 0.13553783031160757,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "soleus",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 3.4126618622258005,
+          "maxDeg": 0.3775193979399214,
+          "moving": "elbowR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "soleus",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 9.342202296059007,
+          "maxDeg": 0.6695480650245408,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "elbowR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "tibialis-anterior",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.5536008425748689,
+          "maxDeg": 0.08379708198067058,
+          "moving": "elbowR",
+          "atMM": 0.51,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "tibialis-anterior",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "tibialis-anterior",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.4788092388485355,
+          "maxDeg": 0.07002861348289878,
+          "moving": "elbowR",
+          "atMM": 0.51,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "tibialis-anterior",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 1.031664024613077,
+          "maxDeg": 0.15260954091097745,
+          "moving": "elbowR",
+          "atMM": 0.49,
+          "rotating": "shoulderR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "tibialis-anterior",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 6.065017300678995,
+          "maxDeg": 1.1399084884988178,
+          "moving": "shoulderL",
+          "atMM": 0.53,
+          "rotating": "elbowL",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "biceps-brachii",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 0.7396532581359211,
+          "maxDeg": 0.5159576079113254,
+          "moving": "elbowR",
+          "atMM": 0.59,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "biceps-brachii",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "biceps-brachii",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.3824489999999514,
+          "maxDeg": 0.27222090385728376,
+          "moving": "shoulderL",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "biceps-brachii",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 1.1011978331829566,
+          "maxDeg": 0.785949096880472,
+          "moving": "elbowR",
+          "atMM": 0.34,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "biceps-brachii",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 6.637313204437969,
+          "maxDeg": 1.6371574606778438,
+          "moving": "wristL",
+          "atMM": 0.49,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "triceps-brachii",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 3.4224190761107716,
+          "maxDeg": 0.5938308105103346,
+          "moving": "wristL",
+          "atMM": 0.68,
+          "rotating": "shoulderL",
+          "atDeg": 0.7
+        },
+        {
+          "slug": "triceps-brachii",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "triceps-brachii",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 2.0905097072692995,
+          "maxDeg": 0.3533492990861184,
+          "moving": "wristL",
+          "atMM": 0.68,
+          "rotating": "shoulderL",
+          "atDeg": 0.7
+        },
+        {
+          "slug": "triceps-brachii",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 5.308218726570964,
+          "maxDeg": 0.8725455713394388,
+          "moving": "wristL",
+          "atMM": 0.33,
+          "rotating": "elbowR",
+          "atDeg": 0.4
+        },
+        {
+          "slug": "triceps-brachii",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 4.565046703219595,
+          "maxDeg": 1.3563659103603058,
+          "moving": "wristR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.41
+        },
+        {
+          "slug": "forearm-flexors",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 3.0571352484886143,
+          "maxDeg": 0.6901515721004955,
+          "moving": "elbowR",
+          "atMM": 0.97,
+          "rotating": "elbowR",
+          "atDeg": 0.97
+        },
+        {
+          "slug": "forearm-flexors",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "forearm-flexors",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.6389868057993517,
+          "maxDeg": 0.13690102287503336,
+          "moving": "wristL",
+          "atMM": 0.21,
+          "rotating": "elbowL",
+          "atDeg": 0.21
+        },
+        {
+          "slug": "forearm-flexors",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 5.816582306861719,
+          "maxDeg": 1.2928393585468745,
+          "moving": "elbowR",
+          "atMM": 0.52,
+          "rotating": "elbowR",
+          "atDeg": 0.52
+        },
+        {
+          "slug": "forearm-flexors",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 8.023477655133407,
+          "maxDeg": 1.6361859087390724,
+          "moving": "elbowL",
+          "atMM": 0.77,
+          "rotating": "shoulderL",
+          "atDeg": 0.77
+        },
+        {
+          "slug": "forearm-extensors",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 1.0109356955214195,
+          "maxDeg": 0.6898035119209327,
+          "moving": "shoulderR",
+          "atMM": 0.46,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "forearm-extensors",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "forearm-extensors",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 0.3985828609836364,
+          "maxDeg": 0.3680565207645577,
+          "moving": "wristR",
+          "atMM": 0.51,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "forearm-extensors",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 1.2387252196238783,
+          "maxDeg": 0.9957414963057324,
+          "moving": "shoulderR",
+          "atMM": 0.56,
+          "rotating": "wristR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "forearm-extensors",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 14.849944738146458,
+          "maxDeg": 3.117279936705889,
+          "moving": "elbowL",
+          "atMM": 0.98,
+          "rotating": "elbowL",
+          "atDeg": 0.98
+        },
+        {
+          "slug": "extensor-carpi-radialis",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 100,
+          "maxMM": 3.6275183552354653,
+          "maxDeg": 1.0269332400030595,
+          "moving": "wristR",
+          "atMM": 0.46,
+          "rotating": "wristR",
+          "atDeg": 0.51
+        },
+        {
+          "slug": "extensor-carpi-radialis",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 100,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "extensor-carpi-radialis",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 100,
+          "maxMM": 1.411293534548765,
+          "maxDeg": 0.2783374937717574,
+          "moving": "wristL",
+          "atMM": 1,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "extensor-carpi-radialis",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 100,
+          "maxMM": 4.121780058697224,
+          "maxDeg": 1.2745647952345993,
+          "moving": "wristL",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "extensor-carpi-radialis",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 100,
+          "maxMM": 5.6568686786616835,
+          "maxDeg": 1.386746996822992,
+          "moving": "wristL",
+          "atMM": 0.56,
+          "rotating": "wristR",
+          "atDeg": 0.52
+        }
+      ]
+    },
+    {
+      "steps": 1000,
+      "limits": {
+        "mm": 6,
+        "deg": 1.3,
+        "returnMM": 3,
+        "returnDeg": 1
+      },
+      "before": {
+        "slug": "supraspinatus-1",
+        "from": "deepen",
+        "to": "setup",
+        "steps": 1000,
+        "maxMM": 17.940752587735442,
+        "maxDeg": 4.080409714485819,
+        "moving": "elbowL",
+        "atMM": 0.369,
+        "rotating": "elbowL",
+        "atDeg": 0.369
+      },
+      "after": {
+        "slug": "supraspinatus-1",
+        "from": "deepen",
+        "to": "setup",
+        "steps": 1000,
+        "maxMM": 1.8604146970981357,
+        "maxDeg": 0.5946834154014414,
+        "maxHandGapMM": 4.732825561841687,
+        "minHandGapMM": 2.2192956384538483,
+        "moving": "elbowL",
+        "atMM": 0.001,
+        "rotating": "elbowL",
+        "atDeg": 0.001
+      },
+      "paths": [
+        {
+          "slug": "upper-trapezius",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 2.6824744863540317,
+          "maxDeg": 0.4666230706851438,
+          "moving": "wristL",
+          "atMM": 0.236,
+          "rotating": "wristL",
+          "atDeg": 0.274
+        },
+        {
+          "slug": "upper-trapezius",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "upper-trapezius",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.07466583999631184,
+          "maxDeg": 0.05899894160877578,
+          "moving": "wristL",
+          "atMM": 0.498,
+          "rotating": "elbowL",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "upper-trapezius",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 2.583148740843053,
+          "maxDeg": 0.4659011324357513,
+          "moving": "wristL",
+          "atMM": 0.768,
+          "rotating": "wristL",
+          "atDeg": 0.725
+        },
+        {
+          "slug": "upper-trapezius",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 2.150732275483278,
+          "maxDeg": 0.39961131618526197,
+          "moving": "wristL",
+          "atMM": 0.224,
+          "rotating": "elbowR",
+          "atDeg": 0.609
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.2557961132815892,
+          "maxDeg": 0.05076810150506926,
+          "moving": "wristL",
+          "atMM": 0.001,
+          "rotating": "elbowL",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0.1753568235752697,
+          "maxDeg": 0.03434541354418931,
+          "moving": "wristL",
+          "atMM": 0.001,
+          "rotating": "elbowL",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.5765080298459143,
+          "maxDeg": 0.1124372377002058,
+          "moving": "wristL",
+          "atMM": 1,
+          "rotating": "elbowL",
+          "atDeg": 1
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.5765032556527565,
+          "maxDeg": 0.11243673688562801,
+          "moving": "wristL",
+          "atMM": 0.001,
+          "rotating": "elbowL",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.2714082103492693,
+          "maxDeg": 0.055791730849695485,
+          "moving": "elbowR",
+          "atMM": 0.543,
+          "rotating": "shoulderR",
+          "atDeg": 0.562
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "stretch",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.5765106889960558,
+          "maxDeg": 0.11243758769615801,
+          "moving": "wristL",
+          "atMM": 1,
+          "rotating": "elbowL",
+          "atDeg": 1
+        },
+        {
+          "slug": "sternocleidomastoid",
+          "from": "resist",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.1753568235752697,
+          "maxDeg": 0.03434541354418931,
+          "moving": "wristL",
+          "atMM": 0.001,
+          "rotating": "elbowL",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "scalenes",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 2.706415290456792,
+          "maxDeg": 0.429237459384845,
+          "moving": "wristL",
+          "atMM": 0.281,
+          "rotating": "wristL",
+          "atDeg": 0.322
+        },
+        {
+          "slug": "scalenes",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "scalenes",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.04538375729276828,
+          "maxDeg": 0.008345431668732504,
+          "moving": "wristL",
+          "atMM": 0.504,
+          "rotating": "shoulderL",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "scalenes",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 2.4527239018022073,
+          "maxDeg": 0.4305633953231193,
+          "moving": "wristL",
+          "atMM": 0.731,
+          "rotating": "wristL",
+          "atDeg": 0.679
+        },
+        {
+          "slug": "scalenes",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 2.8235336898836207,
+          "maxDeg": 0.41487105808940355,
+          "moving": "wristL",
+          "atMM": 0.282,
+          "rotating": "elbowL",
+          "atDeg": 0.305
+        },
+        {
+          "slug": "suboccipitals",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.15036694299202472,
+          "maxDeg": 0.05399924678895929,
+          "moving": "elbowL",
+          "atMM": 0.516,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "suboccipitals",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "suboccipitals",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.09288407066164558,
+          "maxDeg": 0.019181326959363778,
+          "moving": "elbowR",
+          "atMM": 0.484,
+          "rotating": "shoulderR",
+          "atDeg": 0.483
+        },
+        {
+          "slug": "suboccipitals",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.22944494075084118,
+          "maxDeg": 0.07200005828626134,
+          "moving": "elbowR",
+          "atMM": 0.505,
+          "rotating": "wristL",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "suboccipitals",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.8151751086913253,
+          "maxDeg": 0.11999919189760713,
+          "moving": "elbowR",
+          "atMM": 0.513,
+          "rotating": "wristL",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "levator-scapulae-1",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 2.800987462064027,
+          "maxDeg": 0.47782030675890186,
+          "moving": "wristL",
+          "atMM": 0.251,
+          "rotating": "wristL",
+          "atDeg": 0.276
+        },
+        {
+          "slug": "levator-scapulae-1",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "levator-scapulae-1",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.12364920853800455,
+          "maxDeg": 0.03439464883873173,
+          "moving": "wristL",
+          "atMM": 0.504,
+          "rotating": "wristL",
+          "atDeg": 0.497
+        },
+        {
+          "slug": "levator-scapulae-1",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 2.7933994611498125,
+          "maxDeg": 0.45945641631118855,
+          "moving": "wristL",
+          "atMM": 0.76,
+          "rotating": "wristL",
+          "atDeg": 0.725
+        },
+        {
+          "slug": "levator-scapulae-1",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 3.4220853171057453,
+          "maxDeg": 0.8288202416966819,
+          "moving": "elbowR",
+          "atMM": 0.712,
+          "rotating": "elbowR",
+          "atDeg": 0.712
+        },
+        {
+          "slug": "levator-scapulae-2",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 2.6782072398677004,
+          "maxDeg": 0.4598900492710036,
+          "moving": "wristL",
+          "atMM": 0.249,
+          "rotating": "wristL",
+          "atDeg": 0.275
+        },
+        {
+          "slug": "levator-scapulae-2",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "levator-scapulae-2",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.04871389984262541,
+          "maxDeg": 0.054305282426338475,
+          "moving": "wristL",
+          "atMM": 0.498,
+          "rotating": "wristR",
+          "atDeg": 0.498
+        },
+        {
+          "slug": "levator-scapulae-2",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 2.6745279408999507,
+          "maxDeg": 0.469379946995083,
+          "moving": "wristL",
+          "atMM": 0.759,
+          "rotating": "wristL",
+          "atDeg": 0.726
+        },
+        {
+          "slug": "levator-scapulae-2",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 1.9357449285875203,
+          "maxDeg": 0.3549835018893046,
+          "moving": "wristL",
+          "atMM": 0.219,
+          "rotating": "wristL",
+          "atDeg": 0.266
+        },
+        {
+          "slug": "pectoralis-major-1",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.34759133369803613,
+          "maxDeg": 0.10950398624273126,
+          "moving": "elbowR",
+          "atMM": 0.713,
+          "rotating": "shoulderR",
+          "atDeg": 0.672
+        },
+        {
+          "slug": "pectoralis-major-1",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "pectoralis-major-1",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.18151013566774538,
+          "maxDeg": 0.044926852054152144,
+          "moving": "shoulderR",
+          "atMM": 0.498,
+          "rotating": "elbowR",
+          "atDeg": 0.587
+        },
+        {
+          "slug": "pectoralis-major-1",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 1.0356060294643603,
+          "maxDeg": 0.45987299989803476,
+          "moving": "elbowR",
+          "atMM": 0.445,
+          "rotating": "elbowR",
+          "atDeg": 0.447
+        },
+        {
+          "slug": "pectoralis-major-1",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.3837497186222808,
+          "maxDeg": 0.07340524851911935,
+          "moving": "wristR",
+          "atMM": 0.501,
+          "rotating": "shoulderR",
+          "atDeg": 0.582
+        },
+        {
+          "slug": "pectoralis-major-2",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.19606664993847073,
+          "maxDeg": 0.02653329976366102,
+          "moving": "shoulderR",
+          "atMM": 0.505,
+          "rotating": "elbowR",
+          "atDeg": 0.506
+        },
+        {
+          "slug": "pectoralis-major-2",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "pectoralis-major-2",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.09975914345441432,
+          "maxDeg": 0.013543785577448503,
+          "moving": "shoulderR",
+          "atMM": 0.504,
+          "rotating": "shoulderR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "pectoralis-major-2",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.2951059699598498,
+          "maxDeg": 0.04007602297316381,
+          "moving": "shoulderR",
+          "atMM": 0.492,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "pectoralis-major-2",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.12568382349924598,
+          "maxDeg": 0.04291384347022061,
+          "moving": "shoulderR",
+          "atMM": 0.437,
+          "rotating": "shoulderR",
+          "atDeg": 0.457
+        },
+        {
+          "slug": "pectoralis-minor-standing",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.22395192432873076,
+          "maxDeg": 0.06961232910534243,
+          "moving": "shoulderR",
+          "atMM": 0.504,
+          "rotating": "wristR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "pectoralis-minor-standing",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "pectoralis-minor-standing",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.1206797983767647,
+          "maxDeg": 0.03081984274090074,
+          "moving": "shoulderR",
+          "atMM": 0.501,
+          "rotating": "shoulderR",
+          "atDeg": 0.434
+        },
+        {
+          "slug": "pectoralis-minor-standing",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.3438403754370264,
+          "maxDeg": 0.07443695357907405,
+          "moving": "shoulderR",
+          "atMM": 0.496,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "pectoralis-minor-standing",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.8489872382081067,
+          "maxDeg": 0.20757573834591436,
+          "moving": "elbowR",
+          "atMM": 0.785,
+          "rotating": "elbowR",
+          "atDeg": 0.363
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.0685836097709694,
+          "maxDeg": 0.03215351094977766,
+          "moving": "shoulderR",
+          "atMM": 0.53,
+          "rotating": "shoulderR",
+          "atDeg": 0.496
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0.033164859987218506,
+          "maxDeg": 0.004765772560230297,
+          "moving": "shoulderR",
+          "atMM": 0.398,
+          "rotating": "wristR",
+          "atDeg": 0.467
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.06876729399055928,
+          "maxDeg": 0.01819204849485582,
+          "moving": "shoulderR",
+          "atMM": 0.598,
+          "rotating": "wristR",
+          "atDeg": 0.497
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.08372325889130963,
+          "maxDeg": 0.0355064087451034,
+          "moving": "shoulderR",
+          "atMM": 0.424,
+          "rotating": "shoulderR",
+          "atDeg": 0.508
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.06105913936627255,
+          "maxDeg": 0.04200743818417331,
+          "moving": "elbowR",
+          "atMM": 0.506,
+          "rotating": "shoulderR",
+          "atDeg": 0.504
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "stretch",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.05549109066841295,
+          "maxDeg": 0.02296160441285252,
+          "moving": "shoulderR",
+          "atMM": 0.51,
+          "rotating": "wristR",
+          "atDeg": 0.508
+        },
+        {
+          "slug": "pectoralis-minor-seated",
+          "from": "resist",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.033164859987218506,
+          "maxDeg": 0.004765772560228851,
+          "moving": "shoulderR",
+          "atMM": 0.603,
+          "rotating": "wristR",
+          "atDeg": 0.534
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-standing",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.4078360496140103,
+          "maxDeg": 0.11489538050923453,
+          "moving": "elbowL",
+          "atMM": 1,
+          "rotating": "elbowL",
+          "atDeg": 1
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-standing",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-standing",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.41852111439632284,
+          "maxDeg": 0.11739158386112401,
+          "moving": "elbowL",
+          "atMM": 1,
+          "rotating": "elbowL",
+          "atDeg": 1
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-standing",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.41845041524068305,
+          "maxDeg": 0.11738583725146937,
+          "moving": "elbowL",
+          "atMM": 0.001,
+          "rotating": "elbowL",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-standing",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.40655905793105257,
+          "maxDeg": 0.11118945638658752,
+          "moving": "elbowL",
+          "atMM": 1,
+          "rotating": "shoulderR",
+          "atDeg": 0.48
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-seated",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.20298307603653126,
+          "maxDeg": 0.049965609132765224,
+          "moving": "wristL",
+          "atMM": 1,
+          "rotating": "elbowL",
+          "atDeg": 1
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-seated",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-seated",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.4964794200679266,
+          "maxDeg": 0.12157192224185613,
+          "moving": "wristL",
+          "atMM": 1,
+          "rotating": "elbowL",
+          "atDeg": 1
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-seated",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.4964530117090913,
+          "maxDeg": 0.12158516700550685,
+          "moving": "wristL",
+          "atMM": 0.001,
+          "rotating": "elbowL",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "middle-trapezius-rhomboids-seated",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.46839911741794416,
+          "maxDeg": 0.12374200883166475,
+          "moving": "wristL",
+          "atMM": 1,
+          "rotating": "elbowL",
+          "atDeg": 1
+        },
+        {
+          "slug": "latissimus-dorsi-standing",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.19303292186854115,
+          "maxDeg": 0.039060051087955065,
+          "moving": "shoulderL",
+          "atMM": 0.522,
+          "rotating": "wristL",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "latissimus-dorsi-standing",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "latissimus-dorsi-standing",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.13151723119988049,
+          "maxDeg": 0.033622307940426324,
+          "moving": "shoulderL",
+          "atMM": 0.506,
+          "rotating": "shoulderL",
+          "atDeg": 0.6
+        },
+        {
+          "slug": "latissimus-dorsi-standing",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.32633516618776814,
+          "maxDeg": 0.07041786156595145,
+          "moving": "shoulderL",
+          "atMM": 0.474,
+          "rotating": "shoulderL",
+          "atDeg": 0.321
+        },
+        {
+          "slug": "latissimus-dorsi-standing",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 5.03902525963456,
+          "maxDeg": 1.1314482082300024,
+          "moving": "elbowL",
+          "atMM": 0.994,
+          "rotating": "elbowL",
+          "atDeg": 0.994
+        },
+        {
+          "slug": "latissimus-dorsi-seated",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.713206927058679,
+          "maxDeg": 0.048582339411710036,
+          "moving": "wristR",
+          "atMM": 0.509,
+          "rotating": "elbowL",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "latissimus-dorsi-seated",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "latissimus-dorsi-seated",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.21330797710982133,
+          "maxDeg": 0.013387739583426664,
+          "moving": "wristR",
+          "atMM": 0.501,
+          "rotating": "shoulderR",
+          "atDeg": 0.505
+        },
+        {
+          "slug": "latissimus-dorsi-seated",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.9280169600026649,
+          "maxDeg": 0.05294511622686275,
+          "moving": "wristR",
+          "atMM": 0.491,
+          "rotating": "shoulderR",
+          "atDeg": 0.49
+        },
+        {
+          "slug": "latissimus-dorsi-seated",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 1.1860993658529428,
+          "maxDeg": 0.14602030545496703,
+          "moving": "wristR",
+          "atMM": 0.502,
+          "rotating": "shoulderR",
+          "atDeg": 0.515
+        },
+        {
+          "slug": "infraspinatus-1",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.20749727752841857,
+          "maxDeg": 0.04567289303166017,
+          "moving": "wristR",
+          "atMM": 0.504,
+          "rotating": "elbowR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "infraspinatus-1",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "infraspinatus-1",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.06464323887112788,
+          "maxDeg": 0.014203440997541816,
+          "moving": "wristR",
+          "atMM": 0.501,
+          "rotating": "elbowR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "infraspinatus-1",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.2720168967237162,
+          "maxDeg": 0.05974750920205661,
+          "moving": "wristR",
+          "atMM": 0.496,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "infraspinatus-1",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.6104366061921959,
+          "maxDeg": 0.1305742973425542,
+          "moving": "wristR",
+          "atMM": 0.54,
+          "rotating": "elbowR",
+          "atDeg": 0.531
+        },
+        {
+          "slug": "infraspinatus-2",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.1971874583689198,
+          "maxDeg": 0.062432942142714075,
+          "moving": "elbowR",
+          "atMM": 0.947,
+          "rotating": "elbowR",
+          "atDeg": 0.932
+        },
+        {
+          "slug": "infraspinatus-2",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "infraspinatus-2",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.06171775582651968,
+          "maxDeg": 0.026971512863970766,
+          "moving": "elbowR",
+          "atMM": 0.465,
+          "rotating": "shoulderR",
+          "atDeg": 0.492
+        },
+        {
+          "slug": "infraspinatus-2",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.21417402930849208,
+          "maxDeg": 0.0859341208387531,
+          "moving": "elbowR",
+          "atMM": 0.54,
+          "rotating": "shoulderR",
+          "atDeg": 0.489
+        },
+        {
+          "slug": "infraspinatus-2",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.3465071693814433,
+          "maxDeg": 0.1008329869396086,
+          "moving": "shoulderL",
+          "atMM": 0.5,
+          "rotating": "shoulderR",
+          "atDeg": 0.506
+        },
+        {
+          "slug": "teres-major",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.2734872084718527,
+          "maxDeg": 0.07855691567802597,
+          "moving": "wristR",
+          "atMM": 0.532,
+          "rotating": "elbowR",
+          "atDeg": 0.489
+        },
+        {
+          "slug": "teres-major",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "teres-major",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.15682161405611905,
+          "maxDeg": 0.03398694502614202,
+          "moving": "wristL",
+          "atMM": 0.684,
+          "rotating": "elbowR",
+          "atDeg": 0.386
+        },
+        {
+          "slug": "teres-major",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.40486640473293556,
+          "maxDeg": 0.1174580831428044,
+          "moving": "wristR",
+          "atMM": 0.476,
+          "rotating": "elbowR",
+          "atDeg": 0.521
+        },
+        {
+          "slug": "teres-major",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.32505349771291914,
+          "maxDeg": 0.07474724616711756,
+          "moving": "wristR",
+          "atMM": 0.689,
+          "rotating": "elbowR",
+          "atDeg": 0.66
+        },
+        {
+          "slug": "supraspinatus-1",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 1.9876244862247618,
+          "maxDeg": 0.7068796881601062,
+          "moving": "elbowL",
+          "atMM": 1,
+          "rotating": "elbowL",
+          "atDeg": 1
+        },
+        {
+          "slug": "supraspinatus-1",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "supraspinatus-1",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 1.9879699121871794,
+          "maxDeg": 0.7068649841088303,
+          "moving": "elbowL",
+          "atMM": 0.001,
+          "rotating": "elbowL",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "supraspinatus-1",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 1.8604146970981357,
+          "maxDeg": 0.5946834154014414,
+          "maxHandGapMM": 4.732825561841687,
+          "minHandGapMM": 2.2192956384538483,
+          "moving": "elbowL",
+          "atMM": 0.001,
+          "rotating": "elbowL",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "supraspinatus-1",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.40883596591382504,
+          "maxDeg": 0.11376425281507421,
+          "moving": "wristL",
+          "atMM": 0.529,
+          "rotating": "elbowR",
+          "atDeg": 0.483
+        },
+        {
+          "slug": "supraspinatus-2",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.2991654273865448,
+          "maxDeg": 0.06056372506803093,
+          "moving": "wristL",
+          "atMM": 0.536,
+          "rotating": "elbowR",
+          "atDeg": 0.505
+        },
+        {
+          "slug": "supraspinatus-2",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "supraspinatus-2",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.15514684949592042,
+          "maxDeg": 0.02277857780661983,
+          "moving": "wristL",
+          "atMM": 0.513,
+          "rotating": "elbowL",
+          "atDeg": 0.503
+        },
+        {
+          "slug": "supraspinatus-2",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.4602177387087899,
+          "maxDeg": 0.07967408698962772,
+          "moving": "wristL",
+          "atMM": 0.452,
+          "rotating": "elbowR",
+          "atDeg": 0.491
+        },
+        {
+          "slug": "supraspinatus-2",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.39783731825226865,
+          "maxDeg": 0.09802687907864983,
+          "moving": "elbowR",
+          "atMM": 0.565,
+          "rotating": "shoulderR",
+          "atDeg": 0.507
+        },
+        {
+          "slug": "gluteus-maximus",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.2630737580250585,
+          "maxDeg": 0.05448892027055044,
+          "moving": "elbowR",
+          "atMM": 0.109,
+          "rotating": "shoulderR",
+          "atDeg": 0.107
+        },
+        {
+          "slug": "gluteus-maximus",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gluteus-maximus",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.10402833157905597,
+          "maxDeg": 0.035420716396887174,
+          "moving": "shoulderR",
+          "atMM": 0.505,
+          "rotating": "wristL",
+          "atDeg": 0.502
+        },
+        {
+          "slug": "gluteus-maximus",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.3265585214508752,
+          "maxDeg": 0.06804058350745869,
+          "moving": "elbowR",
+          "atMM": 0.905,
+          "rotating": "shoulderR",
+          "atDeg": 0.427
+        },
+        {
+          "slug": "gluteus-maximus",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.39117036776263553,
+          "maxDeg": 0.09364218208540755,
+          "moving": "shoulderR",
+          "atMM": 0.535,
+          "rotating": "shoulderR",
+          "atDeg": 0.547
+        },
+        {
+          "slug": "gluteus-medius-minimus",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.18755796122500712,
+          "maxDeg": 0.007516127165844245,
+          "moving": "elbowR",
+          "atMM": 0.471,
+          "rotating": "elbowR",
+          "atDeg": 0.307
+        },
+        {
+          "slug": "gluteus-medius-minimus",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gluteus-medius-minimus",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.0986550980451862,
+          "maxDeg": 0.009203122689268468,
+          "moving": "shoulderR",
+          "atMM": 0.502,
+          "rotating": "elbowR",
+          "atDeg": 0.454
+        },
+        {
+          "slug": "gluteus-medius-minimus",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.2787787709040239,
+          "maxDeg": 0.019852825150365495,
+          "moving": "elbowR",
+          "atMM": 0.539,
+          "rotating": "elbowR",
+          "atDeg": 0.685
+        },
+        {
+          "slug": "gluteus-medius-minimus",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.6294740567393962,
+          "maxDeg": 0.08303844714311129,
+          "moving": "wristR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.333
+        },
+        {
+          "slug": "piriformis-standing",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.2026937815202849,
+          "maxDeg": 0.006819516240002215,
+          "moving": "elbowR",
+          "atMM": 0.501,
+          "rotating": "elbowR",
+          "atDeg": 0.513
+        },
+        {
+          "slug": "piriformis-standing",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "piriformis-standing",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.09850320401504854,
+          "maxDeg": 0.007655710471556621,
+          "moving": "shoulderR",
+          "atMM": 0.502,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "piriformis-standing",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.29626631331979114,
+          "maxDeg": 0.013594057211633483,
+          "moving": "elbowR",
+          "atMM": 0.497,
+          "rotating": "elbowR",
+          "atDeg": 0.495
+        },
+        {
+          "slug": "piriformis-standing",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.4684677094220133,
+          "maxDeg": 0.04634893997839778,
+          "moving": "wristL",
+          "atMM": 0.46,
+          "rotating": "shoulderL",
+          "atDeg": 0.496
+        },
+        {
+          "slug": "piriformis-seated",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 2.5059683128047556,
+          "maxDeg": 0.56304583848204,
+          "moving": "elbowL",
+          "atMM": 0.005,
+          "rotating": "elbowL",
+          "atDeg": 0.005
+        },
+        {
+          "slug": "piriformis-seated",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "piriformis-seated",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.09720287799458173,
+          "maxDeg": 0.021127668138977495,
+          "moving": "shoulderR",
+          "atMM": 0.5,
+          "rotating": "shoulderR",
+          "atDeg": 0.502
+        },
+        {
+          "slug": "piriformis-seated",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 2.4497819756355486,
+          "maxDeg": 0.5504199513181529,
+          "moving": "elbowL",
+          "atMM": 0.997,
+          "rotating": "elbowL",
+          "atDeg": 0.997
+        },
+        {
+          "slug": "piriformis-seated",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 1.8398136824485907,
+          "maxDeg": 0.4146122200934024,
+          "moving": "elbowL",
+          "atMM": 0.004,
+          "rotating": "elbowL",
+          "atDeg": 0.004
+        },
+        {
+          "slug": "quadratus-lumborum-lying",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.4735844731528292,
+          "maxDeg": 0.22581055913382816,
+          "moving": "shoulderR",
+          "atMM": 0.536,
+          "rotating": "wristR",
+          "atDeg": 0.48
+        },
+        {
+          "slug": "quadratus-lumborum-lying",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "quadratus-lumborum-lying",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.09905064193578317,
+          "maxDeg": 0.032807386677369425,
+          "moving": "shoulderR",
+          "atMM": 0.499,
+          "rotating": "wristR",
+          "atDeg": 0.509
+        },
+        {
+          "slug": "quadratus-lumborum-lying",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.5631588981922568,
+          "maxDeg": 0.20796781000971928,
+          "moving": "shoulderR",
+          "atMM": 0.469,
+          "rotating": "elbowR",
+          "atDeg": 0.514
+        },
+        {
+          "slug": "quadratus-lumborum-lying",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.5098954930190385,
+          "maxDeg": 0.23337575059527196,
+          "moving": "wristL",
+          "atMM": 0.431,
+          "rotating": "wristR",
+          "atDeg": 0.527
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.3865778200414937,
+          "maxDeg": 0.05759760243955443,
+          "moving": "wristR",
+          "atMM": 0.501,
+          "rotating": "wristR",
+          "atDeg": 0.498
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0.03595212655475795,
+          "maxDeg": 0.00468756879557285,
+          "moving": "elbowR",
+          "atMM": 0.501,
+          "rotating": "wristR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.1485811673918986,
+          "maxDeg": 0.02241357040698027,
+          "moving": "wristR",
+          "atMM": 0.499,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.5054366451585042,
+          "maxDeg": 0.07558507936012668,
+          "moving": "wristR",
+          "atMM": 0.501,
+          "rotating": "wristR",
+          "atDeg": 0.503
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.5725400160881423,
+          "maxDeg": 0.08162607801734253,
+          "moving": "elbowR",
+          "atMM": 0.496,
+          "rotating": "wristR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "stretch",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.11775575510481152,
+          "maxDeg": 0.017967406496213947,
+          "moving": "wristR",
+          "atMM": 0.501,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "quadratus-lumborum-seated",
+          "from": "resist",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.03595212655475795,
+          "maxDeg": 0.00468756879557285,
+          "moving": "elbowR",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "psoas-iliacus",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.04784324840392322,
+          "maxDeg": 0.013567944599326448,
+          "moving": "wristR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.492
+        },
+        {
+          "slug": "psoas-iliacus",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0.045881585773604766,
+          "maxDeg": 0.010021514502677402,
+          "moving": "wristR",
+          "atMM": 0.001,
+          "rotating": "elbowR",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "psoas-iliacus",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.04583486320387263,
+          "maxDeg": 0.010262189265825498,
+          "moving": "wristR",
+          "atMM": 0.001,
+          "rotating": "elbowR",
+          "atDeg": 0.497
+        },
+        {
+          "slug": "psoas-iliacus",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.08638091004981192,
+          "maxDeg": 0.023819120960833995,
+          "moving": "wristL",
+          "atMM": 0.502,
+          "rotating": "elbowR",
+          "atDeg": 0.512
+        },
+        {
+          "slug": "psoas-iliacus",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 2.0577753215913837,
+          "maxDeg": 0.4631278781873757,
+          "moving": "elbowL",
+          "atMM": 0.997,
+          "rotating": "elbowL",
+          "atDeg": 0.997
+        },
+        {
+          "slug": "rectus-femoris-supine",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.2558972910275663,
+          "maxDeg": 0.10176762630214178,
+          "moving": "elbowR",
+          "atMM": 0.498,
+          "rotating": "elbowR",
+          "atDeg": 0.555
+        },
+        {
+          "slug": "rectus-femoris-supine",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "rectus-femoris-supine",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.2562843240767807,
+          "maxDeg": 0.08051861587025418,
+          "moving": "elbowL",
+          "atMM": 0.336,
+          "rotating": "wristR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "rectus-femoris-supine",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.6788354344785238,
+          "maxDeg": 0.14185192997229346,
+          "moving": "elbowL",
+          "atMM": 0.115,
+          "rotating": "elbowL",
+          "atDeg": 0.115
+        },
+        {
+          "slug": "rectus-femoris-supine",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.23903702813934113,
+          "maxDeg": 0.01999393012827214,
+          "moving": "wristL",
+          "atMM": 0.496,
+          "rotating": "shoulderL",
+          "atDeg": 0.494
+        },
+        {
+          "slug": "rectus-femoris-kneeling",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.2808438041335759,
+          "maxDeg": 0.05659292459793899,
+          "moving": "wristR",
+          "atMM": 0.569,
+          "rotating": "shoulderL",
+          "atDeg": 0.457
+        },
+        {
+          "slug": "rectus-femoris-kneeling",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "rectus-femoris-kneeling",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.11779149555035073,
+          "maxDeg": 0.018034005546944558,
+          "moving": "wristR",
+          "atMM": 0.505,
+          "rotating": "elbowR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "rectus-femoris-kneeling",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.400499939776737,
+          "maxDeg": 0.06702031163979236,
+          "moving": "wristR",
+          "atMM": 0.432,
+          "rotating": "shoulderL",
+          "atDeg": 0.559
+        },
+        {
+          "slug": "rectus-femoris-kneeling",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.3981220751688337,
+          "maxDeg": 0.08381131399820266,
+          "moving": "shoulderR",
+          "atMM": 0.508,
+          "rotating": "shoulderL",
+          "atDeg": 0.391
+        },
+        {
+          "slug": "tensor-fasciae-latae",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.29357012955213774,
+          "maxDeg": 0.04131973864731679,
+          "moving": "shoulderR",
+          "atMM": 0.497,
+          "rotating": "elbowR",
+          "atDeg": 0.502
+        },
+        {
+          "slug": "tensor-fasciae-latae",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "tensor-fasciae-latae",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.13505945319687573,
+          "maxDeg": 0.02865654357041179,
+          "moving": "shoulderR",
+          "atMM": 0.513,
+          "rotating": "wristL",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "tensor-fasciae-latae",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.42262988179257543,
+          "maxDeg": 0.05771532072924784,
+          "moving": "shoulderR",
+          "atMM": 0.505,
+          "rotating": "elbowR",
+          "atDeg": 0.481
+        },
+        {
+          "slug": "tensor-fasciae-latae",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.2867981483075978,
+          "maxDeg": 0.060469861024511413,
+          "moving": "shoulderR",
+          "atMM": 0.467,
+          "rotating": "wristR",
+          "atDeg": 0.491
+        },
+        {
+          "slug": "hamstrings",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 4.456356467661959,
+          "maxDeg": 1.0042683649622746,
+          "moving": "elbowR",
+          "atMM": 0.398,
+          "rotating": "elbowR",
+          "atDeg": 0.398
+        },
+        {
+          "slug": "hamstrings",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "hamstrings",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.274755441630208,
+          "maxDeg": 0.061285553051449865,
+          "moving": "elbowR",
+          "atMM": 0.095,
+          "rotating": "elbowR",
+          "atDeg": 0.097
+        },
+        {
+          "slug": "hamstrings",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.27176284458373773,
+          "maxDeg": 0.07538488504947227,
+          "moving": "elbowL",
+          "atMM": 0.496,
+          "rotating": "shoulderR",
+          "atDeg": 0.595
+        },
+        {
+          "slug": "hamstrings",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.40685965857981593,
+          "maxDeg": 0.08662506723772037,
+          "moving": "wristL",
+          "atMM": 0.605,
+          "rotating": "shoulderR",
+          "atDeg": 0.503
+        },
+        {
+          "slug": "short-adductors",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.17039994044074097,
+          "maxDeg": 0.006000908429257641,
+          "moving": "wristR",
+          "atMM": 0.504,
+          "rotating": "shoulderR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "short-adductors",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "short-adductors",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.08727701561550222,
+          "maxDeg": 0.0014999980000003814,
+          "moving": "wristR",
+          "atMM": 0.501,
+          "rotating": "shoulderL",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "short-adductors",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.2575917802988438,
+          "maxDeg": 0.007501135470953607,
+          "moving": "wristR",
+          "atMM": 0.497,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "short-adductors",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.1733358243787624,
+          "maxDeg": 0.025722340407227436,
+          "moving": "wristR",
+          "atMM": 0.515,
+          "rotating": "shoulderL",
+          "atDeg": 0.512
+        },
+        {
+          "slug": "gracilis",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.0029999960000082204,
+          "maxDeg": 0,
+          "moving": "shoulderR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gracilis",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gracilis",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gracilis",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.005999967999992251,
+          "maxDeg": 0,
+          "moving": "shoulderR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gracilis",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.38653823082040933,
+          "maxDeg": 0.01749283234751079,
+          "moving": "shoulderR",
+          "atMM": 0.491,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "gracilis",
+          "from": "stretch",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gracilis",
+          "from": "resist",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "gracilis",
+          "from": "stretch",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.005999967999992251,
+          "maxDeg": 0,
+          "moving": "shoulderR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.05143243573716608,
+          "maxDeg": 0,
+          "moving": "shoulderR",
+          "atMM": 0.501
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0.049702473906811935,
+          "maxDeg": 0,
+          "moving": "elbowR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.07029487408774432,
+          "maxDeg": 0,
+          "moving": "elbowR",
+          "atMM": 0.501
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.07669156939150154,
+          "maxDeg": 0,
+          "moving": "elbowR",
+          "atMM": 0.5
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.3802230230380008,
+          "maxDeg": 0.03313603886637016,
+          "moving": "shoulderR",
+          "atMM": 0.504,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "stretch",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.02570998322305461,
+          "maxDeg": 0,
+          "moving": "elbowR",
+          "atMM": 0.501
+        },
+        {
+          "slug": "gastrocnemius",
+          "from": "resist",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.049702473906811935,
+          "maxDeg": 0,
+          "moving": "elbowR",
+          "atMM": 0.501
+        },
+        {
+          "slug": "soleus",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.20532512968879663,
+          "maxDeg": 0.02427822274733124,
+          "moving": "elbowR",
+          "atMM": 0.501,
+          "rotating": "elbowR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "soleus",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "soleus",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.1388555384612193,
+          "maxDeg": 0.013555572375952266,
+          "moving": "shoulderR",
+          "atMM": 0.501,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "soleus",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.3413088389506,
+          "maxDeg": 0.03775651579377981,
+          "moving": "elbowR",
+          "atMM": 0.5,
+          "rotating": "elbowR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "soleus",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.934261106787068,
+          "maxDeg": 0.06696360138539659,
+          "moving": "wristR",
+          "atMM": 0.504,
+          "rotating": "elbowR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "tibialis-anterior",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.05536201498841256,
+          "maxDeg": 0.008380738393403033,
+          "moving": "elbowR",
+          "atMM": 0.506,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "tibialis-anterior",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "tibialis-anterior",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.0478825426555774,
+          "maxDeg": 0.0070035702172594905,
+          "moving": "elbowR",
+          "atMM": 0.505,
+          "rotating": "shoulderR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "tibialis-anterior",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.1031790205229636,
+          "maxDeg": 0.015262446923842276,
+          "moving": "elbowR",
+          "atMM": 0.49,
+          "rotating": "shoulderR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "tibialis-anterior",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.6065300229540763,
+          "maxDeg": 0.11400094855302181,
+          "moving": "shoulderL",
+          "atMM": 0.524,
+          "rotating": "elbowL",
+          "atDeg": 0.502
+        },
+        {
+          "slug": "biceps-brachii",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.07397140693843704,
+          "maxDeg": 0.05160257233977139,
+          "moving": "elbowR",
+          "atMM": 0.589,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "biceps-brachii",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "biceps-brachii",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.038249949000146444,
+          "maxDeg": 0.027225684180848888,
+          "moving": "shoulderL",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "biceps-brachii",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.11013007676289818,
+          "maxDeg": 0.07860528559959197,
+          "moving": "elbowR",
+          "atMM": 0.34,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "biceps-brachii",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.6638100871653043,
+          "maxDeg": 0.16373735942806855,
+          "moving": "wristL",
+          "atMM": 0.49,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "triceps-brachii",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.34229776367072157,
+          "maxDeg": 0.0593889426576635,
+          "moving": "wristL",
+          "atMM": 0.678,
+          "rotating": "shoulderL",
+          "atDeg": 0.695
+        },
+        {
+          "slug": "triceps-brachii",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "triceps-brachii",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.20910822485803202,
+          "maxDeg": 0.035344004623281605,
+          "moving": "wristL",
+          "atMM": 0.671,
+          "rotating": "shoulderL",
+          "atDeg": 0.692
+        },
+        {
+          "slug": "triceps-brachii",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.5310039652169392,
+          "maxDeg": 0.0872693611143692,
+          "moving": "wristL",
+          "atMM": 0.33,
+          "rotating": "elbowR",
+          "atDeg": 0.392
+        },
+        {
+          "slug": "triceps-brachii",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.45654154215125126,
+          "maxDeg": 0.1356732009792018,
+          "moving": "wristR",
+          "atMM": 0.499,
+          "rotating": "elbowR",
+          "atDeg": 0.41
+        },
+        {
+          "slug": "forearm-flexors",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 3.2967478060864877,
+          "maxDeg": 0.7410811377978714,
+          "moving": "elbowR",
+          "atMM": 0.963,
+          "rotating": "elbowR",
+          "atDeg": 0.963
+        },
+        {
+          "slug": "forearm-flexors",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "forearm-flexors",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.5188307363335883,
+          "maxDeg": 0.11657513776690231,
+          "moving": "elbowR",
+          "atMM": 0.001,
+          "rotating": "elbowR",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "forearm-flexors",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.5974784081980681,
+          "maxDeg": 0.13181344872339845,
+          "moving": "elbowR",
+          "atMM": 0.52,
+          "rotating": "elbowR",
+          "atDeg": 0.519
+        },
+        {
+          "slug": "forearm-flexors",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 0.8078813456617961,
+          "maxDeg": 0.16462628700251336,
+          "moving": "elbowL",
+          "atMM": 0.768,
+          "rotating": "shoulderL",
+          "atDeg": 0.767
+        },
+        {
+          "slug": "forearm-extensors",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 0.11951067612856217,
+          "maxDeg": 0.06898945781268981,
+          "moving": "wristL",
+          "atMM": 0.456,
+          "rotating": "wristR",
+          "atDeg": 0.5
+        },
+        {
+          "slug": "forearm-extensors",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "forearm-extensors",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 0.03986354809372096,
+          "maxDeg": 0.03681051107039864,
+          "moving": "wristR",
+          "atMM": 0.5,
+          "rotating": "wristR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "forearm-extensors",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 0.22512510454476214,
+          "maxDeg": 0.09958729517107429,
+          "moving": "wristL",
+          "atMM": 0.587,
+          "rotating": "wristR",
+          "atDeg": 0.501
+        },
+        {
+          "slug": "forearm-extensors",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 4.7473695130867135,
+          "maxDeg": 1.0517756462807337,
+          "moving": "elbowL",
+          "atMM": 0.967,
+          "rotating": "elbowL",
+          "atDeg": 0.967
+        },
+        {
+          "slug": "extensor-carpi-radialis",
+          "from": "setup",
+          "to": "stretch",
+          "steps": 1000,
+          "maxMM": 1.0132299494801502,
+          "maxDeg": 0.21420265696472116,
+          "moving": "wristL",
+          "atMM": 0.001,
+          "rotating": "elbowL",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "extensor-carpi-radialis",
+          "from": "stretch",
+          "to": "resist",
+          "steps": 1000,
+          "maxMM": 0,
+          "maxDeg": 0
+        },
+        {
+          "slug": "extensor-carpi-radialis",
+          "from": "resist",
+          "to": "deepen",
+          "steps": 1000,
+          "maxMM": 1.402678887034608,
+          "maxDeg": 0.2614189116662605,
+          "moving": "wristL",
+          "atMM": 1,
+          "rotating": "shoulderL",
+          "atDeg": 1
+        },
+        {
+          "slug": "extensor-carpi-radialis",
+          "from": "deepen",
+          "to": "setup",
+          "steps": 1000,
+          "maxMM": 1.4030821566493838,
+          "maxDeg": 0.26149851547704905,
+          "moving": "wristL",
+          "atMM": 0.001,
+          "rotating": "shoulderL",
+          "atDeg": 0.001
+        },
+        {
+          "slug": "extensor-carpi-radialis",
+          "from": "setup",
+          "to": "mistake",
+          "steps": 1000,
+          "maxMM": 1.0122564958217746,
+          "maxDeg": 0.21420319404509264,
+          "moving": "wristL",
+          "atMM": 0.001,
+          "rotating": "elbowL",
+          "atDeg": 0.001
+        }
+      ]
+    }
+  ]
+}

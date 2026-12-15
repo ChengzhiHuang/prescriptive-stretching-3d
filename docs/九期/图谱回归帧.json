@@ -1,0 +1,1013 @@
+{
+  "scope": "两个精度档各 21 个回归时刻，含 13 个固定进度点和 8 个跟练回程帧，不含中立位。",
+  "method": [
+    "拟合中间版本通过两端呼吸与六项加密扫描后，在全书中间呼吸和自然呼吸回程中发现下列问题。before 是这个候选版本。beforeRootRefit 为随后恢复肩根截面、尚未重新拟合内部组织的版本。两版均为制作过程中用于回归的样本。",
+    "previousContacts 在第一组记录分部对的最长横向交线，在第二组逐帧记录。相交长度 mm 不表示穿入深度。after 为正式验收打包文件，各分部内部、分部之间及与体表之间均须无相交。",
+    "playback/ 后的数字是从 0 开始、每秒 60 帧的跟练时间下标。其余记录表示过渡路径和进度百分比。"
+  ],
+  "detectors": [
+    "muscleMuscle",
+    "muscleBone",
+    "boneBone",
+    "muscleSkin",
+    "boneSkin",
+    "muscleSelf",
+    "boneSelf"
+  ],
+  "desktop": {
+    "before": {
+      "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+      "skeleton.bin": "c1e99448c6b00f2b460ff532cf4f482130fa8ed5c9fac74cc2ec098eefbe828c",
+      "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+      "muscle.bin": "eef75233afd2b6615837cde2ab65665663522d8e70c9cf05cce3b173e50e6469"
+    },
+    "beforeRootRefit": {
+      "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+      "skeleton.bin": "c61b92b1b861a54cdfde9ba44892261007ca80db25f382eef15464482d8347bb",
+      "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+      "muscle.bin": "282ec0c76e5c90f251f2883b663c82927f1849035a7fa317f69b25c480d7923f"
+    },
+    "after": {
+      "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+      "skeleton.bin": "c61b92b1b861a54cdfde9ba44892261007ca80db25f382eef15464482d8347bb",
+      "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+      "muscle.bin": "6c189e959e67f4a3b83ab84763c1c73ce25268cfb44fc5084d68078efd66b5ae"
+    },
+    "cases": [
+      {
+        "source": "before",
+        "id": 5,
+        "sample": "playback/3068",
+        "previousContacts": [
+          {
+            "type": "muscleMuscle",
+            "partA": "extensor carpi radialis brevis.l",
+            "partB": "flexor pollicis longus.l",
+            "mm": 0.470183
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "extensor carpi radialis brevis.l",
+            "partB": "extensor carpi radialis brevis.l",
+            "mm": 0.235091
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "flexor pollicis longus.l",
+            "partB": "flexor pollicis longus.l",
+            "mm": 0.235091
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 5,
+        "sample": "playback/3077",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "radial head of flexor digitorum superficialis.l",
+            "partB": "radial head of flexor digitorum superficialis.l",
+            "mm": 3.03956
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 7,
+        "sample": "setup-mistake/57",
+        "previousContacts": [
+          {
+            "type": "muscleMuscle",
+            "partA": "anconeus muscle.r",
+            "partB": "extensor digitorum.r",
+            "mm": 0.0567572
+          },
+          {
+            "type": "muscleMuscle",
+            "partA": "anconeus muscle.r",
+            "partB": "humeral head of extensor carpi ulnaris.r",
+            "mm": 0.0567572
+          },
+          {
+            "type": "muscleMuscle",
+            "partA": "extensor digitorum.r",
+            "partB": "humeral head of extensor carpi ulnaris.r",
+            "mm": 0.0567572
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "humeral head of extensor carpi ulnaris.r",
+            "partB": "humeral head of extensor carpi ulnaris.r",
+            "mm": 0.0567572
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 8,
+        "sample": "setup-mistake/63",
+        "previousContacts": [
+          {
+            "type": "muscleMuscle",
+            "partA": "latissimus dorsi muscle.l",
+            "partB": "serratus anterior muscle.l",
+            "mm": 0.731471
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "latissimus dorsi muscle.l",
+            "partB": "latissimus dorsi muscle.l",
+            "mm": 0.365735
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "serratus anterior muscle.l",
+            "partB": "serratus anterior muscle.l",
+            "mm": 0.365735
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 8,
+        "sample": "setup-mistake/41",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 8,
+        "sample": "deepen-setup/99",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "scapular spinal part of deltoid muscle.r",
+            "partB": "scapular spinal part of deltoid muscle.r",
+            "mm": 5.56456
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 8,
+        "sample": "playback/3076",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "scapular spinal part of deltoid muscle.r",
+            "partB": "scapular spinal part of deltoid muscle.r",
+            "mm": 5.56485
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 9,
+        "sample": "resist-deepen/82",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "ascending part of trapezius muscle.r",
+            "partB": "ascending part of trapezius muscle.r",
+            "mm": 0.229762
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 9,
+        "sample": "setup-mistake/34",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "acromial part of deltoid muscle.r",
+            "partB": "acromial part of deltoid muscle.r",
+            "mm": 6.48177
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 9,
+        "sample": "deepen-setup/53",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "acromial part of deltoid muscle.r",
+            "partB": "acromial part of deltoid muscle.r",
+            "mm": 1.59582
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "clavicular part of deltoid muscle.r",
+            "partB": "clavicular part of deltoid muscle.r",
+            "mm": 1.59582
+          },
+          {
+            "type": "muscleMuscle",
+            "partA": "acromial part of deltoid muscle.r",
+            "partB": "clavicular part of deltoid muscle.r",
+            "mm": 3.19164
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 9,
+        "sample": "playback/2427",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 11,
+        "sample": "setup-mistake/51",
+        "previousContacts": [
+          {
+            "type": "muscleMuscle",
+            "partA": "adductor magnus.r",
+            "partB": "vastus intermedius muscle.r",
+            "mm": 0.00298073
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "adductor magnus.r",
+            "partB": "adductor magnus.r",
+            "mm": 0.00149036
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "vastus intermedius muscle.r",
+            "partB": "vastus intermedius muscle.r",
+            "mm": 0.00149036
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 11,
+        "sample": "resist-deepen/84",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 11,
+        "sample": "playback/3023",
+        "previousContacts": [
+          {
+            "type": "muscleBone",
+            "partA": "brachialis muscle.r",
+            "partB": "right humerus",
+            "mm": 4.49136
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "brachialis muscle.r",
+            "partB": "brachialis muscle.r",
+            "mm": 2.24568
+          },
+          {
+            "type": "boneSelf",
+            "partA": "right humerus",
+            "partB": "right humerus",
+            "mm": 2.24568
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 17,
+        "sample": "resist-deepen/85",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "innermost intercostal muscles.r",
+            "partB": "innermost intercostal muscles.r",
+            "mm": 4.99108
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 20,
+        "sample": "playback/2641",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "gracilis muscle.r",
+            "partB": "gracilis muscle.r",
+            "mm": 1.11052
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 23,
+        "sample": "resist-deepen/64",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "adductor longus.l",
+            "partB": "adductor longus.l",
+            "mm": 0.235517
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 23,
+        "sample": "playback/3002",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "pectineus muscle.r",
+            "partB": "pectineus muscle.r",
+            "mm": 3.27219
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 24,
+        "sample": "playback/2665",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "flexor retinaculum of wrist.r",
+            "partB": "flexor retinaculum of wrist.r",
+            "mm": 0.25391
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 26,
+        "sample": "setup-mistake/85",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "internal intercostal muscles.r",
+            "partB": "internal intercostal muscles.r",
+            "mm": 0.0261784
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 39,
+        "sample": "deepen-setup/40",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      }
+    ]
+  },
+  "mobile": {
+    "before": {
+      "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+      "skeleton-mobile.bin": "ec86dc5db229846873b5276a4edb93883f33778420dbb0b51d4db7010a45d4a6",
+      "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+      "muscle-mobile.bin": "565608c2f59f90eea4f877e7ab3f4be30a83e0b5e68cb667098f74a23cc0e93f"
+    },
+    "beforeRootRefit": {
+      "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+      "skeleton-mobile.bin": "3d0f845d0b0a3c3d21cb9e806882bde281c21a735e8afd36e72ee93492a86dee",
+      "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+      "muscle-mobile.bin": "d0eed3d9abb57555e594115b15c83eea83945ec9ac0bc0fd4d73e84cd0df702a"
+    },
+    "after": {
+      "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+      "skeleton-mobile.bin": "9e750f710063fc26a7b78ba68d5d2927e3269e6b2d4f9b690ce2c2611436fbe8",
+      "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+      "muscle-mobile.bin": "e70608b04b593e830e6a4367ab400e35dda3f3f3c1e9e8e1d14696320d694155"
+    },
+    "cases": [
+      {
+        "source": "before",
+        "id": 5,
+        "sample": "playback/3068",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 5,
+        "sample": "playback/3077",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 7,
+        "sample": "setup-mistake/57",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 8,
+        "sample": "setup-mistake/63",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 8,
+        "sample": "setup-mistake/41",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "brachialis muscle.l",
+            "partB": "brachialis muscle.l",
+            "mm": 0.148295
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "clavicular part of deltoid muscle.l",
+            "partB": "clavicular part of deltoid muscle.l",
+            "mm": 5.50031
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "medial head of triceps brachii.r",
+            "partB": "medial head of triceps brachii.r",
+            "mm": 1.50863
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "clavicular head of pectoralis major muscle.l",
+            "partB": "clavicular head of pectoralis major muscle.l",
+            "mm": 5.50031
+          },
+          {
+            "type": "boneSelf",
+            "partA": "right humerus",
+            "partB": "right humerus",
+            "mm": 1.50863
+          },
+          {
+            "type": "muscleMuscle",
+            "partA": "brachialis muscle.l",
+            "partB": "lateral head of triceps brachii.l",
+            "mm": 0.148295
+          },
+          {
+            "type": "muscleMuscle",
+            "partA": "brachialis muscle.l",
+            "partB": "long head of biceps brachii.l",
+            "mm": 0.148295
+          },
+          {
+            "type": "muscleMuscle",
+            "partA": "clavicular part of deltoid muscle.l",
+            "partB": "clavicular head of pectoralis major muscle.l",
+            "mm": 11.0006
+          },
+          {
+            "type": "muscleMuscle",
+            "partA": "lateral head of triceps brachii.l",
+            "partB": "long head of biceps brachii.l",
+            "mm": 0.148295
+          },
+          {
+            "type": "muscleBone",
+            "partA": "medial head of triceps brachii.r",
+            "partB": "right humerus",
+            "mm": 3.01726
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 8,
+        "sample": "deepen-setup/99",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 8,
+        "sample": "playback/3076",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 9,
+        "sample": "resist-deepen/82",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 9,
+        "sample": "setup-mistake/34",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "clavicular part of deltoid muscle.r",
+            "partB": "clavicular part of deltoid muscle.r",
+            "mm": 0.138165
+          },
+          {
+            "type": "boneSelf",
+            "partA": "right humerus",
+            "partB": "right humerus",
+            "mm": 0.138165
+          },
+          {
+            "type": "muscleBone",
+            "partA": "clavicular part of deltoid muscle.r",
+            "partB": "right humerus",
+            "mm": 0.276331
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 9,
+        "sample": "deepen-setup/53",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "beforeRootRefit",
+        "id": 9,
+        "sample": "playback/2427",
+        "previousContacts": [
+          {
+            "type": "muscleSelf",
+            "partA": "ascending part of trapezius muscle.r",
+            "partB": "ascending part of trapezius muscle.r",
+            "mm": 6.11748
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "transverse part of trapezius muscle.r",
+            "partB": "transverse part of trapezius muscle.r",
+            "mm": 6.11748
+          },
+          {
+            "type": "muscleMuscle",
+            "partA": "ascending part of trapezius muscle.r",
+            "partB": "transverse part of trapezius muscle.r",
+            "mm": 12.235
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 11,
+        "sample": "setup-mistake/51",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 11,
+        "sample": "resist-deepen/84",
+        "previousContacts": [
+          {
+            "type": "muscleMuscle",
+            "partA": "scapular spinal part of deltoid muscle.r",
+            "partB": "transverse part of trapezius muscle.r",
+            "mm": 0.725286
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "scapular spinal part of deltoid muscle.r",
+            "partB": "scapular spinal part of deltoid muscle.r",
+            "mm": 0.362643
+          },
+          {
+            "type": "muscleSelf",
+            "partA": "transverse part of trapezius muscle.r",
+            "partB": "transverse part of trapezius muscle.r",
+            "mm": 0.362643
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 11,
+        "sample": "playback/3023",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 17,
+        "sample": "resist-deepen/85",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 20,
+        "sample": "playback/2641",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 23,
+        "sample": "resist-deepen/64",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 23,
+        "sample": "playback/3002",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 24,
+        "sample": "playback/2665",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 26,
+        "sample": "setup-mistake/85",
+        "previousContacts": [],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      },
+      {
+        "source": "before",
+        "id": 39,
+        "sample": "deepen-setup/40",
+        "previousContacts": [
+          {
+            "type": "boneSelf",
+            "partA": "left humerus",
+            "partB": "left humerus",
+            "mm": 0.361538
+          }
+        ],
+        "after": {
+          "muscleMuscle": 0,
+          "muscleBone": 0,
+          "boneBone": 0,
+          "muscleSkin": 0,
+          "boneSkin": 0,
+          "muscleSelf": 0,
+          "boneSelf": 0
+        }
+      }
+    ]
+  }
+}

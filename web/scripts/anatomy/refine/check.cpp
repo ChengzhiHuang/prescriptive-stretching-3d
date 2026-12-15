@@ -32,21 +32,23 @@ struct Branch {
 };
 struct Scratch {
     vector<P> x;
+    vector<Point> skin;
     vector<Aabb> bb, nb;
 };
 struct Search {
-    int nv, nf, dirty;
+    int nv, nf, dirty, skinVertex, skinFace, skinRoot = -1;
     vector<Face> f;
     vector<array<int, 4>> nodes;
     vector<array<double, 4>> weights;
     vector<Branch> nodesBVH;
     vector<int> order;
+    bool changed(int face) const { return face >= dirty && face < skinFace; }
     int build(int a, int b, vector<Aabb> &bounds) {
         int i = nodesBVH.size();
         nodesBVH.push_back({-1, -1, b - a, a, 0});
         if (b - a <= 3) {
             for (int j = a; j < b; ++j)
-                nodesBVH[i].dirty |= order[j] >= dirty;
+                nodesBVH[i].dirty |= changed(order[j]);
             return i;
         }
         Aabb q = bounds[order[a]];
@@ -79,7 +81,7 @@ struct Search {
         s.x.resize(nv);
         s.bb.resize(nf);
         s.nb.resize(nodesBVH.size());
-        for (int i = 0; i < nv; i++) {
+        for (int i = 0; i < skinVertex; i++) {
             double x = 0, v = 0, z = 0;
             for (int k = 0; k < 4; ++k) {
                 auto a = y[nodes[i][k]];
@@ -104,7 +106,23 @@ struct Search {
             s.x[i] = {int(float(floor(x * scale + .5))), int(float(floor(v * scale + .5))),
                       int(float(floor(z * scale + .5)))};
         }
+        // Tissue vertices follow the packed decoder. The separate skin
+        // surface uses the unmodified posed boundary at renderer precision.
+        // Keep fractions of a tissue grid unit in the narrow phase.
+        s.skin.resize(nv - skinVertex);
+        for (int i = skinVertex; i < nv; ++i) {
+            const Point &p = y[i - skinVertex];
+            Point a{double(float(p.x)) * scale, double(float(p.y)) * scale, double(float(p.z)) * scale};
+            s.skin[i - skinVertex] = a;
+            s.x[i] = {int(a.x), int(a.y), int(a.z)};
+        }
         bounds(s.x, s.bb);
+        // The coarse box must enclose fractional coordinates after truncation.
+        for (int i = skinFace; i < nf; ++i)
+            for (int k = 0; k < 3; ++k) {
+                --s.bb[i].lo[k];
+                ++s.bb[i].hi[k];
+            }
         for (int i = int(nodesBVH.size()) - 1; i >= 0; --i) {
             const auto &t = nodesBVH[i];
             Aabb result;
@@ -127,6 +145,7 @@ struct Query {
     double eps;
     inline Triangle tri(Face f) const {
         auto p = [&](int i) {
+            if (i >= g.skinVertex) return s.skin[i - g.skinVertex];
             const auto &r = s.x[i];
             return Point{double(r[0]), double(r[1]), double(r[2])};
         };
@@ -147,7 +166,7 @@ struct Query {
             for (int l = a.start; l < a.start + a.n; l++)
                 for (int m = (i == j ? l + 1 : b.start); m < b.start + b.n; m++) {
                     const int u = g.order[l], v = g.order[m];
-                    if ((u < g.dirty && v < g.dirty) || !s.bb[u].overlap(s.bb[v]))
+                    if (!(g.changed(u) || g.changed(v)) || !s.bb[u].overlap(s.bb[v]))
                         continue;
                     auto face = g.f[u], other = g.f[v];
                     auto shares = [&](unsigned id) {
@@ -174,15 +193,17 @@ struct Query {
         }
     }
 };
-extern "C" Search *buildSearch(int nv, int nf, int changed, const Point *v, const Face *f,
+extern "C" Search *buildSearch(int nv, int nf, int changed, int skinVertex, int skinFace, const Point *v, const Face *f,
                                const array<int, 4> *k, const array<double, 4> *w) {
     auto g = new Search();
     g->nv = nv;
     g->nf = nf;
     g->dirty = changed;
+    g->skinVertex = skinVertex;
+    g->skinFace = skinFace;
     g->f.assign(f, f + nf);
-    g->nodes.assign(k, k + nv);
-    g->weights.assign(w, w + nv);
+    g->nodes.assign(k, k + skinVertex);
+    g->weights.assign(w, w + skinVertex);
     g->order.resize(nf);
     iota(g->order.begin(), g->order.end(), 0);
     vector<P> x(nv);
@@ -190,7 +211,8 @@ extern "C" Search *buildSearch(int nv, int nf, int changed, const Point *v, cons
     for (int i = 0; i < nv; i++)
         x[i] = {int(v[i].x * 100000), int(v[i].y * 100000), int(v[i].z * 100000)};
     g->bounds(x, bb);
-    g->build(0, nf, bb);
+    g->build(0, skinFace, bb);
+    if (skinFace < nf) g->skinRoot = g->build(skinFace, nf, bb);
     return g;
 }
 extern "C" int execute(const Search *g, const Point *y, double scale, int cap, int *hits, int count) {
@@ -201,6 +223,7 @@ extern "C" int execute(const Search *g, const Point *y, double scale, int cap, i
     g->fit(scratch, y, scale, count == 26292 ? &delta : nullptr);
     Query q{*g, scratch, hits, 0, cap, 1e-9 * scale};
     q.collect(0, 0);
+    if (g->skinRoot >= 0) q.collect(0, g->skinRoot);
     return q.n;
 }
 extern "C" void release(Search *g) { delete g; }

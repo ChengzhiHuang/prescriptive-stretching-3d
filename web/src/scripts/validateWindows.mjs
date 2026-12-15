@@ -67,6 +67,15 @@ for (const spec of ALL_STRETCH_3D_LIST) {
     assert(core >= 5, bundle.id + ': insufficient target coverage ' + core);
   }
   rig.setTargetMuscles(spec.fascicles);
+  if (spec.slug.startsWith('latissimus-dorsi-') || spec.slug === 'teres-major') {
+    // The posterior tendon can wrap around the proximal humerus. The
+    // anterior chest must still occlude the belly in the opposite view.
+    const chest = regions.get('thoracic').filter(i => {
+      const x = position.getX(i), y = position.getY(i);
+      return x > -.115 && x < -.035 && y > 1.21 && y < 1.40 && position.getZ(i) > .07;
+    });
+    assert(chest.length && chest.every(i => !muscleWindow.array[i]), spec.slug + ': anterior chest leak');
+  }
   if (spec.slug.includes('quadratus-lumborum')) {
     assert(upperLimbs.every(i => !muscleWindow.array[i]));
     const back = regions.get('lumbar').filter(i => position.getX(i) < -0.035 && position.getZ(i) < -0.045);

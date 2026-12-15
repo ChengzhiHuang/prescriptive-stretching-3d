@@ -229,9 +229,7 @@ async function profile(browser, url, exercises, [name, width, height]) {
   }
 }
 
-async function main() {
-  const exercises = JSON.parse(readFileSync(path.join(root, 'data/book_index.json'))).stretches;
-  if (captures) mkdirSync(captures, { recursive: true });
+async function serve(root) {
   const server = createServer((request, response) => {
     const pathname = new URL(request.url, 'http://localhost').pathname;
     const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : decodeURIComponent(pathname)));
@@ -240,6 +238,46 @@ async function main() {
     createReadStream(file).on('error', () => response.destroy()).pipe(response);
   });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  return server;
+}
+
+// A single first switch per round is sensitive to display refresh timing.
+// Pair the same click on both builds, alternating which one runs first.
+async function compareMuscle(previous) {
+  const before = path.resolve(previous);
+  if (before === root || !existsSync(path.join(before, 'anatomy/muscle.bin'))) {
+    throw Error('Expected another complete build for PROFILE_COMPARE_MUSCLE');
+  }
+  const servers = [await serve(before), await serve(root)];
+  const order = '01101001'.repeat(10);
+  const results = { order };
+  try {
+    const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true });
+    try {
+      for (const [name, width, height] of layouts) {
+        const options = { viewport: { width, height }, deviceScaleFactor: 1, hasTouch: name !== 'desktop' };
+        const rows = results[name] = [[], []];
+        for (const v of order) {
+          const address = 'http://127.0.0.1:' + servers[v].address().port;
+          const row = await profileAnatomy(browser, address, options, 'muscle');
+          const layer = name === 'desktop' ? 'muscle.bin' : 'muscle-mobile.bin';
+          if (!row.assets.some(a => a.file.startsWith(layer) && a.bytes > 0) || !(row.firstDrawMs > 0)) {
+            throw Error('Missing muscle atlas or draw in ' + name);
+          }
+          rows[v].push(row.firstDrawMs);
+        }
+        console.error(name, rows.map(r => r.length));
+      }
+    } finally { await browser.close(); }
+    console.log(JSON.stringify(results));
+  } finally { for (const server of servers) server.close(); }
+}
+
+async function main() {
+  if (process.env.PROFILE_COMPARE_MUSCLE) return compareMuscle(process.env.PROFILE_COMPARE_MUSCLE);
+  const exercises = JSON.parse(readFileSync(path.join(root, 'data/book_index.json'))).stretches;
+  if (captures) mkdirSync(captures, { recursive: true });
+  const server = await serve(root);
   try {
     const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true });
     try {

@@ -1,4 +1,5 @@
 import type { Stretch3DSpec } from '../../engine/types';
+import { supraspinatusReturn } from './supraspinatusReturn';
 
 export const rotatorCuffExtraSpecs: Stretch3DSpec[] = [
   // #16 Infraspinatus Version 2 (p.60 / src p.72)
@@ -34,8 +35,8 @@ export const rotatorCuffExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'doorframe', position: [0.155, 0, -0.14] }],
     fascicles: [
-      { id: 'infra2-sup', window: 'scapulaR', label: '冈下肌（上部束）', origin: 'infraspinous_fossa_supR', via: ['shoulder_post_capsuleR'], insertion: 'humerus_greater_tubercleR', radius: 0.017, tendonRatio: 0.22 },
-      { id: 'infra2-inf', window: 'scapulaR', label: '冈下肌（下部束）', origin: 'infraspinous_fossa_infR', via: ['shoulder_post_capsuleR'], insertion: 'humerus_greater_tubercleR', radius: 0.019, tendonRatio: 0.22 },
+      { id: 'infra2-sup', window: 'scapulaR', label: '冈下肌（上部束）', origin: 'infra_fossa_superiorR', via: ['infra_shoulder_post_capsuleR'], insertion: 'infra_humerus_greater_tubercleR', radius: 0.017, tendonRatio: 0.22 },
+      { id: 'infra2-inf', window: 'scapulaR', label: '冈下肌（下部束）', origin: 'infra_fossa_inferiorR', via: ['infra_lower_capsuleR'], insertion: 'infra_humerus_greater_tubercleR', radius: 0.019, tendonRatio: 0.22 },
     ],
     poses: {
       setup: {
@@ -153,8 +154,8 @@ export const rotatorCuffExtraSpecs: Stretch3DSpec[] = [
     callouts: [
       { socket: 'elbow_jointR', label: '仅右肘后侧抵门框做支点', kind: 'lock', offset: [-0.1, 0, -0.04] },
       { socket: 'handR', label: '手指轻勾后侧或右侧裤腰', kind: 'lock', offset: [0.06, -0.04, -0.05] },
-      { socket: 'infraspinous_fossa_infR', label: '起点：冈下窝', kind: 'origin', offset: [-0.06, 0.02, -0.06] },
-      { socket: 'humerus_greater_tubercleR', label: '止点：肱骨大结节', kind: 'insertion', offset: [-0.09, 0.02, 0] },
+      { socket: 'infra_fossa_inferiorR', label: '起点：冈下窝', kind: 'origin', offset: [-0.06, 0.02, -0.06] },
+      { socket: 'infra_humerus_greater_tubercleR', label: '止点：肱骨大结节', kind: 'insertion', offset: [-0.09, 0.02, 0] },
     ],
     mistakeCallouts: [
       { socket: 'acromionR', label: '右肩紧绷上耸 + 后倾过猛伤肩', kind: 'warning', offset: [-0.09, 0.04, 0] },
@@ -218,7 +219,7 @@ export const rotatorCuffExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'wall', position: [-0.67, 0, -0.14], rotationY: 8 }],
     fascicles: [
-      { id: 'teres-major-r', window: 'scapulaR', label: '大圆肌（肩胛下角 → 腋后壁 → 肱骨小结节嵴）', origin: 'scapula_inf_angleR', via: ['shoulder_inf_capsuleR'], insertion: 'humerus_med_crestR', radius: 0.019, tendonRatio: 0.18 },
+      { id: 'teres-major-r', window: 'scapulaR', label: '大圆肌（肩胛下角 → 腋后壁 → 肱骨小结节嵴）', origin: 'teres_scapula_inf_angleR', via: ['teres_shoulder_inf_capsuleR', 'teres_neckR'], insertion: 'teres_humerus_med_crestR', radius: 0.019, tendonRatio: 0.18 },
     ],
     poses: {
       setup: {
@@ -354,7 +355,7 @@ export const rotatorCuffExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'scapula_inf_angleR', label: '起点：右肩胛下角贴墙稳住', kind: 'lock', offset: [-0.08, -0.02, -0.06] },
-      { socket: 'humerus_med_crestR', label: '止点：上臂内侧小结节嵴', kind: 'insertion', offset: [-0.08, 0.04, 0] },
+      { socket: 'teres_humerus_med_crestR', label: '止点：上臂内侧小结节嵴', kind: 'insertion', offset: [-0.08, 0.04, 0] },
       { socket: 'elbow_jointR', label: '左手从头后握右肘向左牵引', kind: 'target', offset: [0.06, 0.05, 0] },
     ],
     mistakeCallouts: [
@@ -383,6 +384,9 @@ export const rotatorCuffExtraSpecs: Stretch3DSpec[] = [
   // #18 Supraspinatus Version 1 (p.64 / src p.76)
   {
     slug: 'supraspinatus-1',
+    // Left elbow reaches straight extension while the left hand holds
+    // the right thumb. Keep the entire support arc and release duration.
+    returnPace: supraspinatusReturn,
     supportArc: [
       { limb: 'wristL', offset: [-0.004125, 0.00675, 0.0009375], skew: -0.4125, transitions: [['deepen', 'setup']] },
       { limb: 'wristL', offset: [-0.003, -0.0015, 0.007125], skew: 0.15, transitions: [['resist', 'deepen']] },
@@ -417,7 +421,7 @@ export const rotatorCuffExtraSpecs: Stretch3DSpec[] = [
     },
     props: [],
     fascicles: [
-      { id: 'supra1-belly', window: 'shoulderTopR', label: '冈上肌（冈上窝 → 肩峰下 → 大结节）', origin: 'supraspinous_fossaR', via: ['acromionR'], insertion: 'humerus_greater_tubercleR', radius: 0.015, tendonRatio: 0.25 },
+      { id: 'supra1-belly', window: 'shoulderTopR', label: '冈上肌（冈上窝 → 肩峰下 → 大结节）', origin: 'supra_fossa_centerR', via: ['supra_acromionR'], insertion: 'supra_humerus_greater_tubercleR', radius: 0.015, tendonRatio: 0.25 },
     ],
     poses: {
       setup: {
@@ -544,8 +548,8 @@ export const rotatorCuffExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'elbow_jointR', label: '右肘定在上腹正前方中线', kind: 'lock', offset: [0, -0.06, 0.05] },
-      { socket: 'supraspinous_fossaR', label: '起点：肩胛骨冈上窝', kind: 'origin', offset: [-0.07, 0.04, -0.06] },
-      { socket: 'humerus_greater_tubercleR', label: '止点：经肩峰下止于大结节', kind: 'insertion', offset: [-0.09, 0.02, 0] },
+      { socket: 'supra_fossa_centerR', label: '起点：肩胛骨冈上窝', kind: 'origin', offset: [-0.07, 0.04, -0.06] },
+      { socket: 'supra_humerus_greater_tubercleR', label: '止点：经肩峰下止于大结节', kind: 'insertion', offset: [-0.09, 0.02, 0] },
     ],
     mistakeCallouts: [
       { socket: 'elbow_jointR', label: '右肘飘向外侧 + 屈肘过紧耸肩', kind: 'warning', offset: [-0.1, 0, 0.04] },
@@ -602,7 +606,7 @@ export const rotatorCuffExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'bar', position: [0, 0, 0], attachSockets: ['handR', 'handL'] }],
     fascicles: [
-      { id: 'supra2-belly', window: 'shoulderTopR', label: '冈上肌（冈上窝 → 大结节）', origin: 'supraspinous_fossaR', via: ['acromionR'], insertion: 'humerus_greater_tubercleR', radius: 0.015, tendonRatio: 0.25 },
+      { id: 'supra2-belly', window: 'shoulderTopR', label: '冈上肌（冈上窝 → 大结节）', origin: 'supra_fossa_centerR', via: ['supra_acromionR'], insertion: 'supra_humerus_greater_tubercleR', radius: 0.015, tendonRatio: 0.25 },
     ],
     poses: {
       setup: {
@@ -732,7 +736,7 @@ export const rotatorCuffExtraSpecs: Stretch3DSpec[] = [
     callouts: [
       { socket: 'handL', label: '左手经右臂下方握小棍/毛巾拉向左髋', kind: 'lock', offset: [0.1, -0.04, 0.04] },
       { socket: 'elbow_jointR', label: '右肘保持在上腹正前方', kind: 'lock', offset: [-0.06, -0.05, 0.05] },
-      { socket: 'supraspinous_fossaR', label: '起点：冈上窝', kind: 'origin', offset: [-0.07, 0.04, -0.06] },
+      { socket: 'supra_fossa_centerR', label: '起点：冈上窝', kind: 'origin', offset: [-0.07, 0.04, -0.06] },
     ],
     mistakeCallouts: [
       { socket: 'elbow_jointR', label: '右肘外移脱离上腹中线', kind: 'warning', offset: [-0.1, -0.02, 0.04] },

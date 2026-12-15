@@ -1,3 +1,4 @@
+import { SkinRings } from './SkinRings';
 import * as THREE from 'three';
 import type { FascicleSpec } from './types';
 
@@ -35,27 +36,7 @@ const regions = {
 } satisfies Record<string, SurfaceRegion>;
 export type WindowLocation = `${keyof typeof regions}${'R' | 'L'}`;
 
-/** Packed one-ring adjacency. Every incident face contributes the opposite
- * two vertices, in winding order. Both skin corrections and flood filling
- * use this index without allocating an array per vertex. */
-export class SkinRings {
-  readonly offsets: Uint32Array;
-  readonly ids: Uint32Array;
-
-  constructor(count: number, indices: THREE.TypedArray) {
-    this.offsets = new Uint32Array(count + 1);
-    this.ids = new Uint32Array(indices.length * 2);
-    for (let i = 0; i < indices.length; i++) this.offsets[indices[i] + 1] += 2;
-    for (let i = 1; i <= count; i++) this.offsets[i] += this.offsets[i - 1];
-    const next = this.offsets.slice();
-    for (let i = 0; i < indices.length; i += 3) {
-      const a = indices[i], b = indices[i + 1], c = indices[i + 2];
-      this.ids[next[a]++] = b; this.ids[next[a]++] = c;
-      this.ids[next[b]++] = c; this.ids[next[b]++] = a;
-      this.ids[next[c]++] = a; this.ids[next[c]++] = b;
-    }
-  }
-}
+export { SkinRings };
 
 /** Bound skin regions stay on the same tissue as joints cross or fingers curl. */
 export class AnatomicalWindow {
@@ -66,7 +47,7 @@ export class AnatomicalWindow {
   private readonly cache = new WeakMap<FascicleSpec[], Uint8Array>();
   readonly attribute: THREE.Uint8BufferAttribute;
 
-  constructor(geometry: THREE.BufferGeometry, bones: string[]) {
+  constructor(geometry: THREE.BufferGeometry, bones: string[], rings?: SkinRings) {
     const { position, normal, skinIndex, skinWeight } = geometry.attributes;
     // Preserve the open hand even after a grip edits the live attributes.
     this.points = position.clone();
@@ -77,7 +58,7 @@ export class AnatomicalWindow {
       for (let j = 1; j < 4; j++) if (skinWeight.getComponent(i, j) > skinWeight.getComponent(i, largest)) largest = j;
       this.owners[i] = bones[skinIndex.getComponent(i, largest)];
     }
-    this.neighbors = new SkinRings(position.count, geometry.getIndex()!.array);
+    this.neighbors = rings ?? new SkinRings(position.count, geometry.getIndex()!.array);
     this.attribute = new THREE.Uint8BufferAttribute(position.count, 1, true);
     geometry.setAttribute('muscleWindow', this.attribute);
   }
@@ -109,6 +90,16 @@ export class AnatomicalWindow {
     const influence = new Uint8Array(mask.length);
     const radius = 0.052 + 2.6 * fascicle.radius;
     const wrapsUpperArm = fascicle.id.startsWith('pec2-');
+    // Posterior axillary tendons pass from the back across the medial wall
+    // of the raised arm. The bind normals turn through almost 180° there.
+    // Follow the final tendon segment on that arm and the lateral rib wall,
+    // even where a posterior-facing test alone would cut a hole in the fold.
+    const axillary = fascicle.id.startsWith('lat-') || fascicle.id.startsWith('teres-major-');
+    const tendon = segments[segments.length - 1];
+    // With an arm in front of the neck, a broad depth projection can paint
+    // the scapular tendon across the deltoid. Bound the lateral reach in
+    // bind space. A trapezius ending at the acromion still reaches that far.
+    const scapularInsertion = fascicle.insertion === 'levator_scapula_sup_angle' + side;
     for (let i = 0; i < influence.length; i++) {
       if (!bones.has(this.owners[i]) || sign * this.points.getX(i) < -0.001) continue;
       p.fromBufferAttribute(this.points, i);
@@ -117,7 +108,18 @@ export class AnatomicalWindow {
       // humerus. Keep a lateral window there as the raised arm rolls outward.
       const lateral = wrapsUpperArm && sign * p.x > .12 && /^(clavicle|shoulder)/.test(this.owners[i]);
       const cutoff = lateral ? -.66 : -.22;
-      if (facing < cutoff) continue;
+      let wrap = 0;
+      if (axillary) {
+        const owner = this.owners[i];
+        const sideWall = owner === 'thoracic' || owner === 'clavicle' + side;
+        const access = owner === 'shoulder' + side ? 1 :
+          sideWall ? THREE.MathUtils.smoothstep(sign * delta.x, .55, .90) : 0;
+        if (access) {
+          const distance = tendon.closestPointToPoint(p, true, delta).distanceTo(p);
+          wrap = access * (1 - THREE.MathUtils.smoothstep(distance, .066, .087));
+        }
+      }
+      if (facing < cutoff && !wrap) continue;
       let nearest = Infinity;
       for (const line of segments) {
         line.closestPointToPoint(p, true, delta).sub(p);
@@ -127,7 +129,13 @@ export class AnatomicalWindow {
       }
       const weight = (1 - THREE.MathUtils.smoothstep(nearest, radius * 0.6, radius)) *
         THREE.MathUtils.smoothstep(facing, cutoff, cutoff + .35);
-      influence[i] = Math.round(255 * weight);
+      let lateralWeight = 1;
+      if (scapularInsertion) {
+        const t = THREE.MathUtils.inverseLerp(tendon.end.y, tendon.start.y, p.y);
+        const x = THREE.MathUtils.lerp(tendon.end.x, tendon.start.x, THREE.MathUtils.clamp(t, 0, 1));
+        lateralWeight = 1 - THREE.MathUtils.smoothstep(sign * (p.x - x), .06, .074);
+      }
+      influence[i] = Math.round(255 * Math.max(weight * lateralWeight, wrap));
     }
     // Keep the connected skin patch with the greatest coverage. Nearby disconnected
     // triangles (e.g. the opposite face of a flexor surface) cannot open a window.

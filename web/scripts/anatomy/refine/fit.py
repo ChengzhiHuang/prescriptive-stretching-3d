@@ -70,14 +70,44 @@ def grow(f, mask):
     return np.isin(f, np.unique(f[mask])).any(1)
 
 
-def scan(mesh, frames, changed, pool):
+def tissue_faces(contacts, size):
+    # A packed vertex is bound to a valid tetrahedron, but a chord between
+    # two different cells can cut across a concave fold. Subdivide the
+    # offending tissue face; the boundary is prescribed and must not move.
+    skin = contacts[:, 1] >= size
+    assert np.all(contacts[:, 0] < size)
+    contacts[skin, 1] = contacts[skin, 0]
+    return contacts
+
+
+def scan(mesh, frames, changed, pool, boundary):
     # Full pass on the first iteration. Reuse the geometric fact that two
     # unchanged, previously disjoint triangles remain disjoint.
     dirty = changed[mesh["source"]]
     order = np.r_[np.flatnonzero(~dirty), np.flatnonzero(dirty)]
-    search = Search({**mesh, "f": mesh["f"][order]}, len(order) - int(dirty.sum()))
+    search = Search({**mesh, "f": mesh["f"][order]}, len(order) - int(dirty.sum()), boundary=boundary)
     pairs = list(pool.map(search.scan, frames))
-    return mesh["source"][order[np.vstack(pairs)]], np.flatnonzero([len(p) for p in pairs])
+    hits = tissue_faces(np.vstack(pairs), len(order))
+    return mesh["source"][order[hits]], [len(p) for p in pairs]
+
+
+def contact_witnesses(pairs, counts):
+    """Keep a range of reproducing poses for every crossing source-face pair.
+
+    This only selects the objective of the local search. The outer scan still
+    covers every pose, as does the independent verification before saving.
+    """
+    poses = np.repeat(np.arange(len(counts)), counts)
+    grouped = {}
+    for (a, b), frame in zip(pairs, poses):
+        ids = grouped.setdefault((min(a, b), max(a, b)), [])
+        if not ids or ids[-1] != frame:
+            ids.append(frame)
+    return {
+        ids[i]
+        for ids in grouped.values()
+        for i in np.linspace(0, len(ids) - 1, min(len(ids), 16), dtype=int)
+    }
 
 
 def improve(v, f, cage, split, source, poses, skin, surface, pool, iteration):
@@ -107,6 +137,9 @@ def improve(v, f, cage, split, source, poses, skin, surface, pool, iteration):
             possible |= ((lo <= pts.max(0) + 0.003) & (hi >= pts.min(0) - 0.003)).all(1)
     cells = cage.t[possible]
     trial, result = v.copy(), v.copy()
+    # Local cuts only require vertices incident to the affected faces.
+    patch, indices = np.unique(f[local], return_inverse=True)
+    triangles = indices.reshape(-1, 3)
     best = np.full(groups, np.inf)
     rng = np.random.default_rng(9098377 + iteration)
     for i in range(128):
@@ -121,12 +154,13 @@ def improve(v, f, cage, split, source, poses, skin, surface, pool, iteration):
                 delta.fill(0)
                 delta[i % len(centers)] = direction[0]
             trial[centers] = v[centers] + np.clip(step * delta, -0.0015, 0.0015)
-        pieces = cut(trial, f[local], cage.v, cells)
+        pieces = cut(trial[patch], triangles, cage.v, cells)
         nodes, weights = pack(*quantize(cells[pieces.cells], pieces.weights.copy()))
         query = Search(
-            {"v": pieces.pose(cells, cage.v), "f": pieces.f, "nodes": nodes, "weights": weights}
+            {"v": pieces.pose(cells, cage.v), "f": pieces.f, "nodes": nodes, "weights": weights},
+            boundary=(skin, surface),
         )
-        pairs = np.vstack(list(pool.map(query.scan, poses)))
+        pairs = tissue_faces(np.vstack(list(pool.map(query.scan, poses))), len(pieces.f))
         zone = labels[local[pieces.source[pairs]]]
         score = np.bincount(zone.ravel(), minlength=groups).astype(float)
         score[labels[local[np.abs(pieces.fraction - 1) > 1.0e-9]]] = np.inf
@@ -156,11 +190,10 @@ def fit(cage, work, source, frames, jobs, initial=None):
         for iteration in range(48):
             selection.split[:] = split
             mesh = selection.assemble()
-            pairs, bad = scan(mesh, poses, changed, pool)
+            pairs, counts = scan(mesh, poses, changed, pool, (skin, surface))
             print("Pass", iteration, "cuts", int(split.sum()), "crossings", len(pairs), flush=True)
             if not len(pairs):
                 return mesh
-            active.update(bad)
             new_sources = np.zeros(len(f), bool)
             new_sources[pairs] = True
             new_sources &= ~split
@@ -170,7 +203,11 @@ def fit(cage, work, source, frames, jobs, initial=None):
                 changed = grow(f, added)
                 changed[pairs] = True
                 continue
+            # Frames that only required subdivision would otherwise be tested
+            # in every random trial even after their contacts were resolved.
+            active.update(contact_witnesses(pairs, counts))
             sample = [poses[i] for i in sorted(active)]
+            print("Fitting local clearances on", len(sample), "poses", flush=True)
             v, moved = improve(v, f, cage, split, pairs, sample, skin, surface, pool, iteration)
             changed = grow(f, moved)
             selection = Selection(cage, v, f, source["ids"])

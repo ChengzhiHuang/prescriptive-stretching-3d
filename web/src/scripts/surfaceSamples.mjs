@@ -2,13 +2,15 @@
 // a build-time diagnostic, not another source of animation keyframes.
 import { mkdirSync, openSync, writeFileSync, writeSync, closeSync } from 'node:fs';
 import { posePaths } from './posePaths.mjs';
+import { returnSamples } from './returnSamples.mjs';
 import { Vector3 } from 'three';
 import { loadHumanSurface } from '../engine/HumanSurface';
 import { HumanRig, sampleTransition } from '../engine/HumanRig';
 import { ALL_STRETCH_3D_LIST } from '../data/stretches/index';
 import { readFile } from 'node:fs/promises';
 
-const [dir, ids = '', count = '0'] = process.argv.slice(2);
+const [dir, ids = '', count = '0', grid = 'time'] = process.argv.slice(2);
+if (!['time', 'spatial', 'returns'].includes(grid)) throw new Error('Expected time, spatial or returns sampling');
 mkdirSync(dir, { recursive: true });
 const file = await readFile(process.env.JOINT_MODEL || 'src/assets/human.glb');
 const surface = await loadHumanSurface(Promise.resolve(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength)));
@@ -38,8 +40,18 @@ const record = (pose, tag) => {
 writeFileSync(dir + '/bind.f32', position.array);
 writeFileSync(dir + '/faces.u32', Uint32Array.from(geometry.index.array));
 record({}, 'neutral');
-for (const [i, spec] of ALL_STRETCH_3D_LIST.entries()) {
+for (const [i, authored] of ALL_STRETCH_3D_LIST.entries()) {
   if (ids && !ids.split(',').map(Number).includes(i + 1)) continue;
+  if (grid === 'returns') {
+    for (const frame of returnSamples(authored)) {
+      rig.setBreathing(frame.breath);
+      record(frame.pose, (i + 1) + '/playback/' + frame.tick);
+    }
+    continue;
+  }
+  // Only used when reproducing an offline fit on the original uniform
+  // spatial grid. IPC and release validation sample the playback clock.
+  const spec = grid === 'spatial' && authored.returnPace ? { ...authored, returnPace: undefined } : authored;
   const n = +count;
   if (!n) {
     for (const phase of ['setup','stretch','resist','deepen','mistake']) record(spec.poses[phase], (i+1)+'/'+phase);

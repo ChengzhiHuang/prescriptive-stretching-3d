@@ -39,7 +39,7 @@ export const thighExtraSpecs: Stretch3DSpec[] = [
       { type: 'bar', position: [0, 0, 0], attachSockets: ['forefootR', 'strap_shoulderR', 'handR', 'handL'] },
     ],
     fascicles: [
-      { id: 'rec-fem-main', window: 'thighFrontR', label: '股直肌（髂前下棘 → 髌骨 → 胫骨粗隆）', origin: 'aiisR', via: ['thigh_ant_midR', 'patella_antR'], insertion: 'tibial_tuberosityR', radius: 0.022, tendonRatio: 0.24 },
+      { id: 'rec-fem-main', window: 'thighFrontR', label: '股直肌（髂前下棘 → 髌骨 → 胫骨粗隆）', origin: 'rectus_aiisR', via: ['rectus_thigh_ant_midR', 'rectus_patella_antR'], insertion: 'rectus_tibial_tuberosityR', radius: 0.022, tendonRatio: 0.24 },
     ],
     poses: {
       setup: {
@@ -183,8 +183,8 @@ export const thighExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'handR', label: '双手过顶伸臂拉绳（免弯腰够脚）', kind: 'lock', offset: [0, 0.05, -0.04] },
-      { socket: 'aiisR', label: '起点：髂前下棘（跨髋伸展锁定）', kind: 'origin', offset: [-0.1, 0.06, 0] },
-      { socket: 'tibial_tuberosityR', label: '止点：经髌骨止于胫骨粗隆', kind: 'insertion', offset: [-0.1, -0.03, 0.04] },
+      { socket: 'rectus_aiisR', label: '起点：髂前下棘（跨髋伸展锁定）', kind: 'origin', offset: [-0.1, 0.06, 0] },
+      { socket: 'rectus_tibial_tuberosityR', label: '止点：经髌骨止于胫骨粗隆', kind: 'insertion', offset: [-0.1, -0.03, 0.04] },
     ],
     mistakeCallouts: [
       { socket: 'hip_jointR', label: '右髋抬离凳面屈髋 + 腰椎过度反弓', kind: 'warning', offset: [-0.1, 0.06, 0] },
@@ -241,7 +241,7 @@ export const thighExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'wall', position: [0, 0, -0.707] }],
     fascicles: [
-      { id: 'rf-kneel-main', window: 'thighFrontR', label: '股直肌（跨髋膝双关节肌束）', origin: 'aiisR', via: ['thigh_ant_midR', 'patella_antR'], insertion: 'tibial_tuberosityR', radius: 0.022, tendonRatio: 0.24 },
+      { id: 'rf-kneel-main', window: 'thighFrontR', label: '股直肌（跨髋膝双关节肌束）', origin: 'rectus_aiisR', via: ['rectus_thigh_ant_midR', 'rectus_patella_antR'], insertion: 'rectus_tibial_tuberosityR', radius: 0.022, tendonRatio: 0.24 },
     ],
     // Root placement grounds the right knee. The left leg compensates to plant the sole.
     poses: {
@@ -370,8 +370,8 @@ export const thighExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'navel', label: '收紧腹肌 · 大腿与躯干连成笔直一线', kind: 'lock', offset: [0.08, 0.02, 0.06] },
-      { socket: 'aiisR', label: '起点：髂前下棘（髋前侧完全打开）', kind: 'origin', offset: [-0.1, 0.04, 0.04] },
-      { socket: 'tibial_tuberosityR', label: '止点：胫骨粗隆（右膝下垫软垫）', kind: 'insertion', offset: [-0.1, 0.03, 0.04] },
+      { socket: 'rectus_aiisR', label: '起点：髂前下棘（髋前侧完全打开）', kind: 'origin', offset: [-0.1, 0.04, 0.04] },
+      { socket: 'rectus_tibial_tuberosityR', label: '止点：胫骨粗隆（右膝下垫软垫）', kind: 'insertion', offset: [-0.1, 0.03, 0.04] },
     ],
     mistakeCallouts: [
       { socket: 'hip_jointR', label: '屈髋撅臀（髋前侧未打开泄力）', kind: 'warning', offset: [-0.1, 0.04, 0.04] },
@@ -431,7 +431,7 @@ export const thighExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'wall', position: [0, 0, -0.697] }],
     fascicles: [
-      { id: 'tfl-belly-itb', window: 'thighSideR', label: '阔筋膜张肌 → 髂胫束（ITB）', origin: 'asisR', via: ['hip_lat_wrapR', 'thigh_lat_itbR'], insertion: 'gerdy_tubercleR', radius: 0.019, tendonRatio: 0.42 },
+      { id: 'tfl-belly-itb', window: 'thighSideR', label: '阔筋膜张肌 → 髂胫束（ITB）', origin: 'tfl_asisR', via: ['tfl_hip_lat_wrapR', 'tfl_thigh_lat_itbR', 'itb_distalR'], insertion: 'tfl_gerdy_tubercleR', radius: 0.019, tendonRatio: 0.42 },
     ],
     poses: {
       setup: {
@@ -569,8 +569,8 @@ export const thighExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'forefootR', label: '右脚沿墙向左横滑 30cm（小腿内斜）', kind: 'lock', offset: [0.1, 0.04, 0.04] },
-      { socket: 'asisR', label: '起点：髂前上棘（右侧髋外凸成弓）', kind: 'origin', offset: [-0.12, 0.04, 0.03] },
-      { socket: 'gerdy_tubercleR', label: '止点：经髂胫束止于胫骨外侧髁', kind: 'insertion', offset: [-0.1, 0.03, 0.04] },
+      { socket: 'tfl_asisR', label: '起点：髂前上棘（右侧髋外凸成弓）', kind: 'origin', offset: [-0.12, 0.04, 0.03] },
+      { socket: 'tfl_gerdy_tubercleR', label: '止点：经髂胫束止于胫骨外侧髁', kind: 'insertion', offset: [-0.1, 0.03, 0.04] },
     ],
     mistakeCallouts: [
       { socket: 'asisR', label: '未形成侧弓形 + 屈髋撅臀泄力', kind: 'warning', offset: [-0.1, 0.04, 0.04] },
@@ -627,9 +627,9 @@ export const thighExtraSpecs: Stretch3DSpec[] = [
     },
     props: [],
     fascicles: [
-      { id: 'add-pectineus', window: 'innerThighR', label: '耻骨肌（上部束）', origin: 'pubisR', insertion: 'lesser_trochanterR', radius: 0.017, tendonRatio: 0.18 },
-      { id: 'add-brevis', window: 'innerThighR', label: '短收肌（股骨粗线上段）', origin: 'pubisR', insertion: 'femur_proximal_asperaR', radius: 0.015, tendonRatio: 0.2 },
-      { id: 'add-longus', window: 'innerThighR', label: '长收肌（耻骨前面 → 股骨粗线中段）', origin: 'pubisR', insertion: 'femur_linea_asperaR', radius: 0.02, tendonRatio: 0.2 },
+      { id: 'add-pectineus', window: 'innerThighR', label: '耻骨肌（上部束）', origin: 'adductor_pubisR', insertion: 'lesser_trochanterR', radius: 0.017, tendonRatio: 0.18 },
+      { id: 'add-brevis', window: 'innerThighR', label: '短收肌（股骨粗线上段）', origin: 'adductor_pubisR', insertion: 'femur_proximal_asperaR', radius: 0.015, tendonRatio: 0.2 },
+      { id: 'add-longus', window: 'innerThighR', label: '长收肌（耻骨前面 → 股骨粗线中段）', origin: 'adductor_pubisR', insertion: 'adductor_femur_linea_asperaR', radius: 0.02, tendonRatio: 0.2 },
     ],
     poses: {
       setup: {
@@ -754,8 +754,8 @@ export const thighExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'knee_jointL', label: '左腿侧展成直角 · 控制拉伸幅度', kind: 'lock', offset: [0.1, 0.04, 0.04] },
-      { socket: 'pubisR', label: '起点：耻骨前面（收腹不撅臀）', kind: 'origin', offset: [0, 0.04, 0.06] },
-      { socket: 'femur_linea_asperaR', label: '止点：股骨粗线近中段', kind: 'insertion', offset: [-0.08, -0.02, 0.04] },
+      { socket: 'adductor_pubisR', label: '起点：耻骨前面（收腹不撅臀）', kind: 'origin', offset: [0, 0.04, 0.06] },
+      { socket: 'adductor_femur_linea_asperaR', label: '止点：股骨粗线近中段', kind: 'insertion', offset: [-0.08, -0.02, 0.04] },
     ],
     mistakeCallouts: [
       { socket: 'hip_jointR', label: '屈髋撅臀 + 腰部过度弓起泄力', kind: 'warning', offset: [-0.1, 0.04, 0] },
@@ -815,7 +815,7 @@ export const thighExtraSpecs: Stretch3DSpec[] = [
       { type: 'wall', position: [-0.68, 0, 0.18], scale: [0.6, 1, 1] },
     ],
     fascicles: [
-      { id: 'gracilis-main', window: 'innerThighR', label: '股薄肌（耻骨下支 → 跨膝内侧 → 胫骨鹅足）', origin: 'pubisR', via: ['femur_condyle_medR'], insertion: 'pes_anserinusR', radius: 0.016, tendonRatio: 0.28 },
+      { id: 'gracilis-main', window: 'innerThighR', label: '股薄肌（耻骨下支 → 跨膝内侧 → 胫骨鹅足）', origin: 'gracilis_pubisR', via: ['gracilis_femur_condyle_medR'], insertion: 'gracilis_pes_anserinusR', radius: 0.016, tendonRatio: 0.28 },
     ],
     returnBend: { kneeFlex: 32, hipFlex: 102 },
     poses: {
@@ -930,8 +930,8 @@ export const thighExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'knee_jointR', label: '右膝 180° 伸直贴墙（结束时先屈膝再收）', kind: 'lock', offset: [-0.12, 0.04, 0.04] },
-      { socket: 'pubisR', label: '起点：耻骨下支（臀紧贴墙根）', kind: 'origin', offset: [0, 0.06, 0.04] },
-      { socket: 'pes_anserinusR', label: '止点：跨膝内侧至胫骨上端鹅足', kind: 'insertion', offset: [-0.1, 0.04, 0.04] },
+      { socket: 'gracilis_pubisR', label: '起点：耻骨下支（臀紧贴墙根）', kind: 'origin', offset: [0, 0.06, 0.04] },
+      { socket: 'gracilis_pes_anserinusR', label: '止点：跨膝内侧至胫骨上端鹅足', kind: 'insertion', offset: [-0.1, 0.04, 0.04] },
     ],
     mistakeCallouts: [
       { socket: 'knee_jointR', label: '右腿弯曲过多 + 臀部远离墙根', kind: 'warning', offset: [-0.1, 0.05, 0.04] },

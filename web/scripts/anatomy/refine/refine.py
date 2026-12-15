@@ -1,9 +1,9 @@
 """Reconstruct the two conforming atlases from neutral tissue surfaces.
 
 Run after cage/build.py and tissues.py. --verify takes directories containing
-the unmodified production evaluator's poses.f64 and index.json. The optional
---fit mode derives a new cut list when source geometry changes. It additionally
-uses scan/faces.u32 written by cage/build.py. The reference recipes preserve
+the unmodified production evaluator's poses.f64 and index.json. It also uses
+scan/faces.u32 written by cage/build.py. The optional --fit mode derives a new
+cut list when source geometry changes. The reference recipes preserve
 the results of the offline search, including the fitted neutral coordinates.
 
 Examples (run from web):
@@ -82,14 +82,14 @@ def samples(folders):
                 yield name, pose
 
 
-def verify(mesh, frames, jobs):
-    search = Search(mesh)
+def verify(mesh, frames, jobs, boundary):
+    search = Search(mesh, boundary=boundary)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         results = pool.map(search.scan, [p for _, p in frames])
         bad = [(name, len(h)) for (name, _), h in zip(frames, results) if len(h)]
     if bad:
         raise ValueError(f"{len(bad)} poses have transverse intersections: {bad[:12]}")
-    print("Verified", len(frames), "different poses including self contacts")
+    print("Verified", len(frames), "different poses including self and skin contacts")
 
 
 def main():
@@ -144,7 +144,8 @@ def main():
         if not np.array_equal(np.unique(mesh["ids"]), np.arange(601)):
             raise ValueError("Lost material during subdivision")
         if frames:
-            verify(mesh, frames, args.jobs)
+            surface = np.fromfile(args.work / "scan/faces.u32", "<u4").reshape(-1, 3)
+            verify(mesh, frames, args.jobs, (cage.v[:int(surface.max()) + 1], surface))
         if args.fit:
             save_recipe(recipe, source, mesh)
     np.savez(args.out, **mesh)

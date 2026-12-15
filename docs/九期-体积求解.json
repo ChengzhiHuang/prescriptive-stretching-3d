@@ -1,0 +1,705 @@
+{
+  "recorded": "2026-12-15T15:03:38.363Z",
+  "commandFromWeb": "node scripts/anatomy/cage/verify.mjs --report ../docs/九期-体积求解.json",
+  "platform": {
+    "node": "v26.0.0",
+    "os": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M5 Pro"
+  },
+  "hashes": {
+    "cageSHA256": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+    "humanGLBSHA256": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438"
+  },
+  "cage": {
+    "prescribedSkinVertices": 11901,
+    "nodes": 26291,
+    "cells": 120869,
+    "adaptiveCells": 120873,
+    "adaptiveEdge": [
+      7418,
+      24064
+    ]
+  },
+  "method": [
+    "调用网页的 sampleTransition、HumanRig、最终体表顶点和 TissueCage.solve。各组都包含一帧中立位，动作过渡按有向路径取样并保留两端。",
+    "minJacobian 为各四面体有向体积除以中立位对应体积后的全局最小值。自适应细分帧按子四面体逐格复算。",
+    "jointVolumes 按绑定位置汇总两侧肩臂、腋下、髋和膝的分区体积，用各区单元有向体积之和除以中立位总量。maxChange 折算成每 1% 进度的变化，路径切换处重新计量。",
+    "retryMargins 另统计两档呼吸下第 13、27、29 项的双手与双肩最小单元体积比。fineMargins 统计同一条件下每 0.5% 的三个呼吸档位。区域保护门槛用于拦截局部重试导致的远端挤压。",
+    "solveMs 只计 Node 中的生产求解器运行时间，不含姿势采样、组织顶点映射、绘制和逐格检查。各组样本存在重合。",
+    "wave 使用 0.5 + 0.5 × sin(组内从零起算的帧号 × 2.513274)，每帧在 applyPose 前设置。",
+    "通过表示受测样本的体表坐标保持不变，内部单元无倒置。组织三角面相交与相邻采样之间的连续运动需要专门检查。"
+  ],
+  "jointVolumes": {
+    "motions": 40,
+    "frames": 60712,
+    "intervals": 60200,
+    "limits": {
+      "shoulder": [
+        0.8,
+        1.45,
+        0.04
+      ],
+      "axilla": [
+        0.75,
+        1.7,
+        0.04
+      ],
+      "hip": [
+        0.45,
+        1.1,
+        0.025
+      ],
+      "knee": [
+        0.48,
+        1.1,
+        0.01
+      ]
+    },
+    "results": {
+      "shoulderR": {
+        "min": 0.9002721994777829,
+        "max": 1.4252659704059163,
+        "maxChange": 0.031903159932054725,
+        "minAt": {
+          "label": "29/resist-deepen/100",
+          "breath": 1,
+          "steps": 100
+        },
+        "maxAt": {
+          "label": "8/setup-mistake/41",
+          "breath": 1,
+          "steps": 100
+        },
+        "changeAt": {
+          "label": "38/deepen-setup/53",
+          "breath": 1,
+          "steps": 100
+        }
+      },
+      "shoulderL": {
+        "min": 0.860825167058399,
+        "max": 1.4249209850894302,
+        "maxChange": 0.036625431828067656,
+        "minAt": {
+          "label": "2/setup-mistake/99",
+          "breath": 1,
+          "steps": 100
+        },
+        "maxAt": {
+          "label": "8/setup-mistake/40",
+          "breath": 1,
+          "steps": 100
+        },
+        "changeAt": {
+          "label": "6/deepen-setup/69",
+          "breath": 0,
+          "steps": 100
+        }
+      },
+      "axillaR": {
+        "min": 0.781748604807575,
+        "max": 1.6789217148020723,
+        "maxChange": 0.03479933437778926,
+        "minAt": {
+          "label": "29/resist-deepen/100",
+          "breath": 1,
+          "steps": 100
+        },
+        "maxAt": {
+          "label": "8/setup-mistake/43",
+          "breath": 1,
+          "steps": 100
+        },
+        "changeAt": {
+          "label": "38/deepen-setup/52",
+          "breath": 1,
+          "steps": 100
+        }
+      },
+      "axillaL": {
+        "min": 0.7778056038977252,
+        "max": 1.6798330622749211,
+        "maxChange": 0.037034897090636676,
+        "minAt": {
+          "label": "39/setup-mistake/100",
+          "breath": 1,
+          "steps": 100
+        },
+        "maxAt": {
+          "label": "8/setup-mistake/43",
+          "breath": 1,
+          "steps": 100
+        },
+        "changeAt": {
+          "label": "6/deepen-setup/69",
+          "breath": 0,
+          "steps": 100
+        }
+      },
+      "hipR": {
+        "min": 0.5114577417830919,
+        "max": 1.0209106786039974,
+        "maxChange": 0.006931193996463136,
+        "minAt": {
+          "label": "11/setup-mistake/100",
+          "breath": 0,
+          "steps": 100
+        },
+        "maxAt": {
+          "label": "37/setup-mistake/99",
+          "breath": 1,
+          "steps": 100
+        },
+        "changeAt": {
+          "label": "32/deepen-setup/44",
+          "breath": 0,
+          "steps": 100
+        }
+      },
+      "hipL": {
+        "min": 0.46242934215227854,
+        "max": 1.032349854902804,
+        "maxChange": 0.02064282587465882,
+        "minAt": {
+          "label": "26/resist-deepen/100",
+          "breath": 0,
+          "steps": 100
+        },
+        "maxAt": {
+          "label": "37/resist-deepen/99",
+          "breath": 1,
+          "steps": 100
+        },
+        "changeAt": {
+          "label": "26/setup-mistake/35",
+          "breath": 0,
+          "steps": 100
+        }
+      },
+      "kneeR": {
+        "min": 0.49612946240869926,
+        "max": 1.000276096894678,
+        "maxChange": 0.004496375658096574,
+        "minAt": {
+          "label": "35/setup-mistake/100",
+          "breath": 1,
+          "steps": 100
+        },
+        "maxAt": {
+          "label": "30/resist-deepen/100",
+          "breath": 0,
+          "steps": 100
+        },
+        "changeAt": {
+          "label": "34/setup-mistake/57",
+          "breath": 1,
+          "steps": 100
+        }
+      },
+      "kneeL": {
+        "min": 0.5276075446010569,
+        "max": 1.0005239714441414,
+        "maxChange": 0.003207050579262516,
+        "minAt": {
+          "label": "26/resist-deepen/100",
+          "breath": 0,
+          "steps": 100
+        },
+        "maxAt": {
+          "label": "21/resist-deepen/100",
+          "breath": 1,
+          "steps": 100
+        },
+        "changeAt": {
+          "label": "34/setup-mistake/61",
+          "breath": 1,
+          "steps": 100
+        }
+      }
+    }
+  },
+  "retryMargins": {
+    "13": {
+      "frames": 1010,
+      "regions": {
+        "handL": {
+          "minimum": 0.4482363255340742,
+          "belowOneThousandth": 0,
+          "checks": 14030920,
+          "limit": 0.005,
+          "at": "13/setup-mistake/100"
+        },
+        "handR": {
+          "minimum": 0.001004071382539887,
+          "belowOneThousandth": 0,
+          "checks": 14157170,
+          "limit": 0.0005,
+          "at": "13/setup-mistake/41"
+        },
+        "shoulderL": {
+          "minimum": 0.01000008488703725,
+          "belowOneThousandth": 0,
+          "checks": 3927890,
+          "limit": 0.005,
+          "at": "13/deepen-setup/18"
+        },
+        "shoulderR": {
+          "minimum": 0.00020021587114680457,
+          "belowOneThousandth": 80,
+          "checks": 3893550,
+          "limit": 0,
+          "at": "13/setup-mistake/37"
+        }
+      }
+    },
+    "27": {
+      "frames": 1010,
+      "regions": {
+        "handL": {
+          "minimum": 0.0005005729744081105,
+          "belowOneThousandth": 274,
+          "checks": 14030920,
+          "limit": 0.00025,
+          "at": "27/setup-mistake/8"
+        },
+        "handR": {
+          "minimum": 0.010000441363580716,
+          "belowOneThousandth": 0,
+          "checks": 14157170,
+          "limit": 0.005,
+          "at": "27/setup-mistake/35"
+        },
+        "shoulderL": {
+          "minimum": 0.010000064266392836,
+          "belowOneThousandth": 0,
+          "checks": 3927890,
+          "limit": 0.005,
+          "at": "27/deepen-setup/8"
+        },
+        "shoulderR": {
+          "minimum": 0.010000014060755465,
+          "belowOneThousandth": 0,
+          "checks": 3893550,
+          "limit": 0.005,
+          "at": "27/deepen-setup/10"
+        }
+      }
+    },
+    "29": {
+      "frames": 1010,
+      "regions": {
+        "handL": {
+          "minimum": 0.3658156987870964,
+          "belowOneThousandth": 0,
+          "checks": 14030920,
+          "limit": 0,
+          "at": "29/setup-mistake/46"
+        },
+        "handR": {
+          "minimum": 0.06095867441683937,
+          "belowOneThousandth": 0,
+          "checks": 14157170,
+          "limit": 0,
+          "at": "29/setup-stretch/0"
+        },
+        "shoulderL": {
+          "minimum": 0.010529290170332044,
+          "belowOneThousandth": 0,
+          "checks": 3927890,
+          "limit": 0.005,
+          "at": "29/setup-stretch/41"
+        },
+        "shoulderR": {
+          "minimum": 0.010000042202709468,
+          "belowOneThousandth": 0,
+          "checks": 3893550,
+          "limit": 0.005,
+          "at": "29/deepen-setup/32"
+        }
+      }
+    }
+  },
+  "fineMargins": {
+    "13": {
+      "frames": 3015,
+      "regions": {
+        "handL": {
+          "minimum": 0.4482363255340742,
+          "belowOneThousandth": 0,
+          "checks": 41884380,
+          "limit": 0.005,
+          "at": "13/setup-mistake/200"
+        },
+        "handR": {
+          "minimum": 0.001004071382539887,
+          "belowOneThousandth": 0,
+          "checks": 42261255,
+          "limit": 0.0005,
+          "at": "13/setup-mistake/82"
+        },
+        "shoulderL": {
+          "minimum": 0.010000025848325407,
+          "belowOneThousandth": 0,
+          "checks": 11725335,
+          "limit": 0.005,
+          "at": "13/deepen-setup/59"
+        },
+        "shoulderR": {
+          "minimum": 0.000010088657000738104,
+          "belowOneThousandth": 249,
+          "checks": 11622825,
+          "limit": 0,
+          "at": "13/setup-mistake/65"
+        }
+      }
+    },
+    "27": {
+      "frames": 3015,
+      "regions": {
+        "handL": {
+          "minimum": 0.0005001263057890802,
+          "belowOneThousandth": 822,
+          "checks": 41884380,
+          "limit": 0.00025,
+          "at": "27/setup-mistake/25"
+        },
+        "handR": {
+          "minimum": 0.01000039076997601,
+          "belowOneThousandth": 0,
+          "checks": 42261255,
+          "limit": 0.005,
+          "at": "27/setup-mistake/115"
+        },
+        "shoulderL": {
+          "minimum": 0.010000064266392836,
+          "belowOneThousandth": 0,
+          "checks": 11725335,
+          "limit": 0.005,
+          "at": "27/deepen-setup/16"
+        },
+        "shoulderR": {
+          "minimum": 0.010000007128919455,
+          "belowOneThousandth": 0,
+          "checks": 11622825,
+          "limit": 0.005,
+          "at": "27/resist-deepen/107"
+        }
+      }
+    },
+    "29": {
+      "frames": 3015,
+      "regions": {
+        "handL": {
+          "minimum": 0.3658156820427001,
+          "belowOneThousandth": 0,
+          "checks": 41884380,
+          "limit": 0,
+          "at": "29/setup-mistake/92"
+        },
+        "handR": {
+          "minimum": 0.06095867441683937,
+          "belowOneThousandth": 0,
+          "checks": 42261255,
+          "limit": 0,
+          "at": "29/setup-stretch/0"
+        },
+        "shoulderL": {
+          "minimum": 0.010529290170332044,
+          "belowOneThousandth": 0,
+          "checks": 11725335,
+          "limit": 0.005,
+          "at": "29/setup-stretch/82"
+        },
+        "shoulderR": {
+          "minimum": 0.010000042202709468,
+          "belowOneThousandth": 0,
+          "checks": 11622825,
+          "limit": 0.005,
+          "at": "29/deepen-setup/64"
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "motions": "1-40",
+      "steps": 10,
+      "breath": 0,
+      "framesIncludingNeutral": 2322,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 280657818,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.0002077315643726008,
+      "minFrame": "13/setup-mistake/5",
+      "solveMs": {
+        "mean": 5.4873,
+        "p50": 4.4876,
+        "p95": 10.3662,
+        "p99": 16.6248,
+        "max": 74.1454
+      }
+    },
+    {
+      "motions": "1-40",
+      "steps": 100,
+      "breath": 0,
+      "framesIncludingNeutral": 21312,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 2575960128,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.0002002435679981797,
+      "minFrame": "13/setup-mistake/39",
+      "solveMs": {
+        "mean": 5.502,
+        "p50": 4.5108,
+        "p95": 10.9903,
+        "p99": 17.808,
+        "max": 136.9825
+      }
+    },
+    {
+      "motions": "1-40",
+      "steps": 10,
+      "breath": 1,
+      "framesIncludingNeutral": 2322,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 280657818,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.0002075263841063338,
+      "minFrame": "13/setup-mistake/5",
+      "solveMs": {
+        "mean": 5.065,
+        "p50": 4.3987,
+        "p95": 8.859,
+        "p99": 14.6621,
+        "max": 24.695
+      }
+    },
+    {
+      "motions": "1-40",
+      "steps": 100,
+      "breath": 1,
+      "framesIncludingNeutral": 21312,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 2575960128,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.00003581657560880808,
+      "minFrame": "20/deepen-setup/1",
+      "solveMs": {
+        "mean": 5.2124,
+        "p50": 3.7669,
+        "p95": 12.9005,
+        "p99": 24.3353,
+        "max": 116.0677
+      }
+    },
+    {
+      "motions": [
+        13,
+        18,
+        19,
+        27,
+        29,
+        40
+      ],
+      "steps": 200,
+      "breath": 0,
+      "framesIncludingNeutral": 6031,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 728960939,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.000010092838691891961,
+      "minFrame": "13/setup-mistake/65",
+      "solveMs": {
+        "mean": 7.4529,
+        "p50": 4.7434,
+        "p95": 21.0722,
+        "p99": 37.5668,
+        "max": 86.3573
+      }
+    },
+    {
+      "motions": [
+        13,
+        18,
+        19,
+        27,
+        29,
+        40
+      ],
+      "steps": 200,
+      "breath": 0.5,
+      "framesIncludingNeutral": 6031,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 728960939,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.000010090363984264454,
+      "minFrame": "13/setup-mistake/65",
+      "solveMs": {
+        "mean": 7.1182,
+        "p50": 4.6942,
+        "p95": 19.8555,
+        "p99": 34.2953,
+        "max": 81.317
+      }
+    },
+    {
+      "motions": [
+        13,
+        18,
+        19,
+        27,
+        29,
+        40
+      ],
+      "steps": 200,
+      "breath": 1,
+      "framesIncludingNeutral": 6031,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 728960939,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.000010088657000738104,
+      "minFrame": "13/setup-mistake/65",
+      "solveMs": {
+        "mean": 7.2317,
+        "p50": 4.7262,
+        "p95": 20.2896,
+        "p99": 36.3333,
+        "max": 98.6973
+      }
+    },
+    {
+      "motions": [
+        7
+      ],
+      "steps": 100,
+      "breath": 1,
+      "framesIncludingNeutral": 506,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 61159714,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.010000566468276862,
+      "minFrame": "7/setup-mistake/99",
+      "solveMs": {
+        "mean": 5.1976,
+        "p50": 3.4775,
+        "p95": 14.6905,
+        "p99": 22.3393,
+        "max": 31.3129
+      }
+    },
+    {
+      "motions": [
+        8
+      ],
+      "steps": 100,
+      "breath": 1,
+      "framesIncludingNeutral": 506,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 61159714,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.010000562744077944,
+      "minFrame": "8/deepen-setup/23",
+      "solveMs": {
+        "mean": 5.3996,
+        "p50": 3.5016,
+        "p95": 15.6073,
+        "p99": 25.9097,
+        "max": 57.7465
+      }
+    },
+    {
+      "motions": [
+        27
+      ],
+      "steps": 100,
+      "breath": 1,
+      "framesIncludingNeutral": 506,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 61159714,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.0005005729744081105,
+      "minFrame": "27/setup-mistake/8",
+      "solveMs": {
+        "mean": 10.0394,
+        "p50": 7.2544,
+        "p95": 22.929,
+        "p99": 32.0999,
+        "max": 49.8061
+      }
+    },
+    {
+      "motions": [
+        27
+      ],
+      "steps": 1000,
+      "breath": 0,
+      "path": "setup-mistake",
+      "from": 450,
+      "through": 650,
+      "increment": 1,
+      "framesIncludingNeutral": 202,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 24415538,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.010000003382153295,
+      "minFrame": "27/setup-mistake/563",
+      "solveMs": {
+        "mean": 6.7051,
+        "p50": 4.833,
+        "p95": 17.408,
+        "p99": 25.2807,
+        "max": 42.6114
+      }
+    },
+    {
+      "motions": [
+        27
+      ],
+      "steps": 10000,
+      "breath": "wave",
+      "path": "setup-mistake",
+      "from": 4500,
+      "through": 6500,
+      "increment": 3,
+      "framesIncludingNeutral": 668,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 80740492,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.010000000794193394,
+      "minFrame": "27/setup-mistake/5943",
+      "solveMs": {
+        "mean": 7.2791,
+        "p50": 5.0235,
+        "p95": 19.2462,
+        "p99": 29.108,
+        "max": 35.298
+      }
+    }
+  ]
+}

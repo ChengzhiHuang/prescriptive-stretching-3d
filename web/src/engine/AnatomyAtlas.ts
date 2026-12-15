@@ -85,6 +85,8 @@ export class AnatomyAtlas {
   private readonly layers = new Map<Layer, AtlasLayer>();
   private readonly abort = new AbortController();
   private generation = 0;
+  private checkOpeningPose = false;
+  private boundary?: Float64Array;
 
   constructor(private readonly rig: HumanRig, private readonly mobile: boolean) {
     this.group.name = 'AnatomyAtlas';
@@ -97,6 +99,7 @@ export class AnatomyAtlas {
 
   async show(mode: Layer | 'skin', spec: Stretch3DSpec): Promise<void> {
     const version = ++this.generation;
+    this.checkOpeningPose = false;
     if (mode === 'skin' || this.abort.signal.aborted) {
       this.group.visible = false;
       return;
@@ -118,6 +121,7 @@ export class AnatomyAtlas {
     this.layers.get('skeleton')!.mesh.visible = true;
     this.group.visible = true;
     this.update();
+    this.checkOpeningPose = mode === 'muscle';
   }
 
   private readonly point = new Vector3();
@@ -155,19 +159,39 @@ export class AnatomyAtlas {
     this.head.matrixWorldNeedsUpdate = true;
     // Include final IK, grip, breathing, deep-fold and contact corrections.
     const p = cage.positions;
-    this.surface.writeBoundary(p, this.point);
-    cage.solve(p.subarray(0, 3 * cage.surfaceCount));
-    const data = this.nodes.image.data as unknown as Float32Array;
+    // show() prepares a complete mesh. The first render samples the pose
+    // again. In muscle view every tissue position derives from the boundary,
+    // so an identical boundary needs neither another solve nor another map.
+    // Bones in skeleton view also depend on the fitted limb frames.
+    const size = 3 * cage.surfaceCount;
+    if (this.checkOpeningPose) {
+      this.checkOpeningPose = false;
+      const next = (this.boundary ??= new Float64Array(size));
+      this.surface.writeBoundary(next, this.point);
+      let i = 0;
+      while (i < size && Object.is(next[i], p[i])) ++i;
+      if (i === size) return;
+      cage.solve(next);
+    } else {
+      this.surface.writeBoundary(p, this.point);
+      cage.solve(p.subarray(0, size));
+    }
+    this.updateLayers(cage, this.nodes, this.surface);
+  }
+
+  private updateLayers(cage: TissueCage, texture: DataTexture, surface: JointSurface): void {
+    const p = cage.positions;
+    const data = texture.image.data as unknown as Float32Array;
     for (let i = 0, j = 0; i < p.length; i += 3, j += 4) {
       data[j] = p[i];
       data[j + 1] = p[i + 1];
       data[j + 2] = p[i + 2];
     }
-    this.nodes.needsUpdate = true;
+    texture.needsUpdate = true;
     const skeleton = this.layers.get('skeleton')!;
     const boneView = !this.layers.get('muscle')?.mesh.visible;
     if (boneView) this.limbs ??= new RigidLimbs(skeleton.mesh.geometry, skeleton.parts,
-      skeleton.rest, cage.rest, this.surface.skeleton, this.rig.joints);
+      skeleton.rest, cage.rest, surface.skeleton, this.rig.joints);
     this.limbs?.setEnabled(boneView);
     for (const { mesh, nodes, weights, points, link } of this.layers.values()) {
       if (!mesh.visible) continue;
@@ -195,6 +219,8 @@ export class AnatomyAtlas {
     this.layers.clear();
     this.loading.clear();
     this.nodes?.dispose();
+    this.boundary = undefined;
+    this.checkOpeningPose = false;
     this.cage = undefined;
     this.cageRequest = undefined;
     this.limbs = undefined;
@@ -250,7 +276,7 @@ export class AnatomyAtlas {
     const packed = new Uint8Array(bytes, offset);
     const read24 = (j: number) => packed[j] | packed[j+1] << 8 | packed[j+2] << 16;
     const { nodes, weights, points } = cage.bindings(b);
-    const cells = cage.tetrahedra;
+    const cells = cage.tetrahedra, nodeCount = cage.positions.length / 3;
     let cursor = 0;
     for (let i = 0; i < nodes.length; i += 4, cursor += 3) {
       const code = read24(cursor), cell = (code >>> 6) * 4;
@@ -260,6 +286,8 @@ export class AnatomyAtlas {
       nodes[i+1] = cells[cell + b];
       nodes[i+2] = cells[cell + c];
       nodes[i+3] = cells[cell + 6 - a - b - c];
+      if (nodes[i] >= nodeCount || nodes[i+1] >= nodeCount ||
+          nodes[i+2] >= nodeCount || nodes[i+3] >= nodeCount) throw Error('Invalid cage node');
     }
     const normal = new Int16Array(n * 3);
     for (let i = 0; i < normal.length; i += 3, cursor += 3) {
@@ -278,25 +306,27 @@ export class AnatomyAtlas {
     }
     // The first three coefficients are exact binary fractions. The largest
     // coefficient is stored implicitly so the partition always sums to one.
-    for (let i = 0, j = cursor; i < weights.length; i += 4) {
-      let remaining = 1;
-      for (let k = 0; k < 3; k++, j += 3) {
-        const w = read24(j) / 16777216;
-        weights[i+k] = w;
-        remaining -= w;
-      }
+    const unit = 16777216;
+    for (let i = 0; i < weights.length; i += 4, cursor += 9) {
+      const a = read24(cursor), b = read24(cursor + 3), c = read24(cursor + 6);
+      const remaining = unit - a - b - c;
       if (remaining < 0) throw Error('Invalid cage weight');
-      weights[i+3] = remaining;
+      weights[i] = a / unit;
+      weights[i+1] = b / unit;
+      weights[i+2] = c / unit;
+      weights[i+3] = remaining / unit;
     }
-    const colors = new Uint8Array(bytes, offset + cursor + b * 9, n * 3);
+    const colors = new Uint8Array(bytes, offset + cursor, n * 3);
 
+    // Each validated binding contributes four 16-bit indices. Copy those
+    // as two words to every linked vertex, keeping the original byte order.
     const frame = new Uint16Array(n * 4);
+    const nodePairs = new Uint32Array(nodes.buffer, nodes.byteOffset, nodes.length / 2);
+    const framePairs = new Uint32Array(frame.buffer);
     for (let i = 0; i < link.length; i++) {
-      for (let k = 0; k < 4; k++) {
-        const node = nodes[4 * link[i] + k];
-        if (3 * node >= cage.positions.length) throw Error('Invalid cage node');
-        frame[4*i + k] = node;
-      }
+      const source = 2 * link[i];
+      framePairs[2*i] = nodePairs[source];
+      framePairs[2*i+1] = nodePairs[source+1];
     }
     geometry.setAttribute('position', new BufferAttribute(new Float32Array(n * 3), 3).setUsage(DynamicDrawUsage));
     geometry.setAttribute('normal', new BufferAttribute(normal, 3, true));

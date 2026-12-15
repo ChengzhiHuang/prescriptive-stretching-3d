@@ -11,6 +11,7 @@ ln -s "$root/node_modules" "$scratch/node_modules"
 
 sample() {
   node_modules/.bin/esbuild --bundle --platform=node --format=esm --loader=js \
+    --alias:comparison-return-clock="$root/src/data/stretches/supraspinatusReturn.ts" \
     --sourcefile=compareMotion.mjs '--define:import.meta.env.BASE_URL="/"' \
     --outfile="$scratch/check.mjs" < "$root/scripts/compareMotion.mjs"
   node "$scratch/check.mjs" "$@"

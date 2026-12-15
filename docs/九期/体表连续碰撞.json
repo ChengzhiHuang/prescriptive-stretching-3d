@@ -1,0 +1,1866 @@
+{
+  "staticPoses": 42622,
+  "sweptIntervals": 42200,
+  "runs": [
+    {
+      "steps": 100,
+      "breath": 0.0,
+      "exercises": {
+        "1": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "2": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "resist-stretch": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "3": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "4": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "5": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "6": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "7": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "8": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "9": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "10": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "resist-stretch": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "11": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "12": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "13": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "14": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "15": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "16": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "17": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "18": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "19": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "20": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "21": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "22": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "23": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "24": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "25": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "resist-stretch": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "26": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "27": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "28": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "29": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "30": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "31": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "32": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "resist-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-setup": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "33": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "resist-stretch": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "34": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "35": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "36": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "37": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "38": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "39": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "40": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        }
+      }
+    },
+    {
+      "steps": 100,
+      "breath": 1.0,
+      "exercises": {
+        "1": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "2": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "resist-stretch": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "3": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "4": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "5": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "6": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "7": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "8": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "9": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "10": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "resist-stretch": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "11": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "12": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "13": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "14": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "15": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "16": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "17": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "18": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "19": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "20": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "21": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "22": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "23": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "24": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "25": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "resist-stretch": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "26": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "27": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "28": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "29": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "30": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "31": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "32": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "resist-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-setup": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "33": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "resist-stretch": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "34": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "35": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "36": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "37": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "38": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "39": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        },
+        "40": {
+          "setup-stretch": {
+            "static": [],
+            "swept": []
+          },
+          "stretch-resist": {
+            "static": [],
+            "swept": []
+          },
+          "resist-deepen": {
+            "static": [],
+            "swept": []
+          },
+          "deepen-setup": {
+            "static": [],
+            "swept": []
+          },
+          "setup-mistake": {
+            "static": [],
+            "swept": []
+          }
+        }
+      }
+    }
+  ]
+}

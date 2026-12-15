@@ -30,7 +30,8 @@ export class SkinContacts {
   reset(delta: BufferAttribute): boolean {
     const { undo } = this;
     if (!undo.length) return false;
-    for (let k = 0; k < undo.length; k += 4) {
+    // Adjacent contacts can share vertices. Unwind in reverse order.
+    for (let k = undo.length - 4; k >= 0; k -= 4) {
       delta.setXYZ(undo[k], undo[k+1], undo[k+2], undo[k+3]);
       delta.addUpdateRange(3*undo[k], 3);
     }
@@ -95,7 +96,17 @@ export class SkinContacts {
             const fade = thigh ? ramp(height,.52,.595)*(1-ramp(height,.70,.775))
               : ramp(height,.865,.94)*(1-ramp(height,1.19,1.32));
             if (ribs) this.project(point, chest, thorax, .05,.127,.086,.0,.18,fade);
-            if (waist) this.project(point, belly, abdomen, .06,.119,.08,.047,.119,fade);
+            if (waist) {
+              const t = this.project(point, belly, abdomen, .06,.119,.08,.047,.119,fade);
+              // The lower rib margin extends past the two rounded ends
+              // of the chest and waist proxies. Carry the elbow pad over
+              // this transition, allowing room for full inhalation.
+              if (!thigh && height > 1.06 && height < 1.22) {
+                const front = ramp(t.z, .05, .085) * ramp(t.y, .06, .115) * (1 - ramp(t.y, .165, .211));
+                const pad = .7 * front * ramp(height, 1.06, 1.12) * (1 - ramp(height, 1.178, 1.22));
+                if (pad) this.project(point, belly, abdomen, .06, .119 * 1.18, .08 * 1.18, .047, .119, pad);
+              }
+            }
           }
           if (point.equals(base)) continue;
           undo.push(i,x,y,z);
@@ -104,6 +115,7 @@ export class SkinContacts {
         }
       }
     }
+    if (!interlace) this.supportingPalm(read, delta);
     for (const side of ['R','L']) {
       const joint = joints['knee'+side];
       const {x,z} = joint.quaternion;
@@ -112,6 +124,34 @@ export class SkinContacts {
     }
     for (let i=0; i<undo.length; i+=4) delta.addUpdateRange(3*undo[i],3);
     return undo.length > 0;
+  }
+
+  // When one hand guides the other, the little-finger edge rolls across
+  // the opposite fingers. The rigid palm separator leaves a small gap
+  // here as the nearest digit changes. Follow it with the compliant pad
+  // only, leaving the wrist transforms and individual fingers intact.
+  private supportingPalm(read: (i: number, out: Vector3) => Vector3, delta: BufferAttribute) {
+    const { center, temp, point, joints, undo } = this;
+    const runs: number[] | undefined = this.geometry.userData.contacts?.wristL;
+    if (!runs) return;
+    center.set(.006, -.096, -.046).applyMatrix4(joints.wristL.matrixWorld);
+    temp.set(-.008, -.117, .003).applyMatrix4(joints.wristR.matrixWorld).sub(center);
+    const d2 = temp.lengthSq();
+    if (d2 <= .0035 ** 2 || d2 >= .008 ** 2) return;
+    const d = Math.sqrt(d2);
+    const load = ramp(d, .0035, .005) * (1 - ramp(d, .006, .008));
+    temp.multiplyScalar(.0007 * load / d);
+    for (let k = 0; k < runs.length; k += 2) {
+      for (let i = runs[k]; i < runs[k + 1]; i++) {
+        const x = delta.getX(i), y = delta.getY(i), z = delta.getZ(i);
+        read(i, point);
+        point.x += x; point.y += y; point.z += z;
+        const w = 1 - ramp(point.distanceToSquared(center), .004 ** 2, .022 ** 2);
+        if (!w) continue;
+        undo.push(i, x, y, z);
+        delta.setXYZ(i, x + w * temp.x, y + w * temp.y, z + w * temp.z);
+      }
+    }
   }
 
   // Deep flexion brings the calf and distal hamstrings together well
@@ -168,11 +208,12 @@ export class SkinContacts {
     const t = this.temp.copy(p).applyMatrix4(inv);
     const dy = t.y - MathUtils.clamp(t.y,low,high);
     const r = Math.sqrt((t.x/rx)**2 + (dy/.085)**2 + ((t.z-z)/rz)**2);
-    if (r >= 1 || r < 1e-4) return;
+    if (r >= 1 || r < 1e-4) return t;
     // Preserve a small compliant layer at contact. A bounded displacement
     // avoids a hard crease if the authored pose pushes past the proxy.
     const gain = fade*.25*Math.tanh(3.6*(1-r));
     t.set(t.x*(1+gain),t.y+dy*gain,t.z+(t.z-z)*gain);
     p.copy(t).applyMatrix4(frame);
+    return t;
   }
 }

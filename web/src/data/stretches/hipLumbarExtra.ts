@@ -35,8 +35,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'chair', position: [-0.08, 0, 0.42], rotationY: 180, scale: [1, 0.9, 1] }],
     fascicles: [
-      { id: 'glut-max-sup', window: 'buttockR', label: '臀大肌（髂后上部束）', origin: 'iliac_crestR', via: ['hip_post_wrapR'], insertion: 'gluteal_tuberosityR', radius: 0.024, tendonRatio: 0.2 },
-      { id: 'glut-max-inf', window: 'buttockR', label: '臀大肌（骶尾下部束）', origin: 'sacrum_postR', via: ['hip_post_wrapR'], insertion: 'gluteal_tuberosityR', radius: 0.025, tendonRatio: 0.2 },
+      { id: 'glut-max-sup', window: 'buttockR', label: '臀大肌（髂后上部束）', origin: 'gluteus_iliac_crestR', via: ['gluteus_lateral_wrapR'], insertion: 'gluteus_gluteal_tuberosityR', radius: 0.024, tendonRatio: 0.2 },
+      { id: 'glut-max-inf', window: 'buttockR', label: '臀大肌（骶尾下部束）', origin: 'gluteus_sacrum_postR', via: ['gluteus_hip_post_wrapR'], insertion: 'gluteus_gluteal_tuberosityR', radius: 0.025, tendonRatio: 0.2 },
     ],
     poses: {
       setup: {
@@ -170,8 +170,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'lumbar_disc', label: '挺直背部保持腰曲（不弓背）', kind: 'lock', offset: [0.08, 0.04, -0.05] },
-      { socket: 'sacrum_postR', label: '起点：骶尾骨背面与髂嵴后部', kind: 'origin', offset: [-0.08, 0.02, -0.06] },
-      { socket: 'gluteal_tuberosityR', label: '止点：股骨臀肌粗隆', kind: 'insertion', offset: [-0.1, -0.02, -0.04] },
+      { socket: 'gluteus_sacrum_postR', label: '起点：骶尾骨背面与髂嵴后部', kind: 'origin', offset: [-0.08, 0.02, -0.06] },
+      { socket: 'gluteus_gluteal_tuberosityR', label: '止点：股骨臀肌粗隆', kind: 'insertion', offset: [-0.1, -0.02, -0.04] },
     ],
     mistakeCallouts: [
       { socket: 'knee_jointR', label: '右膝向外撇开 + 背部拱起', kind: 'warning', offset: [-0.1, 0.04, 0.04] },
@@ -228,8 +228,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'table', position: [0, 0, 0.678], scale: [1, 1.06, 1] }],
     fascicles: [
-      { id: 'glut-med-r', window: 'buttockR', label: '臀中肌（髂骨翼后外侧 → 大转子）', origin: 'iliac_crestR', via: ['hip_post_wrapR'], insertion: 'greater_trochanterR', radius: 0.021, tendonRatio: 0.2 },
-      { id: 'glut-min-r', window: 'buttockR', label: '臀小肌（深层束）', origin: 'iliac_crestR', via: ['hip_lat_wrapR'], insertion: 'trochanter_anteriorR', radius: 0.015, tendonRatio: 0.22 },
+      { id: 'glut-med-r', window: 'buttockR', label: '臀中肌（髂骨翼后外侧 → 大转子）', origin: 'gluteal_iliac_crestR', via: ['gluteal_hip_post_wrapR'], insertion: 'gluteal_greater_trochanterR', radius: 0.021, tendonRatio: 0.2 },
+      { id: 'glut-min-r', window: 'buttockR', label: '臀小肌（深层束）', origin: 'gluteal_iliac_crestR', via: ['gluteal_hip_lat_wrapR'], insertion: 'gluteal_trochanter_anteriorR', radius: 0.015, tendonRatio: 0.22 },
     ],
     poses: {
       setup: {
@@ -357,8 +357,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'knee_jointR', label: '右膝对准肚脐正前方（内收三角位）', kind: 'lock', offset: [0, 0.05, 0.04] },
-      { socket: 'iliac_crestR', label: '起点：髂骨翼外面', kind: 'origin', offset: [-0.1, 0.04, -0.03] },
-      { socket: 'greater_trochanterR', label: '止点：股骨大转子外侧', kind: 'insertion', offset: [-0.1, -0.03, 0] },
+      { socket: 'gluteal_iliac_crestR', label: '起点：髂骨翼外面', kind: 'origin', offset: [-0.1, 0.04, -0.03] },
+      { socket: 'gluteal_greater_trochanterR', label: '止点：股骨大转子外侧', kind: 'insertion', offset: [-0.1, -0.03, 0] },
     ],
     mistakeCallouts: [
       { socket: 'knee_jointR', label: '右膝滑离肚脐中线 + 腰背拱起', kind: 'warning', offset: [-0.1, 0.04, 0.04] },
@@ -415,8 +415,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'table', position: [0, 0, 0.678], scale: [1, 1.05, 1] }],
     fascicles: [
-      { id: 'piri-st-main', window: 'buttockR', label: '梨状肌（骶骨前面 → 大转子）', origin: 'sacrum_antR', via: ['hip_post_wrapR'], insertion: 'greater_trochanterR', radius: 0.017, tendonRatio: 0.22 },
-      { id: 'piri-st-sciatic', window: 'buttockR', label: '坐骨神经干', origin: 'sacrum_antR', via: ['ischial_tuberosityR'], insertion: 'thigh_mid_postR', radius: 0.006, role: 'nerve' },
+      { id: 'piri-st-main', window: 'buttockR', label: '梨状肌（骶骨前面 → 大转子）', origin: 'piriformis_sacrum_antR', via: ['piriformis_hip_post_wrapR'], insertion: 'piriformis_greater_trochanterR', radius: 0.017, tendonRatio: 0.22 },
+      { id: 'piri-st-sciatic', window: 'buttockR', label: '坐骨神经干', origin: 'piriformis_sacrum_antR', via: ['ischial_tuberosityR'], insertion: 'piriformis_thigh_mid_postR', radius: 0.006, role: 'nerve' },
     ],
     poses: {
       setup: {
@@ -544,8 +544,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'knee_jointR', label: '右膝在右髋正前方 · 屈膝 90° 正方形', kind: 'lock', offset: [-0.1, 0.05, 0.04] },
-      { socket: 'sacrum_antR', label: '起点：骶骨前面（毗邻黄色坐骨神经）', kind: 'origin', offset: [-0.08, 0.02, -0.06] },
-      { socket: 'greater_trochanterR', label: '止点：股骨大转子', kind: 'insertion', offset: [-0.1, -0.03, 0] },
+      { socket: 'piriformis_sacrum_antR', label: '起点：骶骨前面（毗邻黄色坐骨神经）', kind: 'origin', offset: [-0.08, 0.02, -0.06] },
+      { socket: 'piriformis_greater_trochanterR', label: '止点：股骨大转子', kind: 'insertion', offset: [-0.1, -0.03, 0] },
     ],
     mistakeCallouts: [
       { socket: 'knee_jointR', label: '屈膝超过 90° + 骨盆后卷弓背', kind: 'warning', offset: [-0.1, 0.04, 0.04] },
@@ -602,8 +602,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     },
     props: [],
     fascicles: [
-      { id: 'ql-iliocostal', window: 'waistR', label: '腰方肌（髂嵴 → 第12肋束）', origin: 'iliac_crestR', insertion: 'rib12R', radius: 0.019, tendonRatio: 0.18 },
-      { id: 'ql-iliolumbar', window: 'waistR', label: '腰方肌（髂嵴 → 腰椎横突束）', origin: 'iliac_crestR', insertion: 'lumbar_transverseR', radius: 0.016, tendonRatio: 0.18 },
+      { id: 'ql-iliocostal', window: 'waistR', label: '腰方肌（髂嵴 → 第12肋束）', origin: 'ql_iliac_crestR', insertion: 'ql_rib12R', radius: 0.019, tendonRatio: 0.18 },
+      { id: 'ql-iliolumbar', window: 'waistR', label: '腰方肌（髂嵴 → 腰椎横突束）', origin: 'ql_iliac_crestR', insertion: 'lumbar_transverseR', radius: 0.016, tendonRatio: 0.18 },
     ],
     // The supporting leg stays still. The palm lands at the previous elbow position.
     poses: {
@@ -746,8 +746,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'knee_jointL', label: '左膝尽量拉高贴地（锁住骨盆保护腰椎）', kind: 'lock', offset: [0.06, 0.05, 0.05] },
-      { socket: 'iliac_crestR', label: '起点：右侧髂嵴沉向地面', kind: 'origin', offset: [0, -0.05, -0.04] },
-      { socket: 'rib12R', label: '止点：第12肋与腰椎横突', kind: 'insertion', offset: [0, -0.04, -0.04] },
+      { socket: 'ql_iliac_crestR', label: '起点：右侧髂嵴沉向地面', kind: 'origin', offset: [0, -0.05, -0.04] },
+      { socket: 'ql_rib12R', label: '止点：第12肋与腰椎横突', kind: 'insertion', offset: [0, -0.04, -0.04] },
     ],
     mistakeCallouts: [
       { socket: 'knee_jointL', label: '左膝过低 + 躯干向前扭转偏离直线', kind: 'warning', offset: [0.06, 0.05, 0.05] },
@@ -807,8 +807,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
       { type: 'table', showUnderside: true, position: [-0.55, 0, 0.20], scale: [1, 0.928, 1] },
     ],
     fascicles: [
-      { id: 'ql-seat-12', window: 'waistR', label: '腰方肌（髂嵴 → 第12肋）', origin: 'iliac_crestR', insertion: 'rib12R', radius: 0.019, tendonRatio: 0.18 },
-      { id: 'ql-seat-lum', window: 'waistR', label: '腰方肌（髂嵴 → 腰椎横突）', origin: 'iliac_crestR', insertion: 'lumbar_transverseR', radius: 0.016, tendonRatio: 0.18 },
+      { id: 'ql-seat-12', window: 'waistR', label: '腰方肌（髂嵴 → 第12肋）', origin: 'ql_iliac_crestR', insertion: 'ql_rib12R', radius: 0.019, tendonRatio: 0.18 },
+      { id: 'ql-seat-lum', window: 'waistR', label: '腰方肌（髂嵴 → 腰椎横突）', origin: 'ql_iliac_crestR', insertion: 'lumbar_transverseR', radius: 0.016, tendonRatio: 0.18 },
     ],
     poses: {
       setup: {
@@ -938,8 +938,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'knee_jointR', label: '右膝卡在桌面下固定骨盆', kind: 'lock', offset: [-0.1, 0.05, 0.04] },
-      { socket: 'iliac_crestR', label: '起点：右侧髂嵴后部', kind: 'origin', offset: [-0.1, 0, -0.04] },
-      { socket: 'rib12R', label: '止点：第12肋与腰椎横突', kind: 'insertion', offset: [-0.1, 0.03, -0.04] },
+      { socket: 'ql_iliac_crestR', label: '起点：右侧髂嵴后部', kind: 'origin', offset: [-0.1, 0, -0.04] },
+      { socket: 'ql_rib12R', label: '止点：第12肋与腰椎横突', kind: 'insertion', offset: [-0.1, 0.03, -0.04] },
     ],
     mistakeCallouts: [
       { socket: 't8_spinous', label: '身体过度前倾驼背（偏离侧腰）', kind: 'warning', offset: [0, 0.05, -0.05] },
@@ -1002,8 +1002,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'table', position: [0, 0, -0.44] }],
     fascicles: [
-      { id: 'psoas-major-r', window: 'hipFrontR', label: '腰大肌（腰椎前外侧 → 股骨小转子）', origin: 't12_l4_antR', via: ['pubisR'], insertion: 'lesser_trochanterR', radius: 0.019, tendonRatio: 0.2 },
-      { id: 'iliacus-r', window: 'hipFrontR', label: '髂肌（髂窝内面 → 股骨小转子）', origin: 'iliac_fossaR', via: ['pubisR'], insertion: 'lesser_trochanterR', radius: 0.018, tendonRatio: 0.2 },
+      { id: 'psoas-major-r', window: 'hipFrontR', label: '腰大肌（腰椎前外侧 → 股骨小转子）', origin: 'iliopsoas_t12_l4_antR', via: ['iliopsoas_pubisR'], insertion: 'iliopsoas_lesser_trochanterR', radius: 0.019, tendonRatio: 0.2 },
+      { id: 'iliacus-r', window: 'hipFrontR', label: '髂肌（髂窝内面 → 股骨小转子）', origin: 'iliac_fossaR', via: ['iliopsoas_pubisR'], insertion: 'iliopsoas_lesser_trochanterR', radius: 0.018, tendonRatio: 0.2 },
     ],
     poses: {
       setup: {
@@ -1141,8 +1141,8 @@ export const hipLumbarExtraSpecs: Stretch3DSpec[] = [
     ],
     callouts: [
       { socket: 'lumbar_disc', label: '抱紧左膝使整个腰背贴稳桌面', kind: 'lock', offset: [0, 0.08, 0] },
-      { socket: 't12_l4_antR', label: '起点：腰椎前侧与髂窝', kind: 'origin', offset: [-0.1, 0.06, 0] },
-      { socket: 'lesser_trochanterR', label: '止点：股骨小转子（悬空下垂拉开）', kind: 'insertion', offset: [-0.1, -0.04, 0.04] },
+      { socket: 'iliopsoas_t12_l4_antR', label: '起点：腰椎前侧与髂窝', kind: 'origin', offset: [-0.1, 0.06, 0] },
+      { socket: 'iliopsoas_lesser_trochanterR', label: '止点：股骨小转子（悬空下垂拉开）', kind: 'insertion', offset: [-0.1, -0.04, 0.04] },
     ],
     mistakeCallouts: [
       { socket: 'knee_jointL', label: '左膝抱得不够近 · 腰底离开桌面拱起', kind: 'warning', offset: [0.08, 0.06, 0] },

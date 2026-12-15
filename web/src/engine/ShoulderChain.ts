@@ -1,5 +1,6 @@
 import { Bone, BufferGeometry, MathUtils, Matrix4, Quaternion, SkinnedMesh, Vector3 } from 'three';
 import type { SkinRings } from './AnatomicalWindow';
+import { buildShoulderBinding, shoulderCache } from './ShoulderBinding';
 import { ShoulderEnvelope } from './ShoulderEnvelope';
 
 const { smoothstep, degToRad } = MathUtils;
@@ -25,10 +26,10 @@ class RigidTransform {
  * and CPU queries both use the final displacement from linear skinning.
  */
 export class ShoulderChain {
-  readonly vertices: number[] = [];
-  readonly relaxation: number[] = [];
-  readonly blend: number[] = [];
-  readonly distancePower: number[] = [];
+  readonly vertices: Float64Array;
+  readonly relaxation: number[];
+  readonly blend: Float64Array;
+  readonly distancePower: Float64Array;
 
   private readonly sign: number;
   private readonly scapula: Bone;
@@ -44,55 +45,36 @@ export class ShoulderChain {
   private readonly pressure = new Vector3();
   private readonly wallNormal = new Vector3();
   private readonly acrossArm = new Vector3();
-  private readonly wallFade: number[] = [];
+  private readonly wallFade: Float64Array;
   readonly envelope: ShoulderEnvelope;
-  private readonly outer: number[] = [];
-  private readonly baseMask: number[] = [];
+  private readonly outer: Float64Array;
+  private readonly baseMask: Float64Array;
   private support = 0;
-  private readonly armFade: number[] = [];
+  private readonly armFade: Float64Array;
   private readonly p = new Vector3();
   private readonly linear = new Vector3();
   private readonly weighted = new Vector3();
   private readonly transforms: RigidTransform[] = [];
   private readonly participation: number[] = [];
-  private readonly axilla: number[] = [];
+  private readonly axilla: Float64Array;
   private roll = 0;
   private lift = 0;
 
   constructor(private readonly shoulder: Bone, geometry: BufferGeometry, rings: SkinRings) {
     this.sign = shoulder.name.endsWith('R') ? -1 : 1;
     this.scapula = shoulder.parent!.getObjectByName('scapula' + shoulder.name.at(-1)) as Bone;
-    const { position } = geometry.attributes;
-    const occupied = new Set<number>();
-    for (const { vertices } of geometry.userData.folds ?? []) {
-      for (let i = 0; i < vertices.length; i += 2) occupied.add(vertices[i]);
-    }
-    // The lower boundary is above the elbow's most proximal corrective.
-    // Include the two opposing axillary walls, even when the arm is down.
-    for (let i = 0; i < position.count; i++) {
-      const x = this.sign * position.getX(i), y = position.getY(i);
-      const weight = smoothstep(x, .06, .12) * smoothstep(y, 1.233, 1.27) * (1 - smoothstep(y, 1.444, 1.475));
-      // For a cross-body reach also include the opposing chest wall.
-      // Leave the elbow's corrective and both support points independent.
-      const chest = x > .004 && x < .151 && y > 1.10 && y < 1.46 && !occupied.has(i);
-      if (!weight && !chest) continue;
-      const medial = 1 - smoothstep(x, .099, .16);
-      this.wallFade.push(smoothstep(x, .004, .059) * smoothstep(y, 1.10, 1.175) *
-        (1 - smoothstep(y, 1.305 + .071 * medial, 1.39 + .06 * medial)));
-      this.armFade.push(smoothstep(y, 1.233, 1.27));
-      this.vertices.push(i);
-      this.blend.push(weight);
-      this.outer.push(smoothstep(x, .145, .205));
-      this.relaxation.push(0);
-      this.baseMask.push(smoothstep(x, .065, .123) * smoothstep(y, 1.25, 1.34) * (1 - smoothstep(y, 1.438, 1.475)));
-      // At the posterior acromion the mesh has long, narrow triangles.
-      // Equal weighting across their diagonals avoids a sharp ridge. Keep
-      // length weighting on the fine axillary folds to preserve the crease.
-      const rear = smoothstep(y, 1.375, 1.425) * (1 - smoothstep(position.getZ(i), .015, .035));
-      this.distancePower.push(-1.75 * (1 - rear));
-      this.axilla.push(smoothstep(1.41 - y, 0, .095));
-    }
-    this.envelope = new ShoulderEnvelope(shoulder, this.sign, geometry, this.vertices, rings);
+    const pair = shoulderCache.get(geometry);
+    const binding = pair?.[this.sign < 0 ? 0 : 1] ?? buildShoulderBinding(geometry, rings, this.sign);
+    this.vertices = binding.vertices;
+    this.blend = binding.blend;
+    this.distancePower = binding.distancePower;
+    this.wallFade = binding.wallFade;
+    this.outer = binding.outer;
+    this.baseMask = binding.baseMask;
+    this.armFade = binding.armFade;
+    this.axilla = binding.axilla;
+    this.relaxation = new Array(this.vertices.length).fill(0);
+    this.envelope = new ShoulderEnvelope(shoulder, this.sign, binding);
   }
 
   private solveCap() {

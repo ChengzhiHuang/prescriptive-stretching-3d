@@ -11,7 +11,7 @@ interface CageExports {
 // Bindings and their cell table must be from the same release. Version
 // asset requests separately from the application bundle on static hosts.
 export async function loadTissueData(url: string, signal?: AbortSignal): Promise<ArrayBuffer> {
-  const response = await fetch(url + '?atlas=5', { signal });
+  const response = await fetch(url + '?atlas=6', { signal });
   if (!response.ok) throw new Error('Anatomy HTTP ' + response.status);
   if (response.body && typeof DecompressionStream !== 'undefined') {
     return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -48,7 +48,8 @@ export class TissueCage {
   /** Decode an already-decompressed cage.bin. */
   static async decode(bytes: ArrayBuffer): Promise<TissueCage> {
     const [magic, version, wasmLength, modelStart] = new Uint32Array(bytes, 0, 4);
-    if (magic !== 0x45474143 || version !== 1 || modelStart !== 16 + wasmLength) {
+    if (magic !== 0x45474143 || (version !== 1 && version !== 2) || modelStart !== 16 + wasmLength ||
+        bytes.byteLength <= modelStart + 288 || (bytes.byteLength - modelStart) % 4 !== 0) {
       throw new Error('Unrecognized tissue cage');
     }
     const { instance } = await WebAssembly.instantiate(bytes.slice(16, modelStart));
@@ -67,7 +68,20 @@ export class TissueCage {
     const pages = Math.ceil((free + reserved - kernel.memory.buffer.byteLength) / 65536);
     if (pages > 0) kernel.memory.grow(pages);
     const buffer = kernel.memory.buffer;
-    new Uint8Array(buffer, start, source.length).set(source);
+    if (version === 1) {
+      new Uint8Array(buffer, start, source.length).set(source);
+    } else {
+      // order_bindings.py groups each byte of the little-endian words so
+      // gzip can compress similar values together. Restore directly into
+      // the kernel once at load time, without a temporary copy per layer.
+      new Uint8Array(buffer, start, 32).set(source.subarray(0, 32));
+      const count = (source.length - 32) / 4;
+      const words = new Uint32Array(buffer, start + 32, count);
+      for (let i = 0, j = 32; i < count; ++i, ++j) {
+        words[i] = source[j] | (source[j + count] << 8) |
+          (source[j + count * 2] << 16) | (source[j + count * 3] << 24);
+      }
+    }
     const pointStart = kernel.initialize(start);
     if (!pointStart) throw new Error('Tissue cage has invalid neutral cells');
     return new TissueCage(kernel, start, n, new Float64Array(buffer, start + 288, nodes * 3),

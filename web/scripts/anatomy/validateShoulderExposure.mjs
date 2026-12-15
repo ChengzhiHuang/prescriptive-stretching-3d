@@ -8,6 +8,7 @@ import { Matrix4, Vector3 } from 'three';
 import { AnatomyAtlas } from '../../src/engine/AnatomyAtlas';
 import { HumanRig, sampleTransition } from '../../src/engine/HumanRig';
 import { ALL_STRETCH_3D_LIST as exercises } from '../../src/data/stretches/index';
+import { posePaths } from '../../src/scripts/posePaths.mjs';
 
 // In the thoracic frame, the same orthographic 300 x 290 mm field is
 // centred on the right shoulder. One sample per mm². Draw both atlas
@@ -18,6 +19,13 @@ const views = {
   side: [-1, 0, 0], front: [-.78, -.05, .7],
 };
 const width = 300, height = 290;
+// Global ceilings measured with this same sweep on 8f7f38a. See
+// docs/九期/旧版肩带投影.json. The smaller overhead set below retains its
+// own, stricter limits. The two sets cover different poses and sides.
+const referencePeaks = {
+  desktop: { maxDeltoidRatio: 6.8948266588756235, largestRecessMM2: 792 },
+  mobile: { maxDeltoidRatio: 7.059613528103673, largestRecessMM2: 793 },
+};
 const point = new Vector3();
 function positions(mesh, inverse) {
   const xyz = new Float32Array(mesh.geometry.attributes.position.count * 3);
@@ -83,6 +91,7 @@ function recessArea(depth) {
 }
 
 function measure(mesh, skin, labels, bones, muscles, side = 1) {
+  assert.ok(mesh.visible && skin.visible, 'Both atlas layers must be visible');
   const results = [];
   for (const direction of Object.values(views)) {
     const z = new Vector3(...direction).normalize();
@@ -91,6 +100,8 @@ function measure(mesh, skin, labels, bones, muscles, side = 1) {
     const depth = new Float32Array(width*height).fill(-Infinity);
     const visible = new Uint8Array(width*height);
     project(mesh, bones, x, y, z, depth, visible, labels);
+    // An empty field (or an unbound label set) cannot pass as coverage.
+    assert.ok(visible.some(Boolean), 'No shoulder bone projected before drawing muscles');
     project(skin, muscles, x, y, z, depth, visible);
     const counts = [0,0,0,0];
     for (const id of visible) counts[id]++;
@@ -114,6 +125,69 @@ function maxEdgeRatio(skin, rest, xyz, deltoids) {
     }
   }
   return max;
+}
+
+// Keep the legacy views for comparison. In the wider sweep the observation
+// frame follows the thorax even when the subject is lying on one side.
+// Neither the active pose nor any camera preset is modified by this test.
+function catalogueViews(rig, atlas, bones, muscles, markBones, muscleRest) {
+  const sides = ['right', 'left'].map((name, i) => {
+    const parts = muscles.parts.filter(([, , segment, muscle]) =>
+      segment === 'arm' && muscle.endsWith('deltoid muscle.' + name[0]));
+    assert.ok(parts.length, 'Missing ' + name + ' deltoid');
+    return { name, sign: i ? -1 : 1, labels: markBones(name), parts };
+  });
+  const result = { paths: 0, frames: 0, views: 0, exposed: [], exercises: [] };
+  const inv = new Matrix4(), thorax = new Matrix4();
+  for (const [index, spec] of exercises.entries()) {
+    const paths = posePaths(spec);
+    const samples = ['setup','stretch','resist','deepen','mistake'].map(key => [key, spec.poses[key]]);
+    for (const [from, to] of paths) {
+      for (const t of to === 'setup' ? [.25, .5, .75] : [.5]) {
+        samples.push([from + '-' + to + '/' + t, sampleTransition(spec, from, to, t)]);
+      }
+    }
+    result.paths += paths.length;
+    const row = { id: index + 1, slug: spec.slug, samples: samples.map(([key]) => key) };
+    for (const { name } of sides) row[name] = { maxDeltoidRatio: 0, largestRecessMM2: 0 };
+    for (const [key, pose] of samples) {
+      assert.ok(pose, spec.slug + '/' + key);
+      rig.applyPose(pose);
+      atlas.update();
+      rig.root.updateMatrixWorld(true);
+      thorax.copy(rig.joints.thoracic.matrixWorld).invert();
+      for (const { name, sign, labels, parts } of sides) {
+        inv.makeTranslation(.145 * sign, -.238, -.005).multiply(thorax);
+        const xyz = positions(muscles.mesh, inv);
+        const ratio = maxEdgeRatio(muscles.mesh, muscleRest, xyz, parts);
+        assert.ok(Number.isFinite(ratio) && ratio > 0, spec.slug + '/' + key + ' invalid deltoid');
+        if (ratio > row[name].maxDeltoidRatio) {
+          row[name].maxDeltoidRatio = ratio;
+          row[name].edgePose = key;
+        }
+        const counts = measure(bones.mesh, muscles.mesh, labels, positions(bones.mesh, inv), xyz, sign);
+        for (const [i, areas] of counts.entries()) {
+          const view = Object.keys(views)[i];
+          if (areas.slice(0, 3).some(Boolean)) {
+            result.exposed.push({ id: row.id, name, key, view, mm2: areas.slice(0, 3) });
+          }
+          if (areas[3] > row[name].largestRecessMM2) {
+            row[name].largestRecessMM2 = areas[3];
+            row[name].recessView = key + '/' + view;
+          }
+          result.views++;
+        }
+      }
+      result.frames++;
+    }
+    result.exercises.push(row);
+    if (row.id % 5 === 0) console.log('Bilateral shoulder projections', row.id, result.views, result.exposed.length);
+  }
+  assert.equal(result.exercises.length, 40);
+  assert.equal(result.paths, 211);
+  assert.equal(result.frames, 493);
+  assert.equal(result.views, result.frames * 10);
+  return result;
 }
 
 const report = {};
@@ -194,15 +268,28 @@ for (const mobile of [false, true]) {
     entryViews[side === 1 ? 'right' : 'left'] = Object.fromEntries(Object.keys(views).map((v,i) => [v, rows[i]]));
   }
   report[lod] = { total, longest, poses, extended, entryViews };
+  if (process.argv.includes('--catalogue')) {
+    report[lod].catalogue = catalogueViews(rig, atlas, bones, muscles, markBones, muscleRest);
+  }
   console.log(lod, '30 views, summed exposed mm² (scapula/humerus/clavicle)', total,
     'maximum deltoid edge ratio', longest.toFixed(2));
   console.log(lod, '45 views by angle, summed mm² (scapula/humerus/clavicle/recess)', byView);
   atlas.dispose();
 }
 globalThis.fetch = old;
-const output = process.argv[2] ?? (process.env.VALIDATION_REPORT_DIR && process.env.VALIDATION_REPORT_DIR + '/exposure.json');
+const output = process.argv.slice(2).find(arg => arg !== '--catalogue') ??
+  (process.env.VALIDATION_REPORT_DIR && process.env.VALIDATION_REPORT_DIR + '/exposure.json');
 if (output) await writeFile(output, JSON.stringify(report, null, 2) + '\n');
-for (const [lod, {total, longest, extended, entryViews}] of Object.entries(report)) {
+for (const [lod, {total, longest, extended, entryViews, catalogue}] of Object.entries(report)) {
+  if (catalogue) {
+    assert.deepEqual(catalogue.exposed, [], lod + ' exposed shoulder bones during playback');
+    for (const row of catalogue.exercises) for (const side of ['right','left']) {
+      for (const [field, limit] of Object.entries(referencePeaks[lod])) {
+        const value = row[side][field];
+        assert.ok(value <= limit, lod + ' ' + row.slug + ' ' + side + ' ' + field + ' ' + value + ' > ' + limit);
+      }
+    }
+  }
   for (const group of [extended.byView, entryViews.left, entryViews.right]) {
     for (const [view, row] of Object.entries(group)) {
       assert.deepEqual(row.slice(0,3), [0,0,0], lod + ' exposed shoulder bone in ' + view);

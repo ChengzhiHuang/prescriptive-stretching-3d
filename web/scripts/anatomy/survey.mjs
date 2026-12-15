@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { execFile, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, readSync, writeSync, openSync, closeSync, unlinkSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
 import { tmpdir } from 'node:os';
 import { parseArgs, promisify } from 'node:util';
 import { gunzipSync } from 'node:zlib';
@@ -13,14 +14,45 @@ import { HumanRig, sampleTransition } from '../../src/engine/HumanRig.ts';
 import { loadHumanSurface } from '../../src/engine/HumanSurface.ts';
 import { ALL_STRETCH_3D_LIST as exercises } from '../../src/data/stretches/index.ts';
 import { posePaths } from '../../src/scripts/posePaths.mjs';
+import { returnSamples } from '../../src/scripts/returnSamples.mjs';
+import { jointGrid } from '../../src/scripts/contourGrid.mjs';
+import { replayFold } from './cage/foldRegression.mjs';
 
 const {values} = parseArgs({options: {
   ids:{type:'string'}, steps:{type:'string', default:'10'}, jobs:{type:'string', default:'3'},
   output:{type:'string', default:'atlas-survey.json'}, lod:{type:'string', default:'both'},
+  breath:{type:'string', default:'0'},
+  jointGrid:{type:'boolean'}, returns:{type:'boolean'}, cases:{type:'boolean'},
   extraFold:{type:'boolean'}, pectoral:{type:'boolean'}, detail:{type:'boolean'}, strict:{type:'boolean'}, baseline:{type:'string'},
 }});
 const steps = Number(values.steps), jobs = Number(values.jobs);
-const ids = values.ids ? values.ids.split(',').map(Number) : exercises.map((_, i) => i+1);
+const breath = Number(values.breath);
+assert.ok(breath >= 0 && breath <= 1, 'Expected --breath in [0,1]');
+// These contacts were missed at the breathing endpoints. Keep the original
+// 1% phase samples and the actual playback ticks, without any mesh indices.
+// Exercise each witness at *both* detail levels, even if only one failed.
+const cases = {
+  5: ['playback/3068', 'playback/3077'],
+  7: ['setup-mistake/57'],
+  // Recheck the deltoid and humerus after changing the proximal arm
+  // profile. Include the original witnesses, both controls and real ticks.
+  8: ['setup-mistake/63', 'setup-mistake/41', 'deepen-setup/99', 'playback/3076'],
+  9: ['resist-deepen/82', 'setup-mistake/34', 'deepen-setup/53', 'playback/2427'],
+  11: ['setup-mistake/51', 'resist-deepen/84', 'playback/3023'],
+  17: ['resist-deepen/85'],
+  20: ['playback/2641'],
+  23: ['resist-deepen/64', 'playback/3002'],
+  24: ['playback/2665'],
+  26: ['setup-mistake/85'],
+  39: ['deepen-setup/40'],
+};
+if (values.cases) {
+  assert.ok(!values.ids && !values.returns && !values.extraFold && !values.jointGrid &&
+    !values.pectoral && !values.baseline && steps===100 && breath===0.5, 'Use validate:atlas-cases for the focused regression');
+  console.log('Focused regression only. The full atlas grids are required separately.');
+}
+const ids = values.cases ? Object.keys(cases).map(Number) :
+  values.ids ? values.ids.split(',').map(Number) : exercises.map((_, i) => i+1);
 assert.ok(Number.isInteger(steps) && steps > 0 && Number.isInteger(jobs) && jobs > 0 && jobs <= 16);
 assert.ok(ids.every(id => Number.isInteger(id) && exercises[id-1]) && ids.length === new Set(ids).size);
 assert.ok(['both','mobile','desktop'].includes(values.lod));
@@ -56,9 +88,11 @@ function boundHand(mesh, first, end) {
   }
 }
 
-function topology(layers) {
+const contactTypes = ['muscleMuscle','muscleBone','boneBone','muscleSkin','boneSkin','muscleSelf','boneSelf'];
+
+function topology(layers, skin) {
   const parts=[], offsets=[0];
-  const faces=new Uint32Array(layers.reduce((size,[mesh]) => size+mesh.geometry.index.count,0));
+  const faces=new Uint32Array(layers.reduce((size,[mesh]) => size+mesh.geometry.index.count,skin.index.count));
   let nv=0, cursor=0;
   for (const [mesh, meta] of layers) {
     const idx=mesh.geometry.index.array;
@@ -91,17 +125,26 @@ function topology(layers) {
     assert.equal(hands.size,2,'Expected tissue labels for both hands in '+meta.layer);
     nv+=start;
   }
+  // Even though the atlas and the skin are drawn in separate modes, a
+  // chord between two vertices of a tissue must stay inside the posed body.
+  parts.push({name:'HumanSurface',segment:'skin'});
+  for (const v of skin.index.array) faces[cursor++]=nv+v;
+  nv+=skin.attributes.position.count;
+  offsets.push(cursor/3);
   assert.equal(cursor,faces.length);
   return {parts, nv, faces, offsets:Uint32Array.from(offsets)};
 }
 
 async function survey(mobile) {
   const files = new Map();
+  const hashes = {};
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
   globalThis.fetch = async url => {
     const requestURL = new URL(url,'https://localhost');
-    assert.equal(requestURL.searchParams.get('atlas'),'5');
+    assert.equal(requestURL.searchParams.get('atlas'),'6');
     url = requestURL.pathname;
     const bytes=readFileSync('public'+url);
+    hashes[url.split('/').at(-1)] = digest(bytes);
     // cage.bin is a binary solver payload without a JSON header.
     const match=/\/(muscle|skeleton)(?:-mobile)?\.bin$/.exec(url);
     if (match) {
@@ -114,38 +157,36 @@ async function survey(mobile) {
   };
   const rig = new HumanRig();
   const file = readFileSync('src/assets/human.glb');
+  hashes['human.glb'] = digest(file);
   rig.attachSurface(await loadHumanSurface(Promise.resolve(file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength))));
+  rig.setBreathing(breath);
   const atlas=new AnatomyAtlas(rig,mobile);
   await atlas.show('muscle',exercises[0]);
   const layers = ['muscle','skeleton'].map(key => [atlas.layers.get(key).mesh,files.get(key)]);
-  const {parts, nv, faces, offsets}=topology(layers);
+  const {parts, nv, faces, offsets}=topology(layers,atlas.surface.geometry);
+  const skin=parts.length-1;
   const nm=files.get('muscle').parts.length;
   const out=new Float32Array(nv*3);
-  const bytes=Buffer.from(out.buffer), prior=Buffer.allocUnsafe(bytes.length);
+  const bytes=Buffer.from(out.buffer);
   const reference = new Map();
   async function check(id) {
     const spec=exercises[id-1], labels=[];
     const paths=id ? posePaths(spec) : [];
-    const file=dir+'/'+id;
-    const fd=openSync(file,'w+');
     const header=Uint32Array.of(nv,faces.length/3,nm,parts.length,0);
-    const start=header.byteLength+offsets.byteLength+faces.byteLength;
-    const lookup=new Map(), slots=[];
-    // Every authored sample still runs through the real rig. Reuse a scan
-    // only after a byte comparison of both fully posed meshes. Offsets
-    // point into this exercise's file to keep memory bounded on long paths.
-    function sameFrame(slot) {
-      let pos=0;
-      while (pos<prior.length) {
-        const n=readSync(fd,prior,pos,prior.length-pos,start+slot*prior.length+pos);
-        assert.ok(n>0);
-        pos+=n;
-      }
-      return bytes.equals(prior);
-    }
-    function record(pose,tag) {
+    const slots=[];
+    let prior, sent=0, returnSamplesWithHolds=0;
+    // Stream complete meshes with backpressure rather than writing several
+    // GB per path to disk. Pose evaluation and snapshotting are synchronous.
+    // Each scanner owns its last snapshot; never yield the shared scratch.
+    function* record(pose,tag,expansion=breath) {
+      // Workers interleave between snapshots. Restore the selected grid
+      // after a different worker sampled a live return.
+      rig.setBreathing(expansion);
       rig.applyPose(pose);
       atlas.update();
+      yield* collect(tag);
+    }
+    function* collect(tag) {
       rig.root.updateMatrixWorld(true);
       assert.ok(layers[0][0].matrixWorld.equals(layers[1][0].matrixWorld), 'Different atlas coordinate frames');
       let base=0;
@@ -153,84 +194,130 @@ async function survey(mobile) {
         deform(mesh,out,base,labels.length);
         base+=3*meta.vertices;
       }
-      const digest=createHash('sha256').update(bytes).digest('hex');
-      let slot=lookup.get(digest);
-      if (slot===undefined || !sameFrame(slot)) {
-        slot=header[4]++;
-        writeFileSync(fd,bytes);
-        lookup.set(digest,slot);
-      }
-      slots.push(slot);
+      // Historical adaptive samples carry their own skin coordinates too.
+      assert.equal(out.length-base,3*atlas.cage.surfaceCount);
+      out.set(atlas.cage.positions.subarray(0,out.length-base),base);
       labels.push(tag);
+      if (prior && bytes.equals(prior)) {
+        slots.push(sent-1);
+        return;
+      }
+      slots.push(sent++);
+      prior=Buffer.from(bytes);
+      yield prior;
     }
-    try {
-      writeFileSync(fd,header);
-      writeFileSync(fd,offsets);
-      writeFileSync(fd,faces);
-      if (!id) record({},'neutral');
+    function* stream() {
+      for (const block of [header,offsets,faces])
+        yield Buffer.from(block.buffer,block.byteOffset,block.byteLength);
+      if (id && values.cases) {
+        for (const label of cases[id]) {
+          const [path, step] = label.split('/');
+          if (path === 'playback') continue;
+          const [a, b] = path.split('-');
+          assert.ok(paths.some(([from,to]) => a===from && b===to), label);
+          yield* record(sampleTransition(spec,a,b,Number(step)/100),label);
+        }
+        if (cases[id].some(label => label.startsWith('playback/'))) {
+          for (const frame of returnSamples(spec)) {
+            const label = 'playback/'+frame.tick;
+            if (cases[id].includes(label)) yield* record(frame.pose,label,frame.breath);
+          }
+        }
+        assert.deepEqual(labels,cases[id],spec.slug);
+        return;
+      }
+      if (!id) yield* record({},'neutral');
       else for (const [a,b] of paths) for (let s=0;s<=steps;s++)
-        record(sampleTransition(spec,a,b,s/steps),a+'-'+b+'/'+s);
+        yield* record(sampleTransition(spec,a,b,s/steps),a+'-'+b+'/'+s);
       assert.equal(labels.length,id?paths.length*(steps+1):1);
       // Keep the normal samples in their original order, then add every
       // missing 1% posture for the unilateral and bilateral chest stretches.
       if (values.pectoral && (id===7 || id===8)) {
         for (const [a,b] of paths) for (let i=1;i<100;i++) {
-          if ((i*steps)%100) record(sampleTransition(spec,a,b,i/100),a+'-'+b+'/'+i+'%');
+          if ((i*steps)%100) yield* record(sampleTransition(spec,a,b,i/100),a+'-'+b+'/'+i+'%');
         }
         assert.ok(labels.length >= paths.length*101);
       }
+      // Add the intervening poses without replacing any of the regular
+      // release samples. Include support, release and mistake paths alike.
+      if (values.jointGrid && jointGrid.includes(id)) {
+        for (const [a,b] of paths) for (let i=1;i<200;i++) {
+          if ((i*steps)%200) yield* record(sampleTransition(spec,a,b,i/200),a+'-'+b+'/'+(i/2)+'%');
+        }
+        assert.ok(labels.length >= paths.length*201);
+      }
       if (id===27 && values.extraFold) {
-        // At 52–58% of the compensated fold a local cell needs a free
-        // midpoint. Exercise the alternate solve on the packaged geometry.
+        // Preserve all seven live samples even on a coarse diagnostic run.
+        // The historical samples separately require the adaptive solver.
         for (let i=52;i<=58;i++) {
-          record(sampleTransition(spec,'setup','mistake',i/100),'setup-mistake/'+i+'%');
-          assert.ok(atlas.cage.midpoint, 'Adaptive cell was not exercised');
+          if (!values.jointGrid && (i*steps)%100) yield* record(sampleTransition(spec,'setup','mistake',i/100),'setup-mistake/'+i+'%');
+        }
+        for (const {name} of replayFold(atlas.cage)) {
+          atlas.updateLayers(atlas.cage, atlas.nodes, atlas.surface);
+          yield* collect(name);
         }
       }
-      assert.equal(writeSync(fd,header,0,header.byteLength,0),header.byteLength);
-    } finally {closeSync(fd);}
-    const {stdout}=await run(scan,id===4 ? [file,'--bones'] : [file],{maxBuffer:128<<20});
-    unlinkSync(file);
+      if (id && values.returns) {
+        for (const frame of returnSamples(spec)) {
+          yield* record(frame.pose,'playback/'+frame.tick,frame.breath);
+          returnSamplesWithHolds++;
+        }
+        assert.ok(returnSamplesWithHolds > 2);
+      }
+    }
+    const child=run(scan,['-','--atlas'],{maxBuffer:128<<20});
+    const [{stdout}]=await Promise.all([child,pipeline(stream(),child.child.stdin)]);
     const unique=stdout.split('-\n');
-    assert.equal(unique.pop(),''); assert.equal(unique.length,header[4]);
+    assert.equal(unique.pop(),''); assert.equal(unique.length,sent);
     // Restore the original frame multiplicity, order and labels before
     // computing means, peaks, per-pair maxima and hand contacts.
     const frames=slots.map(slot => unique[slot]);
-    const row={paths:paths.length,frames:frames.length,scannedFrames:unique.length};
+    const row={paths:values.cases?0:paths.length,frames:frames.length,scannedFrames:unique.length};
+    if (values.cases) {
+      row.labels=labels;
+      row.observations=[];
+    }
+    if (values.returns && steps===100 && breath===0.5) {
+      for (const label of cases[id] ?? []) assert.ok(labels.includes(label),id+' missing '+label);
+    }
+    if (returnSamplesWithHolds) row.returnSamplesWithHolds = returnSamplesWithHolds;
     const handPairs=new Map(), fingerContacts=new Map();
-    const maps=[new Map(),new Map()];
-    for (const [k,type] of ['muscleMuscle','muscleBone'].entries())
+    const maps=contactTypes.map(()=>new Map());
+    for (const type of contactTypes)
       row[type]={meanTriangles:0,peakTriangles:0,peakPairs:0,peakContourMM:0};
     for (const [f,frame] of frames.entries()) {
-      const sums=[[0,0,0],[0,0,0]];
+      const sums=contactTypes.map(()=>[0,0,0]);
       for (const line of frame.trim().split('\n')) {
         if (!line) continue;
         const [i,j,n,mm]=line.split(' ').map(Number), key=i*parts.length+j;
+        assert.ok(Number.isInteger(i) && Number.isInteger(j) && i>=0 && i<=j && i<skin && j<=skin &&
+          Number.isInteger(n) && n>0 && Number.isFinite(mm) && mm>0, 'Malformed BVH contact: '+line);
         if (i<nm && id===4 && parts[i].hand && parts[j].hand && parts[i].hand!==parts[j].hand &&
             (fingerContacts.get(key)?.mm??0)<mm)
           fingerContacts.set(key,{a:parts[i].name,b:parts[j].name,mm,at:labels[f]});
-        if (i>=nm) {
+        if (i>=nm && j<skin && id===4) {
           const a=parts[i], b=parts[j];
           const opposite=a.hand && b.hand && a.hand!==b.hand;
           const wrists=a.segment==='wrist' && b.segment==='wrist' && a.name.includes('left')!==b.name.includes('left');
           if ((opposite || wrists) && (handPairs.get(key)?.mm??0)<mm)
             handPairs.set(key,{a:a.name,b:b.name,mm,at:labels[f]});
-          continue;
         }
-        const kind=Number(j>=nm), map=maps[kind];
+        const kind=i===j ? (i<nm ? 5 : 6) : j===skin ? (i<nm ? 3 : 4) : (i>=nm ? 2 : Number(j>=nm));
+        if (values.cases) row.observations.push({at:labels[f],type:contactTypes[kind],a:parts[i].name,b:parts[j].name,mm,n});
+        const map=maps[kind];
         const sum=sums[kind];
         sum[0]+=n; sum[1]++; sum[2]+=mm;
         if (!id) reference.set(key,mm);
         const prior=map.get(key);
         if (!prior || mm>prior.mm) map.set(key,{a:parts[i].name,b:parts[j].name,mm,neutral:reference.get(key)??0,at:labels[f]});
       }
-      for (const [i,type] of ['muscleMuscle','muscleBone'].entries()) {
+      for (const [i,type] of contactTypes.entries()) {
         const r=row[type], [n,pairs,mm]=sums[i];
         r.meanTriangles+=n; r.peakPairs=Math.max(r.peakPairs,pairs);
         r.peakTriangles=Math.max(r.peakTriangles,n); r.peakContourMM=Math.max(r.peakContourMM,Math.round(mm));
       }
     }
-    for (const [k,type] of ['muscleMuscle','muscleBone'].entries()) {
+    for (const [k,type] of contactTypes.entries()) {
       const r=row[type], entries=[...maps[k].values()].sort((a,b)=>(b.mm-b.neutral)-(a.mm-a.neutral));
       r.meanTriangles=Math.round(r.meanTriangles/frames.length);
       r.distinctPairs=entries.length;
@@ -241,7 +328,7 @@ async function survey(mobile) {
       row.crossHandBones=[...handPairs.values()];
       row.crossHandTissues=[...fingerContacts.values()];
     }
-    console.log(mobile?'mobile':'desktop',id,labels.length,'scanned',unique.length,row.muscleMuscle.peakTriangles,row.muscleBone.peakTriangles);
+    console.log(mobile?'mobile':'desktop',id,labels.length,'scanned',unique.length,...contactTypes.map(t=>row[t].peakTriangles));
     return row;
   }
   const neutral=await check(0), queue=ids.slice(), results={};
@@ -253,16 +340,18 @@ async function survey(mobile) {
   }));
   for (const worker of workers) if(worker.status==='rejected') throw worker.reason;
   atlas.dispose();
-  return {muscles:nm,bones:parts.length-nm,neutral,exercises:results};
+  return {muscles:nm,bones:skin-nm,skinTriangles:faces.length/3-offsets[skin],hashes,neutral,exercises:results};
 }
-const report={steps};
+const report={steps,breath};
+if (values.cases) report.focusedRegression=true;
+if (values.jointGrid) report.jointGrid={ids:jointGrid.filter(id=>ids.includes(id)),steps:200};
 if (values.pectoral) {
   assert.ok(ids.includes(7) && ids.includes(8), 'Include both pectoral stretches');
   report.pectoral={ids:[7,8],steps:100};
 }
 if (values.extraFold) {
   assert.ok(ids.includes(27), 'The additional fold samples require exercise 27');
-  report.extraFold={id:27, path:'setup-mistake', percent:[52,53,54,55,56,57,58]};
+  report.extraFold={id:27, path:'setup-mistake', percent:[52,53,54,55,56,57,58], historicalAdaptiveFrames:7};
 }
 try {
   execFileSync(process.env.CXX || 'c++',['-std=c++17','-O3','scripts/anatomy/intersections.cpp','-o',scan]);
@@ -286,8 +375,8 @@ if (baseline || values.strict) {
     const ref=id ? baseline?.[lod]?.exercises[id] : baseline?.[lod]?.neutral;
     const row=id ? report[lod].exercises[id] : report[lod].neutral;
     if (baseline) assert.equal(ref?.frames,row.frames);
-    for (const type of ['muscleMuscle','muscleBone']) for (const stat of ['peakTriangles','peakPairs','peakContourMM']) {
-      const limit=values.strict ? 0 : ref[type][stat];
+    for (const type of contactTypes) for (const stat of ['peakTriangles','peakPairs','peakContourMM']) {
+      const limit=values.strict ? 0 : (ref[type]?.[stat] ?? 0);
       if (row[type][stat]>limit) errors.push([lod,id||'neutral',type,stat,row[type][stat],limit].join(' '));
     }
   }

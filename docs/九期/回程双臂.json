@@ -1,0 +1,7176 @@
+{
+  "fps": 60,
+  "limitsMM": {
+    "minimum": {
+      "height": 25,
+      "minDiameter": 78,
+      "minRoot": 60
+    },
+    "maximum": {
+      "bulge": 19,
+      "hollow": 9,
+      "maxDiameter": 116,
+      "jump": 6,
+      "localBulge": 6,
+      "localHollow": 6
+    }
+  },
+  "method": "Posed lateral deltoid projected perpendicular to each humerus. Relief along a 40 to 170 mm chord and sliding 40 mm chords. Full closed diameter at 100 mm. Minimum support width across all orientations at 0 to 60 mm in 10 mm steps. Jumps between consecutive 60 Hz playback frames, including both adjacent holds.",
+  "distancesMM": [
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160,
+    170,
+    180
+  ],
+  "paths": 40,
+  "poses": 3185,
+  "armSamples": 6370,
+  "failedArmSamples": 0,
+  "summary": {
+    "correct": {
+      "minDiameter": {
+        "failures": 0,
+        "mm": 79.18516547260133,
+        "atMM": 100,
+        "at": {
+          "id": 9,
+          "side": "R",
+          "from": "deepen",
+          "to": "setup",
+          "tick": 2453,
+          "breath": 0.9970281691112339
+        }
+      },
+      "maxDiameter": {
+        "failures": 0,
+        "mm": 107.71715104999747,
+        "atMM": 100,
+        "at": {
+          "id": 17,
+          "side": "L",
+          "from": "deepen",
+          "to": "setup",
+          "tick": 3041,
+          "breath": 0.9660039346417746
+        }
+      },
+      "height": {
+        "failures": 0,
+        "mm": 33.80452050794246,
+        "atMM": 40,
+        "at": {
+          "id": 7,
+          "side": "R",
+          "from": "deepen",
+          "to": "setup",
+          "tick": 3019,
+          "breath": 0.9970281691110487
+        }
+      },
+      "bulge": {
+        "failures": 0,
+        "mm": 18.073213495129046,
+        "atMM": 90,
+        "at": {
+          "id": 7,
+          "side": "R",
+          "from": "deepen",
+          "to": "setup",
+          "tick": 3024,
+          "breath": 1
+        }
+      },
+      "hollow": {
+        "failures": 0,
+        "mm": 2.6863146350532148,
+        "atMM": 110,
+        "at": {
+          "id": 14,
+          "side": "R",
+          "from": "deepen",
+          "to": "setup",
+          "tick": 2680,
+          "breath": 0.6710100716620728
+        }
+      },
+      "jump": {
+        "failures": 0,
+        "mm": 3.767814813736109,
+        "atMM": 130,
+        "at": {
+          "id": 5,
+          "side": "L",
+          "from": "deepen",
+          "to": "setup",
+          "tick": 3118,
+          "breath": 0.2691256933834507
+        }
+      },
+      "localBulge": {
+        "failures": 0,
+        "mm": 5.592719885452453,
+        "atMM": 140,
+        "at": {
+          "id": 19,
+          "side": "R",
+          "from": "deepen",
+          "to": "setup",
+          "tick": 3013,
+          "breath": 0.9856710349063879
+        }
+      },
+      "localHollow": {
+        "failures": 0,
+        "mm": 2.911207976486537,
+        "atMM": 160,
+        "at": {
+          "id": 38,
+          "side": "R",
+          "from": "deepen",
+          "to": "setup",
+          "tick": 3000,
+          "breath": 0.9330127018917144
+        }
+      },
+      "minRoot": {
+        "failures": 0,
+        "mm": 61.385598435397604,
+        "atMM": 30,
+        "at": {
+          "id": 13,
+          "side": "L",
+          "from": "deepen",
+          "to": "setup",
+          "tick": 3000,
+          "breath": 0.9330127018917144
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 83.6933986670818,
+            "atMM": 100,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 83.94337749599674,
+            "atMM": 100,
+            "at": {
+              "tick": 2775,
+              "breath": 0.8296729075506912
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.453412564933956,
+            "atMM": 180,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.286927873165403,
+            "atMM": 80,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.025335414180467808,
+            "atMM": 130,
+            "at": {
+              "tick": 2743,
+              "breath": 0.9941807552340105
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.5628479283034693,
+            "atMM": 80,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.0310385983568509,
+            "atMM": 110,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 77.65412550030078,
+            "atMM": 50,
+            "at": {
+              "tick": 2773,
+              "breath": 0.845756527891768
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 90.08551799427639,
+            "atMM": 100,
+            "at": {
+              "tick": 2776,
+              "breath": 0.8213938048439404
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 107.29337414608928,
+            "atMM": 100,
+            "at": {
+              "tick": 2742,
+              "breath": 0.9957224306870166
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.67437390631648,
+            "atMM": 180,
+            "at": {
+              "tick": 2751,
+              "breath": 0.9734650647478296
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.547181859907433,
+            "atMM": 90,
+            "at": {
+              "tick": 2757,
+              "breath": 0.9484363707667272
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 3.322169661886633,
+            "atMM": 130,
+            "at": {
+              "tick": 2751,
+              "breath": 0.9734650647478296
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.543229084349221,
+            "atMM": 60,
+            "at": {
+              "tick": 2746,
+              "breath": 0.9881480035601524
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.102329087152988,
+            "atMM": 120,
+            "at": {
+              "tick": 2707,
+              "breath": 0.9032223021332509
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 73.85764424999871,
+            "atMM": 60,
+            "at": {
+              "tick": 2738,
+              "breath": 0.999524110790966
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 2,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 84.48447716858777,
+            "atMM": 100,
+            "at": {
+              "tick": 3036,
+              "breath": 0.9829629131448032
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 84.74527290128394,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.11502419936055,
+            "atMM": 180,
+            "at": {
+              "tick": 3037,
+              "breath": 0.9800249271932538
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.748762257388336,
+            "atMM": 130,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.2915601932743783,
+            "atMM": 50,
+            "at": {
+              "tick": 3037,
+              "breath": 0.9800249271932538
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.625312241752958,
+            "atMM": 150,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.5516059584159407,
+            "atMM": 100,
+            "at": {
+              "tick": 3045,
+              "breath": 0.9484363707668058
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 82.2685198289328,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 84.57816184121424,
+            "atMM": 100,
+            "at": {
+              "tick": 3001,
+              "breath": 0.9383633778532672
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 84.8454210288914,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.26586311922085,
+            "atMM": 180,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 10.060320017329943,
+            "atMM": 130,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.010926818295594387,
+            "atMM": 150,
+            "at": {
+              "tick": 3001,
+              "breath": 0.9383633778532672
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.9676920906030517,
+            "atMM": 150,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.7418619904722021,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 166.41364903390314,
+            "atMM": 0,
+            "at": {
+              "tick": 3001,
+              "breath": 0.9383633778532672
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 3,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 84.63457199046853,
+            "atMM": 100,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 88.77749967764562,
+            "atMM": 100,
+            "at": {
+              "tick": 2775,
+              "breath": 0.8296729075506912
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.39272904149797,
+            "atMM": 180,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.224122897599742,
+            "atMM": 80,
+            "at": {
+              "tick": 2776,
+              "breath": 0.8213938048439404
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.12282702596822048,
+            "atMM": 40,
+            "at": {
+              "tick": 2753,
+              "breath": 0.9660039346417102
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.521218500140769,
+            "atMM": 70,
+            "at": {
+              "tick": 2776,
+              "breath": 0.8213938048439404
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.885780673697262,
+            "atMM": 130,
+            "at": {
+              "tick": 2740,
+              "breath": 0.9980973490459475
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 77.60359847833985,
+            "atMM": 50,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.87480328140798,
+            "atMM": 100,
+            "at": {
+              "tick": 2775,
+              "breath": 0.8296729075506912
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 107.28919560911058,
+            "atMM": 100,
+            "at": {
+              "tick": 2740,
+              "breath": 0.9980973490459475
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.99698037172722,
+            "atMM": 180,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.526483762123895,
+            "atMM": 90,
+            "at": {
+              "tick": 2755,
+              "breath": 0.9576557395600707
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2700,
+              "breath": 0.8535533905926849
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 3.380682070426886,
+            "atMM": 130,
+            "at": {
+              "tick": 2749,
+              "breath": 0.9800249271932051
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.531877344472491,
+            "atMM": 60,
+            "at": {
+              "tick": 2744,
+              "breath": 0.9924038765062524
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.1278355714528843,
+            "atMM": 120,
+            "at": {
+              "tick": 2713,
+              "breath": 0.9383633778533509
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 73.22183655416562,
+            "atMM": 60,
+            "at": {
+              "tick": 2730,
+              "breath": 0.9957224306867947
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 4,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 91.54462707052335,
+            "atMM": 100,
+            "at": {
+              "tick": 2716,
+              "breath": 0.9531538935179729
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 96.16093981739432,
+            "atMM": 100,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.86177506415379,
+            "atMM": 180,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.781893734459118,
+            "atMM": 80,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.24597177581124896,
+            "atMM": 80,
+            "at": {
+              "tick": 2679,
+              "breath": 0.6607197326508152
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.7315874787752676,
+            "atMM": 70,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.44267288723150244,
+            "atMM": 150,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 69.56683182092964,
+            "atMM": 50,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 91.48969559065607,
+            "atMM": 100,
+            "at": {
+              "tick": 2716,
+              "breath": 0.9531538935179729
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 94.11473812480823,
+            "atMM": 100,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.864987187304514,
+            "atMM": 180,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.82179240967335,
+            "atMM": 80,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.20825047755456438,
+            "atMM": 90,
+            "at": {
+              "tick": 2688,
+              "breath": 0.7499999999992935
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.7443911855767738,
+            "atMM": 70,
+            "at": {
+              "tick": 2687,
+              "breath": 0.7404943844589803
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.44311521237433027,
+            "atMM": 150,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 69.64975516595277,
+            "atMM": 50,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 5,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 84.45534728395717,
+            "atMM": 100,
+            "at": {
+              "tick": 3060,
+              "breath": 0.853553390594018
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 85.09765845054459,
+            "atMM": 100,
+            "at": {
+              "tick": 3136,
+              "breath": 0.11697777844122181
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.84236703447196,
+            "atMM": 180,
+            "at": {
+              "tick": 3060,
+              "breath": 0.853553390594018
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.22681123405814,
+            "atMM": 80,
+            "at": {
+              "tick": 3060,
+              "breath": 0.853553390594018
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3060,
+              "breath": 0.853553390594018
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.01840468492221703,
+            "atMM": 180,
+            "at": {
+              "tick": 3096,
+              "breath": 0.5000000000010751
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.4688316602787808,
+            "atMM": 80,
+            "at": {
+              "tick": 3060,
+              "breath": 0.853553390594018
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.9511420013905934,
+            "atMM": 110,
+            "at": {
+              "tick": 3060,
+              "breath": 0.853553390594018
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 77.28186593565273,
+            "atMM": 50,
+            "at": {
+              "tick": 3136,
+              "breath": 0.11697777844122181
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 91.88990542244353,
+            "atMM": 100,
+            "at": {
+              "tick": 3136,
+              "breath": 0.11697777844122181
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 105.86337470601283,
+            "atMM": 100,
+            "at": {
+              "tick": 3112,
+              "breath": 0.32898992833818613
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.9785399989767,
+            "atMM": 180,
+            "at": {
+              "tick": 3116,
+              "breath": 0.2886908691306418
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 14.146965209092897,
+            "atMM": 90,
+            "at": {
+              "tick": 3122,
+              "breath": 0.231350195827509
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.05490168691842712,
+            "atMM": 150,
+            "at": {
+              "tick": 3074,
+              "breath": 0.7308743066184565
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 3.767814813736109,
+            "atMM": 130,
+            "at": {
+              "tick": 3118,
+              "breath": 0.2691256933834507
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.6513789914976513,
+            "atMM": 60,
+            "at": {
+              "tick": 3114,
+              "breath": 0.30865828381846216
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.0472849753235067,
+            "atMM": 120,
+            "at": {
+              "tick": 3113,
+              "breath": 0.3187809808591632
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 71.40727564008775,
+            "atMM": 50,
+            "at": {
+              "tick": 3099,
+              "breath": 0.46729843538600024
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 6,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 99.62600988692802,
+            "atMM": 100,
+            "at": {
+              "tick": 3024,
+              "breath": 1
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 104.97714164022209,
+            "atMM": 100,
+            "at": {
+              "tick": 3021,
+              "breath": 0.9989294616192348
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.689547058685875,
+            "atMM": 180,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 7.614097349883025,
+            "atMM": 70,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.04454112807122357,
+            "atMM": 120,
+            "at": {
+              "tick": 3050,
+              "breath": 0.9216957229070052
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 1.4135325639604517,
+            "atMM": 100,
+            "at": {
+              "tick": 3023,
+              "breath": 0.9998810135399321
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.3690541888478265,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.195881064422828,
+            "atMM": 120,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 74.98120036790068,
+            "atMM": 50,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 93.30165198987848,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 106.37470931987608,
+            "atMM": 100,
+            "at": {
+              "tick": 3052,
+              "breath": 0.9095760221450944
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.946943330774495,
+            "atMM": 180,
+            "at": {
+              "tick": 3021,
+              "breath": 0.9989294616192348
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 14.13623657070928,
+            "atMM": 90,
+            "at": {
+              "tick": 3063,
+              "breath": 0.8296729075508249
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 3.4683972528408162,
+            "atMM": 130,
+            "at": {
+              "tick": 3058,
+              "breath": 0.8686386684057703
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.6300335994569366,
+            "atMM": 60,
+            "at": {
+              "tick": 3055,
+              "breath": 0.8899422415470979
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.0413731391668577,
+            "atMM": 120,
+            "at": {
+              "tick": 3053,
+              "breath": 0.9032223021343595
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 70.89502779983651,
+            "atMM": 50,
+            "at": {
+              "tick": 3038,
+              "breath": 0.9768584753744252
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 7,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 88.5579593725379,
+            "atMM": 100,
+            "at": {
+              "tick": 3038,
+              "breath": 0.9768584753744252
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 102.07928754596381,
+            "atMM": 100,
+            "at": {
+              "tick": 3009,
+              "breath": 0.9734650647472247
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 33.80452050794246,
+            "atMM": 40,
+            "at": {
+              "tick": 3019,
+              "breath": 0.9970281691110487
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 18.073213495129046,
+            "atMM": 90,
+            "at": {
+              "tick": 3024,
+              "breath": 1
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 3.1699037996285924,
+            "atMM": 100,
+            "at": {
+              "tick": 3025,
+              "breath": 0.999881013539977
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 4.0456298992264905,
+            "atMM": 80,
+            "at": {
+              "tick": 3030,
+              "breath": 0.9957224306870394
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.9523505719139607,
+            "atMM": 120,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 63.661810010791264,
+            "atMM": 10,
+            "at": {
+              "tick": 3031,
+              "breath": 0.994180755234038
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.63261629607817,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 89.88106867605785,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.348982678338224,
+            "atMM": 180,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.395645090236421,
+            "atMM": 80,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.016039059688814916,
+            "atMM": 110,
+            "at": {
+              "tick": 3036,
+              "breath": 0.9829629131448032
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.6682634308504873,
+            "atMM": 70,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.6155122072698802,
+            "atMM": 130,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 166.92883748019102,
+            "atMM": 0,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 8,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 82.74847442733746,
+            "atMM": 100,
+            "at": {
+              "tick": 3033,
+              "breath": 0.9903926402018168
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 88.11608233395745,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.95190190194516,
+            "atMM": 180,
+            "at": {
+              "tick": 3019,
+              "breath": 0.9970281691110487
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.984298748865797,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.7924016156104159,
+            "atMM": 50,
+            "at": {
+              "tick": 3011,
+              "breath": 0.9800249271926795
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.4518480402714644,
+            "atMM": 40,
+            "at": {
+              "tick": 3029,
+              "breath": 0.9970281691112722
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 1.9737599584097865,
+            "atMM": 90,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 2.4362441213709474,
+            "atMM": 60,
+            "at": {
+              "tick": 3010,
+              "breath": 0.976858475373808
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 67.68930791307007,
+            "atMM": 20,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 82.74822235758757,
+            "atMM": 100,
+            "at": {
+              "tick": 3033,
+              "breath": 0.9903926402018168
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 88.11488553396813,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.95151659964124,
+            "atMM": 180,
+            "at": {
+              "tick": 3019,
+              "breath": 0.9970281691110487
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.982526600421785,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.7908570779298927,
+            "atMM": 50,
+            "at": {
+              "tick": 3011,
+              "breath": 0.9800249271926795
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.4520835951502704,
+            "atMM": 40,
+            "at": {
+              "tick": 3029,
+              "breath": 0.9970281691112722
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 1.9738627446180743,
+            "atMM": 90,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 2.43547935427992,
+            "atMM": 60,
+            "at": {
+              "tick": 3010,
+              "breath": 0.976858475373808
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 67.69205563334224,
+            "atMM": 20,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 9,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 79.18516547260133,
+            "atMM": 100,
+            "at": {
+              "tick": 2453,
+              "breath": 0.9970281691112339
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 83.87108371584506,
+            "atMM": 100,
+            "at": {
+              "tick": 2400,
+              "breath": 0.7499999999994412
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.483214400932276,
+            "atMM": 40,
+            "at": {
+              "tick": 2466,
+              "breath": 0.9619397662559057
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 14.927517401320195,
+            "atMM": 80,
+            "at": {
+              "tick": 2465,
+              "breath": 0.9660039346416482
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.3393101458457295,
+            "atMM": 50,
+            "at": {
+              "tick": 2400,
+              "breath": 0.7499999999994412
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.8205339763851214,
+            "atMM": 40,
+            "at": {
+              "tick": 2456,
+              "breath": 0.9924038765062226
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 4.321046842358051,
+            "atMM": 70,
+            "at": {
+              "tick": 2465,
+              "breath": 0.9660039346416482
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.793830113092426,
+            "atMM": 130,
+            "at": {
+              "tick": 2451,
+              "breath": 0.9989294616193463
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 62.284385070018196,
+            "atMM": 20,
+            "at": {
+              "tick": 2465,
+              "breath": 0.9660039346416482
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.63259999920089,
+            "atMM": 100,
+            "at": {
+              "tick": 2476,
+              "breath": 0.9095760221448945
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 89.91296709239347,
+            "atMM": 100,
+            "at": {
+              "tick": 2400,
+              "breath": 0.7499999999994412
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.38033748697665,
+            "atMM": 180,
+            "at": {
+              "tick": 2400,
+              "breath": 0.7499999999994412
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.304303200513672,
+            "atMM": 80,
+            "at": {
+              "tick": 2400,
+              "breath": 0.7499999999994412
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2400,
+              "breath": 0.7499999999994412
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.01371866593200366,
+            "atMM": 110,
+            "at": {
+              "tick": 2437,
+              "breath": 0.9856710349064715
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.6437339453724604,
+            "atMM": 70,
+            "at": {
+              "tick": 2400,
+              "breath": 0.7499999999994412
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.6156549157422759,
+            "atMM": 130,
+            "at": {
+              "tick": 2475,
+              "breath": 0.9157348061516597
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 170.10331903868686,
+            "atMM": 0,
+            "at": {
+              "tick": 2475,
+              "breath": 0.9157348061516597
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 10,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 84.23822866593608,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 92.11408840870877,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.83438085633631,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.970683353538028,
+            "atMM": 80,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.47930997910786743,
+            "atMM": 160,
+            "at": {
+              "tick": 3037,
+              "breath": 0.9800249271932538
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.27017238505323604,
+            "atMM": 100,
+            "at": {
+              "tick": 3030,
+              "breath": 0.9957224306870394
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.0414497280594333,
+            "atMM": 70,
+            "at": {
+              "tick": 3011,
+              "breath": 0.9800249271926795
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.576919290222115,
+            "atMM": 110,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 219.60679227792636,
+            "atMM": 60,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 84.23818301649861,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 92.11311645551874,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.834392921178036,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.968640608007831,
+            "atMM": 80,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.47933784049866546,
+            "atMM": 160,
+            "at": {
+              "tick": 3037,
+              "breath": 0.9800249271932538
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.270189508331832,
+            "atMM": 100,
+            "at": {
+              "tick": 3030,
+              "breath": 0.9957224306870394
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.049079146258862,
+            "atMM": 70,
+            "at": {
+              "tick": 3006,
+              "breath": 0.9619397662552522
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.5769055062992763,
+            "atMM": 110,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 219.60674880941457,
+            "atMM": 60,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 11,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 91.2655639669297,
+            "atMM": 100,
+            "at": {
+              "tick": 3055,
+              "breath": 0.8899422415470979
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 100.18360290344371,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.5129931517937,
+            "atMM": 180,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 11.49762361638534,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.3769521357198826,
+            "atMM": 40,
+            "at": {
+              "tick": 3036,
+              "breath": 0.9829629131448032
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.3049246147838645,
+            "atMM": 60,
+            "at": {
+              "tick": 3025,
+              "breath": 0.999881013539977
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2023116467004655,
+            "atMM": 140,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 80.76208260068803,
+            "atMM": 60,
+            "at": {
+              "tick": 3054,
+              "breath": 0.8966766701462552
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 86.3536518640177,
+            "atMM": 100,
+            "at": {
+              "tick": 3052,
+              "breath": 0.9095760221450944
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 86.67793157193651,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.68516541240376,
+            "atMM": 180,
+            "at": {
+              "tick": 3036,
+              "breath": 0.9829629131448032
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 14.021405190596028,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.05883040621613134,
+            "atMM": 120,
+            "at": {
+              "tick": 3037,
+              "breath": 0.9800249271932538
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.2176384704875787,
+            "atMM": 80,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.1595045358295835,
+            "atMM": 160,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 168.47261973765293,
+            "atMM": 0,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 12,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 87.38952975084749,
+            "atMM": 100,
+            "at": {
+              "tick": 3052,
+              "breath": 0.9095760221450944
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 88.40010419407474,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.58157788173951,
+            "atMM": 180,
+            "at": {
+              "tick": 3066,
+              "breath": 0.8043807145051992
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.434230692838433,
+            "atMM": 90,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.3172889390225748,
+            "atMM": 120,
+            "at": {
+              "tick": 3048,
+              "breath": 0.9330127018927405
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.856674934539946,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2819313505889198,
+            "atMM": 160,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 83.48715228011594,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 86.62663867805983,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 88.78931303566344,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 39.3455573304217,
+            "atMM": 40,
+            "at": {
+              "tick": 3001,
+              "breath": 0.9383633778532672
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.323990596443792,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.06800503139673708,
+            "atMM": 60,
+            "at": {
+              "tick": 3038,
+              "breath": 0.9768584753744252
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 1.7067010164910315,
+            "atMM": 80,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.8283731235784089,
+            "atMM": 140,
+            "at": {
+              "tick": 3030,
+              "breath": 0.9957224306870394
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 87.55601152635427,
+            "atMM": 60,
+            "at": {
+              "tick": 3001,
+              "breath": 0.9383633778532672
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 13,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 98.4228621089699,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 99.39373347492136,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 49.72289569020301,
+            "atMM": 40,
+            "at": {
+              "tick": 3059,
+              "breath": 0.8611819810306042
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 4.876407123905423,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.9797636634502425,
+            "atMM": 140,
+            "at": {
+              "tick": 3055,
+              "breath": 0.8899422415470979
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.33860042600610996,
+            "atMM": 130,
+            "at": {
+              "tick": 3041,
+              "breath": 0.9660039346417746
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.0167052253895648,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.087293969374187,
+            "atMM": 110,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 63.548429362257075,
+            "atMM": 30,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 96.71460788436818,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 100.90280672953452,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.28992366121882,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 7.2042443221863195,
+            "atMM": 60,
+            "at": {
+              "tick": 3001,
+              "breath": 0.9383633778532672
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.6721344816564212,
+            "atMM": 40,
+            "at": {
+              "tick": 3013,
+              "breath": 0.9856710349063879
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.9956484484142862,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 2.2534182767977313,
+            "atMM": 110,
+            "at": {
+              "tick": 3045,
+              "breath": 0.9484363707668058
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 61.385598435397604,
+            "atMM": 30,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 14,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 97.7391491595657,
+            "atMM": 100,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 99.60179480491823,
+            "atMM": 100,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 48.29042260732738,
+            "atMM": 110,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 5.275987853580425,
+            "atMM": 70,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 2.6863146350532148,
+            "atMM": 110,
+            "at": {
+              "tick": 2680,
+              "breath": 0.6710100716620728
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.030408659051580855,
+            "atMM": 140,
+            "at": {
+              "tick": 2679,
+              "breath": 0.6607197326508152
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.2965274943943967,
+            "atMM": 60,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 2.312428955437305,
+            "atMM": 110,
+            "at": {
+              "tick": 2680,
+              "breath": 0.6710100716620728
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 62.898708430941056,
+            "atMM": 30,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 90.28929512460849,
+            "atMM": 100,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 90.71461172399901,
+            "atMM": 100,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.924053288277214,
+            "atMM": 180,
+            "at": {
+              "tick": 2684,
+              "breath": 0.7113091308696143
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 10.595798757218269,
+            "atMM": 80,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.04328317159755812,
+            "atMM": 90,
+            "at": {
+              "tick": 2689,
+              "breath": 0.7593866290795646
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.798268807069732,
+            "atMM": 70,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.699119555314752,
+            "atMM": 160,
+            "at": {
+              "tick": 2680,
+              "breath": 0.6710100716620728
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 97.85914107667821,
+            "atMM": 60,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 15,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 92.55111358180834,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 98.86258198561701,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 39.86742978207613,
+            "atMM": 180,
+            "at": {
+              "tick": 3035,
+              "breath": 0.9856710349068757
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.099001419518949,
+            "atMM": 90,
+            "at": {
+              "tick": 3031,
+              "breath": 0.994180755234038
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.15635367790792998,
+            "atMM": 150,
+            "at": {
+              "tick": 3046,
+              "breath": 0.9435054165895904
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 4.385270828577994,
+            "atMM": 150,
+            "at": {
+              "tick": 3070,
+              "breath": 0.7686498041743045
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.1235524139305042,
+            "atMM": 110,
+            "at": {
+              "tick": 3020,
+              "breath": 0.9980973490457832
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 91.49166767822392,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 94.60641710128124,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 95.1170288870124,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.806378725657055,
+            "atMM": 180,
+            "at": {
+              "tick": 3038,
+              "breath": 0.9768584753744252
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 11.267960297007392,
+            "atMM": 80,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.02303052994121657,
+            "atMM": 70,
+            "at": {
+              "tick": 3063,
+              "breath": 0.8296729075508249
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.225414465425665,
+            "atMM": 70,
+            "at": {
+              "tick": 3020,
+              "breath": 0.9980973490457832
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.4399665578910188,
+            "atMM": 160,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 176.2325030154519,
+            "atMM": 0,
+            "at": {
+              "tick": 3068,
+              "breath": 0.7867882181763868
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 16,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 81.87146104995392,
+            "atMM": 100,
+            "at": {
+              "tick": 2716,
+              "breath": 0.9531538935179729
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 82.98292750212543,
+            "atMM": 100,
+            "at": {
+              "tick": 2666,
+              "breath": 0.5218096936818651
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.32563026450503,
+            "atMM": 140,
+            "at": {
+              "tick": 2695,
+              "breath": 0.8129617360913906
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 7.673484750780176,
+            "atMM": 80,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 2.4943341843507127,
+            "atMM": 140,
+            "at": {
+              "tick": 2694,
+              "breath": 0.8043807145037091
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.10441121105132112,
+            "atMM": 110,
+            "at": {
+              "tick": 2672,
+              "breath": 0.5868240888326723
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.0954456542233757,
+            "atMM": 70,
+            "at": {
+              "tick": 2708,
+              "breath": 0.9095760221440212
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 2.0396501835695275,
+            "atMM": 130,
+            "at": {
+              "tick": 2668,
+              "breath": 0.5435778713730316
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 88.31740201580462,
+            "atMM": 60,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.63542145177581,
+            "atMM": 100,
+            "at": {
+              "tick": 2712,
+              "breath": 0.9330127018918033
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 89.63542277807694,
+            "atMM": 100,
+            "at": {
+              "tick": 2645,
+              "breath": 0.2986266550699085
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.44857849983764,
+            "atMM": 180,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.791868227438094,
+            "atMM": 80,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.000024567820709364696,
+            "atMM": 150,
+            "at": {
+              "tick": 2664,
+              "breath": 0.4999999999992004
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.548280113189797,
+            "atMM": 70,
+            "at": {
+              "tick": 2666,
+              "breath": 0.5218096936818651
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.6154036003135204,
+            "atMM": 130,
+            "at": {
+              "tick": 2716,
+              "breath": 0.9531538935179729
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 168.36817919347425,
+            "atMM": 0,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 17,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 96.7049200016574,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 100.00111736357549,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 35.13144567145325,
+            "atMM": 180,
+            "at": {
+              "tick": 3002,
+              "breath": 0.9435054165886427
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 7.073070812572546,
+            "atMM": 70,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.6668252031508501,
+            "atMM": 70,
+            "at": {
+              "tick": 3002,
+              "breath": 0.9435054165886427
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.23804878402553,
+            "atMM": 160,
+            "at": {
+              "tick": 3070,
+              "breath": 0.7686498041743045
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 2.0177438613129155,
+            "atMM": 110,
+            "at": {
+              "tick": 3043,
+              "breath": 0.9576557395601423
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 64.52265431854406,
+            "atMM": 40,
+            "at": {
+              "tick": 3002,
+              "breath": 0.9435054165886427
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 101.00398332887556,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 107.71715104999747,
+            "atMM": 100,
+            "at": {
+              "tick": 3041,
+              "breath": 0.9660039346417746
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.8685918536933,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 6.1728682256472,
+            "atMM": 90,
+            "at": {
+              "tick": 3054,
+              "breath": 0.8966766701462552
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.9892597709752664,
+            "atMM": 100,
+            "at": {
+              "tick": 3039,
+              "breath": 0.9734650647478866
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.1042069265143013,
+            "atMM": 60,
+            "at": {
+              "tick": 3054,
+              "breath": 0.8966766701462552
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.7741270557512792,
+            "atMM": 120,
+            "at": {
+              "tick": 3030,
+              "breath": 0.9957224306870394
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 72.98226698429802,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 18,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 99.30889499526472,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 101.41513357210343,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 44.239112344063905,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 12.278511531497053,
+            "atMM": 140,
+            "at": {
+              "tick": 3037,
+              "breath": 0.9800249271932538
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.1725362495332945,
+            "atMM": 180,
+            "at": {
+              "tick": 3039,
+              "breath": 0.9734650647478866
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 5.534391125950101,
+            "atMM": 140,
+            "at": {
+              "tick": 3012,
+              "breath": 0.9829629131442702
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.9487952115931364,
+            "atMM": 120,
+            "at": {
+              "tick": 3012,
+              "breath": 0.9829629131442702
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 81.74972825372598,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.38368015175058,
+            "atMM": 100,
+            "at": {
+              "tick": 3047,
+              "breath": 0.9383633778542577
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 104.24590811470156,
+            "atMM": 100,
+            "at": {
+              "tick": 3057,
+              "breath": 0.8759199037401786
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.30741236776247,
+            "atMM": 180,
+            "at": {
+              "tick": 3042,
+              "breath": 0.9619397662560405
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 10.555151604653993,
+            "atMM": 90,
+            "at": {
+              "tick": 3032,
+              "breath": 0.9924038765062833
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 1.7397044532660786,
+            "atMM": 180,
+            "at": {
+              "tick": 3056,
+              "breath": 0.8830222215601649
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 4.807841451489082,
+            "atMM": 140,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 2.7833071433553442,
+            "atMM": 160,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 74.21132015957065,
+            "atMM": 0,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 19,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 99.44518693182263,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 100.99229765526294,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.66288428302932,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.04076307285807,
+            "atMM": 140,
+            "at": {
+              "tick": 3039,
+              "breath": 0.9734650647478866
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.13459018270126677,
+            "atMM": 180,
+            "at": {
+              "tick": 3039,
+              "breath": 0.9734650647478866
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 5.592719885452453,
+            "atMM": 140,
+            "at": {
+              "tick": 3013,
+              "breath": 0.9856710349063879
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.9619844477485273,
+            "atMM": 120,
+            "at": {
+              "tick": 3013,
+              "breath": 0.9856710349063879
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 82.47808146958266,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 92.65032124453882,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 97.5418321362036,
+            "atMM": 100,
+            "at": {
+              "tick": 3047,
+              "breath": 0.9383633778542577
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.91608074566253,
+            "atMM": 180,
+            "at": {
+              "tick": 3024,
+              "breath": 1
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.921350752728479,
+            "atMM": 90,
+            "at": {
+              "tick": 3029,
+              "breath": 0.9970281691112722
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.2997148495980113,
+            "atMM": 50,
+            "at": {
+              "tick": 3035,
+              "breath": 0.9856710349068757
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.1664723361319957,
+            "atMM": 150,
+            "at": {
+              "tick": 3067,
+              "breath": 0.7956548241826398
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.9031023820871624,
+            "atMM": 160,
+            "at": {
+              "tick": 3021,
+              "breath": 0.9989294616192348
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 144.95678272708295,
+            "atMM": 0,
+            "at": {
+              "tick": 3032,
+              "breath": 0.9924038765062833
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 20,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 88.06533519234361,
+            "atMM": 100,
+            "at": {
+              "tick": 2646,
+              "breath": 0.30865828381672683
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 95.20817740910942,
+            "atMM": 100,
+            "at": {
+              "tick": 2708,
+              "breath": 0.9095760221440212
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.94565358451462,
+            "atMM": 180,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 12.019863312315337,
+            "atMM": 90,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.5388353292274672,
+            "atMM": 50,
+            "at": {
+              "tick": 2705,
+              "breath": 0.8899422415459244
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.61623621554876,
+            "atMM": 80,
+            "at": {
+              "tick": 2695,
+              "breath": 0.8129617360913906
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.18508999477789,
+            "atMM": 160,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 141.12067751912633,
+            "atMM": 0,
+            "at": {
+              "tick": 2674,
+              "breath": 0.6082198069682616
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 88.22943266794672,
+            "atMM": 100,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 92.867725192068,
+            "atMM": 100,
+            "at": {
+              "tick": 2716,
+              "breath": 0.9531538935179729
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.579666771499085,
+            "atMM": 180,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 12.748339837313978,
+            "atMM": 90,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.07164023604071446,
+            "atMM": 120,
+            "at": {
+              "tick": 2665,
+              "breath": 0.5109074425164827
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.462312019535723,
+            "atMM": 70,
+            "at": {
+              "tick": 2698,
+              "breath": 0.8377951038072269
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.9640275434569929,
+            "atMM": 160,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 123.15399536794274,
+            "atMM": 0,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 21,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 92.46407899887116,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 96.70300274187004,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.8336317354222,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.702556439326678,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.1629386597643503,
+            "atMM": 130,
+            "at": {
+              "tick": 3049,
+              "breath": 0.9274559353370152
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.7008717644087454,
+            "atMM": 80,
+            "at": {
+              "tick": 3023,
+              "breath": 0.9998810135399321
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2060561537249086,
+            "atMM": 160,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 168.93483087229,
+            "atMM": 0,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 92.46397531524269,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 96.7026677682826,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.83355816245657,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.702917051999464,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.14957389816870403,
+            "atMM": 130,
+            "at": {
+              "tick": 3046,
+              "breath": 0.9435054165895904
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.700018385454662,
+            "atMM": 80,
+            "at": {
+              "tick": 3021,
+              "breath": 0.9989294616192348
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2060285953142582,
+            "atMM": 160,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 168.93483154151394,
+            "atMM": 0,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 22,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 92.46405934999157,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 96.87975832482546,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.833624207788716,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.829484004029915,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.16096103612488832,
+            "atMM": 130,
+            "at": {
+              "tick": 3046,
+              "breath": 0.9435054165895904
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.7010621360348637,
+            "atMM": 80,
+            "at": {
+              "tick": 3025,
+              "breath": 0.999881013539977
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2262335732385239,
+            "atMM": 160,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 168.93483202994926,
+            "atMM": 0,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 92.46395581901146,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 96.87940177339826,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.83355063249851,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.829869978468032,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.1609594225285491,
+            "atMM": 130,
+            "at": {
+              "tick": 3046,
+              "breath": 0.9435054165895904
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.701247969630117,
+            "atMM": 80,
+            "at": {
+              "tick": 3025,
+              "breath": 0.999881013539977
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2262031330348222,
+            "atMM": 160,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 168.93483130668784,
+            "atMM": 0,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 23,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.16471524568922,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 91.56054315342067,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.62574834572115,
+            "atMM": 180,
+            "at": {
+              "tick": 3020,
+              "breath": 0.9980973490457832
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 11.073749548428886,
+            "atMM": 80,
+            "at": {
+              "tick": 3058,
+              "breath": 0.8686386684057703
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.09881383690515122,
+            "atMM": 50,
+            "at": {
+              "tick": 3039,
+              "breath": 0.9734650647478866
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.7484481968753443,
+            "atMM": 70,
+            "at": {
+              "tick": 3058,
+              "breath": 0.8686386684057703
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.5580300828456899,
+            "atMM": 150,
+            "at": {
+              "tick": 3058,
+              "breath": 0.8686386684057703
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 94.9263545558963,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 88.7220371608623,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 98.67469534367555,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.016606704837244,
+            "atMM": 180,
+            "at": {
+              "tick": 3014,
+              "breath": 0.9881480035597451
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.228037130055029,
+            "atMM": 90,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.3685813236891917,
+            "atMM": 130,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.807301945177379,
+            "atMM": 80,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.3674171482978181,
+            "atMM": 160,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 156.6993037078925,
+            "atMM": 0,
+            "at": {
+              "tick": 3060,
+              "breath": 0.8535533905940129
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 24,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 85.83014902040878,
+            "atMM": 100,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 100.468414581762,
+            "atMM": 100,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.40354052458498,
+            "atMM": 180,
+            "at": {
+              "tick": 2651,
+              "breath": 0.36008549298374437
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 12.801893391348848,
+            "atMM": 90,
+            "at": {
+              "tick": 2696,
+              "breath": 0.8213938048426405
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.6006111646564278,
+            "atMM": 130,
+            "at": {
+              "tick": 2680,
+              "breath": 0.6710100716620728
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.7743711408903025,
+            "atMM": 80,
+            "at": {
+              "tick": 2699,
+              "breath": 0.8457565278905397
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.9658774074484953,
+            "atMM": 160,
+            "at": {
+              "tick": 2689,
+              "breath": 0.7593866290795646
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 88.08667306037168,
+            "atMM": 60,
+            "at": {
+              "tick": 2716,
+              "breath": 0.9531538935179729
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 98.25895038390492,
+            "atMM": 100,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 98.48526173220156,
+            "atMM": 100,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 47.65101628603831,
+            "atMM": 180,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.247668696448777,
+            "atMM": 90,
+            "at": {
+              "tick": 2715,
+              "breath": 0.948436370765975
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.0032948000018180323,
+            "atMM": 60,
+            "at": {
+              "tick": 2683,
+              "breath": 0.7013733449286246
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 4.303611063460352,
+            "atMM": 150,
+            "at": {
+              "tick": 2716,
+              "breath": 0.9531538935179729
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.5891276665709952,
+            "atMM": 160,
+            "at": {
+              "tick": 2714,
+              "breath": 0.943505416588728
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 193.10890281567822,
+            "atMM": 40,
+            "at": {
+              "tick": 2664,
+              "breath": 0.4999999999992004
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 25,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 94.12556203666736,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 94.55881216123588,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.4916348644744,
+            "atMM": 180,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 4.830527083183405,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.0031822774221410555,
+            "atMM": 40,
+            "at": {
+              "tick": 3038,
+              "breath": 0.9768584753744252
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 1.0914350954509047,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.3754020970584264,
+            "atMM": 140,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 74.8391298477604,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 87.62182890696923,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 89.5796809086763,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.994943174356884,
+            "atMM": 180,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 6.092850740891414,
+            "atMM": 80,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.0676905392561693,
+            "atMM": 40,
+            "at": {
+              "tick": 3048,
+              "breath": 0.9330127018927405
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 1.5616442337132526,
+            "atMM": 80,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.6189962200840071,
+            "atMM": 160,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 78.8661591144444,
+            "atMM": 60,
+            "at": {
+              "tick": 3027,
+              "breath": 0.998929461619369
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 26,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 90.48303545638157,
+            "atMM": 100,
+            "at": {
+              "tick": 3180,
+              "breath": 0.0170370868551733
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 92.17467328991899,
+            "atMM": 100,
+            "at": {
+              "tick": 3255,
+              "breath": 0.6607197326504685
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.475831262302236,
+            "atMM": 180,
+            "at": {
+              "tick": 3180,
+              "breath": 0.0170370868551733
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.020357329551764,
+            "atMM": 90,
+            "at": {
+              "tick": 3180,
+              "breath": 0.0170370868551733
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3179,
+              "breath": 0.01432896509310111
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.01794550562813413,
+            "atMM": 120,
+            "at": {
+              "tick": 3209,
+              "breath": 0.18703826390707112
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.3258480915330395,
+            "atMM": 80,
+            "at": {
+              "tick": 3180,
+              "breath": 0.0170370868551733
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.2651029961890572,
+            "atMM": 160,
+            "at": {
+              "tick": 3180,
+              "breath": 0.0170370868551733
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 93.45285488690368,
+            "atMM": 60,
+            "at": {
+              "tick": 3179,
+              "breath": 0.01432896509310111
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 91.80351074157628,
+            "atMM": 100,
+            "at": {
+              "tick": 3179,
+              "breath": 0.01432896509310111
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 92.57845758928033,
+            "atMM": 100,
+            "at": {
+              "tick": 3255,
+              "breath": 0.6607197326504685
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 39.66743743289412,
+            "atMM": 180,
+            "at": {
+              "tick": 3180,
+              "breath": 0.0170370868551733
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 10.313246041762504,
+            "atMM": 80,
+            "at": {
+              "tick": 3255,
+              "breath": 0.6607197326504685
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3179,
+              "breath": 0.01432896509310111
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.02041784874371899,
+            "atMM": 70,
+            "at": {
+              "tick": 3218,
+              "breath": 0.2691256933814567
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.43584586978983,
+            "atMM": 70,
+            "at": {
+              "tick": 3255,
+              "breath": 0.6607197326504685
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.08370397980863231,
+            "atMM": 150,
+            "at": {
+              "tick": 3255,
+              "breath": 0.6607197326504685
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 87.95361903362365,
+            "atMM": 60,
+            "at": {
+              "tick": 3179,
+              "breath": 0.01432896509310111
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 27,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 88.07690150916571,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 96.31654742568244,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.43703487651641,
+            "atMM": 180,
+            "at": {
+              "tick": 3057,
+              "breath": 0.8759199037401786
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 12.16717149821784,
+            "atMM": 80,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.4919993818640549,
+            "atMM": 140,
+            "at": {
+              "tick": 3010,
+              "breath": 0.976858475373808
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.428712421795737,
+            "atMM": 180,
+            "at": {
+              "tick": 3044,
+              "breath": 0.9531538935187651
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.788356779745669,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.1694104401225047,
+            "atMM": 140,
+            "at": {
+              "tick": 3040,
+              "breath": 0.9698463103933102
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 63.789314330689514,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 95.79764561636456,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 96.80961910543601,
+            "atMM": 100,
+            "at": {
+              "tick": 3003,
+              "breath": 0.9484363707658948
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 45.67969238779064,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 6.448506972172339,
+            "atMM": 60,
+            "at": {
+              "tick": 3009,
+              "breath": 0.9734650647472247
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.7237519022370051,
+            "atMM": 140,
+            "at": {
+              "tick": 3009,
+              "breath": 0.9734650647472247
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.40715334647376267,
+            "atMM": 50,
+            "at": {
+              "tick": 3045,
+              "breath": 0.9484363707668058
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.9020670728150293,
+            "atMM": 60,
+            "at": {
+              "tick": 3009,
+              "breath": 0.9734650647472247
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2049495026507842,
+            "atMM": 140,
+            "at": {
+              "tick": 3023,
+              "breath": 0.9998810135399321
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 62.73613193380493,
+            "atMM": 40,
+            "at": {
+              "tick": 3009,
+              "breath": 0.9734650647472247
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 28,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 95.62427845487147,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 97.31342117875916,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 43.18003651944218,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.561202200091998,
+            "atMM": 90,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.05021183933708073,
+            "atMM": 140,
+            "at": {
+              "tick": 3036,
+              "breath": 0.9829629131448032
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.7388512959835865,
+            "atMM": 80,
+            "at": {
+              "tick": 3061,
+              "breath": 0.8457565278918964
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.1024656219523266,
+            "atMM": 160,
+            "at": {
+              "tick": 3024,
+              "breath": 1
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 162.98157712817465,
+            "atMM": 0,
+            "at": {
+              "tick": 3021,
+              "breath": 0.9989294616192348
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 88.38753631139221,
+            "atMM": 100,
+            "at": {
+              "tick": 3043,
+              "breath": 0.9576557395601423
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 91.84840274801505,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.79683534535183,
+            "atMM": 180,
+            "at": {
+              "tick": 3063,
+              "breath": 0.8296729075508249
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.665471271911038,
+            "atMM": 80,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.1775916722678872,
+            "atMM": 130,
+            "at": {
+              "tick": 3037,
+              "breath": 0.9800249271932538
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.5328944255039545,
+            "atMM": 70,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.8245395031016969,
+            "atMM": 130,
+            "at": {
+              "tick": 3041,
+              "breath": 0.9660039346417746
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 136.96534959689822,
+            "atMM": 0,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 29,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 82.50163995963231,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 87.09906730648535,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.43462689110967,
+            "atMM": 180,
+            "at": {
+              "tick": 3004,
+              "breath": 0.9531538935178947
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 14.539068813279236,
+            "atMM": 90,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.25101225887365075,
+            "atMM": 40,
+            "at": {
+              "tick": 3004,
+              "breath": 0.9531538935178947
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.3999705129518816,
+            "atMM": 80,
+            "at": {
+              "tick": 3043,
+              "breath": 0.9576557395601423
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2902321985696474,
+            "atMM": 110,
+            "at": {
+              "tick": 3004,
+              "breath": 0.9531538935178947
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 160.93662656927643,
+            "atMM": 0,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 87.04589435064133,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 88.10250152996201,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 39.39582738923877,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.822848839383198,
+            "atMM": 80,
+            "at": {
+              "tick": 3026,
+              "breath": 0.9995241107909736
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.059598775489426714,
+            "atMM": 180,
+            "at": {
+              "tick": 3046,
+              "breath": 0.9435054165895904
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.501435599556679,
+            "atMM": 70,
+            "at": {
+              "tick": 3047,
+              "breath": 0.9383633778542577
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.957997795026742,
+            "atMM": 150,
+            "at": {
+              "tick": 3015,
+              "breath": 0.9903926402014152
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 171.7487211531906,
+            "atMM": 0,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 30,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 90.97653857877772,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 95.32708771104063,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.188151506579466,
+            "atMM": 180,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 11.654413395217304,
+            "atMM": 90,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.23547950252599748,
+            "atMM": 130,
+            "at": {
+              "tick": 3045,
+              "breath": 0.9484363707668058
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.64910550592775,
+            "atMM": 80,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.9458278617444194,
+            "atMM": 160,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 138.31781832292776,
+            "atMM": 0,
+            "at": {
+              "tick": 3014,
+              "breath": 0.9881480035597451
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 92.16243913667688,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 96.85802121168913,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.924091820046556,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.597453690052795,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.15434101218259144,
+            "atMM": 130,
+            "at": {
+              "tick": 3044,
+              "breath": 0.9531538935187651
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.724540958487026,
+            "atMM": 80,
+            "at": {
+              "tick": 3012,
+              "breath": 0.9829629131442702
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2095832337537686,
+            "atMM": 160,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 164.73005318856,
+            "atMM": 0,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 31,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.86574208687671,
+            "atMM": 100,
+            "at": {
+              "tick": 3072,
+              "breath": 0.75000000000092
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 89.8657610672281,
+            "atMM": 100,
+            "at": {
+              "tick": 3003,
+              "breath": 0.9484363707658948
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.364707620133856,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.940222291183659,
+            "atMM": 80,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.000022278396045294357,
+            "atMM": 150,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.570075013245628,
+            "atMM": 70,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.570750486154104,
+            "atMM": 130,
+            "at": {
+              "tick": 3024,
+              "breath": 1
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 173.1008234206591,
+            "atMM": 0,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 90.52067358562272,
+            "atMM": 100,
+            "at": {
+              "tick": 3072,
+              "breath": 0.75000000000092
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 90.52070255823975,
+            "atMM": 100,
+            "at": {
+              "tick": 3001,
+              "breath": 0.9383633778532672
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.015437680424895,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.03349157156827,
+            "atMM": 80,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.00002216019842649075,
+            "atMM": 150,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.516369938945026,
+            "atMM": 70,
+            "at": {
+              "tick": 3071,
+              "breath": 0.7593866290811612
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.5143114051863762,
+            "atMM": 160,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 183.20898579516395,
+            "atMM": 0,
+            "at": {
+              "tick": 3024,
+              "breath": 1
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 32,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 93.30112894967058,
+            "atMM": 100,
+            "at": {
+              "tick": 3034,
+              "breath": 0.9881480035601908
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 93.30112928466619,
+            "atMM": 100,
+            "at": {
+              "tick": 3125,
+              "breath": 0.2043451758190885
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.4229010024092,
+            "atMM": 180,
+            "at": {
+              "tick": 3168,
+              "breath": 0
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.411425819879035,
+            "atMM": 90,
+            "at": {
+              "tick": 3168,
+              "breath": 0
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.00002485056381829054,
+            "atMM": 150,
+            "at": {
+              "tick": 3097,
+              "breath": 0.4890925574837963
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.1925450884939366,
+            "atMM": 70,
+            "at": {
+              "tick": 3010,
+              "breath": 0.976858475373808
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.7015177587903807,
+            "atMM": 160,
+            "at": {
+              "tick": 3168,
+              "breath": 0
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 92.67030366678559,
+            "atMM": 60,
+            "at": {
+              "tick": 3129,
+              "breath": 0.17032709245079175
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 93.30112238475105,
+            "atMM": 100,
+            "at": {
+              "tick": 3077,
+              "breath": 0.7013733449303438
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 93.30112270733832,
+            "atMM": 100,
+            "at": {
+              "tick": 3126,
+              "breath": 0.19561928549650104
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.42289746398076,
+            "atMM": 180,
+            "at": {
+              "tick": 3168,
+              "breath": 0
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 9.411376650691196,
+            "atMM": 90,
+            "at": {
+              "tick": 3167,
+              "breath": 0.00011898646006969216
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.000024854865543488813,
+            "atMM": 150,
+            "at": {
+              "tick": 3097,
+              "breath": 0.4890925574837963
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.1925304238215517,
+            "atMM": 70,
+            "at": {
+              "tick": 3004,
+              "breath": 0.9531538935178947
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.7015175852068509,
+            "atMM": 160,
+            "at": {
+              "tick": 3168,
+              "breath": 0
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 92.67031862780732,
+            "atMM": 60,
+            "at": {
+              "tick": 3167,
+              "breath": 0.00011898646006969216
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 182
+    },
+    {
+      "id": 33,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.47991427918953,
+            "atMM": 100,
+            "at": {
+              "tick": 6242,
+              "breath": 0.7308743066201815
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 89.47991594987951,
+            "atMM": 100,
+            "at": {
+              "tick": 6315,
+              "breath": 0.051563629235005404
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.487422011861,
+            "atMM": 180,
+            "at": {
+              "tick": 6316,
+              "breath": 0.04684610648297144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.676880365237238,
+            "atMM": 80,
+            "at": {
+              "tick": 6316,
+              "breath": 0.04684610648297144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 6240,
+              "breath": 0.7500000000026104
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.000024598029860101178,
+            "atMM": 150,
+            "at": {
+              "tick": 6263,
+              "breath": 0.5109074425203118
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.5352914221507348,
+            "atMM": 70,
+            "at": {
+              "tick": 6308,
+              "breath": 0.09042397785725437
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.6465685973067181,
+            "atMM": 130,
+            "at": {
+              "tick": 6240,
+              "breath": 0.7500000000026104
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 174.19585809754673,
+            "atMM": 0,
+            "at": {
+              "tick": 6240,
+              "breath": 0.7500000000026104
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.47996039037821,
+            "atMM": 100,
+            "at": {
+              "tick": 6241,
+              "breath": 0.7404943844623382
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 89.47996210905629,
+            "atMM": 100,
+            "at": {
+              "tick": 6316,
+              "breath": 0.04684610648297144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.48741400214832,
+            "atMM": 180,
+            "at": {
+              "tick": 6316,
+              "breath": 0.04684610648297144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.67699230667133,
+            "atMM": 80,
+            "at": {
+              "tick": 6316,
+              "breath": 0.04684610648297144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 6240,
+              "breath": 0.7500000000026104
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.00002461817857835058,
+            "atMM": 150,
+            "at": {
+              "tick": 6264,
+              "breath": 0.5000000000030198
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.53534397651822,
+            "atMM": 70,
+            "at": {
+              "tick": 6309,
+              "breath": 0.0842651938504238
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.6465694172255496,
+            "atMM": 130,
+            "at": {
+              "tick": 6240,
+              "breath": 0.7500000000026104
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 174.1958864194779,
+            "atMM": 0,
+            "at": {
+              "tick": 6240,
+              "breath": 0.7500000000026104
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 34,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 97.67403300787683,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 97.86038489358799,
+            "atMM": 100,
+            "at": {
+              "tick": 3054,
+              "breath": 0.8966766701462552
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.63154280368654,
+            "atMM": 180,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.995581967015944,
+            "atMM": 90,
+            "at": {
+              "tick": 3056,
+              "breath": 0.8830222215601649
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.01998887252007364,
+            "atMM": 180,
+            "at": {
+              "tick": 3027,
+              "breath": 0.998929461619369
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.651562162541758,
+            "atMM": 80,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.9987760208144039,
+            "atMM": 160,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 200.47317873621614,
+            "atMM": 10,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 97.67338657271952,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 97.85988052517538,
+            "atMM": 100,
+            "at": {
+              "tick": 3054,
+              "breath": 0.8966766701462552
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.63143557557169,
+            "atMM": 180,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.99617554973679,
+            "atMM": 90,
+            "at": {
+              "tick": 3056,
+              "breath": 0.8830222215601649
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.019988971600007233,
+            "atMM": 180,
+            "at": {
+              "tick": 3027,
+              "breath": 0.998929461619369
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.651769218635117,
+            "atMM": 80,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.9985394076243566,
+            "atMM": 160,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 200.498304307411,
+            "atMM": 10,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 35,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 87.55587085991557,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 88.77970243750602,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 44.31341507016597,
+            "atMM": 150,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 6.626230929469351,
+            "atMM": 70,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.9465913155585994,
+            "atMM": 140,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.02705147709453115,
+            "atMM": 180,
+            "at": {
+              "tick": 3050,
+              "breath": 0.9216957229070052
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.364097984556814,
+            "atMM": 70,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2969725716074265,
+            "atMM": 130,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 261.1676357084386,
+            "atMM": 0,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.52360093205411,
+            "atMM": 100,
+            "at": {
+              "tick": 3022,
+              "breath": 0.9995241107908841
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 89.52360172896965,
+            "atMM": 100,
+            "at": {
+              "tick": 3071,
+              "breath": 0.7593866290811612
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.461967816377204,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.678308575757704,
+            "atMM": 80,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.00002215399914007321,
+            "atMM": 150,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.528146506390094,
+            "atMM": 70,
+            "at": {
+              "tick": 3041,
+              "breath": 0.9660039346417746
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.6396262343791506,
+            "atMM": 130,
+            "at": {
+              "tick": 3024,
+              "breath": 1
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 177.73660057803355,
+            "atMM": 30,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 36,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 85.84203667809919,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 86.58395874647047,
+            "atMM": 100,
+            "at": {
+              "tick": 3031,
+              "breath": 0.994180755234038
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 41.385634434625736,
+            "atMM": 180,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 6.0294916725344905,
+            "atMM": 70,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 2.5374939933760245,
+            "atMM": 130,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.548253206766482,
+            "atMM": 40,
+            "at": {
+              "tick": 3056,
+              "breath": 0.8830222215601649
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.0233279671257876,
+            "atMM": 70,
+            "at": {
+              "tick": 3055,
+              "breath": 0.8899422415470979
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.7332448115119377,
+            "atMM": 110,
+            "at": {
+              "tick": 3013,
+              "breath": 0.9856710349063879
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 75.06194955167979,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.63542132736328,
+            "atMM": 100,
+            "at": {
+              "tick": 3024,
+              "breath": 1
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 89.63542221532973,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 42.44885200052873,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.791704149157816,
+            "atMM": 80,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.00002213592998856484,
+            "atMM": 150,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.5482799720310183,
+            "atMM": 70,
+            "at": {
+              "tick": 3061,
+              "breath": 0.8457565278918964
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.6154379686588669,
+            "atMM": 130,
+            "at": {
+              "tick": 3024,
+              "breath": 1
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 169.62544626986843,
+            "atMM": 0,
+            "at": {
+              "tick": 3026,
+              "breath": 0.9995241107909736
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 37,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 95.12748015664987,
+            "atMM": 100,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 98.77499057197674,
+            "atMM": 100,
+            "at": {
+              "tick": 2703,
+              "breath": 0.8759199037389449
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 36.29425448890596,
+            "atMM": 180,
+            "at": {
+              "tick": 2659,
+              "breath": 0.4455665625732258
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 8.162737850063152,
+            "atMM": 70,
+            "at": {
+              "tick": 2646,
+              "breath": 0.30865828381672683
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.3187301877060449,
+            "atMM": 170,
+            "at": {
+              "tick": 2685,
+              "breath": 0.7211443451087679
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.570802429374858,
+            "atMM": 60,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.8685106202269708,
+            "atMM": 120,
+            "at": {
+              "tick": 2695,
+              "breath": 0.8129617360913906
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 65.66318553710315,
+            "atMM": 40,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 101.34086144719063,
+            "atMM": 100,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 102.81082168758263,
+            "atMM": 100,
+            "at": {
+              "tick": 2682,
+              "breath": 0.6913417161817924
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 43.54956876289664,
+            "atMM": 180,
+            "at": {
+              "tick": 2678,
+              "breath": 0.650352899751364
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 3.556664483535549,
+            "atMM": 90,
+            "at": {
+              "tick": 2673,
+              "breath": 0.5975451610072761
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0.19576178581674952,
+            "atMM": 140,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.7611170864786061,
+            "atMM": 40,
+            "at": {
+              "tick": 2667,
+              "breath": 0.5327015646142712
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 1.430896307052322,
+            "atMM": 60,
+            "at": {
+              "tick": 2672,
+              "breath": 0.5868240888326723
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.7398668601927341,
+            "atMM": 120,
+            "at": {
+              "tick": 2682,
+              "breath": 0.6913417161817924
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 69.07306267944864,
+            "atMM": 30,
+            "at": {
+              "tick": 2640,
+              "breath": 0.24999999999932165
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 38,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 97.84213679541583,
+            "atMM": 100,
+            "at": {
+              "tick": 3053,
+              "breath": 0.9032223021343595
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 103.04277000412674,
+            "atMM": 100,
+            "at": {
+              "tick": 3033,
+              "breath": 0.9903926402018168
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 49.79340323211104,
+            "atMM": 40,
+            "at": {
+              "tick": 3007,
+              "breath": 0.9660039346410307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.128237130441015,
+            "atMM": 90,
+            "at": {
+              "tick": 3009,
+              "breath": 0.9734650647472247
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.6350925862138794,
+            "atMM": 40,
+            "at": {
+              "tick": 3039,
+              "breath": 0.9734650647478866
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 4.452585865638369,
+            "atMM": 140,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 2.911207976486537,
+            "atMM": 160,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 66.90254133697493,
+            "atMM": 0,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 96.77223977584184,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 101.1095030698572,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.11338419667262,
+            "atMM": 180,
+            "at": {
+              "tick": 3031,
+              "breath": 0.994180755234038
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 14.201210264136805,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.6326787567777785,
+            "atMM": 40,
+            "at": {
+              "tick": 3053,
+              "breath": 0.9032223021343595
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.0185870051905397,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.263986897065628,
+            "atMM": 150,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 86.53665580519854,
+            "atMM": 60,
+            "at": {
+              "tick": 3017,
+              "breath": 0.9941807552337247
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 39,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 89.60776118118696,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 98.62959935894634,
+            "atMM": 100,
+            "at": {
+              "tick": 3037,
+              "breath": 0.9800249271932538
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 39.93531710771262,
+            "atMM": 180,
+            "at": {
+              "tick": 3017,
+              "breath": 0.9941807552337247
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 15.594900825301991,
+            "atMM": 90,
+            "at": {
+              "tick": 3036,
+              "breath": 0.9829629131448032
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.41828841189280297,
+            "atMM": 130,
+            "at": {
+              "tick": 3027,
+              "breath": 0.998929461619369
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.9084507696443964,
+            "atMM": 80,
+            "at": {
+              "tick": 3037,
+              "breath": 0.9800249271932538
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.3079471226080983,
+            "atMM": 160,
+            "at": {
+              "tick": 3042,
+              "breath": 0.9619397662560405
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 70.7876651054354,
+            "atMM": 0,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 98.22246553629867,
+            "atMM": 100,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 101.08740260737383,
+            "atMM": 100,
+            "at": {
+              "tick": 3008,
+              "breath": 0.9698463103926057
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.371987615194556,
+            "atMM": 180,
+            "at": {
+              "tick": 3033,
+              "breath": 0.9903926402018168
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 14.219953146127665,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.8135340418393753,
+            "atMM": 40,
+            "at": {
+              "tick": 3047,
+              "breath": 0.9383633778542577
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 3.0234640403624837,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.2680167018782669,
+            "atMM": 150,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 86.51212164824067,
+            "atMM": 60,
+            "at": {
+              "tick": 3018,
+              "breath": 0.9957224306867715
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    },
+    {
+      "id": 40,
+      "from": "deepen",
+      "to": "setup",
+      "stats": {
+        "R": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 90.21659178407512,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 92.91852628616408,
+            "atMM": 100,
+            "at": {
+              "tick": 3060,
+              "breath": 0.8535533905940129
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.247000234945645,
+            "atMM": 180,
+            "at": {
+              "tick": 3076,
+              "breath": 0.711309130871307
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 13.657980140079808,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.10400485995436526,
+            "atMM": 140,
+            "at": {
+              "tick": 3029,
+              "breath": 0.9970281691112722
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.5470552980907186,
+            "atMM": 150,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 1.260338745118169,
+            "atMM": 160,
+            "at": {
+              "tick": 3044,
+              "breath": 0.9531538935187651
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 90.18338368043099,
+            "atMM": 60,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          }
+        },
+        "L": {
+          "minDiameter": {
+            "failures": 0,
+            "mm": 92.41375612418649,
+            "atMM": 100,
+            "at": {
+              "tick": 3075,
+              "breath": 0.7211443451104524
+            }
+          },
+          "maxDiameter": {
+            "failures": 0,
+            "mm": 96.2651141383233,
+            "atMM": 100,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "height": {
+            "failures": 0,
+            "mm": 40.24393817808949,
+            "atMM": 180,
+            "at": {
+              "tick": 3038,
+              "breath": 0.9768584753744252
+            }
+          },
+          "bulge": {
+            "failures": 0,
+            "mm": 14.573618160624115,
+            "atMM": 90,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "hollow": {
+            "failures": 0,
+            "mm": 0,
+            "atMM": 40,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "jump": {
+            "failures": 0,
+            "mm": 0.24774366572701467,
+            "atMM": 100,
+            "at": {
+              "tick": 3019,
+              "breath": 0.9970281691110487
+            }
+          },
+          "localBulge": {
+            "failures": 0,
+            "mm": 2.960464889338155,
+            "atMM": 80,
+            "at": {
+              "tick": 3011,
+              "breath": 0.9800249271926795
+            }
+          },
+          "localHollow": {
+            "failures": 0,
+            "mm": 0.6947229730180595,
+            "atMM": 160,
+            "at": {
+              "tick": 3000,
+              "breath": 0.9330127018917144
+            }
+          },
+          "minRoot": {
+            "failures": 0,
+            "mm": 146.49684088034948,
+            "atMM": 0,
+            "at": {
+              "tick": 3014,
+              "breath": 0.9881480035597451
+            }
+          }
+        }
+      },
+      "failedArmSamples": 0,
+      "frames": 77
+    }
+  ],
+  "rootSections": {
+    "distancesMM": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ],
+    "count": 44590
+  },
+  "pass": true
+}

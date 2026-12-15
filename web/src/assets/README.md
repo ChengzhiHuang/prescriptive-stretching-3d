@@ -6,7 +6,7 @@
 
 [sculpt_surface.py](../../scripts/sculpt_surface.py) 负责体表轮廓和关节区域，[limb_weights.py](../../scripts/limb_weights.py) 生成辅助变形权重及接触分区。[fit_joint_weights.py](../../scripts/fit_joint_weights.py) 重新分配腋窝和四肢的蒙皮权重，隔离左右脚趾，平滑踝后过渡。Blender 导出后还会烘焙抬臂和呼吸形态。运行时 [JointSurface](../engine/JointSurface.ts) 在手脚支点求解后处理肩、肘、腕、髋及膝部，向 GPU 传递局部位移和法线。[SkinFinish](../engine/SkinFinish.ts) 负责肤色和短裤。全身肌肉与骨骼按需加载，独立存放，见[解剖图谱制作与许可](../../../docs/解剖资产.md)。
 
-开发模式直接读取 GLB。生产构建将 GLB 无损压缩为带内容哈希的 `.bin`，浏览器通过 DecompressionStream 解压，旧环境按需加载 fflate。静态服务直接提供这个二进制文件即可，不能把文件本身的 gzip 再声明为 HTTP Content-Encoding。
+开发模式直接读取 GLB。生产构建把 GLB 和两侧肩部绑定数据打包为 [SHD1](../../../docs/解剖资产.md#体表与肩部绑定)，再用 gzip 无损压缩为带内容哈希的 `.bin`。浏览器通过 DecompressionStream 解压，旧环境按需加载 fflate。静态服务直接提供这个二进制文件即可，不能把文件本身的 gzip 再声明为 HTTP Content-Encoding。构建后可在 `web/` 运行 `npm run validate:packed -- --dist dist` 核对文件、解码和变形结果。
 
 从仓库根目录运行以下命令可以从底模重新导出。本次复测采用 Python 3.11 和 Blender 的 bpy 4.5.4 模块。
 

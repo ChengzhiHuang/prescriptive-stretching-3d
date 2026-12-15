@@ -47,10 +47,22 @@ function section(spec: FascicleSpec) {
 const offsets: Record<string, number> = {
   'gastroc-medial': .018, 'gastroc-lateral': -.018,
   'ham-biceps-femoris': -.016, 'ham-semitendinosus': .016,
-  'flex-superficial': -.009, 'flex-ulnaris': .009,
   'ext-digitorum': -.008, 'ext-ulnaris': .008,
   'ecrl-belly': -.006, 'ecrb-belly': .006,
 };
+
+// Jacobi stencil radii in equal arc-length intervals. Broad sheets at a
+// bony turn need a wider transition than a straight or gently curved strap.
+const ordinary = [1, 1, 1];
+const shortTurn = [2, 1, 1, 1];
+const scapularTurn = [3, 2, 1, 1, 1, 1];
+const broadTurn = [4, 3, 2, 2, 1, 1];
+function wrapSpans(id: string) {
+  if (id.startsWith('teres-')) return shortTurn;
+  if (id.startsWith('infra')) return scapularTurn;
+  if (/^(supra|glut-max-|glut-med-|iliacus-)/.test(id)) return broadTurn;
+  return ordinary;
+}
 
 export class FascicleSurface extends THREE.BufferGeometry {
   readonly ringCount = RINGS;
@@ -67,8 +79,8 @@ export class FascicleSurface extends THREE.BufferGeometry {
   private readonly axis = new THREE.Vector3();
   private readonly rotation = new THREE.Quaternion();
   private readonly offset = new THREE.Vector3();
-  private readonly wrap?: THREE.Vector3;
   private readonly frame: THREE.Bone;
+  private readonly spans: readonly number[];
   private readonly pos = new THREE.BufferAttribute(new Float32Array((RINGS * STRIDE + 2) * 3), 3);
   private readonly norm = new THREE.BufferAttribute(new Float32Array((RINGS * STRIDE + 2) * 3), 3);
 
@@ -76,16 +88,19 @@ export class FascicleSurface extends THREE.BufferGeometry {
     super();
     const { bone, shape } = section(spec);
     this.frame = joints[bone];
-    // The two infraspinatus heads approach the posterior capsule on
-    // different arcs. Keep each belly against the moving shoulder rather
-    // than letting the superior fibers cross outside its silhouette.
-    if (spec.id === 'infra-superior') this.wrap = new THREE.Vector3(.023, 0, .031);
-    if (spec.id === 'infra-inferior') this.wrap = new THREE.Vector3(.018, -.008, .012);
+    this.spans = wrapSpans(spec.id);
     // Use a side-facing plane for the iliotibial tract, otherwise the local
     // coronal plane. This rotates *with* the body, including in supine poses.
     this.axis.set(0, 0, 1);
     if (spec.window.startsWith('thighSide')) this.axis.set(1, 0, 0);
+    // The palm is thin along local X. Rotate the broad part of the oval
+    // with the radius, through pronation and a full wrist bend.
+    if (spec.window.startsWith('forearm')) this.axis.set(1, 0, 0);
     if (spec.window.startsWith('shoulderTop')) this.axis.set(0, 1, -.35).normalize();
+    // The two gluteal sheets follow different planes on the posterior
+    // pelvis, even though they converge on the same distal attachment.
+    if (spec.id === 'glut-max-sup') this.axis.set(-.16, .50, 1).normalize();
+    if (spec.id === 'glut-max-inf') this.axis.set(.18, .63, 1).normalize();
 
     const center = RINGS * STRIDE;
     const indices: number[] = [];
@@ -105,7 +120,7 @@ export class FascicleSurface extends THREE.BufferGeometry {
       if (shape === latissimus) this.radii[i] *= 1 - .57*THREE.MathUtils.smoothstep(u,.58,.84);
       this.thickness[i] = spec.radius * (nerve ? 1 : THREE.MathUtils.lerp(tract ? .12 : .22, shape.depth, profile));
       this.belly[i] = nerve ? 0 : profile;
-      this.spread[i] = this.wrap ? this.wrap.length() * Math.sin(Math.PI * u) : (offsets[spec.id] ?? 0) * profile;
+      this.spread[i] = (offsets[spec.id] ?? 0) * profile;
 
       for (let j = 0; j <= SIDES; ++j) {
         const a = i * STRIDE + j, b = a + STRIDE;
@@ -117,6 +132,7 @@ export class FascicleSurface extends THREE.BufferGeometry {
         if (i === LAST) indices.push(center + 1, a, a + 1);
       }
     }
+    if (spec.window.startsWith('forearmPalm')) this.shapeFlexors();
     fibers.setXYZW(center, 0, 0, 1, 0);
     fibers.setXYZW(center + 1, 0, 1, 1, 0);
     this.setAttribute('position', this.pos.setUsage(THREE.DynamicDrawUsage));
@@ -126,11 +142,34 @@ export class FascicleSurface extends THREE.BufferGeometry {
     this.boundingSphere = new THREE.Sphere();
   }
 
+  /** Distribute the two independently routed flexor bellies toward the
+   * elbow. Conserve the integral of cross-sectional area on the uniform
+   * arc-length grid, keeping both insertion disks and shader effort intact. */
+  private shapeFlexors() {
+    const proximal = (u: number) =>
+      Math.sin(Math.PI * THREE.MathUtils.clamp((u - .03) / .29, 0, 1)) ** 2;
+    let displaced = 0, capacity = 0;
+    for (let i = 0; i < RINGS; i++) {
+      const u = i / LAST;
+      const scale = 1 - .21 * THREE.MathUtils.smoothstep(u, .23, .50) *
+        (1 - THREE.MathUtils.smoothstep(u, .79, 1));
+      const area = this.radii[i] * this.thickness[i];
+      displaced += area * (1 - scale * scale);
+      capacity += area * scale * scale * proximal(u);
+      this.radii[i] *= scale;
+      this.thickness[i] *= scale;
+    }
+    for (let i = 0; i < RINGS; i++) {
+      const scale = Math.sqrt(1 + displaced * proximal(i / LAST) / capacity);
+      this.radii[i] *= scale;
+      this.thickness[i] *= scale;
+    }
+  }
+
   deform(curve: THREE.CatmullRomCurve3, restLength: number, length: number): void {
     const { centers, tangents, widths, depths, offset, pos, norm } = this;
     const straight = curve.points.length === 2;
-    if (this.wrap) offset.copy(this.wrap).transformDirection(this.frame.matrixWorld);
-    else offset.setFromMatrixColumn(this.frame.matrixWorld, 0);
+    offset.setFromMatrixColumn(this.frame.matrixWorld, 0);
     for (let i = 0; i < RINGS; ++i) {
       if (straight) centers[i].lerpVectors(curve.points[0], curve.points[1], i / LAST);
       else curve.getPointAt(i / LAST, centers[i]);
@@ -139,9 +178,10 @@ export class FascicleSurface extends THREE.BufferGeometry {
     if (!straight) {
       // Smooth over a short arc around the wrap. The two fixed endpoints
       // retain their socket positions, even for tightly folded limbs.
-      for (let pass = 0; pass < 3; pass++) {
+      for (let pass = 0; pass < this.spans.length; pass++) {
         for (let i = 1; i < LAST; i++) {
-          tangents[i].lerpVectors(centers[i - 1], centers[i + 1], .5);
+          const span = Math.min(i, LAST - i, this.spans[pass]);
+          tangents[i].lerpVectors(centers[i - span], centers[i + span], .5);
         }
         for (let i = 1; i < LAST; i++) centers[i].lerp(tangents[i], .5);
       }
@@ -175,9 +215,23 @@ export class FascicleSurface extends THREE.BufferGeometry {
       if (!i) continue;
       const turn = tangents[i].distanceTo(tangents[i - 1]);
       if (turn < .001) continue;
-      const limit = .68 * centers[i].distanceTo(centers[i - 1]) / turn;
-      factors[i] = Math.min(factors[i], limit / this.radii[i]);
-      factors[i - 1] = Math.min(factors[i - 1], limit / this.radii[i - 1]);
+      const advance = .68 * centers[i].distanceTo(centers[i - 1]);
+      if (this.spans === ordinary) {
+        const limit = advance / turn;
+        factors[i] = Math.min(factors[i], limit / this.radii[i]);
+        factors[i - 1] = Math.min(factors[i - 1], limit / this.radii[i - 1]);
+      } else {
+        // Project the ellipse onto the actual bending direction. Using
+        // the major radius on a flat sheet pinches both axes even when
+        // only its shallow dimension is on the inside of the turn.
+        const delta = offset.subVectors(tangents[i], tangents[i - 1]);
+        for (let j = i - 1; j <= i; ++j) {
+          const x = delta.dot(widths[j]) * this.radii[j];
+          const y = delta.dot(depths[j].crossVectors(tangents[j], widths[j])) * this.thickness[j];
+          const extent = Math.sqrt(x*x + y*y);
+          if (extent * factors[j] > advance) factors[j] = advance / extent;
+        }
+      }
     }
     for (let i = 1; i < RINGS; i++) factors[i] = Math.min(factors[i], factors[i - 1] + .15);
     for (let i = LAST - 1; i >= 0; i--) factors[i] = Math.min(factors[i], factors[i + 1] + .15);

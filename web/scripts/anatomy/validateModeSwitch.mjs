@@ -106,7 +106,9 @@ async function validate(mobile, glb) {
     for (const [id, from, to, t] of cases) {
       const spec = exercises[id-1];
       assert.ok(posePaths(spec).some(([a,b]) => a === from && b === to), 'Missing path on #' + id);
-      rig.applyPose(sampleTransition(spec, from, to, t));
+      const pose = sampleTransition(spec, from, to, t);
+      rig.setBreathing(0);
+      rig.applyPose(pose);
       await atlas.show('muscle', spec);
       const skeleton = atlas.layers.get('skeleton');
       const muscle = atlas.layers.get('muscle').mesh;
@@ -114,6 +116,11 @@ async function validate(mobile, glb) {
       patches ??= shoulderPatches(skeleton);
       const shared = signature(geometry);
       assert.ok(atlas.group.visible && skeleton.mesh.visible && muscle.visible);
+      const uploads = () => [atlas.nodes.version, geometry.attributes.position.version,
+        muscle.geometry.attributes.position.version];
+      const first = uploads();
+      atlas.update();
+      assert.deepEqual(uploads(), first, 'Redundant first muscle solve on #' + id);
       await atlas.show('skeleton', spec);
       assert.ok(atlas.group.visible && skeleton.mesh.visible && !muscle.visible);
       const independent = signature(geometry);
@@ -124,6 +131,22 @@ async function validate(mobile, glb) {
       await atlas.show('muscle', spec);
       assert.ok(atlas.group.visible && skeleton.mesh.visible && muscle.visible);
       assert.equal(signature(geometry), shared, 'Shared contact mesh changed on #' + id);
+      // A change after show() and before the first draw must invalidate
+      // the prepared mesh. Check it against an unconditional second solve.
+      const prepared = uploads();
+      const before = signature(muscle.geometry);
+      if (id % 2) rig.setBreathing(.5);
+      rig.applyPose(id % 2 ? pose : sampleTransition(spec, from, to, t > .5 ? .1 : .9));
+      atlas.update();
+      assert.deepEqual(uploads(), prepared.map(v => v + 1), 'Stale first muscle frame on #' + id);
+      const moved = signature(muscle.geometry);
+      assert.notEqual(moved, before, 'No muscle change after retarget on #' + id);
+      const movedSkeleton = signature(geometry);
+      atlas.update();
+      assert.equal(signature(muscle.geometry), moved, 'Muscle replay mismatch on #' + id);
+      assert.equal(signature(geometry), movedSkeleton, 'Skeleton replay mismatch on #' + id);
+      rig.setBreathing(0);
+      rig.applyPose(pose);
       await atlas.show('skeleton', spec);
       assert.ok(atlas.group.visible && skeleton.mesh.visible && !muscle.visible);
       assert.equal(signature(geometry), independent, 'Skeleton buffers changed on #' + id);

@@ -1,8 +1,10 @@
+import { CreaseArea } from './CreaseArea';
+import { CreaseAngle, legBend } from './CreaseAngle';
 import { Bone, BufferAttribute, BufferGeometry, MathUtils, Matrix4, Skeleton, Vector3 } from 'three';
 import type { SkinRings } from './AnatomicalWindow';
 
 const ramp = MathUtils.smoothstep;
-type Mode = 'fold' | 'turn' | 'cross' | 'support';
+type Mode = 'fold' | 'turn' | 'cross' | 'support' | 'knee';
 type Sample = { id: number; x: number; y: number; z: number; mask: number };
 type Reader = (i: number, out: Vector3) => Vector3;
 
@@ -19,9 +21,12 @@ class Patch {
   readonly samples: Sample[] = [];
   readonly ids: number[] = [];
   private readonly smooth: number[] = [];
+  private readonly posterior: { index: number; rate: number }[] = [];
   private readonly neighbors: number[] = [];
   private readonly weights: number[] = [];
   private readonly offsets = [0];
+  private readonly area = new CreaseArea();
+  private readonly bends = new CreaseAngle();
   private readonly faces: number[] = [];
   private readonly edges: number[] = [];
   readonly points: Float64Array;
@@ -39,7 +44,7 @@ class Patch {
     const add = (id: number) => (local[id] >= 0 ? local[id] : (local[id] = this.ids.push(id) - 1));
     for (let id = 0; id < position.count; id++) {
       const y = position.getY(id);
-      if (y > 1.32 || (mode !== 'support' && y < 0.455)) continue;
+      if (y > 1.32 || (mode !== 'support' && mode !== 'knee' && y < 0.455)) continue;
       let slot = 0;
       for (let k = 1; k < 4; k++) if (skinWeight.getComponent(id, k) > skinWeight.getComponent(id, slot)) slot = k;
       const owner = skeleton.bones[skinIndex.getComponent(id, slot)].name;
@@ -47,10 +52,12 @@ class Patch {
       const x = position.getX(id) * side,
         z = position.getZ(id);
       let mask = 0;
-      if (mode === 'support') {
+      if (mode === 'knee') {
+        if (x < .005 || y < .263 || y > .585) continue;
+      } else if (mode === 'support') {
         if (x < 0 ? y > 0.26 : y < 0.34 || y > 0.6) continue;
       } else if (mode === 'turn') {
-        if (x < -0.065 || x > 0.13 || y < 0.65 || y > 0.91) continue;
+        if (x < -0.065 || x > 0.17 || y < 0.615 || y > 0.96) continue;
         mask =
           (1 - ramp(Math.abs(y - 0.78), 0.04, 0.12)) *
           (1 - ramp(x, 0.05, 0.116)) *
@@ -61,7 +68,13 @@ class Patch {
         mask = (1 - ramp(y, 0.793, 0.849)) * ramp(y, 0.475, 0.595) * (1 - ramp(Math.abs(x), 0.021, 0.073));
       } else {
         if (x < -0.08) continue;
-        mask = (1 - ramp(Math.abs(y - 0.855), 0.09, 0.177)) * ramp(x, -0.06, -0.01);
+        // Give the compression field a longer ramp down the thigh so
+        // its lower edge does not form a second ridge in deep flexion.
+        mask = (1 - ramp(Math.abs(y - 0.855), 0.09, y < .855 ? .194 : .177)) * ramp(x, -0.06, -0.01);
+      }
+      if (mode === 'fold' && mask && z < -.018 && x > .067) {
+        const rate = .7 * mask * (1 - ramp(z, -.071, -.018)) * ramp(x, .067, .128);
+        this.posterior.push({ index: this.samples.length, rate });
       }
       add(id);
       this.samples.push({ id, x, y, z, mask });
@@ -72,7 +85,16 @@ class Patch {
       for (let k = rings.offsets[id]; k < rings.offsets[id + 1]; k += 2) {
         const j = rings.ids[k],
           n = add(j);
-        this.faces.push(n * 3, add(rings.ids[k + 1]) * 3);
+        const opposite = add(rings.ids[k + 1]);
+        if (i < n && mode !== 'support') {
+          const limit = legBend(position,id,j,mode === 'knee');
+          if (limit) this.bends.register(i,n,opposite,this.ids,rings,local,0,this.samples.length,limit);
+        }
+        this.faces.push(n * 3, opposite * 3);
+        if (i < n && i < opposite && n < this.samples.length && opposite < this.samples.length &&
+            (mode === 'knee' || (y > .735 && y < .94 && mode !== 'support'))) {
+          this.area.add(position, this.ids, i, n, opposite);
+        }
         const len = this.a.fromBufferAttribute(position, id).distanceTo(this.b.fromBufferAttribute(position, j));
         this.neighbors.push(n * 3);
         const w = Math.max(0.001, len) ** -1.25;
@@ -142,6 +164,32 @@ class Patch {
     if (src !== this.points) this.points.set(src);
   }
 
+  /** Smooth the displacement field on the outer buttock. Diffusing
+   * the positions themselves would flatten the gluteal relief a second
+   * time. The inner crease and the contact boundary stay fixed. */
+  fairPosterior() {
+    const { posterior, offsets, neighbors, weights, points, scratch, before } = this;
+    for (let pass = 0; pass < 3; ++pass) {
+      for (const { index: i, rate } of posterior) {
+        for (let c = 0; c < 3; ++c) {
+          let sum = 0;
+          for (let j = offsets[i]; j < offsets[i + 1]; ++j) {
+            const k = neighbors[j] + c;
+            sum += weights[j] * (points[k] - before[k]);
+          }
+          const k = 3 * i + c;
+          scratch[k] = rate * (sum + before[k] - points[k]);
+        }
+      }
+      for (const { index } of posterior) {
+        const i = 3 * index;
+        points[i] += scratch[i];
+        points[i+1] += scratch[i+1];
+        points[i+2] += scratch[i+2];
+      }
+    }
+  }
+
   limit() {
     const { points: p, edges } = this;
     for (let pass = 0; pass < 12; pass++) {
@@ -171,7 +219,9 @@ class Patch {
   write(gain: number, pelvis: Matrix4, delta: BufferAttribute, normal: BufferAttribute, undo: number[]) {
     const { samples, points, before, a, b, c, n, faces, offsets } = this;
     const m = pelvis.elements;
+    this.bends.solve(points);
     for (let i = 0; i < samples.length * 3; i++) points[i] = before[i] + gain * (points[i] - before[i]);
+    this.area.solve(points);
     for (let i = 0; i < samples.length; i++) {
       const id = samples[i].id;
       a.fromArray(points, 3 * i);
@@ -264,6 +314,12 @@ export class CompressionSurface {
       return field;
     };
     for (const side of [1, -1]) {
+      // The calf and distal thigh have just been moved apart by the
+      // contact solver. Carry this displacement across the lateral edge
+      // without closing the flexion crease.
+      const bend = side > 0 ? j.kneeL.quaternion : j.kneeR.quaternion;
+      const kneeLoad = ramp(2*(bend.x*bend.x + bend.z*bend.z)-1, .39, .57);
+      if (kneeLoad) patch('knee',side).write(kneeLoad,pelvis,delta,normal,undo);
       const thigh = side > 0 ? thighL : thighR,
         hip = side > 0 ? j.hipL : j.hipR;
       const outward = side * thigh.x;
@@ -303,6 +359,7 @@ export class CompressionSurface {
             .toArray(field.points, i * 3);
         }
         field.relax(0.64, 51, Math.max(0.0001, wide));
+        field.fairPosterior();
         field.limit();
         field.write(fold, pelvis, delta, normal, undo);
       } else if (turn) {

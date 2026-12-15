@@ -217,7 +217,12 @@ static void stabilizeArms(Cage *c, u8 *regions){
 
 static inline int project(Cage *c,double eta,int maxiter,double relax,int restart){
  Point *x=c->x; const u32 n=c->n, nt=c->nt;
- if(restart)for(u32 i=n;i<c->nv;i++) x[i]=c->seed[i];
+ // The first pass starts from this pose's constrained solution and clears
+ // seen. A retry is local to this solve. Keep nodes that settled during the
+ // first 100 sweeps at the tighter margin. Restart only the late movers
+ // from their seed so a hip crease cannot also flatten the fingers. Every
+ // retry rechecks the entire cage, including edges between the two sets.
+ if(restart)for(u32 i=n;i<c->nv;i++) if(c->seen[i-n]>100) x[i]=c->seed[i];
  u32 *seen=c->seen;
  for(u32 i=n;i<c->nv;i++)seen[i-n]=0;
  for(u32 i=0;i<nt;i++) c->visit[i]=0;

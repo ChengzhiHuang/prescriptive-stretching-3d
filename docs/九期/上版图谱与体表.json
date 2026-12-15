@@ -1,0 +1,5551 @@
+{
+  "reference": "8f7f38a85106d00ec0ef2dcef9a67b11822b5215",
+  "steps": 10,
+  "breath": 0,
+  "method": "以本期新增的封闭体表检查复测八期发布版。原版代码、动作、体表与图谱均取自该提交。各过渡单独保留两端。",
+  "runs": {
+    "desktop": {
+      "summary": {
+        "muscleMuscle": {
+          "affected": [],
+          "peakTriangles": 0
+        },
+        "muscleBone": {
+          "affected": [],
+          "peakTriangles": 0
+        },
+        "boneBone": {
+          "affected": [],
+          "peakTriangles": 0
+        },
+        "muscleSkin": {
+          "affected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "peakTriangles": 305
+        },
+        "boneSkin": {
+          "affected": [],
+          "peakTriangles": 0
+        }
+      },
+      "muscles": 378,
+      "bones": 222,
+      "skinTriangles": 23798,
+      "neutral": {
+        "paths": 0,
+        "frames": 1,
+        "scannedFrames": 1,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "boneBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleSkin": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "boneSkin": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "exercises": {
+        "1": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 32,
+            "peakTriangles": 42,
+            "peakPairs": 4,
+            "peakContourMM": 26,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 14.031,
+                "neutral": 0,
+                "at": "setup-stretch/3"
+              },
+              {
+                "a": "long head of triceps brachii.l",
+                "b": "HumanSurface",
+                "mm": 8.23109,
+                "neutral": 0,
+                "at": "setup-mistake/4"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.l",
+                "b": "HumanSurface",
+                "mm": 6.05256,
+                "neutral": 0,
+                "at": "setup-stretch/8"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "2": {
+          "paths": 7,
+          "frames": 77,
+          "scannedFrames": 73,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 105,
+            "peakTriangles": 169,
+            "peakPairs": 6,
+            "peakContourMM": 201,
+            "distinctPairs": 7,
+            "newPairs": 7,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 164.187,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "scapular spinal part of deltoid muscle.l",
+                "b": "HumanSurface",
+                "mm": 20.5597,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 12.7852,
+                "neutral": 0,
+                "at": "setup-stretch/1"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "3": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 38,
+            "peakTriangles": 52,
+            "peakPairs": 4,
+            "peakContourMM": 33,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 14.0387,
+                "neutral": 0,
+                "at": "setup-mistake/5"
+              },
+              {
+                "a": "ascending part of trapezius muscle.l",
+                "b": "HumanSurface",
+                "mm": 13.3435,
+                "neutral": 0,
+                "at": "resist-deepen/4"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.l",
+                "b": "HumanSurface",
+                "mm": 5.9323,
+                "neutral": 0,
+                "at": "deepen-setup/1"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "4": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 87,
+            "peakTriangles": 90,
+            "peakPairs": 7,
+            "peakContourMM": 58,
+            "distinctPairs": 8,
+            "newPairs": 8,
+            "largestIncreases": [
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 16.0221,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.l",
+                "b": "HumanSurface",
+                "mm": 15.2401,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 12.4461,
+                "neutral": 0,
+                "at": "setup-mistake/2"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "crossHandBones": [],
+          "crossHandTissues": []
+        },
+        "5": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 34,
+            "peakTriangles": 57,
+            "peakPairs": 4,
+            "peakContourMM": 48,
+            "distinctPairs": 4,
+            "newPairs": 4,
+            "largestIncreases": [
+              {
+                "a": "ascending part of trapezius muscle.l",
+                "b": "HumanSurface",
+                "mm": 27.1445,
+                "neutral": 0,
+                "at": "resist-deepen/8"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 14.039,
+                "neutral": 0,
+                "at": "setup-mistake/8"
+              },
+              {
+                "a": "long head of triceps brachii.l",
+                "b": "HumanSurface",
+                "mm": 5.85812,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "6": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 14,
+            "peakTriangles": 33,
+            "peakPairs": 4,
+            "peakContourMM": 36,
+            "distinctPairs": 6,
+            "newPairs": 6,
+            "largestIncreases": [
+              {
+                "a": "ascending part of trapezius muscle.l",
+                "b": "HumanSurface",
+                "mm": 26.913,
+                "neutral": 0,
+                "at": "resist-deepen/7"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 9.66366,
+                "neutral": 0,
+                "at": "setup-mistake/6"
+              },
+              {
+                "a": "long head of triceps brachii.l",
+                "b": "HumanSurface",
+                "mm": 8.05963,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "7": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 4,
+            "peakTriangles": 28,
+            "peakPairs": 1,
+            "peakContourMM": 62,
+            "distinctPairs": 3,
+            "newPairs": 3,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 62.0548,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 6.48336,
+                "neutral": 0,
+                "at": "deepen-setup/6"
+              },
+              {
+                "a": "medial head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 0.502262,
+                "neutral": 0,
+                "at": "setup-stretch/3"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "8": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 1,
+            "peakTriangles": 12,
+            "peakPairs": 2,
+            "peakContourMM": 7,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.l",
+                "b": "HumanSurface",
+                "mm": 5.47366,
+                "neutral": 0,
+                "at": "setup-mistake/9"
+              },
+              {
+                "a": "medial head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 1.57494,
+                "neutral": 0,
+                "at": "setup-mistake/9"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "9": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 4,
+            "peakTriangles": 46,
+            "peakPairs": 3,
+            "peakContourMM": 47,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "lateral head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 24.7729,
+                "neutral": 0,
+                "at": "setup-mistake/4"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 21.0558,
+                "neutral": 0,
+                "at": "setup-mistake/5"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 9.58399,
+                "neutral": 0,
+                "at": "setup-mistake/4"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "10": {
+          "paths": 7,
+          "frames": 77,
+          "scannedFrames": 73,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 4,
+            "peakTriangles": 4,
+            "peakPairs": 1,
+            "peakContourMM": 0,
+            "distinctPairs": 1,
+            "newPairs": 1,
+            "largestIncreases": [
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 0.0118897,
+                "neutral": 0,
+                "at": "resist-deepen/9"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "11": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 5,
+            "peakTriangles": 12,
+            "peakPairs": 2,
+            "peakContourMM": 10,
+            "distinctPairs": 3,
+            "newPairs": 3,
+            "largestIncreases": [
+              {
+                "a": "clavicular part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 10.4356,
+                "neutral": 0,
+                "at": "setup-mistake/6"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 4.98289,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 3.91034,
+                "neutral": 0,
+                "at": "deepen-setup/7"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "12": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 3,
+            "peakTriangles": 4,
+            "peakPairs": 1,
+            "peakContourMM": 4,
+            "distinctPairs": 1,
+            "newPairs": 1,
+            "largestIncreases": [
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 4.46809,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "13": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 29,
+            "peakTriangles": 40,
+            "peakPairs": 3,
+            "peakContourMM": 26,
+            "distinctPairs": 3,
+            "newPairs": 3,
+            "largestIncreases": [
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 13.1688,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 12.7159,
+                "neutral": 0,
+                "at": "setup-mistake/8"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.l",
+                "b": "HumanSurface",
+                "mm": 6.94902,
+                "neutral": 0,
+                "at": "setup-mistake/5"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "14": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "15": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 38,
+            "peakTriangles": 58,
+            "peakPairs": 3,
+            "peakContourMM": 56,
+            "distinctPairs": 3,
+            "newPairs": 3,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 39.8525,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 14.0464,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 7.6378,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "16": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 10,
+            "peakTriangles": 16,
+            "peakPairs": 3,
+            "peakContourMM": 8,
+            "distinctPairs": 3,
+            "newPairs": 3,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 7.2115,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "medial head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 2.83333,
+                "neutral": 0,
+                "at": "setup-stretch/8"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 1.25404,
+                "neutral": 0,
+                "at": "deepen-setup/6"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "17": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 28,
+            "peakTriangles": 92,
+            "peakPairs": 3,
+            "peakContourMM": 187,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 169.451,
+                "neutral": 0,
+                "at": "resist-deepen/5"
+              },
+              {
+                "a": "scapular spinal part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 12.0203,
+                "neutral": 0,
+                "at": "resist-deepen/3"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.l",
+                "b": "HumanSurface",
+                "mm": 8.39745,
+                "neutral": 0,
+                "at": "setup-stretch/5"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "18": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 100,
+            "peakTriangles": 199,
+            "peakPairs": 3,
+            "peakContourMM": 246,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 202.588,
+                "neutral": 0,
+                "at": "resist-deepen/1"
+              },
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 51.3005,
+                "neutral": 0,
+                "at": "setup-mistake/1"
+              },
+              {
+                "a": "clavicular head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 18.2138,
+                "neutral": 0,
+                "at": "deepen-setup/1"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "19": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 109,
+            "peakTriangles": 191,
+            "peakPairs": 6,
+            "peakContourMM": 172,
+            "distinctPairs": 7,
+            "newPairs": 7,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 84.05,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 52.0502,
+                "neutral": 0,
+                "at": "setup-mistake/1"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 14.2193,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "20": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 86,
+            "peakTriangles": 124,
+            "peakPairs": 3,
+            "peakContourMM": 146,
+            "distinctPairs": 4,
+            "newPairs": 4,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 146.343,
+                "neutral": 0,
+                "at": "deepen-setup/4"
+              },
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 87.1307,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "medial head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 0.284473,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "21": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 12,
+            "peakTriangles": 22,
+            "peakPairs": 1,
+            "peakContourMM": 62,
+            "distinctPairs": 1,
+            "newPairs": 1,
+            "largestIncreases": [
+              {
+                "a": "vastus lateralis muscle.r",
+                "b": "HumanSurface",
+                "mm": 62.4101,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "22": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 14,
+            "peakTriangles": 24,
+            "peakPairs": 1,
+            "peakContourMM": 87,
+            "distinctPairs": 1,
+            "newPairs": 1,
+            "largestIncreases": [
+              {
+                "a": "vastus lateralis muscle.r",
+                "b": "HumanSurface",
+                "mm": 86.5547,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "23": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 7,
+            "peakTriangles": 24,
+            "peakPairs": 4,
+            "peakContourMM": 21,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "vastus lateralis muscle.r",
+                "b": "HumanSurface",
+                "mm": 16.8286,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              },
+              {
+                "a": "medial head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 3.63428,
+                "neutral": 0,
+                "at": "resist-deepen/8"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 2.36448,
+                "neutral": 0,
+                "at": "setup-mistake/5"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "24": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 5,
+            "peakTriangles": 12,
+            "peakPairs": 2,
+            "peakContourMM": 8,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 6.0211,
+                "neutral": 0,
+                "at": "setup-stretch/10"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 1.87866,
+                "neutral": 0,
+                "at": "setup-stretch/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "25": {
+          "paths": 7,
+          "frames": 77,
+          "scannedFrames": 73,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 18,
+            "peakTriangles": 94,
+            "peakPairs": 4,
+            "peakContourMM": 130,
+            "distinctPairs": 4,
+            "newPairs": 4,
+            "largestIncreases": [
+              {
+                "a": "transverse part of trapezius muscle.l",
+                "b": "HumanSurface",
+                "mm": 75.7254,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.l",
+                "b": "HumanSurface",
+                "mm": 42.8616,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 7.51843,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "26": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 51,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 20,
+            "peakTriangles": 239,
+            "peakPairs": 3,
+            "peakContourMM": 300,
+            "distinctPairs": 6,
+            "newPairs": 6,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 299.677,
+                "neutral": 0,
+                "at": "setup-mistake/9"
+              },
+              {
+                "a": "external abdominal oblique muscle.r",
+                "b": "HumanSurface",
+                "mm": 32.279,
+                "neutral": 0,
+                "at": "setup-mistake/8"
+              },
+              {
+                "a": "ulnar head of flexor carpi ulnaris.l",
+                "b": "HumanSurface",
+                "mm": 29.4967,
+                "neutral": 0,
+                "at": "resist-deepen/9"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "27": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 56,
+            "peakTriangles": 65,
+            "peakPairs": 4,
+            "peakContourMM": 23,
+            "distinctPairs": 4,
+            "newPairs": 4,
+            "largestIncreases": [
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 14.4085,
+                "neutral": 0,
+                "at": "setup-mistake/7"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.l",
+                "b": "HumanSurface",
+                "mm": 6.9285,
+                "neutral": 0,
+                "at": "setup-stretch/5"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 2.045,
+                "neutral": 0,
+                "at": "setup-mistake/5"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "28": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 4,
+            "peakPairs": 1,
+            "peakContourMM": 3,
+            "distinctPairs": 1,
+            "newPairs": 1,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.l",
+                "b": "HumanSurface",
+                "mm": 2.95018,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "29": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 97,
+            "peakTriangles": 167,
+            "peakPairs": 5,
+            "peakContourMM": 212,
+            "distinctPairs": 6,
+            "newPairs": 6,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 133.78,
+                "neutral": 0,
+                "at": "resist-deepen/2"
+              },
+              {
+                "a": "latissimus dorsi muscle.r",
+                "b": "HumanSurface",
+                "mm": 58.8757,
+                "neutral": 0,
+                "at": "deepen-setup/3"
+              },
+              {
+                "a": "external abdominal oblique muscle.r",
+                "b": "HumanSurface",
+                "mm": 28.9465,
+                "neutral": 0,
+                "at": "deepen-setup/1"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "30": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 14,
+            "peakTriangles": 67,
+            "peakPairs": 1,
+            "peakContourMM": 83,
+            "distinctPairs": 1,
+            "newPairs": 1,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 82.6867,
+                "neutral": 0,
+                "at": "setup-stretch/6"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "31": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "32": {
+          "paths": 8,
+          "frames": 88,
+          "scannedFrames": 83,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "33": {
+          "paths": 7,
+          "frames": 77,
+          "scannedFrames": 73,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "34": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "35": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 4,
+            "peakTriangles": 42,
+            "peakPairs": 2,
+            "peakContourMM": 35,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "lateral head of gastrocnemius.r",
+                "b": "HumanSurface",
+                "mm": 33.5208,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "medial head of gastrocnemius.r",
+                "b": "HumanSurface",
+                "mm": 1.90139,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "36": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 35,
+            "peakTriangles": 38,
+            "peakPairs": 2,
+            "peakContourMM": 33,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 19.3443,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 13.164,
+                "neutral": 0,
+                "at": "setup-stretch/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "37": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 30,
+            "peakTriangles": 46,
+            "peakPairs": 4,
+            "peakContourMM": 114,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 109.882,
+                "neutral": 0,
+                "at": "resist-deepen/6"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 8.18835,
+                "neutral": 0,
+                "at": "setup-mistake/6"
+              },
+              {
+                "a": "scapular spinal part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 7.90223,
+                "neutral": 0,
+                "at": "setup-stretch/8"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "38": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 39,
+            "peakTriangles": 135,
+            "peakPairs": 5,
+            "peakContourMM": 161,
+            "distinctPairs": 6,
+            "newPairs": 6,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 98.103,
+                "neutral": 0,
+                "at": "setup-mistake/2"
+              },
+              {
+                "a": "infraspinatus muscle.r",
+                "b": "HumanSurface",
+                "mm": 39.3428,
+                "neutral": 0,
+                "at": "deepen-setup/7"
+              },
+              {
+                "a": "external abdominal oblique muscle.r",
+                "b": "HumanSurface",
+                "mm": 36.3895,
+                "neutral": 0,
+                "at": "setup-mistake/2"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "39": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 66,
+            "peakTriangles": 305,
+            "peakPairs": 3,
+            "peakContourMM": 402,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 401.874,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "external abdominal oblique muscle.l",
+                "b": "HumanSurface",
+                "mm": 16.8338,
+                "neutral": 0,
+                "at": "setup-mistake/9"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 15.568,
+                "neutral": 0,
+                "at": "setup-stretch/3"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "40": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 99,
+            "peakTriangles": 299,
+            "peakPairs": 9,
+            "peakContourMM": 324,
+            "distinctPairs": 15,
+            "newPairs": 15,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 304.904,
+                "neutral": 0,
+                "at": "setup-mistake/9"
+              },
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 68.2148,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "external abdominal oblique muscle.l",
+                "b": "HumanSurface",
+                "mm": 52.2516,
+                "neutral": 0,
+                "at": "setup-mistake/5"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        }
+      }
+    },
+    "mobile": {
+      "summary": {
+        "muscleMuscle": {
+          "affected": [],
+          "peakTriangles": 0
+        },
+        "muscleBone": {
+          "affected": [],
+          "peakTriangles": 0
+        },
+        "boneBone": {
+          "affected": [],
+          "peakTriangles": 0
+        },
+        "muscleSkin": {
+          "affected": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            29,
+            30,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "peakTriangles": 285
+        },
+        "boneSkin": {
+          "affected": [],
+          "peakTriangles": 0
+        }
+      },
+      "muscles": 378,
+      "bones": 222,
+      "skinTriangles": 23798,
+      "neutral": {
+        "paths": 0,
+        "frames": 1,
+        "scannedFrames": 1,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "boneBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleSkin": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "boneSkin": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "exercises": {
+        "1": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 14,
+            "peakTriangles": 28,
+            "peakPairs": 4,
+            "peakContourMM": 16,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "ascending part of trapezius muscle.l",
+                "b": "HumanSurface",
+                "mm": 14.6969,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "brachioradialis muscle.l",
+                "b": "HumanSurface",
+                "mm": 5.458,
+                "neutral": 0,
+                "at": "setup-mistake/4"
+              },
+              {
+                "a": "medial head of triceps brachii.l",
+                "b": "HumanSurface",
+                "mm": 3.48716,
+                "neutral": 0,
+                "at": "setup-mistake/4"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "2": {
+          "paths": 7,
+          "frames": 77,
+          "scannedFrames": 73,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 83,
+            "peakTriangles": 113,
+            "peakPairs": 6,
+            "peakContourMM": 189,
+            "distinctPairs": 6,
+            "newPairs": 6,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 138.283,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "scapular spinal part of deltoid muscle.l",
+                "b": "HumanSurface",
+                "mm": 30.2941,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 8.9714,
+                "neutral": 0,
+                "at": "setup-stretch/1"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "3": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 14,
+            "peakTriangles": 22,
+            "peakPairs": 2,
+            "peakContourMM": 25,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "ascending part of trapezius muscle.l",
+                "b": "HumanSurface",
+                "mm": 23.2531,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 1.80533,
+                "neutral": 0,
+                "at": "setup-stretch/1"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "4": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 50,
+            "peakTriangles": 57,
+            "peakPairs": 8,
+            "peakContourMM": 32,
+            "distinctPairs": 8,
+            "newPairs": 8,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 6.98187,
+                "neutral": 0,
+                "at": "setup-mistake/4"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 6.23655,
+                "neutral": 0,
+                "at": "setup-stretch/1"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.l",
+                "b": "HumanSurface",
+                "mm": 6.19094,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "crossHandBones": [],
+          "crossHandTissues": []
+        },
+        "5": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 16,
+            "peakTriangles": 29,
+            "peakPairs": 2,
+            "peakContourMM": 31,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "ascending part of trapezius muscle.l",
+                "b": "HumanSurface",
+                "mm": 29.0993,
+                "neutral": 0,
+                "at": "resist-deepen/8"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 1.80148,
+                "neutral": 0,
+                "at": "setup-stretch/7"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "6": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 16,
+            "peakTriangles": 29,
+            "peakPairs": 3,
+            "peakContourMM": 34,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "ascending part of trapezius muscle.l",
+                "b": "HumanSurface",
+                "mm": 28.9029,
+                "neutral": 0,
+                "at": "resist-deepen/7"
+              },
+              {
+                "a": "abductor digiti minimi of hand.r",
+                "b": "HumanSurface",
+                "mm": 9.01914,
+                "neutral": 0,
+                "at": "deepen-setup/7"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 6.73002,
+                "neutral": 0,
+                "at": "setup-stretch/8"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "7": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 4,
+            "peakTriangles": 22,
+            "peakPairs": 2,
+            "peakContourMM": 30,
+            "distinctPairs": 3,
+            "newPairs": 3,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 26.7444,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "lateral head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 4.39897,
+                "neutral": 0,
+                "at": "setup-mistake/7"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 4.04719,
+                "neutral": 0,
+                "at": "deepen-setup/6"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "8": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 4,
+            "peakPairs": 1,
+            "peakContourMM": 2,
+            "distinctPairs": 1,
+            "newPairs": 1,
+            "largestIncreases": [
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 1.53827,
+                "neutral": 0,
+                "at": "setup-mistake/8"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "9": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 1,
+            "peakTriangles": 24,
+            "peakPairs": 2,
+            "peakContourMM": 19,
+            "distinctPairs": 3,
+            "newPairs": 3,
+            "largestIncreases": [
+              {
+                "a": "lateral head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 17.973,
+                "neutral": 0,
+                "at": "setup-mistake/4"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 8.09988,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 7.81546,
+                "neutral": 0,
+                "at": "setup-mistake/3"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "10": {
+          "paths": 7,
+          "frames": 77,
+          "scannedFrames": 73,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 4,
+            "peakPairs": 1,
+            "peakContourMM": 0,
+            "distinctPairs": 1,
+            "newPairs": 1,
+            "largestIncreases": [
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 0.0875922,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "11": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 3,
+            "peakTriangles": 8,
+            "peakPairs": 2,
+            "peakContourMM": 13,
+            "distinctPairs": 3,
+            "newPairs": 3,
+            "largestIncreases": [
+              {
+                "a": "clavicular part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 12.7483,
+                "neutral": 0,
+                "at": "setup-mistake/6"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 4.94523,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "palmaris longus muscle.l",
+                "b": "HumanSurface",
+                "mm": 0.577762,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "12": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 5,
+            "peakTriangles": 8,
+            "peakPairs": 2,
+            "peakContourMM": 4,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 4.48241,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "palmaris longus muscle.l",
+                "b": "HumanSurface",
+                "mm": 0.0860211,
+                "neutral": 0,
+                "at": "resist-deepen/1"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "13": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 11,
+            "peakTriangles": 24,
+            "peakPairs": 3,
+            "peakContourMM": 24,
+            "distinctPairs": 4,
+            "newPairs": 4,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.l",
+                "b": "HumanSurface",
+                "mm": 18.1796,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 14.2975,
+                "neutral": 0,
+                "at": "setup-mistake/8"
+              },
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 10.3385,
+                "neutral": 0,
+                "at": "setup-mistake/7"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "14": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 4,
+            "peakTriangles": 12,
+            "peakPairs": 1,
+            "peakContourMM": 22,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 21.7127,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 0.416132,
+                "neutral": 0,
+                "at": "setup-mistake/6"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "15": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 26,
+            "peakTriangles": 38,
+            "peakPairs": 4,
+            "peakContourMM": 41,
+            "distinctPairs": 4,
+            "newPairs": 4,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 39.4227,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "scapular spinal part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 3.7413,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 2.96793,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "16": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 7,
+            "peakTriangles": 10,
+            "peakPairs": 2,
+            "peakContourMM": 4,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 3.27533,
+                "neutral": 0,
+                "at": "setup-stretch/7"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 1.2465,
+                "neutral": 0,
+                "at": "setup-stretch/1"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "17": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 27,
+            "peakTriangles": 82,
+            "peakPairs": 3,
+            "peakContourMM": 195,
+            "distinctPairs": 4,
+            "newPairs": 4,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 174.685,
+                "neutral": 0,
+                "at": "resist-deepen/5"
+              },
+              {
+                "a": "scapular spinal part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 34.8454,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 3.28176,
+                "neutral": 0,
+                "at": "setup-mistake/4"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "18": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 74,
+            "peakTriangles": 164,
+            "peakPairs": 2,
+            "peakContourMM": 256,
+            "distinctPairs": 4,
+            "newPairs": 4,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 208.956,
+                "neutral": 0,
+                "at": "setup-stretch/10"
+              },
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 49.0283,
+                "neutral": 0,
+                "at": "setup-mistake/1"
+              },
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 2.75405,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "19": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 61,
+            "peakTriangles": 111,
+            "peakPairs": 6,
+            "peakContourMM": 117,
+            "distinctPairs": 6,
+            "newPairs": 6,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 61.074,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 50.6211,
+                "neutral": 0,
+                "at": "setup-mistake/1"
+              },
+              {
+                "a": "scapular spinal part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 12.4639,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "20": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 83,
+            "peakTriangles": 107,
+            "peakPairs": 5,
+            "peakContourMM": 154,
+            "distinctPairs": 9,
+            "newPairs": 9,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 132.275,
+                "neutral": 0,
+                "at": "deepen-setup/4"
+              },
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 72.7396,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "external abdominal oblique muscle.l",
+                "b": "HumanSurface",
+                "mm": 20.5864,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "21": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 3,
+            "peakTriangles": 4,
+            "peakPairs": 1,
+            "peakContourMM": 8,
+            "distinctPairs": 1,
+            "newPairs": 1,
+            "largestIncreases": [
+              {
+                "a": "vastus lateralis muscle.r",
+                "b": "HumanSurface",
+                "mm": 7.82108,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "22": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 3,
+            "peakTriangles": 8,
+            "peakPairs": 1,
+            "peakContourMM": 10,
+            "distinctPairs": 1,
+            "newPairs": 1,
+            "largestIncreases": [
+              {
+                "a": "vastus lateralis muscle.r",
+                "b": "HumanSurface",
+                "mm": 10.2644,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "23": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 2,
+            "peakTriangles": 10,
+            "peakPairs": 2,
+            "peakContourMM": 4,
+            "distinctPairs": 4,
+            "newPairs": 4,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 4.34113,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 3.19611,
+                "neutral": 0,
+                "at": "resist-deepen/6"
+              },
+              {
+                "a": "palmaris longus muscle.l",
+                "b": "HumanSurface",
+                "mm": 0.730177,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "24": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 5,
+            "peakTriangles": 8,
+            "peakPairs": 2,
+            "peakContourMM": 10,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 7.64921,
+                "neutral": 0,
+                "at": "setup-stretch/0"
+              },
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 5.70649,
+                "neutral": 0,
+                "at": "setup-stretch/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "25": {
+          "paths": 7,
+          "frames": 77,
+          "scannedFrames": 73,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 24,
+            "peakTriangles": 66,
+            "peakPairs": 5,
+            "peakContourMM": 147,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "transverse part of trapezius muscle.l",
+                "b": "HumanSurface",
+                "mm": 122.087,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.l",
+                "b": "HumanSurface",
+                "mm": 17.064,
+                "neutral": 0,
+                "at": "setup-mistake/4"
+              },
+              {
+                "a": "ascending part of trapezius muscle.l",
+                "b": "HumanSurface",
+                "mm": 9.6394,
+                "neutral": 0,
+                "at": "setup-mistake/7"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "26": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 51,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 24,
+            "peakTriangles": 285,
+            "peakPairs": 5,
+            "peakContourMM": 422,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 345.307,
+                "neutral": 0,
+                "at": "setup-mistake/9"
+              },
+              {
+                "a": "external abdominal oblique muscle.r",
+                "b": "HumanSurface",
+                "mm": 104.324,
+                "neutral": 0,
+                "at": "setup-mistake/8"
+              },
+              {
+                "a": "serratus anterior muscle.r",
+                "b": "HumanSurface",
+                "mm": 28.1688,
+                "neutral": 0,
+                "at": "setup-mistake/7"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "27": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 18,
+            "peakTriangles": 25,
+            "peakPairs": 3,
+            "peakContourMM": 3,
+            "distinctPairs": 3,
+            "newPairs": 3,
+            "largestIncreases": [
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 2.7057,
+                "neutral": 0,
+                "at": "setup-mistake/6"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.l",
+                "b": "HumanSurface",
+                "mm": 2.61138,
+                "neutral": 0,
+                "at": "setup-stretch/8"
+              },
+              {
+                "a": "acromial part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 0.288519,
+                "neutral": 0,
+                "at": "setup-mistake/1"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "28": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "29": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 103,
+            "peakTriangles": 183,
+            "peakPairs": 8,
+            "peakContourMM": 269,
+            "distinctPairs": 10,
+            "newPairs": 10,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 163.216,
+                "neutral": 0,
+                "at": "setup-stretch/10"
+              },
+              {
+                "a": "latissimus dorsi muscle.r",
+                "b": "HumanSurface",
+                "mm": 86.2017,
+                "neutral": 0,
+                "at": "deepen-setup/3"
+              },
+              {
+                "a": "external abdominal oblique muscle.r",
+                "b": "HumanSurface",
+                "mm": 42.4188,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "30": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 9,
+            "peakTriangles": 33,
+            "peakPairs": 2,
+            "peakContourMM": 83,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 71.5618,
+                "neutral": 0,
+                "at": "setup-stretch/5"
+              },
+              {
+                "a": "serratus anterior muscle.r",
+                "b": "HumanSurface",
+                "mm": 12.0085,
+                "neutral": 0,
+                "at": "setup-stretch/6"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "31": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "32": {
+          "paths": 8,
+          "frames": 88,
+          "scannedFrames": 83,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "33": {
+          "paths": 7,
+          "frames": 77,
+          "scannedFrames": 73,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "34": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "35": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 8,
+            "peakTriangles": 52,
+            "peakPairs": 2,
+            "peakContourMM": 38,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "lateral head of gastrocnemius.r",
+                "b": "HumanSurface",
+                "mm": 30.3199,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "medial head of gastrocnemius.r",
+                "b": "HumanSurface",
+                "mm": 8.09269,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "36": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 15,
+            "peakTriangles": 20,
+            "peakPairs": 2,
+            "peakContourMM": 11,
+            "distinctPairs": 2,
+            "newPairs": 2,
+            "largestIncreases": [
+              {
+                "a": "brachioradialis muscle.r",
+                "b": "HumanSurface",
+                "mm": 9.87943,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              },
+              {
+                "a": "superficial transverse metacarpal ligament.r",
+                "b": "HumanSurface",
+                "mm": 1.33383,
+                "neutral": 0,
+                "at": "resist-deepen/10"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "37": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 27,
+            "peakTriangles": 36,
+            "peakPairs": 3,
+            "peakContourMM": 96,
+            "distinctPairs": 5,
+            "newPairs": 5,
+            "largestIncreases": [
+              {
+                "a": "long head of triceps brachii.r",
+                "b": "HumanSurface",
+                "mm": 81.1278,
+                "neutral": 0,
+                "at": "resist-deepen/7"
+              },
+              {
+                "a": "scapular spinal part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 18.2282,
+                "neutral": 0,
+                "at": "deepen-setup/3"
+              },
+              {
+                "a": "clavicular part of deltoid muscle.r",
+                "b": "HumanSurface",
+                "mm": 6.30986,
+                "neutral": 0,
+                "at": "setup-mistake/6"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "38": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 27,
+            "peakTriangles": 111,
+            "peakPairs": 4,
+            "peakContourMM": 202,
+            "distinctPairs": 4,
+            "newPairs": 4,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 105.508,
+                "neutral": 0,
+                "at": "setup-mistake/1"
+              },
+              {
+                "a": "external abdominal oblique muscle.r",
+                "b": "HumanSurface",
+                "mm": 94.8747,
+                "neutral": 0,
+                "at": "setup-mistake/2"
+              },
+              {
+                "a": "infraspinatus muscle.r",
+                "b": "HumanSurface",
+                "mm": 61.2899,
+                "neutral": 0,
+                "at": "deepen-setup/7"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "39": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 36,
+            "peakTriangles": 238,
+            "peakPairs": 3,
+            "peakContourMM": 391,
+            "distinctPairs": 7,
+            "newPairs": 7,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 353.917,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "rectus abdominis muscle.l",
+                "b": "HumanSurface",
+                "mm": 35.7332,
+                "neutral": 0,
+                "at": "setup-mistake/10"
+              },
+              {
+                "a": "external abdominal oblique muscle.l",
+                "b": "HumanSurface",
+                "mm": 22.5226,
+                "neutral": 0,
+                "at": "setup-mistake/9"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        },
+        "40": {
+          "paths": 5,
+          "frames": 55,
+          "scannedFrames": 41,
+          "muscleMuscle": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "boneBone": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          },
+          "muscleSkin": {
+            "meanTriangles": 58,
+            "peakTriangles": 209,
+            "peakPairs": 5,
+            "peakContourMM": 359,
+            "distinctPairs": 12,
+            "newPairs": 12,
+            "largestIncreases": [
+              {
+                "a": "sternocostal head of pectoralis major muscle.l",
+                "b": "HumanSurface",
+                "mm": 308.953,
+                "neutral": 0,
+                "at": "setup-mistake/9"
+              },
+              {
+                "a": "external abdominal oblique muscle.l",
+                "b": "HumanSurface",
+                "mm": 113.558,
+                "neutral": 0,
+                "at": "setup-mistake/5"
+              },
+              {
+                "a": "sternocostal head of pectoralis major muscle.r",
+                "b": "HumanSurface",
+                "mm": 74.3128,
+                "neutral": 0,
+                "at": "setup-mistake/1"
+              }
+            ]
+          },
+          "boneSkin": {
+            "meanTriangles": 0,
+            "peakTriangles": 0,
+            "peakPairs": 0,
+            "peakContourMM": 0,
+            "distinctPairs": 0,
+            "newPairs": 0,
+            "largestIncreases": []
+          }
+        }
+      }
+    }
+  }
+}

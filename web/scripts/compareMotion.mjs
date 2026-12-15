@@ -12,6 +12,7 @@ import { MuscleSystem } from './src/engine/MuscleSystem.ts';
 import { Stage3D } from './src/engine/Stage3D.ts';
 import { ALL_STRETCH_3D_LIST as exercises } from './src/data/stretches/index.ts';
 import { posePaths } from './src/scripts/posePaths.mjs';
+import { supraspinatusReturn } from 'comparison-return-clock';
 
 const { values } = parseArgs({ options: {
   output:{type:'string'}, reference:{type:'string'}, save:{type:'string'}, baseline:{type:'string'},
@@ -42,6 +43,7 @@ const globals = {
 };
 const totals = {
   exercises: exercises.length, paths:0, frames:0,
+  returnSamples:0, returnMatrices:0,
   jointMatrices:0, propSpecs:0, propNodeMatrices:0, propInstances:0, cameraPresets:0, framedCameraChecks:0,
 };
 const stage = Object.assign(Object.create(Stage3D.prototype), {
@@ -92,14 +94,42 @@ for (const spec of exercises) {
   const nodes=[];
   props.group.traverse(o=>{if(o!==props.group)nodes.push(o)});
   const description = nodes.map(o=>[o.type,o.name,o.count ?? 0,fingerprint(o.geometry)]);
-  const jointHash=digest(), propHash=digest();
+  const jointHash=digest(), propHash=digest(), returnHash=digest();
   const propBuffer=new Float64Array(nodes.length*19);
   const propBytes=Buffer.from(propBuffer.buffer);
   totals.paths+=paths.length;
   totals.propSpecs+=spec.props.length;
   totals.cameraPresets+=spec.cameras.length;
+  // Preserve the complete original 1% spatial grid on both sides. Also
+  // compare the real timed return against the reference rig at matching
+  // progress, including all of the new poses close to full arm extension.
+  if (spec.returnPace) assert.equal(slug, 'supraspinatus-1');
+  const spatial = spec.returnPace ? {...spec,returnPace:undefined} : spec;
+  if (slug === 'supraspinatus-1') {
+    if (!values.save) assert.deepEqual(spec.returnPace, supraspinatusReturn);
+    assert.equal(spec.props.length,0);
+    let next = 1, last = -1;
+    for (let k=0; k<=1000; ++k) {
+      const t = k / 1000;
+      while (next < supraspinatusReturn.length-1 && t >= supraspinatusReturn[next][0]) next++;
+      const [x,a]=supraspinatusReturn[next-1], [y,b]=supraspinatusReturn[next];
+      const progress = t===1 ? 1 : a + (b-a) * ((t-x)/(y-x));
+      assert(progress>last && progress<=1);
+      last=progress;
+      rig.applyPose(values.save
+        ? sampleTransition(spatial,'deepen','setup',progress)
+        : sampleTransition(spec,'deepen','setup',t));
+      rig.updateFolds();
+      rig.root.updateMatrixWorld(true);
+      for (const [i,joint] of joints.entries()) joint.matrixWorld.toArray(rigBuffer,16*i);
+      assert(rigBuffer.every(Number.isFinite));
+      returnHash.update(rigBytes);
+      totals.returnSamples++;
+      totals.returnMatrices+=joints.length;
+    }
+  }
   for (const [from,to] of paths) for (let k=0;k<=100;k++) {
-    rig.applyPose(sampleTransition(spec,from,to,k/100));
+    rig.applyPose(sampleTransition(spatial,from,to,k/100));
     rig.updateFolds();
     rig.root.updateMatrixWorld(true);
     const body=rig.root.getObjectByName('HumanSurface');
@@ -128,6 +158,7 @@ for (const spec of exercises) {
     propHash.update(propBytes);
   }
   snapshots.push({slug,authoredMotion:hash(authoredMotion),jointMatrices:jointHash.digest('hex'),
+    pacedReturnMatrices:returnHash.digest('hex'),
     fascicles:hash(spec.fascicles.map(({id, role, radius, tendonRatio, window}) =>
       ({id, role, radius, tendonRatio, window}))),
     propSettings:hash(spec.props),propGeometry:hash(description),propTransforms:propHash.digest('hex'),
@@ -135,6 +166,7 @@ for (const spec of exercises) {
 }
 props.dispose(); muscles.clear();
 assert.equal(totals.exercises,40);assert.equal(totals.paths,211);assert.equal(totals.frames,21311);
+assert.equal(totals.returnSamples,1001);
 const files=['src/engine/Stage3D.ts','src/engine/PropSystem.ts','src/engine/PhasePlayback.ts','src/scripts/posePaths.mjs','src/assets/human.glb'];
 const sourceDigests=Object.fromEntries(files.map(path=>[path,digest().update(readFileSync(path)).digest('hex')]));
 const snapshot={globals,totals,sourceDigests,snapshots};
@@ -155,6 +187,7 @@ if(values.reference){
   const report={
     baseline:values.baseline,
     method:[
+      '保留全书原空间路径的 1% 网格。第 18 项额外按时间 0.1% 取样，比较新版实际回程和旧版沿原路径到达对应进度时的关节矩阵。复测脚本用顺序查找独立核对播放时的二分查找。时长和起终姿态不变。',
       '两版使用相同的 Node、Three.js 和人体 GLB。按网页的 sampleTransition 逐路径以 1% 间隔取样，含正误示范和回程。每段包含两个端点。',
       '调用 HumanRig.applyPose、updateFolds、updateMatrixWorld 后，按关节名排序，对全部运动关节及辅助骨的世界矩阵按原始浮点字节逐姿态计算 SHA-256。肌束附着点属于显示标记，不属于运动关节。',
       '比较教学肌束的名称、角色、半径、肌腱比例和所属区域。独立比对控制姿势、支撑与时长、道具参数与几何、各姿态下道具的世界矩阵、显示状态、透明度、绘制顺序和辅助带实例矩阵。道具按桌面首选镜头计算。',

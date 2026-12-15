@@ -1,0 +1,901 @@
+{
+  "fps": 60,
+  "cycles": {
+    "1": {
+      "slug": "upper-trapezius",
+      "bundles": 3,
+      "frames": 2777,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 497,
+        "stretch": 1140,
+        "resist": 360,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 5798376,
+      "sweptTriangles": 5796288
+    },
+    "2": {
+      "slug": "sternocleidomastoid",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "3": {
+      "slug": "scalenes",
+      "bundles": 2,
+      "frames": 2777,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 497,
+        "stretch": 1140,
+        "resist": 360,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 3865584,
+      "sweptTriangles": 3864192
+    },
+    "4": {
+      "slug": "suboccipitals",
+      "bundles": 2,
+      "frames": 2717,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 360,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 3782064,
+      "sweptTriangles": 3780672
+    },
+    "5": {
+      "slug": "levator-scapulae-1",
+      "bundles": 2,
+      "frames": 3137,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 497,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4366704,
+      "sweptTriangles": 4365312
+    },
+    "6": {
+      "slug": "levator-scapulae-2",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "7": {
+      "slug": "pectoralis-major-1",
+      "bundles": 3,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 6424776,
+      "sweptTriangles": 6422688
+    },
+    "8": {
+      "slug": "pectoralis-major-2",
+      "bundles": 4,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 8566368,
+      "sweptTriangles": 8563584
+    },
+    "9": {
+      "slug": "pectoralis-minor-standing",
+      "bundles": 2,
+      "frames": 2477,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 840,
+        "resist": 720,
+        "deepen": 480
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 3447984,
+      "sweptTriangles": 3446592
+    },
+    "10": {
+      "slug": "pectoralis-minor-seated",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "11": {
+      "slug": "middle-trapezius-rhomboids-standing",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "12": {
+      "slug": "middle-trapezius-rhomboids-seated",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "13": {
+      "slug": "latissimus-dorsi-standing",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "14": {
+      "slug": "latissimus-dorsi-seated",
+      "bundles": 2,
+      "frames": 2717,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 780,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 3782064,
+      "sweptTriangles": 3780672
+    },
+    "15": {
+      "slug": "infraspinatus-1",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "16": {
+      "slug": "infraspinatus-2",
+      "bundles": 2,
+      "frames": 2717,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 360,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 3782064,
+      "sweptTriangles": 3780672
+    },
+    "17": {
+      "slug": "teres-major",
+      "bundles": 1,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 2141592,
+      "sweptTriangles": 2140896
+    },
+    "18": {
+      "slug": "supraspinatus-1",
+      "bundles": 1,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 2141592,
+      "sweptTriangles": 2140896
+    },
+    "19": {
+      "slug": "supraspinatus-2",
+      "bundles": 1,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 2141592,
+      "sweptTriangles": 2140896
+    },
+    "20": {
+      "slug": "gluteus-maximus",
+      "bundles": 2,
+      "frames": 2717,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 360,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 3782064,
+      "sweptTriangles": 3780672
+    },
+    "21": {
+      "slug": "gluteus-medius-minimus",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "22": {
+      "slug": "piriformis-standing",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "23": {
+      "slug": "piriformis-seated",
+      "bundles": 3,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 6424776,
+      "sweptTriangles": 6422688
+    },
+    "24": {
+      "slug": "quadratus-lumborum-lying",
+      "bundles": 2,
+      "frames": 2717,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 360,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 3782064,
+      "sweptTriangles": 3780672
+    },
+    "25": {
+      "slug": "quadratus-lumborum-seated",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "26": {
+      "slug": "psoas-iliacus",
+      "bundles": 2,
+      "frames": 3256,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1259,
+        "resist": 360,
+        "deepen": 1200
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4532352,
+      "sweptTriangles": 4530960
+    },
+    "27": {
+      "slug": "rectus-femoris-supine",
+      "bundles": 1,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 2141592,
+      "sweptTriangles": 2140896
+    },
+    "28": {
+      "slug": "rectus-femoris-kneeling",
+      "bundles": 1,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 2141592,
+      "sweptTriangles": 2140896
+    },
+    "29": {
+      "slug": "tensor-fasciae-latae",
+      "bundles": 1,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 2141592,
+      "sweptTriangles": 2140896
+    },
+    "30": {
+      "slug": "hamstrings",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "31": {
+      "slug": "short-adductors",
+      "bundles": 3,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 6424776,
+      "sweptTriangles": 6422688
+    },
+    "32": {
+      "slug": "gracilis",
+      "bundles": 1,
+      "frames": 3182,
+      "returnFrames": 180,
+      "phaseFrames": {
+        "setup": 542,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 2214672,
+      "sweptTriangles": 2213976
+    },
+    "33": {
+      "slug": "gastrocnemius",
+      "bundles": 2,
+      "frames": 6317,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 4260,
+        "resist": 720,
+        "deepen": 900
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 8793264,
+      "sweptTriangles": 8791872
+    },
+    "34": {
+      "slug": "soleus",
+      "bundles": 1,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 2141592,
+      "sweptTriangles": 2140896
+    },
+    "35": {
+      "slug": "tibialis-anterior",
+      "bundles": 1,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 2141592,
+      "sweptTriangles": 2140896
+    },
+    "36": {
+      "slug": "biceps-brachii",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "37": {
+      "slug": "triceps-brachii",
+      "bundles": 2,
+      "frames": 2717,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 360,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 3782064,
+      "sweptTriangles": 3780672
+    },
+    "38": {
+      "slug": "forearm-flexors",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "39": {
+      "slug": "forearm-extensors",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    },
+    "40": {
+      "slug": "extensor-carpi-radialis",
+      "bundles": 2,
+      "frames": 3077,
+      "returnFrames": 75,
+      "phaseFrames": {
+        "setup": 437,
+        "stretch": 1140,
+        "resist": 720,
+        "deepen": 780
+      },
+      "peakBreath": 1,
+      "peakEffort": 1,
+      "triangles": 4283184,
+      "sweptTriangles": 4281792
+    }
+  },
+  "exercises": {
+    "1": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "2": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "3": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "4": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "5": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "6": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "7": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "8": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "9": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "10": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "11": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "12": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "13": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "14": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "15": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "16": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "17": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "18": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "19": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "20": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "21": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "22": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "23": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "24": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "25": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "26": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "27": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "28": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "29": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "30": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "31": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "32": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "33": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "34": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "35": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "36": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "37": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "38": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "39": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    },
+    "40": {
+      "playback": {
+        "static": [],
+        "swept": []
+      }
+    }
+  },
+  "totals": {
+    "frames": 123304,
+    "bundles": 77,
+    "returnFrames": 3105,
+    "triangles": 164932512,
+    "sweptTriangles": 164878920,
+    "intervals": 123264
+  },
+  "method": [
+    "每个动作从定姿开始按 PhasePlayback 时间线每秒 60 帧复测，至回程结束后的定姿保持。该频率用于几何采样。",
+    "各动作分别取样，阶段之间连续检查。呼吸与肌束抗阻形变使用相同帧的参数值。",
+    "每帧用封闭体表检查所有示意结构的顶点及三角面。相邻帧线性扫掠检查运动面与体表边界，IPC 独立检查体表自交和连续碰撞。",
+    "本项覆盖完整正确示范。错误示范及独立路径见另外两套分段检查。"
+  ]
+}
