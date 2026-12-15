@@ -1,6 +1,6 @@
 # 精准拉伸 · 3D 动态人体解剖伴读系统
 
-[GitHub Pages 已发布版本](https://chengzhihuang.github.io/prescriptive-stretching-3d/) · [本地运行](web/README.md) · [骨间接触与肌肉分部验收](docs/骨间接触与肌肉分部验收.md) · [肩臂形态修复](docs/肩臂形态修复与验收.md) · [上一版组织相交复测](docs/图谱接触面与全书复测.md) · [全身接触修复与验收](docs/全身接触修复与验收.md) · [上一阶段运动解剖报告](docs/全身运动解剖与碰撞验收.md)
+[GitHub Pages 已发布版本](https://chengzhihuang.github.io/prescriptive-stretching-3d/) · [本地运行](web/README.md) · [胸大肌两版同机位复测](docs/胸大肌肩臂复测.md) · [骨间接触与肌肉分部验收](docs/骨间接触与肌肉分部验收.md) · [肩臂形态修复](docs/肩臂形态修复与验收.md) · [上一版组织相交复测](docs/图谱接触面与全书复测.md) · [全身接触修复与验收](docs/全身接触修复与验收.md) · [上一阶段运动解剖报告](docs/全身运动解剖与碰撞验收.md)
 
 本项目是为阅读《精准拉伸》（*Prescriptive Stretching*, Kristian Berg / Human Kinetics, 2011）的自学者打造的一款**纯 3D 动态人体肌肉解剖与 PNF 伴读 Web 应用**（不含原书 PDF、原文或原书插图，标注对应原书页码方便对照纸质书或正版电子书学习）。
 

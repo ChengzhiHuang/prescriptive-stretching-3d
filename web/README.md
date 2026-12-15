@@ -16,6 +16,8 @@
 
 ## 骨骼和肌肉验收
 
+[胸大肌肩臂复测](../docs/胸大肌肩臂复测.md)包含两版同机位对照。运行 `npm run validate:pectoral -- --output /tmp/pectoral.json` 可按每段进度 1% 核对肩头与上臂轮廓。`npm run validate` 已包含这项检查。
+
 [七期完整报告](../docs/骨间接触与肌肉分部验收.md)与[按动作和肌头查看结果](../docs/骨骼与肌头复测.html)保留两档独立数据。浏览器在肌肉视图求解共享组织接触面，骨骼视图另行拟合关节。两种视图必须分开检查。
 
 完成 `npm ci` 后，以下命令在本目录执行。后两项几何检查使用 C++17 编译器，骨间深度使用已安装 NumPy、SciPy 和 libigl 2.6.3 的 Python 3.12，可用 `PYTHON` 指定解释器。
@@ -53,7 +55,7 @@ npm run validate:joints   # 双侧肩、肘、髋、膝的网格变形与过渡�
 npm run validate:contacts # 单独运行蒙皮体表接触与防穿模采样校验
 npm run validate:supports # 叠手、托头、后颈、锁骨和扶膝的 5 毫米支点检查
 npm run validate:atlas    # 两档骨骼与肌肉、缓存和异常处理
-npm run validate:containment # 背阔肌肌束、肌腱和起止点
+npm run validate:containment # 胸大肌和背阔肌的肌束、肌腱和起止点
 # 以下 IPC 测试需要安装 ipctk 和 numpy，详见验收报告
 npm run validate:shoulders # 第 9、13、14 项全身体表静态自交与连续碰撞
 npm run validate:collisions -- --steps 10 --output /tmp/stretch-contacts.json # 静态或连续碰撞均令检查失败

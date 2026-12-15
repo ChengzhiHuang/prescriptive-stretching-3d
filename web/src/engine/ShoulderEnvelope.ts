@@ -2,6 +2,9 @@ import { Bone, BufferGeometry, MathUtils, Triangle, Vector3 } from 'three';
 import type { SkinRings } from './AnatomicalWindow';
 
 const { smoothstep } = MathUtils;
+// Superior shoulder-to-arm heights (m), starting at the joint pivot.
+const STATION_M = .030;
+const UPPER_PROFILE = [.045, .048, .047, .044, .041, .040];
 const BEND = MathUtils.degToRad(48);
 const COS_SQUARED = Math.cos(BEND) ** 2;
 
@@ -25,6 +28,7 @@ export class ShoulderEnvelope {
   private readonly front: number[] = [];
   private readonly hinges: number[] = [];
   private readonly posteriorEdges: number[] = [];
+  private readonly heights = new Float64Array(UPPER_PROFILE.length);
 
   private readonly tri = new Triangle();
   private readonly p = new Vector3();
@@ -143,8 +147,54 @@ export class ShoulderEnvelope {
     this.roundCap(points, center, axis);
     this.coverPivot(points, center, lift);
     if (lift) this.softenFront(points, lift);
+    this.shapeAbductedArm(points, center, axis);
     this.limitBends(points);
     this.limitPosteriorStretch(points);
+  }
+
+  /** The crease relaxation can flatten the superior deltoid when the
+   * humerus turns out. Rebalance the shoulder-to-shaft profile in the
+   * thoracic frame. Neither the camera nor the exercise enters the fit. */
+  private shapeAbductedArm(points: Float64Array, center: Vector3, axis: Vector3) {
+    const { p, v, nudge: up, shift: across, cap, heights } = this;
+    const ribs = this.shoulder.parent!.parent!.matrixWorld;
+    const lateral = v.set(this.sign, 0, 0).transformDirection(ribs).dot(axis);
+    if (lateral <= .34) return;
+    up.set(0, 1, 0).transformDirection(ribs);
+    const turn = v.set(0, 0, 1).transformDirection(this.shoulder.matrixWorld).dot(up);
+    const gain = smoothstep(lateral, .34, .43) * smoothstep(turn, .56, .76)
+      * (1 - smoothstep(Math.abs(axis.dot(up)), .61, .74)) * (1 - this.support);
+    if (!gain) return;
+    up.addScaledVector(axis, -axis.dot(up)).normalize();
+    across.crossVectors(up, axis);
+    // A parabolic support function samples the upper contour without
+    // switching abruptly between adjacent rings of the irregular mesh.
+    heights.fill(-Infinity);
+    for (let i = 0; i < cap.length; i += 4 + cap[i + 1]) {
+      p.fromArray(points, cap[i]).sub(center);
+      const x = p.dot(axis), y = p.dot(up);
+      if (y < -.04 || Math.abs(p.dot(across)) > .085) continue;
+      for (let j = 0; j < heights.length; j++) {
+        const h = x - j * STATION_M;
+        heights[j] = Math.max(heights[j], y - 30 * h * h);
+      }
+    }
+    if (!Number.isFinite(heights[0])) return;
+    for (let j = 0; j < heights.length; j++) {
+      heights[j] = MathUtils.clamp(UPPER_PROFILE[j] - heights[j], -.023, .048);
+    }
+    for (let i = 0; i < cap.length; i += 4 + cap[i + 1]) {
+      const k = cap[i];
+      p.fromArray(points, k).sub(center);
+      const x = p.dot(axis), y = p.dot(up);
+      const w = gain * cap[i + 2] * smoothstep(x, -.080, -.004) * (1 - smoothstep(x, .129, .168))
+        * smoothstep(y, -.055, .006) * (1 - smoothstep(Math.abs(p.dot(across)), .038, .086));
+      if (!w) continue;
+      const t = MathUtils.clamp(x / STATION_M, 0, heights.length - 1);
+      const j = Math.min(heights.length - 2, Math.floor(t));
+      const offset = MathUtils.lerp(heights[j], heights[j + 1], t - j);
+      p.addScaledVector(up, w * offset).add(center).toArray(points, k);
+    }
   }
 
   /** Ease the last 0.01 of the allowed stretch ratio towards 3. The

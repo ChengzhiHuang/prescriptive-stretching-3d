@@ -17,7 +17,7 @@ import { posePaths } from '../../src/scripts/posePaths.mjs';
 const {values} = parseArgs({options: {
   ids:{type:'string'}, steps:{type:'string', default:'10'}, jobs:{type:'string', default:'3'},
   output:{type:'string', default:'atlas-survey.json'}, lod:{type:'string', default:'both'},
-  extraFold:{type:'boolean'}, detail:{type:'boolean'}, strict:{type:'boolean'}, baseline:{type:'string'},
+  extraFold:{type:'boolean'}, pectoral:{type:'boolean'}, detail:{type:'boolean'}, strict:{type:'boolean'}, baseline:{type:'string'},
 }});
 const steps = Number(values.steps), jobs = Number(values.jobs);
 const ids = values.ids ? values.ids.split(',').map(Number) : exercises.map((_, i) => i+1);
@@ -99,7 +99,7 @@ async function survey(mobile) {
   const files = new Map();
   globalThis.fetch = async url => {
     const requestURL = new URL(url,'https://localhost');
-    assert.equal(requestURL.searchParams.get('atlas'),'4');
+    assert.equal(requestURL.searchParams.get('atlas'),'5');
     url = requestURL.pathname;
     const bytes=readFileSync('public'+url);
     // cage.bin is a binary solver payload without a JSON header.
@@ -171,6 +171,14 @@ async function survey(mobile) {
       else for (const [a,b] of paths) for (let s=0;s<=steps;s++)
         record(sampleTransition(spec,a,b,s/steps),a+'-'+b+'/'+s);
       assert.equal(labels.length,id?paths.length*(steps+1):1);
+      // Keep the normal samples in their original order, then add every
+      // missing 1% posture for the unilateral and bilateral chest stretches.
+      if (values.pectoral && (id===7 || id===8)) {
+        for (const [a,b] of paths) for (let i=1;i<100;i++) {
+          if ((i*steps)%100) record(sampleTransition(spec,a,b,i/100),a+'-'+b+'/'+i+'%');
+        }
+        assert.ok(labels.length >= paths.length*101);
+      }
       if (id===27 && values.extraFold) {
         // At 52–58% of the compensated fold a local cell needs a free
         // midpoint. Exercise the alternate solve on the packaged geometry.
@@ -248,6 +256,10 @@ async function survey(mobile) {
   return {muscles:nm,bones:parts.length-nm,neutral,exercises:results};
 }
 const report={steps};
+if (values.pectoral) {
+  assert.ok(ids.includes(7) && ids.includes(8), 'Include both pectoral stretches');
+  report.pectoral={ids:[7,8],steps:100};
+}
 if (values.extraFold) {
   assert.ok(ids.includes(27), 'The additional fold samples require exercise 27');
   report.extraFold={id:27, path:'setup-mistake', percent:[52,53,54,55,56,57,58]};

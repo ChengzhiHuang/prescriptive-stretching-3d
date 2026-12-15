@@ -45,7 +45,7 @@ def save_recipe(path, source, mesh):
     )
 
 
-def restore(mesh, cage, path):
+def read_recipe(mesh, path):
     with np.load(path) as data:
         if str(data["fingerprint"]) != fingerprint(mesh):
             raise ValueError(
@@ -56,6 +56,11 @@ def restore(mesh, cage, path):
             raise ValueError("Inconsistent source-face selection")
         v[data["vertices"]] = data["fit"]
         selected = np.unpackbits(data["faces"], count=len(mesh["f"])).astype(bool)
+    return v, selected
+
+
+def restore(mesh, cage, path):
+    v, selected = read_recipe(mesh, path)
     cut = Selection(cage, v, mesh["f"], mesh["ids"])
     cut.split = selected
     return cut.assemble()
@@ -95,12 +100,17 @@ def main():
     parser.add_argument("--verify", type=Path, nargs="+", metavar="POSE_DIR")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--recipe", type=Path)
+    parser.add_argument("--base-recipe", type=Path,
+                        help="Start fitting from an earlier subdivision of the same neutral mesh")
     parser.add_argument("--fit", action="store_true")
     args = parser.parse_args()
     if args.jobs <= 0:
         parser.error("--jobs must be positive")
     if args.fit and (not args.verify or not args.recipe):
         parser.error("--fit needs --recipe OUTPUT.npz and --verify POSE_DIR ...")
+    if args.base_recipe and (not args.fit or args.base_recipe.resolve() in
+                             (args.recipe.resolve(), args.out.resolve())):
+        parser.error("--base-recipe requires --fit and must be separate from both output files")
     source = dict(np.load(args.work / f"tissues-{args.spacing}.npz"))
     v, f = source["v"], source["f"]
     if (
@@ -127,7 +137,8 @@ def main():
         if args.fit:
             from fit import fit
 
-            mesh = fit(cage, args.work, source, frames, args.jobs)
+            initial = read_recipe(source, args.base_recipe) if args.base_recipe else None
+            mesh = fit(cage, args.work, source, frames, args.jobs, initial)
         else:
             mesh = restore(source, cage, recipe)
         if not np.array_equal(np.unique(mesh["ids"]), np.arange(601)):

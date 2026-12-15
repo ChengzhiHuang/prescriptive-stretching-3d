@@ -612,7 +612,7 @@ export class HumanRig {
       this.addSocket(`lat_medial_fold${sfx}`, thoracic, sg * .104, .198, .015);
       // Turn the common tendon behind the axillary fold, still medial to
       // the humeral head. The insertion remains fixed to the moving arm.
-      this.addSocket(`lat_axilla${sfx}`, clav, sg * .151, -.005, -.081);
+      this.addSocket(`lat_axilla${sfx}`, clav, sg * .153, -.005, -.081);
       this.addSocket(`clavicle_med${sfx}`, clav, sg * 0.025, 0.003, -0.012);
       this.addSocket(`clavicle_lat${sfx}`, clav, sg * 0.125, 0.012, -0.068);
       this.addSocket(`acromion${sfx}`, clav, sg * 0.172, 0.016, -0.092);
@@ -635,6 +635,22 @@ export class HumanRig {
       this.addSocket(`shoulder_inf_capsule${sfx}`, clav, sg * 0.145, -0.045, -0.105);
       this.addSocket(`humerus_greater_tubercle${sfx}`, shoulder, sg * 0.036, -0.022, -0.018);
       this.addSocket(`humerus_bicipital_ridge${sfx}`, shoulder, sg * 0.026, -0.092, 0.028);
+      // Keep the chest fan below the skin. Both stretches share a humeral
+      // insertion, with two paths around the thorax matching the different
+      // shoulder rotations at the door jamb and at the corner.
+      this.addSocket(`pec_clavicle${sfx}`, clav, sg * .025, -.013, -.028);
+      this.addSocket(`pec_sternum${sfx}`, thoracic, sg * .008, .165, .118);
+      this.addSocket(`pec_ridge${sfx}`, shoulder, sg * .014, -.092, .012);
+      if (sfx === 'R') {
+        this.addSocket('pec_foldR', clav, -.177, -.012, -.073);
+        this.addSocket('pec_door_clavicleR', clav, -.014, -.004, -.025);
+        this.addSocket('pec_door_upperR', clav, -.070, -.020, -.046);
+        this.addSocket('pec_door_midR', thoracic, -.070, .179, .090);
+        this.addSocket('pec_door_lowerR', thoracic, -.075, .135, .100);
+      }
+      this.addSocket(`pec_corner_fold${sfx}`, clav, sg * .141, -.028, -.092);
+      this.addSocket(`pec_upper_wrap${sfx}`, thoracic, sg * .082, .218, .092);
+      this.addSocket(`pec_mid_wrap${sfx}`, thoracic, sg * .070, .182, .098);
       this.addSocket(`humerus_groove${sfx}`, shoulder, -sg * .007, -.088, .013);
       this.addSocket(`humerus_med_crest${sfx}`, shoulder, -sg * 0.022, -0.105, -0.012);
       this.addSocket(`humerus_post_shaft${sfx}`, shoulder, 0, -0.145, -0.026);

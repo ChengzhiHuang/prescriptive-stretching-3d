@@ -34,7 +34,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check all actions, shoulder contours, rigid bones and each muscle head
+      - name: Check all actions, both pectoral stretches, shoulder contours, rigid bones and each muscle head
         run: npm run validate
 
       - name: Check both arms every 1% of movement 37

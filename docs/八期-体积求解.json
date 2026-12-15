@@ -1,0 +1,211 @@
+{
+  "recorded": "2026-12-15T02:41:28.772Z",
+  "commandFromWeb": "node scripts/anatomy/cage/verify.mjs --report ../docs/八期-体积求解.json",
+  "platform": {
+    "node": "v26.0.0",
+    "os": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M5 Pro"
+  },
+  "hashes": {
+    "cageSHA256": "c5cffb0f0c8a5a1942d4431c3884a6263802ae98375b3bbe1d2f13e61158326d",
+    "humanGLBSHA256": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438"
+  },
+  "cage": {
+    "prescribedSkinVertices": 11901,
+    "nodes": 26291,
+    "cells": 120869,
+    "adaptiveCells": 120873,
+    "adaptiveEdge": [
+      7418,
+      24064
+    ]
+  },
+  "method": [
+    "调用网页的 sampleTransition、HumanRig、最终体表顶点和 TissueCage.solve。各组都包含一帧中立位，动作过渡按有向路径取样并保留两端。",
+    "minJacobian 为各四面体有向体积除以中立位对应体积后的全局最小值。自适应细分帧按子四面体逐格复算。",
+    "solveMs 只计 Node 中的生产求解器运行时间，不含姿势采样、组织顶点映射、绘制和逐格检查。各组样本存在重合。",
+    "wave 使用 0.5 + 0.5 × sin(组内从零起算的帧号 × 2.513274)，每帧在 applyPose 前设置。",
+    "通过表示受测样本的体表坐标保持不变，内部单元无倒置。组织三角面相交与相邻采样之间的连续运动需要专门检查。"
+  ],
+  "runs": [
+    {
+      "motions": "1-40",
+      "steps": 10,
+      "breath": 0,
+      "framesIncludingNeutral": 2322,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 280657818,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.00006916815122503218,
+      "minFrame": "27/setup-mistake/5",
+      "solveMs": {
+        "mean": 3.6059,
+        "p50": 3.2056,
+        "p95": 5.1804,
+        "p99": 11.3121,
+        "max": 33.8852
+      }
+    },
+    {
+      "motions": "1-40",
+      "steps": 100,
+      "breath": 0,
+      "framesIncludingNeutral": 21312,
+      "adaptiveFrames": 7,
+      "everyCellChecked": true,
+      "cellChecks": 2575960156,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.0000025321389957675736,
+      "minFrame": "27/setup-mistake/54",
+      "solveMs": {
+        "mean": 3.4489,
+        "p50": 3.1597,
+        "p95": 5.1043,
+        "p99": 10.0028,
+        "max": 91.9068
+      }
+    },
+    {
+      "motions": "1-40",
+      "steps": 10,
+      "breath": 1,
+      "framesIncludingNeutral": 2322,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 280657818,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.00022175275020099632,
+      "minFrame": "27/setup-mistake/5",
+      "solveMs": {
+        "mean": 3.4174,
+        "p50": 3.0519,
+        "p95": 4.7715,
+        "p99": 9.4556,
+        "max": 32.9021
+      }
+    },
+    {
+      "motions": [
+        7
+      ],
+      "steps": 100,
+      "breath": 1,
+      "framesIncludingNeutral": 506,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 61159714,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.010000130959405213,
+      "minFrame": "7/setup-mistake/87",
+      "solveMs": {
+        "mean": 2.8174,
+        "p50": 2.8274,
+        "p95": 3.1643,
+        "p99": 3.6536,
+        "max": 4.53
+      }
+    },
+    {
+      "motions": [
+        8
+      ],
+      "steps": 100,
+      "breath": 1,
+      "framesIncludingNeutral": 506,
+      "adaptiveFrames": 0,
+      "everyCellChecked": true,
+      "cellChecks": 61159714,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.010000177345080038,
+      "minFrame": "8/deepen-setup/79",
+      "solveMs": {
+        "mean": 3.0866,
+        "p50": 2.9448,
+        "p95": 3.7104,
+        "p99": 5.1575,
+        "max": 6.1164
+      }
+    },
+    {
+      "motions": [
+        27
+      ],
+      "steps": 100,
+      "breath": 1,
+      "framesIncludingNeutral": 506,
+      "adaptiveFrames": 7,
+      "everyCellChecked": true,
+      "cellChecks": 61159742,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.000021542006908577224,
+      "minFrame": "27/setup-mistake/23",
+      "solveMs": {
+        "mean": 10.7087,
+        "p50": 9.7602,
+        "p95": 17.9196,
+        "p99": 31.4095,
+        "max": 110.3365
+      }
+    },
+    {
+      "motions": [
+        27
+      ],
+      "steps": 1000,
+      "breath": 0,
+      "path": "setup-mistake",
+      "from": 450,
+      "through": 650,
+      "increment": 1,
+      "framesIncludingNeutral": 202,
+      "adaptiveFrames": 71,
+      "everyCellChecked": true,
+      "cellChecks": 24415822,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.0000025321389957675736,
+      "minFrame": "27/setup-mistake/540",
+      "solveMs": {
+        "mean": 28.0313,
+        "p50": 26.2255,
+        "p95": 36.3817,
+        "p99": 120.8529,
+        "max": 126.7713
+      }
+    },
+    {
+      "motions": [
+        27
+      ],
+      "steps": 10000,
+      "breath": "wave",
+      "path": "setup-mistake",
+      "from": 4500,
+      "through": 6500,
+      "increment": 3,
+      "framesIncludingNeutral": 668,
+      "adaptiveFrames": 235,
+      "everyCellChecked": true,
+      "cellChecks": 80741432,
+      "nonPositiveOrInvalidCells": 0,
+      "boundaryCoordinatesChanged": 0,
+      "minJacobian": 0.0000025105582077974174,
+      "minFrame": "27/setup-mistake/5214",
+      "solveMs": {
+        "mean": 27.6349,
+        "p50": 26.0461,
+        "p95": 38.3725,
+        "p99": 114.6538,
+        "max": 126.5384
+      }
+    }
+  ]
+}

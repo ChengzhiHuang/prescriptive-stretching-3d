@@ -1,0 +1,84 @@
+{
+  "steps": 100,
+  "frames": 4040,
+  "probes": 33425546,
+  "results": [
+    {
+      "slug": "latissimus-dorsi-standing",
+      "breath": 0,
+      "bundles": 2,
+      "poses": 505,
+      "samples": 3038686,
+      "elongationPercent": {}
+    },
+    {
+      "slug": "latissimus-dorsi-standing",
+      "breath": 1,
+      "bundles": 2,
+      "poses": 505,
+      "samples": 3038686,
+      "elongationPercent": {}
+    },
+    {
+      "slug": "latissimus-dorsi-seated",
+      "breath": 0,
+      "bundles": 2,
+      "poses": 505,
+      "samples": 3038686,
+      "elongationPercent": {}
+    },
+    {
+      "slug": "latissimus-dorsi-seated",
+      "breath": 1,
+      "bundles": 2,
+      "poses": 505,
+      "samples": 3038686,
+      "elongationPercent": {}
+    },
+    {
+      "slug": "pectoralis-major-1",
+      "breath": 0,
+      "bundles": 3,
+      "poses": 505,
+      "samples": 4558029,
+      "elongationPercent": {
+        "stretch": 7.190923083465365,
+        "deepen": 8.990933334072562
+      }
+    },
+    {
+      "slug": "pectoralis-major-1",
+      "breath": 1,
+      "bundles": 3,
+      "poses": 505,
+      "samples": 4558029,
+      "elongationPercent": {
+        "stretch": 7.190923083465365,
+        "deepen": 8.990933334072562
+      }
+    },
+    {
+      "slug": "pectoralis-major-2",
+      "breath": 0,
+      "bundles": 4,
+      "poses": 505,
+      "samples": 6077372,
+      "elongationPercent": {
+        "stretch": 1.0627535752869888,
+        "deepen": 2.2523051981527287
+      }
+    },
+    {
+      "slug": "pectoralis-major-2",
+      "breath": 1,
+      "bundles": 4,
+      "poses": 505,
+      "samples": 6077372,
+      "elongationPercent": {
+        "stretch": 1.0627535752869888,
+        "deepen": 2.2523051981527287
+      }
+    }
+  ],
+  "misses": []
+}

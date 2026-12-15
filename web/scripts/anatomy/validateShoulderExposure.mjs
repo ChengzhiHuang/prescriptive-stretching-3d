@@ -200,7 +200,7 @@ for (const mobile of [false, true]) {
   atlas.dispose();
 }
 globalThis.fetch = old;
-const output = process.argv[2];
+const output = process.argv[2] ?? (process.env.VALIDATION_REPORT_DIR && process.env.VALIDATION_REPORT_DIR + '/exposure.json');
 if (output) await writeFile(output, JSON.stringify(report, null, 2) + '\n');
 for (const [lod, {total, longest, extended, entryViews}] of Object.entries(report)) {
   for (const group of [extended.byView, entryViews.left, entryViews.right]) {

@@ -1,0 +1,1874 @@
+{
+  "steps": 100,
+  "limits": {
+    "skeleton": {
+      "maxBoneRmsMM": 0.01,
+      "maxBoneAbsPct": 0.1,
+      "maxJointGapMM": 5,
+      "scapulaRibsWarningMM": 10
+    },
+    "muscle": {
+      "boneAbsPctBelow": 20,
+      "deltoidLossPctBelow": 20,
+      "upperLossPctBelow": 20,
+      "componentAbsPctBelow": 20
+    },
+    "combinedLossPct": 20
+  },
+  "complete": false,
+  "pass": true,
+  "reference": "Same LOD and visible mode at rig.applyPose({}). Poses use path/k with t=k/steps.",
+  "criteria": {
+    "skeleton": "Fail on either rigid-fit RMS or absolute volume tolerance for any long bone.",
+    "joints": "Check the five authored endpoints on both sides. Minimum vertex distance bounds separation from above. Scapula-rib separation has a distinct warning threshold.",
+    "muscle": "Fail on excessive absolute long-bone volume change, deltoid loss or upper loss (biceps + triceps). Bones here share tissue contact boundaries. Rigid-fit deviations are still reported.",
+    "components": "For each side and pose, test both biceps heads, all three triceps heads and all three deltoid parts independently. Any absolute volume change of 20% or more fails, regardless of group volume.",
+    "diagnostics": "combinedLoss identifies simultaneous same-side humerus and upper loss. Record minimum, maximum and largest absolute volume change separately."
+  },
+  "desktop": {
+    "muscle": {
+      "pathCount": 5,
+      "samples": 505,
+      "neutralCm3": {
+        "right humerus": 106.61962763,
+        "right ulna": 38.58020783,
+        "right radius": 33.744583,
+        "right femur": 612.92055304,
+        "right tibia": 378.44580082,
+        "right fibula": 61.12875101,
+        "left humerus": 107.71932734,
+        "left ulna": 36.88262454,
+        "left radius": 32.81989228,
+        "left femur": 608.06075494,
+        "left tibia": 374.00171427,
+        "left fibula": 61.60438625,
+        "long head of biceps brachii.r": 72.02902819,
+        "short head of biceps brachii.r": 27.90971143,
+        "long head of triceps brachii.r": 175.83318182,
+        "medial head of triceps brachii.r": 58.16488578,
+        "lateral head of triceps brachii.r": 196.68070733,
+        "acromial part of deltoid muscle.r": 224.98385131,
+        "clavicular part of deltoid muscle.r": 151.10064301,
+        "scapular spinal part of deltoid muscle.r": 251.9392446,
+        "long head of biceps brachii.l": 65.13232675,
+        "short head of biceps brachii.l": 34.792169,
+        "long head of triceps brachii.l": 174.90130956,
+        "medial head of triceps brachii.l": 57.98485306,
+        "lateral head of triceps brachii.l": 196.00150092,
+        "acromial part of deltoid muscle.l": 224.77667083,
+        "clavicular part of deltoid muscle.l": 148.60403202,
+        "scapular spinal part of deltoid muscle.l": 251.61061541,
+        "right biceps": 99.93873962,
+        "right triceps": 430.67877493,
+        "right deltoid": 628.02373892,
+        "right upper": 530.61751455,
+        "left biceps": 99.92449575,
+        "left triceps": 428.88766353,
+        "left deltoid": 624.99131827,
+        "left upper": 528.81215928
+      },
+      "summary": {
+        "failedBones": [],
+        "failedMuscles": [],
+        "failedComponents": [],
+        "componentSamples": 8080,
+        "components": {
+          "peak": {
+            "maxAbsPct": 9.73042667,
+            "at": "37/lateral head of triceps brachii.r/resist-deepen/75",
+            "changePct": -9.73042667,
+            "minPct": -9.73042667,
+            "minAt": "37/lateral head of triceps brachii.r/resist-deepen/75",
+            "maxPct": 0.41965512,
+            "maxAt": "37/scapular spinal part of deltoid muscle.l/setup-mistake/59"
+          },
+          "absoluteVolumePctAtLeast": {
+            "5": [
+              37
+            ],
+            "10": [],
+            "20": []
+          }
+        },
+        "outsideRigidLimit": [
+          37
+        ],
+        "combinedLoss": [],
+        "bones": {
+          "peak": {
+            "maxAbsPct": 6.38970175,
+            "at": "37/right ulna/resist-deepen/100",
+            "changePct": -6.38970175,
+            "minPct": -6.38970175,
+            "minAt": "37/right ulna/resist-deepen/100",
+            "maxPct": 2.88342254,
+            "maxAt": "37/right humerus/resist-deepen/72",
+            "maxRmsMM": 22.87985688,
+            "rmsAt": "37/right humerus/resist-deepen/100"
+          },
+          "absoluteVolumePctAtLeast": {
+            "5": [
+              37
+            ],
+            "10": [],
+            "20": []
+          }
+        },
+        "muscles": {
+          "peak": {
+            "maxAbsPct": 9.73042667,
+            "at": "37/lateral head of triceps brachii.r/resist-deepen/75",
+            "changePct": -9.73042667,
+            "minPct": -9.73042667,
+            "minAt": "37/lateral head of triceps brachii.r/resist-deepen/75",
+            "maxPct": 0.41965512,
+            "maxAt": "37/scapular spinal part of deltoid muscle.l/setup-mistake/59"
+          },
+          "absoluteVolumePctAtLeast": {
+            "5": [
+              37
+            ],
+            "10": [],
+            "20": []
+          }
+        },
+        "byTissue": {
+          "humerus": {
+            "peak": {
+              "maxAbsPct": 2.88342254,
+              "at": "37/right humerus/resist-deepen/72",
+              "changePct": 2.88342254,
+              "minPct": -0.70499606,
+              "minAt": "37/left humerus/deepen-setup/67",
+              "maxPct": 2.88342254,
+              "maxAt": "37/right humerus/resist-deepen/72",
+              "maxRmsMM": 22.87985688,
+              "rmsAt": "37/right humerus/resist-deepen/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "ulna": {
+            "peak": {
+              "maxAbsPct": 6.38970175,
+              "at": "37/right ulna/resist-deepen/100",
+              "changePct": -6.38970175,
+              "minPct": -6.38970175,
+              "minAt": "37/right ulna/resist-deepen/100",
+              "maxPct": -1.59177651,
+              "maxAt": "37/left ulna/resist-deepen/91",
+              "maxRmsMM": 8.49474699,
+              "rmsAt": "37/right ulna/resist-deepen/63"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "radius": {
+            "peak": {
+              "maxAbsPct": 3.53384357,
+              "at": "37/right radius/deepen-setup/29",
+              "changePct": -3.53384357,
+              "minPct": -3.53384357,
+              "minAt": "37/right radius/deepen-setup/29",
+              "maxPct": 0.42993576,
+              "maxAt": "37/right radius/setup-mistake/89",
+              "maxRmsMM": 6.51953567,
+              "rmsAt": "37/right radius/resist-deepen/64"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "femur": {
+            "peak": {
+              "maxAbsPct": 0.39491617,
+              "at": "37/right femur/setup-mistake/34",
+              "changePct": -0.39491617,
+              "minPct": -0.39491617,
+              "minAt": "37/right femur/setup-mistake/34",
+              "maxPct": 0.35938388,
+              "maxAt": "37/right femur/setup-mistake/96",
+              "maxRmsMM": 1.83612877,
+              "rmsAt": "37/left femur/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "tibia": {
+            "peak": {
+              "maxAbsPct": 0.13061936,
+              "at": "37/left tibia/setup-mistake/100",
+              "changePct": 0.13061936,
+              "minPct": -0.06116146,
+              "minAt": "37/right tibia/setup-mistake/59",
+              "maxPct": 0.13061936,
+              "maxAt": "37/left tibia/setup-mistake/100",
+              "maxRmsMM": 0.6654787,
+              "rmsAt": "37/right tibia/setup-mistake/48"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "fibula": {
+            "peak": {
+              "maxAbsPct": 0.39606032,
+              "at": "37/left fibula/setup-mistake/11",
+              "changePct": 0.39606032,
+              "minPct": -0.04165186,
+              "minAt": "37/right fibula/setup-mistake/79",
+              "maxPct": 0.39606032,
+              "maxAt": "37/left fibula/setup-mistake/11",
+              "maxRmsMM": 0.69147206,
+              "rmsAt": "37/left fibula/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "biceps": {
+            "peak": {
+              "maxAbsPct": 5.69656791,
+              "at": "37/right biceps/resist-deepen/66",
+              "changePct": -5.69656791,
+              "minPct": -5.69656791,
+              "minAt": "37/right biceps/resist-deepen/66",
+              "maxPct": 0.17907565,
+              "maxAt": "37/left biceps/setup-mistake/75"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "triceps": {
+            "peak": {
+              "maxAbsPct": 7.37735972,
+              "at": "37/right triceps/resist-deepen/75",
+              "changePct": -7.37735972,
+              "minPct": -7.37735972,
+              "minAt": "37/right triceps/resist-deepen/75",
+              "maxPct": 0.16506799,
+              "maxAt": "37/left triceps/setup-mistake/75"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "deltoid": {
+            "peak": {
+              "maxAbsPct": 4.1087354,
+              "at": "37/right deltoid/resist-deepen/100",
+              "changePct": -4.1087354,
+              "minPct": -4.1087354,
+              "minAt": "37/right deltoid/resist-deepen/100",
+              "maxPct": 0.11413255,
+              "maxAt": "37/left deltoid/setup-mistake/59"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "upper": {
+            "peak": {
+              "maxAbsPct": 7.05289059,
+              "at": "37/right upper/resist-deepen/74",
+              "changePct": -7.05289059,
+              "minPct": -7.05289059,
+              "minAt": "37/right upper/resist-deepen/74",
+              "maxPct": 0.16771488,
+              "maxAt": "37/left upper/setup-mistake/75"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "long head of biceps brachii.r": {
+            "peak": {
+              "maxAbsPct": 4.87294639,
+              "at": "37/long head of biceps brachii.r/resist-deepen/66",
+              "changePct": -4.87294639,
+              "minPct": -4.87294639,
+              "minAt": "37/long head of biceps brachii.r/resist-deepen/66",
+              "maxPct": -1.02404472,
+              "maxAt": "37/long head of biceps brachii.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "short head of biceps brachii.r": {
+            "peak": {
+              "maxAbsPct": 7.86524144,
+              "at": "37/short head of biceps brachii.r/resist-deepen/75",
+              "changePct": -7.86524144,
+              "minPct": -7.86524144,
+              "minAt": "37/short head of biceps brachii.r/resist-deepen/75",
+              "maxPct": -0.81415151,
+              "maxAt": "37/short head of biceps brachii.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "long head of triceps brachii.r": {
+            "peak": {
+              "maxAbsPct": 6.96348797,
+              "at": "37/long head of triceps brachii.r/resist-deepen/78",
+              "changePct": -6.96348797,
+              "minPct": -6.96348797,
+              "minAt": "37/long head of triceps brachii.r/resist-deepen/78",
+              "maxPct": -1.0814481,
+              "maxAt": "37/long head of triceps brachii.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "medial head of triceps brachii.r": {
+            "peak": {
+              "maxAbsPct": 0.67192507,
+              "at": "37/medial head of triceps brachii.r/resist-deepen/75",
+              "changePct": -0.67192507,
+              "minPct": -0.67192507,
+              "minAt": "37/medial head of triceps brachii.r/resist-deepen/75",
+              "maxPct": -0.23978519,
+              "maxAt": "37/medial head of triceps brachii.r/setup-stretch/79"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "lateral head of triceps brachii.r": {
+            "peak": {
+              "maxAbsPct": 9.73042667,
+              "at": "37/lateral head of triceps brachii.r/resist-deepen/75",
+              "changePct": -9.73042667,
+              "minPct": -9.73042667,
+              "minAt": "37/lateral head of triceps brachii.r/resist-deepen/75",
+              "maxPct": -1.56847945,
+              "maxAt": "37/lateral head of triceps brachii.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "acromial part of deltoid muscle.r": {
+            "peak": {
+              "maxAbsPct": 7.54093569,
+              "at": "37/acromial part of deltoid muscle.r/resist-deepen/100",
+              "changePct": -7.54093569,
+              "minPct": -7.54093569,
+              "minAt": "37/acromial part of deltoid muscle.r/resist-deepen/100",
+              "maxPct": -1.96111476,
+              "maxAt": "37/acromial part of deltoid muscle.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "clavicular part of deltoid muscle.r": {
+            "peak": {
+              "maxAbsPct": 4.48395731,
+              "at": "37/clavicular part of deltoid muscle.r/resist-deepen/66",
+              "changePct": -4.48395731,
+              "minPct": -4.48395731,
+              "minAt": "37/clavicular part of deltoid muscle.r/resist-deepen/66",
+              "maxPct": -1.48995978,
+              "maxAt": "37/clavicular part of deltoid muscle.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "scapular spinal part of deltoid muscle.r": {
+            "peak": {
+              "maxAbsPct": 0.88540836,
+              "at": "37/scapular spinal part of deltoid muscle.r/resist-deepen/100",
+              "changePct": -0.88540836,
+              "minPct": -0.88540836,
+              "minAt": "37/scapular spinal part of deltoid muscle.r/resist-deepen/100",
+              "maxPct": 0.41547374,
+              "maxAt": "37/scapular spinal part of deltoid muscle.r/deepen-setup/49"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "long head of biceps brachii.l": {
+            "peak": {
+              "maxAbsPct": 0.60583546,
+              "at": "37/long head of biceps brachii.l/resist-deepen/13",
+              "changePct": -0.60583546,
+              "minPct": -0.60583546,
+              "minAt": "37/long head of biceps brachii.l/resist-deepen/13",
+              "maxPct": 0.20537975,
+              "maxAt": "37/long head of biceps brachii.l/setup-mistake/74"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "short head of biceps brachii.l": {
+            "peak": {
+              "maxAbsPct": 0.63269583,
+              "at": "37/short head of biceps brachii.l/setup-mistake/90",
+              "changePct": -0.63269583,
+              "minPct": -0.63269583,
+              "minAt": "37/short head of biceps brachii.l/setup-mistake/90",
+              "maxPct": 0.38091451,
+              "maxAt": "37/short head of biceps brachii.l/setup-mistake/57"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "long head of triceps brachii.l": {
+            "peak": {
+              "maxAbsPct": 0.48566849,
+              "at": "37/long head of triceps brachii.l/setup-mistake/100",
+              "changePct": -0.48566849,
+              "minPct": -0.48566849,
+              "minAt": "37/long head of triceps brachii.l/setup-mistake/100",
+              "maxPct": 0.40821774,
+              "maxAt": "37/long head of triceps brachii.l/setup-mistake/64"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "medial head of triceps brachii.l": {
+            "peak": {
+              "maxAbsPct": 0.63815592,
+              "at": "37/medial head of triceps brachii.l/resist-deepen/54",
+              "changePct": -0.63815592,
+              "minPct": -0.63815592,
+              "minAt": "37/medial head of triceps brachii.l/resist-deepen/54",
+              "maxPct": 0.19567414,
+              "maxAt": "37/medial head of triceps brachii.l/setup-mistake/38"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "lateral head of triceps brachii.l": {
+            "peak": {
+              "maxAbsPct": 0.79219049,
+              "at": "37/lateral head of triceps brachii.l/deepen-setup/57",
+              "changePct": -0.79219049,
+              "minPct": -0.79219049,
+              "minAt": "37/lateral head of triceps brachii.l/deepen-setup/57",
+              "maxPct": 0.17414496,
+              "maxAt": "37/lateral head of triceps brachii.l/setup-mistake/70"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "acromial part of deltoid muscle.l": {
+            "peak": {
+              "maxAbsPct": 0.89613345,
+              "at": "37/acromial part of deltoid muscle.l/deepen-setup/18",
+              "changePct": -0.89613345,
+              "minPct": -0.89613345,
+              "minAt": "37/acromial part of deltoid muscle.l/deepen-setup/18",
+              "maxPct": 0.13380426,
+              "maxAt": "37/acromial part of deltoid muscle.l/setup-mistake/64"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "clavicular part of deltoid muscle.l": {
+            "peak": {
+              "maxAbsPct": 1.09373244,
+              "at": "37/clavicular part of deltoid muscle.l/resist-deepen/100",
+              "changePct": -1.09373244,
+              "minPct": -1.09373244,
+              "minAt": "37/clavicular part of deltoid muscle.l/resist-deepen/100",
+              "maxPct": -0.04649051,
+              "maxAt": "37/clavicular part of deltoid muscle.l/setup-mistake/59"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "scapular spinal part of deltoid muscle.l": {
+            "peak": {
+              "maxAbsPct": 0.41965512,
+              "at": "37/scapular spinal part of deltoid muscle.l/setup-mistake/59",
+              "changePct": 0.41965512,
+              "minPct": -0.36560203,
+              "minAt": "37/scapular spinal part of deltoid muscle.l/deepen-setup/7",
+              "maxPct": 0.41965512,
+              "maxAt": "37/scapular spinal part of deltoid muscle.l/setup-mistake/59"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          }
+        }
+      },
+      "exercises": [
+        {
+          "id": 37,
+          "name": "肱三头肌",
+          "samples": 505,
+          "failedBoneSamples": 0,
+          "failedMuscleSamples": 0,
+          "componentSamples": 8080,
+          "failedComponentSamples": 0,
+          "outsideRigidLimit": 6060,
+          "losses": {},
+          "combinedLoss": {},
+          "parts": {
+            "right humerus": {
+              "maxAbsPct": 2.88342254,
+              "at": "resist-deepen/72",
+              "changePct": 2.88342254,
+              "minPct": 0.52988723,
+              "minAt": "setup-mistake/97",
+              "maxPct": 2.88342254,
+              "maxAt": "resist-deepen/72",
+              "maxRmsMM": 22.87985688,
+              "rmsAt": "resist-deepen/100"
+            },
+            "right ulna": {
+              "maxAbsPct": 6.38970175,
+              "at": "resist-deepen/100",
+              "changePct": -6.38970175,
+              "minPct": -6.38970175,
+              "minAt": "resist-deepen/100",
+              "maxPct": -3.65967998,
+              "maxAt": "setup-mistake/100",
+              "maxRmsMM": 8.49474699,
+              "rmsAt": "resist-deepen/63"
+            },
+            "right radius": {
+              "maxAbsPct": 3.53384357,
+              "at": "deepen-setup/29",
+              "changePct": -3.53384357,
+              "minPct": -3.53384357,
+              "minAt": "deepen-setup/29",
+              "maxPct": 0.42993576,
+              "maxAt": "setup-mistake/89",
+              "maxRmsMM": 6.51953567,
+              "rmsAt": "resist-deepen/64"
+            },
+            "right femur": {
+              "maxAbsPct": 0.39491617,
+              "at": "setup-mistake/34",
+              "changePct": -0.39491617,
+              "minPct": -0.39491617,
+              "minAt": "setup-mistake/34",
+              "maxPct": 0.35938388,
+              "maxAt": "setup-mistake/96",
+              "maxRmsMM": 1.02343999,
+              "rmsAt": "setup-stretch/0"
+            },
+            "right tibia": {
+              "maxAbsPct": 0.07495083,
+              "at": "setup-stretch/0",
+              "changePct": 0.07495083,
+              "minPct": -0.06116146,
+              "minAt": "setup-mistake/59",
+              "maxPct": 0.07495083,
+              "maxAt": "setup-stretch/0",
+              "maxRmsMM": 0.6654787,
+              "rmsAt": "setup-mistake/48"
+            },
+            "right fibula": {
+              "maxAbsPct": 0.39113625,
+              "at": "setup-mistake/23",
+              "changePct": 0.39113625,
+              "minPct": -0.04165186,
+              "minAt": "setup-mistake/79",
+              "maxPct": 0.39113625,
+              "maxAt": "setup-mistake/23",
+              "maxRmsMM": 0.58235384,
+              "rmsAt": "setup-stretch/0"
+            },
+            "left humerus": {
+              "maxAbsPct": 0.70499606,
+              "at": "deepen-setup/67",
+              "changePct": -0.70499606,
+              "minPct": -0.70499606,
+              "minAt": "deepen-setup/67",
+              "maxPct": 0.1931938,
+              "maxAt": "resist-deepen/95",
+              "maxRmsMM": 18.92713522,
+              "rmsAt": "resist-deepen/100"
+            },
+            "left ulna": {
+              "maxAbsPct": 3.07644416,
+              "at": "setup-mistake/100",
+              "changePct": -3.07644416,
+              "minPct": -3.07644416,
+              "minAt": "setup-mistake/100",
+              "maxPct": -1.59177651,
+              "maxAt": "resist-deepen/91",
+              "maxRmsMM": 4.79672976,
+              "rmsAt": "setup-mistake/100"
+            },
+            "left radius": {
+              "maxAbsPct": 1.41057037,
+              "at": "setup-mistake/100",
+              "changePct": -1.41057037,
+              "minPct": -1.41057037,
+              "minAt": "setup-mistake/100",
+              "maxPct": -0.94950523,
+              "maxAt": "resist-deepen/74",
+              "maxRmsMM": 3.23919019,
+              "rmsAt": "setup-mistake/100"
+            },
+            "left femur": {
+              "maxAbsPct": 0.32239869,
+              "at": "deepen-setup/39",
+              "changePct": 0.32239869,
+              "minPct": -0.31809264,
+              "minAt": "setup-mistake/100",
+              "maxPct": 0.32239869,
+              "maxAt": "deepen-setup/39",
+              "maxRmsMM": 1.83612877,
+              "rmsAt": "setup-mistake/100"
+            },
+            "left tibia": {
+              "maxAbsPct": 0.13061936,
+              "at": "setup-mistake/100",
+              "changePct": 0.13061936,
+              "minPct": 0.01476153,
+              "minAt": "setup-mistake/32",
+              "maxPct": 0.13061936,
+              "maxAt": "setup-mistake/100",
+              "maxRmsMM": 0.59656217,
+              "rmsAt": "setup-mistake/58"
+            },
+            "left fibula": {
+              "maxAbsPct": 0.39606032,
+              "at": "setup-mistake/11",
+              "changePct": 0.39606032,
+              "minPct": 0.04158103,
+              "minAt": "setup-mistake/33",
+              "maxPct": 0.39606032,
+              "maxAt": "setup-mistake/11",
+              "maxRmsMM": 0.69147206,
+              "rmsAt": "setup-mistake/100"
+            },
+            "long head of biceps brachii.r": {
+              "maxAbsPct": 4.87294639,
+              "at": "resist-deepen/66",
+              "changePct": -4.87294639,
+              "minPct": -4.87294639,
+              "minAt": "resist-deepen/66",
+              "maxPct": -1.02404472,
+              "maxAt": "setup-mistake/100"
+            },
+            "short head of biceps brachii.r": {
+              "maxAbsPct": 7.86524144,
+              "at": "resist-deepen/75",
+              "changePct": -7.86524144,
+              "minPct": -7.86524144,
+              "minAt": "resist-deepen/75",
+              "maxPct": -0.81415151,
+              "maxAt": "setup-mistake/100"
+            },
+            "long head of triceps brachii.r": {
+              "maxAbsPct": 6.96348797,
+              "at": "resist-deepen/78",
+              "changePct": -6.96348797,
+              "minPct": -6.96348797,
+              "minAt": "resist-deepen/78",
+              "maxPct": -1.0814481,
+              "maxAt": "setup-mistake/100"
+            },
+            "medial head of triceps brachii.r": {
+              "maxAbsPct": 0.67192507,
+              "at": "resist-deepen/75",
+              "changePct": -0.67192507,
+              "minPct": -0.67192507,
+              "minAt": "resist-deepen/75",
+              "maxPct": -0.23978519,
+              "maxAt": "setup-stretch/79"
+            },
+            "lateral head of triceps brachii.r": {
+              "maxAbsPct": 9.73042667,
+              "at": "resist-deepen/75",
+              "changePct": -9.73042667,
+              "minPct": -9.73042667,
+              "minAt": "resist-deepen/75",
+              "maxPct": -1.56847945,
+              "maxAt": "setup-mistake/100"
+            },
+            "acromial part of deltoid muscle.r": {
+              "maxAbsPct": 7.54093569,
+              "at": "resist-deepen/100",
+              "changePct": -7.54093569,
+              "minPct": -7.54093569,
+              "minAt": "resist-deepen/100",
+              "maxPct": -1.96111476,
+              "maxAt": "setup-mistake/100"
+            },
+            "clavicular part of deltoid muscle.r": {
+              "maxAbsPct": 4.48395731,
+              "at": "resist-deepen/66",
+              "changePct": -4.48395731,
+              "minPct": -4.48395731,
+              "minAt": "resist-deepen/66",
+              "maxPct": -1.48995978,
+              "maxAt": "setup-mistake/100"
+            },
+            "scapular spinal part of deltoid muscle.r": {
+              "maxAbsPct": 0.88540836,
+              "at": "resist-deepen/100",
+              "changePct": -0.88540836,
+              "minPct": -0.88540836,
+              "minAt": "resist-deepen/100",
+              "maxPct": 0.41547374,
+              "maxAt": "deepen-setup/49"
+            },
+            "long head of biceps brachii.l": {
+              "maxAbsPct": 0.60583546,
+              "at": "resist-deepen/13",
+              "changePct": -0.60583546,
+              "minPct": -0.60583546,
+              "minAt": "resist-deepen/13",
+              "maxPct": 0.20537975,
+              "maxAt": "setup-mistake/74"
+            },
+            "short head of biceps brachii.l": {
+              "maxAbsPct": 0.63269583,
+              "at": "setup-mistake/90",
+              "changePct": -0.63269583,
+              "minPct": -0.63269583,
+              "minAt": "setup-mistake/90",
+              "maxPct": 0.38091451,
+              "maxAt": "setup-mistake/57"
+            },
+            "long head of triceps brachii.l": {
+              "maxAbsPct": 0.48566849,
+              "at": "setup-mistake/100",
+              "changePct": -0.48566849,
+              "minPct": -0.48566849,
+              "minAt": "setup-mistake/100",
+              "maxPct": 0.40821774,
+              "maxAt": "setup-mistake/64"
+            },
+            "medial head of triceps brachii.l": {
+              "maxAbsPct": 0.63815592,
+              "at": "resist-deepen/54",
+              "changePct": -0.63815592,
+              "minPct": -0.63815592,
+              "minAt": "resist-deepen/54",
+              "maxPct": 0.19567414,
+              "maxAt": "setup-mistake/38"
+            },
+            "lateral head of triceps brachii.l": {
+              "maxAbsPct": 0.79219049,
+              "at": "deepen-setup/57",
+              "changePct": -0.79219049,
+              "minPct": -0.79219049,
+              "minAt": "deepen-setup/57",
+              "maxPct": 0.17414496,
+              "maxAt": "setup-mistake/70"
+            },
+            "acromial part of deltoid muscle.l": {
+              "maxAbsPct": 0.89613345,
+              "at": "deepen-setup/18",
+              "changePct": -0.89613345,
+              "minPct": -0.89613345,
+              "minAt": "deepen-setup/18",
+              "maxPct": 0.13380426,
+              "maxAt": "setup-mistake/64"
+            },
+            "clavicular part of deltoid muscle.l": {
+              "maxAbsPct": 1.09373244,
+              "at": "resist-deepen/100",
+              "changePct": -1.09373244,
+              "minPct": -1.09373244,
+              "minAt": "resist-deepen/100",
+              "maxPct": -0.04649051,
+              "maxAt": "setup-mistake/59"
+            },
+            "scapular spinal part of deltoid muscle.l": {
+              "maxAbsPct": 0.41965512,
+              "at": "setup-mistake/59",
+              "changePct": 0.41965512,
+              "minPct": -0.36560203,
+              "minAt": "deepen-setup/7",
+              "maxPct": 0.41965512,
+              "maxAt": "setup-mistake/59"
+            },
+            "right biceps": {
+              "maxAbsPct": 5.69656791,
+              "at": "resist-deepen/66",
+              "changePct": -5.69656791,
+              "minPct": -5.69656791,
+              "minAt": "resist-deepen/66",
+              "maxPct": -0.96542822,
+              "maxAt": "setup-mistake/100"
+            },
+            "right triceps": {
+              "maxAbsPct": 7.37735972,
+              "at": "resist-deepen/75",
+              "changePct": -7.37735972,
+              "minPct": -7.37735972,
+              "minAt": "resist-deepen/75",
+              "maxPct": -1.2328087,
+              "maxAt": "setup-mistake/100"
+            },
+            "right deltoid": {
+              "maxAbsPct": 4.1087354,
+              "at": "resist-deepen/100",
+              "changePct": -4.1087354,
+              "minPct": -4.1087354,
+              "minAt": "resist-deepen/100",
+              "maxPct": -0.97223851,
+              "maxAt": "setup-mistake/100"
+            },
+            "right upper": {
+              "maxAbsPct": 7.05289059,
+              "at": "resist-deepen/74",
+              "changePct": -7.05289059,
+              "minPct": -7.05289059,
+              "minAt": "resist-deepen/74",
+              "maxPct": -1.18244913,
+              "maxAt": "setup-mistake/100"
+            },
+            "left biceps": {
+              "maxAbsPct": 0.52615226,
+              "at": "setup-mistake/86",
+              "changePct": -0.52615226,
+              "minPct": -0.52615226,
+              "minAt": "setup-mistake/86",
+              "maxPct": 0.17907565,
+              "maxAt": "setup-mistake/75"
+            },
+            "left triceps": {
+              "maxAbsPct": 0.49794642,
+              "at": "setup-stretch/57",
+              "changePct": -0.49794642,
+              "minPct": -0.49794642,
+              "minAt": "setup-stretch/57",
+              "maxPct": 0.16506799,
+              "maxAt": "setup-mistake/75"
+            },
+            "left deltoid": {
+              "maxAbsPct": 0.59489149,
+              "at": "resist-deepen/90",
+              "changePct": -0.59489149,
+              "minPct": -0.59489149,
+              "minAt": "resist-deepen/90",
+              "maxPct": 0.11413255,
+              "maxAt": "setup-mistake/59"
+            },
+            "left upper": {
+              "maxAbsPct": 0.41840632,
+              "at": "setup-stretch/57",
+              "changePct": -0.41840632,
+              "minPct": -0.41840632,
+              "minAt": "setup-stretch/57",
+              "maxPct": 0.16771488,
+              "maxAt": "setup-mistake/75"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "mobile": {
+    "muscle": {
+      "pathCount": 5,
+      "samples": 505,
+      "neutralCm3": {
+        "right humerus": 108.53189021,
+        "right ulna": 37.9860809,
+        "right radius": 34.62475597,
+        "right femur": 617.11422344,
+        "right tibia": 375.6749784,
+        "right fibula": 58.57831845,
+        "left humerus": 109.90064591,
+        "left ulna": 37.40204718,
+        "left radius": 34.13038642,
+        "left femur": 609.82408744,
+        "left tibia": 373.57050104,
+        "left fibula": 56.77272254,
+        "long head of biceps brachii.r": 70.31373147,
+        "short head of biceps brachii.r": 25.61177972,
+        "long head of triceps brachii.r": 170.16470727,
+        "medial head of triceps brachii.r": 57.90426594,
+        "lateral head of triceps brachii.r": 197.65625628,
+        "acromial part of deltoid muscle.r": 238.62875996,
+        "clavicular part of deltoid muscle.r": 121.86898208,
+        "scapular spinal part of deltoid muscle.r": 245.92641087,
+        "long head of biceps brachii.l": 63.33330668,
+        "short head of biceps brachii.l": 33.08209324,
+        "long head of triceps brachii.l": 169.24161239,
+        "medial head of triceps brachii.l": 57.41973561,
+        "lateral head of triceps brachii.l": 198.13166177,
+        "acromial part of deltoid muscle.l": 239.29590265,
+        "clavicular part of deltoid muscle.l": 116.75829765,
+        "scapular spinal part of deltoid muscle.l": 245.15638496,
+        "right biceps": 95.92551119,
+        "right triceps": 425.72522949,
+        "right deltoid": 606.42415292,
+        "right upper": 521.65074068,
+        "left biceps": 96.41539992,
+        "left triceps": 424.79300977,
+        "left deltoid": 601.21058526,
+        "left upper": 521.20840969
+      },
+      "summary": {
+        "failedBones": [],
+        "failedMuscles": [],
+        "failedComponents": [],
+        "componentSamples": 8080,
+        "components": {
+          "peak": {
+            "maxAbsPct": 9.72313952,
+            "at": "37/lateral head of triceps brachii.r/resist-deepen/75",
+            "changePct": -9.72313952,
+            "minPct": -9.72313952,
+            "minAt": "37/lateral head of triceps brachii.r/resist-deepen/75",
+            "maxPct": 6.01548284,
+            "maxAt": "37/acromial part of deltoid muscle.l/deepen-setup/7"
+          },
+          "absoluteVolumePctAtLeast": {
+            "5": [
+              37
+            ],
+            "10": [],
+            "20": []
+          }
+        },
+        "outsideRigidLimit": [
+          37
+        ],
+        "combinedLoss": [],
+        "bones": {
+          "peak": {
+            "maxAbsPct": 7.01482692,
+            "at": "37/right ulna/resist-deepen/100",
+            "changePct": -7.01482692,
+            "minPct": -7.01482692,
+            "minAt": "37/right ulna/resist-deepen/100",
+            "maxPct": 2.29220017,
+            "maxAt": "37/right humerus/resist-deepen/72",
+            "maxRmsMM": 22.78401125,
+            "rmsAt": "37/right humerus/resist-deepen/100"
+          },
+          "absoluteVolumePctAtLeast": {
+            "5": [
+              37
+            ],
+            "10": [],
+            "20": []
+          }
+        },
+        "muscles": {
+          "peak": {
+            "maxAbsPct": 9.72313952,
+            "at": "37/lateral head of triceps brachii.r/resist-deepen/75",
+            "changePct": -9.72313952,
+            "minPct": -9.72313952,
+            "minAt": "37/lateral head of triceps brachii.r/resist-deepen/75",
+            "maxPct": 6.01548284,
+            "maxAt": "37/acromial part of deltoid muscle.l/deepen-setup/7"
+          },
+          "absoluteVolumePctAtLeast": {
+            "5": [
+              37
+            ],
+            "10": [],
+            "20": []
+          }
+        },
+        "byTissue": {
+          "humerus": {
+            "peak": {
+              "maxAbsPct": 2.29220017,
+              "at": "37/right humerus/resist-deepen/72",
+              "changePct": 2.29220017,
+              "minPct": -0.7464729,
+              "minAt": "37/left humerus/resist-deepen/63",
+              "maxPct": 2.29220017,
+              "maxAt": "37/right humerus/resist-deepen/72",
+              "maxRmsMM": 22.78401125,
+              "rmsAt": "37/right humerus/resist-deepen/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "ulna": {
+            "peak": {
+              "maxAbsPct": 7.01482692,
+              "at": "37/right ulna/resist-deepen/100",
+              "changePct": -7.01482692,
+              "minPct": -7.01482692,
+              "minAt": "37/right ulna/resist-deepen/100",
+              "maxPct": -1.23242152,
+              "maxAt": "37/left ulna/resist-deepen/91",
+              "maxRmsMM": 7.86619885,
+              "rmsAt": "37/right ulna/resist-deepen/63"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "radius": {
+            "peak": {
+              "maxAbsPct": 2.12857663,
+              "at": "37/right radius/deepen-setup/29",
+              "changePct": -2.12857663,
+              "minPct": -2.12857663,
+              "minAt": "37/right radius/deepen-setup/29",
+              "maxPct": 1.34393751,
+              "maxAt": "37/right radius/setup-mistake/80",
+              "maxRmsMM": 6.46608618,
+              "rmsAt": "37/right radius/resist-deepen/64"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "femur": {
+            "peak": {
+              "maxAbsPct": 0.38395582,
+              "at": "37/right femur/setup-mistake/34",
+              "changePct": -0.38395582,
+              "minPct": -0.38395582,
+              "minAt": "37/right femur/setup-mistake/34",
+              "maxPct": 0.34998368,
+              "maxAt": "37/right femur/setup-mistake/96",
+              "maxRmsMM": 1.75413325,
+              "rmsAt": "37/left femur/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "tibia": {
+            "peak": {
+              "maxAbsPct": 0.12012215,
+              "at": "37/left tibia/setup-mistake/100",
+              "changePct": 0.12012215,
+              "minPct": -0.0539975,
+              "minAt": "37/right tibia/setup-mistake/58",
+              "maxPct": 0.12012215,
+              "maxAt": "37/left tibia/setup-mistake/100",
+              "maxRmsMM": 0.72465992,
+              "rmsAt": "37/right tibia/setup-mistake/48"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "fibula": {
+            "peak": {
+              "maxAbsPct": 0.42460154,
+              "at": "37/right fibula/setup-mistake/23",
+              "changePct": 0.42460154,
+              "minPct": -0.02593352,
+              "minAt": "37/right fibula/setup-mistake/81",
+              "maxPct": 0.42460154,
+              "maxAt": "37/right fibula/setup-mistake/23",
+              "maxRmsMM": 0.66237894,
+              "rmsAt": "37/left fibula/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "biceps": {
+            "peak": {
+              "maxAbsPct": 6.21080565,
+              "at": "37/right biceps/resist-deepen/66",
+              "changePct": -6.21080565,
+              "minPct": -6.21080565,
+              "minAt": "37/right biceps/resist-deepen/66",
+              "maxPct": -0.07974644,
+              "maxAt": "37/left biceps/setup-mistake/75"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "triceps": {
+            "peak": {
+              "maxAbsPct": 8.10743916,
+              "at": "37/right triceps/resist-deepen/75",
+              "changePct": -8.10743916,
+              "minPct": -8.10743916,
+              "minAt": "37/right triceps/resist-deepen/75",
+              "maxPct": -0.11657659,
+              "maxAt": "37/left triceps/setup-mistake/75"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "deltoid": {
+            "peak": {
+              "maxAbsPct": 3.07985582,
+              "at": "37/right deltoid/resist-deepen/100",
+              "changePct": -3.07985582,
+              "minPct": -3.07985582,
+              "minAt": "37/right deltoid/resist-deepen/100",
+              "maxPct": -0.10437752,
+              "maxAt": "37/left deltoid/setup-mistake/73"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "upper": {
+            "peak": {
+              "maxAbsPct": 7.75066708,
+              "at": "37/right upper/resist-deepen/74",
+              "changePct": -7.75066708,
+              "minPct": -7.75066708,
+              "minAt": "37/right upper/resist-deepen/74",
+              "maxPct": -0.10976359,
+              "maxAt": "37/left upper/setup-mistake/75"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "long head of biceps brachii.r": {
+            "peak": {
+              "maxAbsPct": 5.84721755,
+              "at": "37/long head of biceps brachii.r/resist-deepen/66",
+              "changePct": -5.84721755,
+              "minPct": -5.84721755,
+              "minAt": "37/long head of biceps brachii.r/resist-deepen/66",
+              "maxPct": -1.94019966,
+              "maxAt": "37/long head of biceps brachii.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "short head of biceps brachii.r": {
+            "peak": {
+              "maxAbsPct": 7.3116875,
+              "at": "37/short head of biceps brachii.r/resist-deepen/86",
+              "changePct": -7.3116875,
+              "minPct": -7.3116875,
+              "minAt": "37/short head of biceps brachii.r/resist-deepen/86",
+              "maxPct": 0.38369524,
+              "maxAt": "37/short head of biceps brachii.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "long head of triceps brachii.r": {
+            "peak": {
+              "maxAbsPct": 8.36393963,
+              "at": "37/long head of triceps brachii.r/resist-deepen/75",
+              "changePct": -8.36393963,
+              "minPct": -8.36393963,
+              "minAt": "37/long head of triceps brachii.r/resist-deepen/75",
+              "maxPct": -1.63176535,
+              "maxAt": "37/long head of triceps brachii.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "medial head of triceps brachii.r": {
+            "peak": {
+              "maxAbsPct": 1.83846042,
+              "at": "37/medial head of triceps brachii.r/resist-deepen/75",
+              "changePct": -1.83846042,
+              "minPct": -1.83846042,
+              "minAt": "37/medial head of triceps brachii.r/resist-deepen/75",
+              "maxPct": -0.27895397,
+              "maxAt": "37/medial head of triceps brachii.r/setup-mistake/79"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "lateral head of triceps brachii.r": {
+            "peak": {
+              "maxAbsPct": 9.72313952,
+              "at": "37/lateral head of triceps brachii.r/resist-deepen/75",
+              "changePct": -9.72313952,
+              "minPct": -9.72313952,
+              "minAt": "37/lateral head of triceps brachii.r/resist-deepen/75",
+              "maxPct": -1.90116712,
+              "maxAt": "37/lateral head of triceps brachii.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "acromial part of deltoid muscle.r": {
+            "peak": {
+              "maxAbsPct": 7.92169942,
+              "at": "37/acromial part of deltoid muscle.r/resist-deepen/100",
+              "changePct": -7.92169942,
+              "minPct": -7.92169942,
+              "minAt": "37/acromial part of deltoid muscle.r/resist-deepen/100",
+              "maxPct": -0.03843734,
+              "maxAt": "37/acromial part of deltoid muscle.r/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "clavicular part of deltoid muscle.r": {
+            "peak": {
+              "maxAbsPct": 2.47169858,
+              "at": "37/clavicular part of deltoid muscle.r/resist-deepen/100",
+              "changePct": 2.47169858,
+              "minPct": -1.98101414,
+              "minAt": "37/clavicular part of deltoid muscle.r/setup-mistake/31",
+              "maxPct": 2.47169858,
+              "maxAt": "37/clavicular part of deltoid muscle.r/resist-deepen/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "scapular spinal part of deltoid muscle.r": {
+            "peak": {
+              "maxAbsPct": 1.2597725,
+              "at": "37/scapular spinal part of deltoid muscle.r/setup-mistake/100",
+              "changePct": -1.2597725,
+              "minPct": -1.2597725,
+              "minAt": "37/scapular spinal part of deltoid muscle.r/setup-mistake/100",
+              "maxPct": -0.10979535,
+              "maxAt": "37/scapular spinal part of deltoid muscle.r/deepen-setup/41"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "long head of biceps brachii.l": {
+            "peak": {
+              "maxAbsPct": 1.18442833,
+              "at": "37/long head of biceps brachii.l/deepen-setup/56",
+              "changePct": -1.18442833,
+              "minPct": -1.18442833,
+              "minAt": "37/long head of biceps brachii.l/deepen-setup/56",
+              "maxPct": -0.19505033,
+              "maxAt": "37/long head of biceps brachii.l/setup-mistake/74"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "short head of biceps brachii.l": {
+            "peak": {
+              "maxAbsPct": 0.75476951,
+              "at": "37/short head of biceps brachii.l/setup-mistake/90",
+              "changePct": -0.75476951,
+              "minPct": -0.75476951,
+              "minAt": "37/short head of biceps brachii.l/setup-mistake/90",
+              "maxPct": 0.3586923,
+              "maxAt": "37/short head of biceps brachii.l/setup-mistake/57"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "long head of triceps brachii.l": {
+            "peak": {
+              "maxAbsPct": 0.73544813,
+              "at": "37/long head of triceps brachii.l/resist-deepen/78",
+              "changePct": -0.73544813,
+              "minPct": -0.73544813,
+              "minAt": "37/long head of triceps brachii.l/resist-deepen/78",
+              "maxPct": 0.1212638,
+              "maxAt": "37/long head of triceps brachii.l/setup-mistake/75"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "medial head of triceps brachii.l": {
+            "peak": {
+              "maxAbsPct": 0.79479463,
+              "at": "37/medial head of triceps brachii.l/setup-mistake/85",
+              "changePct": -0.79479463,
+              "minPct": -0.79479463,
+              "minAt": "37/medial head of triceps brachii.l/setup-mistake/85",
+              "maxPct": 0.30066688,
+              "maxAt": "37/medial head of triceps brachii.l/setup-mistake/58"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "lateral head of triceps brachii.l": {
+            "peak": {
+              "maxAbsPct": 1.05018917,
+              "at": "37/lateral head of triceps brachii.l/deepen-setup/57",
+              "changePct": -1.05018917,
+              "minPct": -1.05018917,
+              "minAt": "37/lateral head of triceps brachii.l/deepen-setup/57",
+              "maxPct": -0.10645562,
+              "maxAt": "37/lateral head of triceps brachii.l/setup-mistake/57"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          },
+          "acromial part of deltoid muscle.l": {
+            "peak": {
+              "maxAbsPct": 6.01548284,
+              "at": "37/acromial part of deltoid muscle.l/deepen-setup/7",
+              "changePct": 6.01548284,
+              "minPct": -0.37482555,
+              "minAt": "37/acromial part of deltoid muscle.l/setup-mistake/100",
+              "maxPct": 6.01548284,
+              "maxAt": "37/acromial part of deltoid muscle.l/deepen-setup/7"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "clavicular part of deltoid muscle.l": {
+            "peak": {
+              "maxAbsPct": 8.780886,
+              "at": "37/clavicular part of deltoid muscle.l/deepen-setup/5",
+              "changePct": -8.780886,
+              "minPct": -8.780886,
+              "minAt": "37/clavicular part of deltoid muscle.l/deepen-setup/5",
+              "maxPct": 3.41794319,
+              "maxAt": "37/clavicular part of deltoid muscle.l/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [
+                37
+              ],
+              "10": [],
+              "20": []
+            }
+          },
+          "scapular spinal part of deltoid muscle.l": {
+            "peak": {
+              "maxAbsPct": 3.52346958,
+              "at": "37/scapular spinal part of deltoid muscle.l/deepen-setup/7",
+              "changePct": -3.52346958,
+              "minPct": -3.52346958,
+              "minAt": "37/scapular spinal part of deltoid muscle.l/deepen-setup/7",
+              "maxPct": -1.72557832,
+              "maxAt": "37/scapular spinal part of deltoid muscle.l/setup-mistake/100"
+            },
+            "absoluteVolumePctAtLeast": {
+              "5": [],
+              "10": [],
+              "20": []
+            }
+          }
+        }
+      },
+      "exercises": [
+        {
+          "id": 37,
+          "name": "肱三头肌",
+          "samples": 505,
+          "failedBoneSamples": 0,
+          "failedMuscleSamples": 0,
+          "componentSamples": 8080,
+          "failedComponentSamples": 0,
+          "outsideRigidLimit": 6060,
+          "losses": {},
+          "combinedLoss": {},
+          "parts": {
+            "right humerus": {
+              "maxAbsPct": 2.29220017,
+              "at": "resist-deepen/72",
+              "changePct": 2.29220017,
+              "minPct": 0.18893432,
+              "minAt": "setup-mistake/97",
+              "maxPct": 2.29220017,
+              "maxAt": "resist-deepen/72",
+              "maxRmsMM": 22.78401125,
+              "rmsAt": "resist-deepen/100"
+            },
+            "right ulna": {
+              "maxAbsPct": 7.01482692,
+              "at": "resist-deepen/100",
+              "changePct": -7.01482692,
+              "minPct": -7.01482692,
+              "minAt": "resist-deepen/100",
+              "maxPct": -3.94408353,
+              "maxAt": "setup-mistake/100",
+              "maxRmsMM": 7.86619885,
+              "rmsAt": "resist-deepen/63"
+            },
+            "right radius": {
+              "maxAbsPct": 2.12857663,
+              "at": "deepen-setup/29",
+              "changePct": -2.12857663,
+              "minPct": -2.12857663,
+              "minAt": "deepen-setup/29",
+              "maxPct": 1.34393751,
+              "maxAt": "setup-mistake/80",
+              "maxRmsMM": 6.46608618,
+              "rmsAt": "resist-deepen/64"
+            },
+            "right femur": {
+              "maxAbsPct": 0.38395582,
+              "at": "setup-mistake/34",
+              "changePct": -0.38395582,
+              "minPct": -0.38395582,
+              "minAt": "setup-mistake/34",
+              "maxPct": 0.34998368,
+              "maxAt": "setup-mistake/96",
+              "maxRmsMM": 1.05046092,
+              "rmsAt": "setup-stretch/0"
+            },
+            "right tibia": {
+              "maxAbsPct": 0.05414574,
+              "at": "setup-stretch/0",
+              "changePct": 0.05414574,
+              "minPct": -0.0539975,
+              "minAt": "setup-mistake/58",
+              "maxPct": 0.05414574,
+              "maxAt": "setup-stretch/0",
+              "maxRmsMM": 0.72465992,
+              "rmsAt": "setup-mistake/48"
+            },
+            "right fibula": {
+              "maxAbsPct": 0.42460154,
+              "at": "setup-mistake/23",
+              "changePct": 0.42460154,
+              "minPct": -0.02593352,
+              "minAt": "setup-mistake/81",
+              "maxPct": 0.42460154,
+              "maxAt": "setup-mistake/23",
+              "maxRmsMM": 0.54625132,
+              "rmsAt": "setup-stretch/0"
+            },
+            "left humerus": {
+              "maxAbsPct": 0.7464729,
+              "at": "resist-deepen/63",
+              "changePct": -0.7464729,
+              "minPct": -0.7464729,
+              "minAt": "resist-deepen/63",
+              "maxPct": 0.48612709,
+              "maxAt": "setup-mistake/66",
+              "maxRmsMM": 18.71615582,
+              "rmsAt": "resist-deepen/100"
+            },
+            "left ulna": {
+              "maxAbsPct": 2.97711753,
+              "at": "setup-mistake/100",
+              "changePct": -2.97711753,
+              "minPct": -2.97711753,
+              "minAt": "setup-mistake/100",
+              "maxPct": -1.23242152,
+              "maxAt": "resist-deepen/91",
+              "maxRmsMM": 4.747283,
+              "rmsAt": "setup-mistake/100"
+            },
+            "left radius": {
+              "maxAbsPct": 1.75592369,
+              "at": "setup-mistake/100",
+              "changePct": -1.75592369,
+              "minPct": -1.75592369,
+              "minAt": "setup-mistake/100",
+              "maxPct": -0.51291072,
+              "maxAt": "resist-deepen/74",
+              "maxRmsMM": 3.13676914,
+              "rmsAt": "setup-mistake/100"
+            },
+            "left femur": {
+              "maxAbsPct": 0.32491871,
+              "at": "deepen-setup/39",
+              "changePct": 0.32491871,
+              "minPct": -0.29011889,
+              "minAt": "setup-mistake/100",
+              "maxPct": 0.32491871,
+              "maxAt": "deepen-setup/39",
+              "maxRmsMM": 1.75413325,
+              "rmsAt": "setup-mistake/100"
+            },
+            "left tibia": {
+              "maxAbsPct": 0.12012215,
+              "at": "setup-mistake/100",
+              "changePct": 0.12012215,
+              "minPct": 0.0193665,
+              "minAt": "setup-mistake/32",
+              "maxPct": 0.12012215,
+              "maxAt": "setup-mistake/100",
+              "maxRmsMM": 0.61680442,
+              "rmsAt": "setup-mistake/56"
+            },
+            "left fibula": {
+              "maxAbsPct": 0.39515567,
+              "at": "setup-mistake/11",
+              "changePct": 0.39515567,
+              "minPct": 0.03587735,
+              "minAt": "setup-mistake/33",
+              "maxPct": 0.39515567,
+              "maxAt": "setup-mistake/11",
+              "maxRmsMM": 0.66237894,
+              "rmsAt": "setup-mistake/100"
+            },
+            "long head of biceps brachii.r": {
+              "maxAbsPct": 5.84721755,
+              "at": "resist-deepen/66",
+              "changePct": -5.84721755,
+              "minPct": -5.84721755,
+              "minAt": "resist-deepen/66",
+              "maxPct": -1.94019966,
+              "maxAt": "setup-mistake/100"
+            },
+            "short head of biceps brachii.r": {
+              "maxAbsPct": 7.3116875,
+              "at": "resist-deepen/86",
+              "changePct": -7.3116875,
+              "minPct": -7.3116875,
+              "minAt": "resist-deepen/86",
+              "maxPct": 0.38369524,
+              "maxAt": "setup-mistake/100"
+            },
+            "long head of triceps brachii.r": {
+              "maxAbsPct": 8.36393963,
+              "at": "resist-deepen/75",
+              "changePct": -8.36393963,
+              "minPct": -8.36393963,
+              "minAt": "resist-deepen/75",
+              "maxPct": -1.63176535,
+              "maxAt": "setup-mistake/100"
+            },
+            "medial head of triceps brachii.r": {
+              "maxAbsPct": 1.83846042,
+              "at": "resist-deepen/75",
+              "changePct": -1.83846042,
+              "minPct": -1.83846042,
+              "minAt": "resist-deepen/75",
+              "maxPct": -0.27895397,
+              "maxAt": "setup-mistake/79"
+            },
+            "lateral head of triceps brachii.r": {
+              "maxAbsPct": 9.72313952,
+              "at": "resist-deepen/75",
+              "changePct": -9.72313952,
+              "minPct": -9.72313952,
+              "minAt": "resist-deepen/75",
+              "maxPct": -1.90116712,
+              "maxAt": "setup-mistake/100"
+            },
+            "acromial part of deltoid muscle.r": {
+              "maxAbsPct": 7.92169942,
+              "at": "resist-deepen/100",
+              "changePct": -7.92169942,
+              "minPct": -7.92169942,
+              "minAt": "resist-deepen/100",
+              "maxPct": -0.03843734,
+              "maxAt": "setup-mistake/100"
+            },
+            "clavicular part of deltoid muscle.r": {
+              "maxAbsPct": 2.47169858,
+              "at": "resist-deepen/100",
+              "changePct": 2.47169858,
+              "minPct": -1.98101414,
+              "minAt": "setup-mistake/31",
+              "maxPct": 2.47169858,
+              "maxAt": "resist-deepen/100"
+            },
+            "scapular spinal part of deltoid muscle.r": {
+              "maxAbsPct": 1.2597725,
+              "at": "setup-mistake/100",
+              "changePct": -1.2597725,
+              "minPct": -1.2597725,
+              "minAt": "setup-mistake/100",
+              "maxPct": -0.10979535,
+              "maxAt": "deepen-setup/41"
+            },
+            "long head of biceps brachii.l": {
+              "maxAbsPct": 1.18442833,
+              "at": "deepen-setup/56",
+              "changePct": -1.18442833,
+              "minPct": -1.18442833,
+              "minAt": "deepen-setup/56",
+              "maxPct": -0.19505033,
+              "maxAt": "setup-mistake/74"
+            },
+            "short head of biceps brachii.l": {
+              "maxAbsPct": 0.75476951,
+              "at": "setup-mistake/90",
+              "changePct": -0.75476951,
+              "minPct": -0.75476951,
+              "minAt": "setup-mistake/90",
+              "maxPct": 0.3586923,
+              "maxAt": "setup-mistake/57"
+            },
+            "long head of triceps brachii.l": {
+              "maxAbsPct": 0.73544813,
+              "at": "resist-deepen/78",
+              "changePct": -0.73544813,
+              "minPct": -0.73544813,
+              "minAt": "resist-deepen/78",
+              "maxPct": 0.1212638,
+              "maxAt": "setup-mistake/75"
+            },
+            "medial head of triceps brachii.l": {
+              "maxAbsPct": 0.79479463,
+              "at": "setup-mistake/85",
+              "changePct": -0.79479463,
+              "minPct": -0.79479463,
+              "minAt": "setup-mistake/85",
+              "maxPct": 0.30066688,
+              "maxAt": "setup-mistake/58"
+            },
+            "lateral head of triceps brachii.l": {
+              "maxAbsPct": 1.05018917,
+              "at": "deepen-setup/57",
+              "changePct": -1.05018917,
+              "minPct": -1.05018917,
+              "minAt": "deepen-setup/57",
+              "maxPct": -0.10645562,
+              "maxAt": "setup-mistake/57"
+            },
+            "acromial part of deltoid muscle.l": {
+              "maxAbsPct": 6.01548284,
+              "at": "deepen-setup/7",
+              "changePct": 6.01548284,
+              "minPct": -0.37482555,
+              "minAt": "setup-mistake/100",
+              "maxPct": 6.01548284,
+              "maxAt": "deepen-setup/7"
+            },
+            "clavicular part of deltoid muscle.l": {
+              "maxAbsPct": 8.780886,
+              "at": "deepen-setup/5",
+              "changePct": -8.780886,
+              "minPct": -8.780886,
+              "minAt": "deepen-setup/5",
+              "maxPct": 3.41794319,
+              "maxAt": "setup-mistake/100"
+            },
+            "scapular spinal part of deltoid muscle.l": {
+              "maxAbsPct": 3.52346958,
+              "at": "deepen-setup/7",
+              "changePct": -3.52346958,
+              "minPct": -3.52346958,
+              "minAt": "deepen-setup/7",
+              "maxPct": -1.72557832,
+              "maxAt": "setup-mistake/100"
+            },
+            "right biceps": {
+              "maxAbsPct": 6.21080565,
+              "at": "resist-deepen/66",
+              "changePct": -6.21080565,
+              "minPct": -6.21080565,
+              "minAt": "resist-deepen/66",
+              "maxPct": -1.31972776,
+              "maxAt": "setup-mistake/100"
+            },
+            "right triceps": {
+              "maxAbsPct": 8.10743916,
+              "at": "resist-deepen/75",
+              "changePct": -8.10743916,
+              "minPct": -8.10743916,
+              "minAt": "resist-deepen/75",
+              "maxPct": -1.63152195,
+              "maxAt": "setup-mistake/100"
+            },
+            "right deltoid": {
+              "maxAbsPct": 3.07985582,
+              "at": "resist-deepen/100",
+              "changePct": -3.07985582,
+              "minPct": -3.07985582,
+              "minAt": "resist-deepen/100",
+              "maxPct": -0.8369165,
+              "maxAt": "setup-mistake/100"
+            },
+            "right upper": {
+              "maxAbsPct": 7.75066708,
+              "at": "resist-deepen/74",
+              "changePct": -7.75066708,
+              "minPct": -7.75066708,
+              "minAt": "resist-deepen/74",
+              "maxPct": -1.57418662,
+              "maxAt": "setup-mistake/100"
+            },
+            "left biceps": {
+              "maxAbsPct": 0.96107705,
+              "at": "deepen-setup/58",
+              "changePct": -0.96107705,
+              "minPct": -0.96107705,
+              "minAt": "deepen-setup/58",
+              "maxPct": -0.07974644,
+              "maxAt": "setup-mistake/75"
+            },
+            "left triceps": {
+              "maxAbsPct": 0.76448568,
+              "at": "setup-stretch/57",
+              "changePct": -0.76448568,
+              "minPct": -0.76448568,
+              "minAt": "setup-stretch/57",
+              "maxPct": -0.11657659,
+              "maxAt": "setup-mistake/75"
+            },
+            "left deltoid": {
+              "maxAbsPct": 0.93225551,
+              "at": "setup-stretch/53",
+              "changePct": -0.93225551,
+              "minPct": -0.93225551,
+              "minAt": "setup-stretch/53",
+              "maxPct": -0.10437752,
+              "maxAt": "setup-mistake/73"
+            },
+            "left upper": {
+              "maxAbsPct": 0.72676595,
+              "at": "deepen-setup/62",
+              "changePct": -0.72676595,
+              "minPct": -0.72676595,
+              "minAt": "deepen-setup/62",
+              "maxPct": -0.10976359,
+              "maxAt": "setup-mistake/75"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

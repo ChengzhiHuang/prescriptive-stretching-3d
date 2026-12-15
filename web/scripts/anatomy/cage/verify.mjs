@@ -1,5 +1,6 @@
-// Run with Node from web/. --work DIR also exports the two float64 pose
+// Run with Node from web/. --work DIR also exports the float64 pose
 // streams used by the offline atlas subdivision and intersection tests.
+// --pectoral adds both chest stretches on a separate 1% grid.
 // --breath 1 uses full inhalation. --dense samples all motions at 100 steps.
 import { execFileSync } from 'node:child_process';
 import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, readSync,
@@ -19,6 +20,7 @@ const { values } = parseArgs({ options: {
   reference: { type: 'string' },
   cage: { type: 'string', default: join(root, 'public/anatomy/cage.bin') },
   dense: { type: 'boolean', default: false },
+  pectoral: { type: 'boolean', default: false },
   breath: { type: 'string', default: process.env.STRETCH_BREATH ?? '0' },
 } });
 const scratch = mkdtempSync(join(tmpdir(), 'verify-tissue-'));
@@ -46,14 +48,18 @@ function verify(cage, script, base, refined, steps, ids, stream) {
   try {
     for (const name of meta.frames) {
       if (readSync(input, skin) !== skin.byteLength) throw Error('Short sample for ' + name);
-      cage.solve(skin);
+      try {
+        cage.solve(skin);
+      } catch (error) {
+        throw new Error('Volume solve failed at ' + name, { cause: error });
+      }
       for (let i = 0; i < skin.length; i++) {
         if (cage.positions[i] !== skin[i]) throw Error(name + ' changed skin coordinate ' + i);
       }
       const shape = cage.midpoint ? refined : base;
       if (cage.midpoint) ++adaptive;
       minimum = Math.min(minimum, check(cage, shape, name));
-      if (stream === 'production' && cage.midpoint) throw Error('Unexpected adaptive frame ' + name);
+      if (stream !== 'extra' && cage.midpoint) throw Error('Unexpected adaptive frame ' + name);
       if (stream === 'extra' && !cage.midpoint) continue;
       if (out !== undefined && writeSync(out, shape.points) !== shape.points.byteLength) {
         throw Error('Short write for ' + name);
@@ -86,6 +92,7 @@ try {
   } else {
     const script = bundle('skin', 'src/scripts/surfaceSamples.mjs');
     const base = topology(cage, false), refined = topology(cage, true);
+    if (values.pectoral) verify(cage, script, base, refined, 100, '7,8', 'pectoral');
     verify(cage, script, base, refined, 10, '', 'production');
     verify(cage, script, base, refined, 100, values.dense ? '' : '27', 'extra');
   }

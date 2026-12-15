@@ -33,10 +33,10 @@ export const chestExtraSpecs: Stretch3DSpec[] = [
     },
     props: [{ type: 'corner-wall', position: [0, 0, 0.56], rotationY: 180 }],
     fascicles: [
-      { id: 'pec2-r-mid', window: 'chestR', label: '右侧胸大肌（胸肋束）', origin: 'sternum_mid', via: ['shoulder_ant_capsuleR'], insertion: 'humerus_bicipital_ridgeR', radius: 0.02, tendonRatio: 0.2 },
-      { id: 'pec2-r-clav', window: 'chestR', label: '右侧胸大肌（锁骨束）', origin: 'clavicle_medR', via: ['shoulder_ant_capsuleR'], insertion: 'humerus_bicipital_ridgeR', radius: 0.016, tendonRatio: 0.18 },
-      { id: 'pec2-l-mid', window: 'chestL', label: '左侧胸大肌（胸肋束）', origin: 'sternum_mid', via: ['shoulder_ant_capsuleL'], insertion: 'humerus_bicipital_ridgeL', radius: 0.02, tendonRatio: 0.2 },
-      { id: 'pec2-l-clav', window: 'chestL', label: '左侧胸大肌（锁骨束）', origin: 'clavicle_medL', via: ['shoulder_ant_capsuleL'], insertion: 'humerus_bicipital_ridgeL', radius: 0.016, tendonRatio: 0.18 },
+      { id: 'pec2-r-mid', window: 'chestR', label: '右侧胸大肌（胸肋束）', origin: 'pec_sternumR', via: ['pec_mid_wrapR', 'pec_corner_foldR'], insertion: 'pec_ridgeR', radius: 0.02, tendonRatio: 0.2 },
+      { id: 'pec2-r-clav', window: 'chestR', label: '右侧胸大肌（锁骨束）', origin: 'pec_clavicleR', via: ['pec_upper_wrapR', 'pec_corner_foldR'], insertion: 'pec_ridgeR', radius: 0.016, tendonRatio: 0.18 },
+      { id: 'pec2-l-mid', window: 'chestL', label: '左侧胸大肌（胸肋束）', origin: 'pec_sternumL', via: ['pec_mid_wrapL', 'pec_corner_foldL'], insertion: 'pec_ridgeL', radius: 0.02, tendonRatio: 0.2 },
+      { id: 'pec2-l-clav', window: 'chestL', label: '左侧胸大肌（锁骨束）', origin: 'pec_clavicleL', via: ['pec_upper_wrapL', 'pec_corner_foldL'], insertion: 'pec_ridgeL', radius: 0.016, tendonRatio: 0.18 },
     ],
     poses: {
       setup: {

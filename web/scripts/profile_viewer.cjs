@@ -150,9 +150,11 @@ async function profile(browser, url, exercises, [name, width, height]) {
     await page.waitForFunction(() => viewerProfile.surface > 0 && viewerProfile.steps > 0);
     // An explicit step click from a paused setup measures the approach, not
     // the static hold. Keep this independent of the historical cold profile.
-    if (process.env.PROFILE_CONTACTS) {
+    if (process.env.PROFILE_CONTACTS || process.env.PROFILE_PECTORAL) {
       const motions = [];
-      for (const order of [6, 14, 23, 26]) {
+      // Include the unchanged door-frame exercise as a control.
+      const orders = process.env.PROFILE_PECTORAL ? [7, 8, 9] : [6, 14, 23, 26];
+      for (const order of orders) {
         const entry = exercises.find(e => e.order === order);
         await page.evaluate(slug => { location.hash = 'stretch=' + slug + '&phase=setup'; }, entry.slug);
         await page.waitForFunction(n => document.querySelector('#coach-eyebrow')?.textContent.includes(

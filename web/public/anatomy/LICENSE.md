@@ -24,6 +24,6 @@ DBCLS 的[当前许可](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.ht
 
 ## 共享求解器
 
-本次修订重新拟合了肩带与上臂的组织分区、细分了两档接触面，并在骨骼模式下加入关节面配准。cage.bin、制作输入 bind.npz 和 component-cuts.npz 中从图谱提取的组织分区与采样数据与上方衍生模型按相同的 CC BY-SA 4.0 条款分享。
+2026-12-15 针对胸大肌两种支撑姿势再次细分桌面与移动图谱的组织接触面，保留全部部件及共享求解器。此前版本重新拟合了肩带与上臂的组织分区、细分了两档接触面，并在骨骼模式下加入关节面配准。cage.bin、制作输入 bind.npz 和 component-cuts.npz 中从图谱提取的组织分区与采样数据与上方衍生模型按相同的 CC BY-SA 4.0 条款分享。
 
 cage.bin 还包含从 [MakeHuman CC0 体表](../../src/assets/README.md) 生成的四面体、系数和本项目的 WebAssembly 求解程序。程序源码见 [solve.c](../../scripts/anatomy/cage/solve.c)，采用[项目 MIT 许可](../../../LICENSE)。TetGen、libigl、SciPy、NumPy、PyMetis 和 Zig 用于离线构建。浏览器端使用的 Three.js 与 fflate 许可见 [第三方许可](../THIRD-PARTY.txt)。

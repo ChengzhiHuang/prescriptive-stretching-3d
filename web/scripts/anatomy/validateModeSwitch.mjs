@@ -11,7 +11,7 @@ import { loadHumanSurface } from '../../src/engine/HumanSurface.ts';
 import { ALL_STRETCH_3D_LIST as exercises } from '../../src/data/stretches/index.ts';
 import { posePaths } from '../../src/scripts/posePaths.mjs';
 
-const { values } = parseArgs({ options: { output: { type: 'string' } } });
+const { values } = parseArgs({ options: { output: { type: 'string', default: process.env.VALIDATION_REPORT_DIR && process.env.VALIDATION_REPORT_DIR + '/modes.json' } } });
 const cases = [
   ...exercises.map((_, i) => [i + 1, 'setup', 'stretch', .1]),
   // Thumb support, clavicular arch, glenoid and rib contact, overhead reach,

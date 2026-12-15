@@ -102,12 +102,14 @@ export async function stress(cage, root, asset, reference, priorAsset) {
   sweep(10, 0);
   sweep(100, 0);
   sweep(10, 1);
+  sweep(100, 1, 7);
+  sweep(100, 1, 8);
   sweep(100, 1, 27);
   sweep(1000, 0, 27, [450, 650, 1]);
   sweep(10000, 'wave', 27, [4500, 6500, 3]);
   return {
     recorded: new Date().toISOString(),
-    commandFromWeb: 'node scripts/anatomy/cage/verify.mjs --report ../docs/七期-体积求解.json',
+    commandFromWeb: 'node scripts/anatomy/cage/verify.mjs --report ../docs/八期-体积求解.json',
     platform: { node: process.version, os: process.platform, arch: process.arch, cpu: cpus()[0].model },
     ...(reference && {
       referenceSHA256: hash(readFileSync(priorAsset)),

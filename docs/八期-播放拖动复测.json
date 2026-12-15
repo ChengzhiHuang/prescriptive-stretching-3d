@@ -1,0 +1,435 @@
+{
+  "method": "按旧、新、新、旧顺序分别启动 Chrome。每轮在三个视口依次选取第 7、8、9 项，从开始定姿点击初次拉伸，并在运动中拖动 4 秒。均值为各次指标的等权平均。第 9 项为对照。",
+  "runs": {
+    "old1": [
+      {
+        "name": "desktop",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 17.5,
+            "submitP95Ms": 1.9,
+            "frames": 241,
+            "submitMeanMs": 1.545,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 17.4,
+            "submitP95Ms": 2.4,
+            "frames": 242,
+            "submitMeanMs": 1.802,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17.6,
+            "submitP95Ms": 1.8,
+            "frames": 242,
+            "submitMeanMs": 1.505,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      },
+      {
+        "name": "portrait",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 17.4,
+            "submitP95Ms": 2.2,
+            "frames": 241,
+            "submitMeanMs": 1.736,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 17,
+            "submitP95Ms": 1.7,
+            "frames": 242,
+            "submitMeanMs": 1.537,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 16.9,
+            "submitP95Ms": 1.5,
+            "frames": 242,
+            "submitMeanMs": 1.369,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      },
+      {
+        "name": "landscape",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 18,
+            "submitP95Ms": 3.8,
+            "frames": 242,
+            "submitMeanMs": 2.419,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 17.3,
+            "submitP95Ms": 2.1,
+            "frames": 242,
+            "submitMeanMs": 1.515,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17.1,
+            "submitP95Ms": 3.1,
+            "frames": 242,
+            "submitMeanMs": 1.475,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      }
+    ],
+    "new1": [
+      {
+        "name": "desktop",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 17.5,
+            "submitP95Ms": 3.4,
+            "frames": 242,
+            "submitMeanMs": 2.077,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 17.4,
+            "submitP95Ms": 2.2,
+            "frames": 240,
+            "submitMeanMs": 1.73,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17.4,
+            "submitP95Ms": 2.2,
+            "frames": 242,
+            "submitMeanMs": 1.672,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      },
+      {
+        "name": "portrait",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 17,
+            "submitP95Ms": 2,
+            "frames": 242,
+            "submitMeanMs": 1.605,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 17.5,
+            "submitP95Ms": 3.3,
+            "frames": 242,
+            "submitMeanMs": 2.014,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17.5,
+            "submitP95Ms": 3.1,
+            "frames": 242,
+            "submitMeanMs": 1.983,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      },
+      {
+        "name": "landscape",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 17.7,
+            "submitP95Ms": 3.4,
+            "frames": 242,
+            "submitMeanMs": 2.496,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 17.7,
+            "submitP95Ms": 3.7,
+            "frames": 240,
+            "submitMeanMs": 2.52,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17.5,
+            "submitP95Ms": 3.7,
+            "frames": 242,
+            "submitMeanMs": 2.657,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      }
+    ],
+    "new2": [
+      {
+        "name": "desktop",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 18.2,
+            "submitP95Ms": 3.2,
+            "frames": 235,
+            "submitMeanMs": 2.317,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 17.9,
+            "submitP95Ms": 3.5,
+            "frames": 245,
+            "submitMeanMs": 2.32,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17.7,
+            "submitP95Ms": 3.2,
+            "frames": 245,
+            "submitMeanMs": 2.304,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      },
+      {
+        "name": "portrait",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 17.7,
+            "submitP95Ms": 3.4,
+            "frames": 241,
+            "submitMeanMs": 2.224,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 17.5,
+            "submitP95Ms": 2.5,
+            "frames": 242,
+            "submitMeanMs": 1.719,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17.5,
+            "submitP95Ms": 1.5,
+            "frames": 240,
+            "submitMeanMs": 1.332,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      },
+      {
+        "name": "landscape",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 16.9,
+            "submitP95Ms": 2.6,
+            "frames": 242,
+            "submitMeanMs": 1.529,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 16.9,
+            "submitP95Ms": 1.7,
+            "frames": 242,
+            "submitMeanMs": 1.52,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17,
+            "submitP95Ms": 2,
+            "frames": 242,
+            "submitMeanMs": 1.41,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      }
+    ],
+    "old2": [
+      {
+        "name": "desktop",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 18.2,
+            "submitP95Ms": 3.2,
+            "frames": 240,
+            "submitMeanMs": 2.006,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 18.2,
+            "submitP95Ms": 3.7,
+            "frames": 242,
+            "submitMeanMs": 2.603,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17.9,
+            "submitP95Ms": 3.4,
+            "frames": 242,
+            "submitMeanMs": 2.425,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      },
+      {
+        "name": "portrait",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 17.9,
+            "submitP95Ms": 3.7,
+            "frames": 242,
+            "submitMeanMs": 2.568,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 17.9,
+            "submitP95Ms": 3.9,
+            "frames": 242,
+            "submitMeanMs": 2.872,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17.7,
+            "submitP95Ms": 3.7,
+            "frames": 242,
+            "submitMeanMs": 2.686,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      },
+      {
+        "name": "landscape",
+        "motions": [
+          {
+            "order": 7,
+            "frameP95Ms": 18,
+            "submitP95Ms": 3.7,
+            "frames": 242,
+            "submitMeanMs": 2.648,
+            "uploadBytesPerFrame": 118428
+          },
+          {
+            "order": 8,
+            "frameP95Ms": 17.9,
+            "submitP95Ms": 3.8,
+            "frames": 242,
+            "submitMeanMs": 2.904,
+            "uploadBytesPerFrame": 131780
+          },
+          {
+            "order": 9,
+            "frameP95Ms": 17.5,
+            "submitP95Ms": 3.4,
+            "frames": 242,
+            "submitMeanMs": 2.491,
+            "uploadBytesPerFrame": 105076
+          }
+        ]
+      }
+    ]
+  },
+  "old": {
+    "7": {
+      "frameP95Ms": 17.833,
+      "frames": 241.333,
+      "submitP95Ms": 3.083,
+      "submitMeanMs": 2.154,
+      "uploadBytesPerFrame": 118428
+    },
+    "8": {
+      "frameP95Ms": 17.617,
+      "frames": 242,
+      "submitP95Ms": 2.933,
+      "submitMeanMs": 2.205,
+      "uploadBytesPerFrame": 131780
+    },
+    "9": {
+      "frameP95Ms": 17.45,
+      "frames": 242,
+      "submitP95Ms": 2.817,
+      "submitMeanMs": 1.992,
+      "uploadBytesPerFrame": 105076
+    },
+    "portrait9": {
+      "frameP95Ms": 17.3,
+      "frames": 242,
+      "submitP95Ms": 2.6,
+      "submitMeanMs": 2.027,
+      "uploadBytesPerFrame": 105076
+    },
+    "chest": {
+      "frameP95Ms": 17.725,
+      "frames": 241.666,
+      "submitP95Ms": 3.008,
+      "submitMeanMs": 2.179,
+      "uploadBytesPerFrame": 125104
+    }
+  },
+  "new": {
+    "7": {
+      "frameP95Ms": 17.5,
+      "frames": 240.667,
+      "submitP95Ms": 3.0,
+      "submitMeanMs": 2.041,
+      "uploadBytesPerFrame": 118428
+    },
+    "8": {
+      "frameP95Ms": 17.483,
+      "frames": 241.833,
+      "submitP95Ms": 2.817,
+      "submitMeanMs": 1.97,
+      "uploadBytesPerFrame": 131780
+    },
+    "9": {
+      "frameP95Ms": 17.433,
+      "frames": 242.167,
+      "submitP95Ms": 2.617,
+      "submitMeanMs": 1.893,
+      "uploadBytesPerFrame": 105076
+    },
+    "portrait9": {
+      "frameP95Ms": 17.5,
+      "frames": 241,
+      "submitP95Ms": 2.3,
+      "submitMeanMs": 1.658,
+      "uploadBytesPerFrame": 105076
+    },
+    "chest": {
+      "frameP95Ms": 17.492,
+      "frames": 241.25,
+      "submitP95Ms": 2.909,
+      "submitMeanMs": 2.006,
+      "uploadBytesPerFrame": 125104
+    }
+  }
+}

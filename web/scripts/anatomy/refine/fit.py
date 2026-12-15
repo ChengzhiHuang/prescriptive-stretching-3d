@@ -139,11 +139,15 @@ def improve(v, f, cage, split, source, poses, skin, surface, pool, iteration):
     return result, np.isin(f, centers).any(1)
 
 
-def fit(cage, work, source, frames, jobs):
+def fit(cage, work, source, frames, jobs, initial=None):
     surface = np.fromfile(work / "scan/faces.u32", "<u4").reshape(-1, 3).astype(np.int64)
     skin = cage.v[: surface.max() + 1]
-    v, f = prepare(cage, source, skin, surface), source["f"]
-    split = np.zeros(len(f), bool)
+    f = source["f"]
+    # Reuse prior cuts when only a pose correction has changed. The first
+    # iteration and the final verification still test the entire mesh.
+    v, split = initial if initial is not None else (
+        prepare(cage, source, skin, surface), np.zeros(len(f), bool)
+    )
     changed = np.ones(len(f), bool)
     active = set()
     poses = [p for _, p in frames]

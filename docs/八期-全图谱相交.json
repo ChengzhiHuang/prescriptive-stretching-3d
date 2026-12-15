@@ -1,0 +1,1925 @@
+{
+  "steps": 10,
+  "pectoral": {
+    "ids": [
+      7,
+      8
+    ],
+    "steps": 100
+  },
+  "extraFold": {
+    "id": 27,
+    "path": "setup-mistake",
+    "percent": [
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58
+    ]
+  },
+  "desktop": {
+    "muscles": 378,
+    "bones": 222,
+    "neutral": {
+      "paths": 0,
+      "frames": 1,
+      "scannedFrames": 1,
+      "muscleMuscle": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      },
+      "muscleBone": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      }
+    },
+    "exercises": {
+      "1": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "2": {
+        "paths": 7,
+        "frames": 77,
+        "scannedFrames": 59,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "3": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "4": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "crossHandBones": [],
+        "crossHandTissues": []
+      },
+      "5": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "6": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "7": {
+        "paths": 5,
+        "frames": 505,
+        "scannedFrames": 400,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "8": {
+        "paths": 5,
+        "frames": 505,
+        "scannedFrames": 400,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "9": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "10": {
+        "paths": 7,
+        "frames": 77,
+        "scannedFrames": 59,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "11": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "12": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "13": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "14": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "15": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "16": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "17": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "18": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "19": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "20": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "21": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "22": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "23": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "24": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "25": {
+        "paths": 7,
+        "frames": 77,
+        "scannedFrames": 59,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "26": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 50,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "27": {
+        "paths": 5,
+        "frames": 62,
+        "scannedFrames": 47,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "28": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "29": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "30": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "31": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "32": {
+        "paths": 8,
+        "frames": 88,
+        "scannedFrames": 66,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "33": {
+        "paths": 7,
+        "frames": 77,
+        "scannedFrames": 59,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "34": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "35": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "36": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "37": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "38": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "39": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "40": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      }
+    }
+  },
+  "mobile": {
+    "muscles": 378,
+    "bones": 222,
+    "neutral": {
+      "paths": 0,
+      "frames": 1,
+      "scannedFrames": 1,
+      "muscleMuscle": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      },
+      "muscleBone": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      }
+    },
+    "exercises": {
+      "1": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "2": {
+        "paths": 7,
+        "frames": 77,
+        "scannedFrames": 59,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "3": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "4": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "crossHandBones": [],
+        "crossHandTissues": []
+      },
+      "5": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "6": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "7": {
+        "paths": 5,
+        "frames": 505,
+        "scannedFrames": 400,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "8": {
+        "paths": 5,
+        "frames": 505,
+        "scannedFrames": 400,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "9": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "10": {
+        "paths": 7,
+        "frames": 77,
+        "scannedFrames": 59,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "11": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "12": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "13": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "14": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "15": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "16": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "17": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "18": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "19": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "20": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "21": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "22": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "23": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "24": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "25": {
+        "paths": 7,
+        "frames": 77,
+        "scannedFrames": 59,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "26": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 50,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "27": {
+        "paths": 5,
+        "frames": 62,
+        "scannedFrames": 47,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "28": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "29": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "30": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "31": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "32": {
+        "paths": 8,
+        "frames": 88,
+        "scannedFrames": 66,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "33": {
+        "paths": 7,
+        "frames": 77,
+        "scannedFrames": 59,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "34": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "35": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "36": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "37": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "38": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "39": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      },
+      "40": {
+        "paths": 5,
+        "frames": 55,
+        "scannedFrames": 40,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      }
+    }
+  }
+}

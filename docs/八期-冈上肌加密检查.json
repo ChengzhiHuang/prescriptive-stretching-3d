@@ -1,0 +1,107 @@
+{
+  "steps": 100,
+  "desktop": {
+    "muscles": 378,
+    "bones": 222,
+    "neutral": {
+      "paths": 0,
+      "frames": 1,
+      "scannedFrames": 1,
+      "muscleMuscle": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      },
+      "muscleBone": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      }
+    },
+    "exercises": {
+      "19": {
+        "paths": 5,
+        "frames": 505,
+        "scannedFrames": 400,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      }
+    }
+  },
+  "mobile": {
+    "muscles": 378,
+    "bones": 222,
+    "neutral": {
+      "paths": 0,
+      "frames": 1,
+      "scannedFrames": 1,
+      "muscleMuscle": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      },
+      "muscleBone": {
+        "meanTriangles": 0,
+        "peakTriangles": 0,
+        "peakPairs": 0,
+        "peakContourMM": 0,
+        "distinctPairs": 0,
+        "newPairs": 0,
+        "largestIncreases": []
+      }
+    },
+    "exercises": {
+      "19": {
+        "paths": 5,
+        "frames": 505,
+        "scannedFrames": 400,
+        "muscleMuscle": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        },
+        "muscleBone": {
+          "meanTriangles": 0,
+          "peakTriangles": 0,
+          "peakPairs": 0,
+          "peakContourMM": 0,
+          "distinctPairs": 0,
+          "newPairs": 0,
+          "largestIncreases": []
+        }
+      }
+    }
+  }
+}

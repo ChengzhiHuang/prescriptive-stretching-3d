@@ -1,13 +1,14 @@
 // Check the closed, animated body before any anatomical window is drawn.
 // Transform into the thoracic frame so the same ray grid works in side bends.
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { Vector3, Ray, Matrix4 } from 'three';
 import { loadHumanSurface } from '../engine/HumanSurface';
 import { HumanRig, sampleTransition } from '../engine/HumanRig';
 import { MuscleSystem } from '../engine/MuscleSystem';
 import { FascicleSurface } from '../engine/FascicleSurface';
 import { STRETCH_3D_SPECS } from '../data/stretches/index';
+import { posePaths } from './posePaths.mjs';
 
 const rig = new HumanRig();
 const bytes = await readFile('src/assets/human.glb');
@@ -41,8 +42,10 @@ function updateGrid() {
   }
 }
 let probes=0, frames=0;
-const tests = ['setup-stretch','stretch-resist','resist-deepen','deepen-setup','setup-mistake'];
+const chest = ['pectoralis-major-1','pectoralis-major-2'];
+const exercises = ['latissimus-dorsi-standing','latissimus-dorsi-seated', ...chest];
 const misses = [];
+const results = [];
 const v = new Vector3(), n = new Vector3();
 function inside(p) {
   probes++;
@@ -54,34 +57,86 @@ function inside(p) {
   }
   return count % 2 === 1;
 }
-for (const slug of ['latissimus-dorsi-standing','latissimus-dorsi-seated']) {
+function checkEnvelope(slug, breath) {
+  const initialFrames = frames, initialProbes = probes;
+  const elongationPercent = {};
+  rig.setBreathing(breath);
   const spec=STRETCH_3D_SPECS[slug];
   rig.applyPose(spec.poses.setup);
   surfaces.loadFascicles(spec.fascicles,rig);
   const bundles=surfaces.group.children.filter(b=>b.geometry instanceof FascicleSurface);
   assert.equal(bundles.length,spec.fascicles.length);
-  for(const path of tests) {
-    const [from,to]=path.split('-');
+  assert(bundles.length > 0 && bundles.every(b => b.visible && b.material.visible));
+  // Cache the combinatorics. A crossing can occur in the middle of a
+  // triangle even with both ends of every muscle fibre under the skin.
+  const checks = bundles.map(({geometry}) => {
+    const {position} = geometry.attributes;
+    const faces = geometry.index.array, edges = new Set();
+    for (let i=0; i<faces.length; i+=3) for (let j=0; j<3; j++) {
+      const a=faces[i+j], b=faces[i+(j+1)%3];
+      edges.add(Math.min(a,b)*position.count + Math.max(a,b));
+    }
+    return {
+      vertices: Array.from({length:position.count},()=>new Vector3()),
+      edges: Array.from(edges, key => [Math.floor(key / position.count), key % position.count]),
+      faces,
+    };
+  });
+  for(const [from,to] of posePaths(spec)) {
+    const path = from+'-'+to;
+    const lengthening = chest.includes(slug) && (to==='stretch' || to==='deepen');
+    let previous = -Infinity;
     const failures=new Map();
+    const efforts = from==='resist'||to==='resist' ? [0,1] : [0];
     for(let k=0; k<=100;k++) {
       rig.applyPose(sampleTransition(spec,from,to,k/100));
-      surfaces.update(rig,'stretch',false,0);
+      const { elongationPct } = surfaces.update(rig,'stretch',false,0);
+      if (lengthening) {
+        assert(elongationPct > previous, slug+' '+path+' non-increasing primary path at '+k+'%');
+        previous = elongationPct;
+        if (k===100) {
+          elongationPercent[to] = elongationPct;
+          if (!breath) console.log(slug, to, elongationPct.toFixed(2)+'%');
+        }
+      }
       updateGrid();
       frames++;
       for(const [j,bundle] of bundles.entries()) {
         const {ringStride,attributes:{position,normal,fiber}}=bundle.geometry;
-        for(let i=0;i<position.count;i++) {
-          v.fromBufferAttribute(position,i);
-          if (from==='resist'||to==='resist') v.addScaledVector(n.fromBufferAttribute(normal,i),fiber.getW(i));
-          if(inside(v.applyMatrix4(inv))) continue;
-          const key=spec.fascicles[j].id+' ring '+Math.floor(i/ringStride);
-          if(!failures.has(key)) failures.set(key,new Set());
-          failures.get(key).add(k);
+        const {vertices,edges,faces} = checks[j];
+        for (const effort of efforts) {
+          function miss(kind, index) {
+            const key=spec.fascicles[j].id+' '+kind+' ring '+Math.floor(index/ringStride)+' effort '+effort;
+            if(!failures.has(key)) failures.set(key,new Set());
+            failures.get(key).add(k);
+          }
+          for(let i=0;i<position.count;i++) {
+            const p = vertices[i].fromBufferAttribute(position,i);
+            if (effort) p.addScaledVector(n.fromBufferAttribute(normal,i),fiber.getW(i));
+            if (!inside(p.applyMatrix4(inv))) miss('vertex',i);
+          }
+          for (const [a,b] of edges) {
+            if (!inside(v.lerpVectors(vertices[a],vertices[b],.5))) miss('edge',a);
+          }
+          for (let i=0;i<faces.length;i+=3) {
+            v.copy(vertices[faces[i]]).add(vertices[faces[i+1]]).add(vertices[faces[i+2]]);
+            if (!inside(v.multiplyScalar(1/3))) miss('face',faces[i]);
+          }
         }
       }
     }
-    for(const [key,steps] of failures) misses.push([slug,path,key,[...steps]]);
+    for(const [key,steps] of failures) misses.push([slug,breath,path,key,[...steps]]);
   }
+  results.push({ slug, breath, bundles: bundles.length, poses: frames - initialFrames,
+    samples: probes - initialProbes, elongationPercent });
 }
-console.log('Latissimus envelope',frames,'poses,',probes,'surface and attachment samples');
+for (const slug of exercises) {
+  for (const breath of [0, 1]) checkEnvelope(slug, breath);
+}
+assert.equal(frames, exercises.length * 2 * 5 * 101);
+console.log('Latissimus and pectoral envelopes',frames,'poses,',probes,'surface and attachment samples');
+if (process.env.VALIDATION_REPORT_DIR) {
+  const report = { steps: 100, frames, probes, results, misses };
+  await writeFile(process.env.VALIDATION_REPORT_DIR + '/containment.json', JSON.stringify(report, null, 2)+'\n');
+}
 assert.deepEqual(misses, [],'Muscle protrusion '+JSON.stringify(misses));

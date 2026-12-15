@@ -12,7 +12,7 @@ import { ALL_STRETCH_3D_LIST as exercises } from '../../src/data/stretches/index
 import { posePaths } from '../../src/scripts/posePaths.mjs';
 
 const { values } = parseArgs({ options: {
-  steps: { type: 'string', default: '10' }, output: { type: 'string' }, 'self-test': { type: 'boolean' },
+  steps: { type: 'string', default: '10' }, output: { type: 'string', default: process.env.VALIDATION_REPORT_DIR && process.env.VALIDATION_REPORT_DIR + '/rigid.json' }, 'self-test': { type: 'boolean' },
   ids: { type: 'string' }, lod: { type: 'string' }, mode: { type: 'string' },
   'atlas-dir': { type: 'string', default: 'public/anatomy' },
   strict: {type: 'boolean'},
