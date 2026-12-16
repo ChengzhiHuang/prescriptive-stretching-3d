@@ -35,12 +35,22 @@ const edge = new Vector3(),
   gradC = new Vector3(),
   gradD = new Vector3();
 
+// SHD1 serializes the signed squared cosine of each shoulder limit. Math.cos
+// can differ by one ULP between ARM64 and x64 (notably at 53°). Round the
+// high-precision cosine of each binary64 degToRad result once, before squaring.
+const shoulderCosines: Readonly<Partial<Record<number, number>>> = {
+  48: 0.6691306063588582,
+  53: 0.6018150231520484,
+  57: 0.5446390350150271,
+  133: -0.6819983600624984,
+};
+
 export class CreaseAngle {
   constructor(private readonly hinges: number[] = []) {}
 
   add(i: number, j: number, k: number, l: number, degrees: number) {
     const limit = MathUtils.degToRad(degrees),
-      cosine = Math.cos(limit);
+      cosine = shoulderCosines[degrees] ?? Math.cos(limit);
     this.hinges.push(3 * i, 3 * j, 3 * k, 3 * l, limit, cosine * Math.abs(cosine));
   }
 

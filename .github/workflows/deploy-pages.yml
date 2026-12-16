@@ -43,8 +43,16 @@ jobs:
       - name: Recompute the same-machine comparison and match measured anatomy assets to the build
         run: python3 scripts/compare_performance.py --verify ../docs/九期-网页性能.json --assets dist
 
-      - name: Compare the shipped surface and incremental uploads over all paths and playback cycles
-        run: npm run validate:packed -- --dist dist --dense
+      # Share the exact SHD1 binary. Keep the long playback test parallel to
+      # geometry, but do not start any scans until the asset hashes match.
+      - name: Preserve the shipped surface for the dense geometry check
+        uses: actions/upload-artifact@v4
+        with:
+          name: packed-surface
+          path: web/dist/assets/human.glb-*.bin
+          if-no-files-found: error
+          retention-days: 2
+          overwrite: true
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
@@ -53,12 +61,14 @@ jobs:
           path: web/dist
 
   geometry:
+    needs: build
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
           - {check: suite}
+          - {check: packed}
           - {check: contours}
           - {check: profiles}
           - {check: volume}
@@ -88,6 +98,16 @@ jobs:
       - name: Test scan limits, checkpoints and both CPU searches against reference contacts
         if: matrix.check == 'suite'
         run: npm run test:scan
+
+      - name: Fetch the verified production surface
+        if: matrix.check == 'packed'
+        uses: actions/download-artifact@v4
+        with:
+          name: packed-surface
+          path: web/dist/assets
+      - name: Compare the shipped surface and incremental uploads over all paths and playback cycles
+        if: matrix.check == 'packed'
+        run: npm run validate:packed -- --dist dist --dense
 
       - name: Check all actions, both pectoral stretches, bilateral contours, bundle containment and tissue shape
         if: matrix.check == 'suite'
@@ -182,6 +202,7 @@ jobs:
           npm run validate:bones -- --serial --output "$RUNNER_TEMP/bones.json"
 
   atlas:
+    needs: build
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

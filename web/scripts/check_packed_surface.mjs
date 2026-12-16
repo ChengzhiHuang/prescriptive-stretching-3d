@@ -27,6 +27,20 @@ if (values.hashes) assert.ok(values.dense, '--hashes requires --dense');
 const original = await readFile('src/assets/human.glb');
 const raw = new Uint8Array(original).buffer;
 const prepared = await packSurface(original);
+// Exercise both native results seen at 53° even on a single-architecture CI
+// runner. A one-ULP drift used to invalidate the measured asset's SHA-256.
+const nativeCos = Math.cos;
+try {
+  for (const at53 of [0.6018150231520483, 0.6018150231520484]) {
+    Math.cos = (radians) => radians === 53 * (Math.PI / 180) ? at53 : nativeCos(radians);
+    assert.ok(
+      Buffer.from(await packSurface(original)).equals(Buffer.from(prepared)),
+      'Shoulder bindings depend on the platform cosine'
+    );
+  }
+} finally {
+  Math.cos = nativeCos;
+}
 let packed = prepared.slice(0);
 if (values.dist) {
   const dir = join(values.dist, 'assets');
