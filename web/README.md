@@ -79,6 +79,8 @@ python3 scripts/compare_performance.py --verify ../docs/九期-网页性能.json
 
 完成 `npm ci` 后，以下命令在本目录执行。图谱和骨间接触检查使用 C++17 编译器。Python 3.12 需安装 NumPy、SciPy、libigl 2.6.3 和 ipctk 1.6.1，可用 `PYTHON` 指定解释器。
 
+在 Linux x64 上单独运行体表 IPC 时，优先使用 Python 3.11。[ipctk 1.6.1](https://pypi.org/project/ipctk/1.6.1/) 的 Linux x64 预编译包随 Python 版本而异。实测 3.12 的包包含 AVX-512 指令，3.11 的包未见这组指令。GitHub 体表检查固定使用 3.11，独立骨间检查仍使用 3.12。首次在新环境运行时，先执行 `"${PYTHON:-python3}" -B scripts/ipc_runtime.py`，确认静态相交、两个端点分离但中途穿过、全程分离都能正确判定。原生库异常退出不能当作零相交。
+
 ### 控制本地扫描负载
 
 先运行 `npm run test:scan`。这组小测试检查扫描锁、断点恢复、重复姿态和包围盒树更新，不加载全身模型。CI 也会核对本期两阶段计时记录，拒绝超时、缺组、少帧或引用其他版本报告的记录。图谱命令加 `--plan` 只统计去重前的姿态、精度档和工作进程数，不编译扫描器、不加载模型、不写验收报告。动作定位可从一个编号、一个精度档的端点开始。
@@ -152,6 +154,7 @@ for breath in 0 1; do
 done
 STRETCH_BREATH=0.5 npm run validate:collisions -- --steps 200 --output /tmp/skin-mid.json
 npm run validate:collisions -- --replay --output /tmp/replay.json
+npm run validate:collisions -- --mistake-rates --ids 39 --output /tmp/mistake-rates.json
 ```
 
 只有需要独立 CPU 复算或缺少 Metal 时才执行下面的替代流程。运行时间可能达到数小时，建议先预估并按动作分组。全书、错位取样、加密区间、历史帧、骨间接触都要检查。用 `--checkpoint` 续扫时需要去掉 `--indexed`。

@@ -18,13 +18,38 @@ import ipctk as ipc
 import numpy as np
 
 
-def sweep(path, steps, exercises, replay=False):
+def check_mistake_rates(mesh, labels, poses, number):
+    # Stage3D enters and leaves the mistake over 1.2 seconds without breathing.
+    # At 60 Hz all three rates land on a common 144-step grid. A straight
+    # chord between distant samples can cut across the authored wrist arc.
+    indices = {label: i for i, label in enumerate(labels)}
+    route = [indices[f'{number}/setup-mistake/{j}'] for j in range(145)]
+    counts = {}
+    for speed, stride in ((.5, 1), (1., 2), (1.5, 3)):
+        samples = route[::stride]
+        for direction, order in (('enter', samples), ('return', samples[::-1])):
+            key = f'{speed:g}x-{direction}'
+            counts[key] = len(order) - 1
+            # The regular sweep already checked every static pose and every
+            # adjacent forward interval, including the full 0.5x entry.
+            if stride == 1 and direction == 'enter':
+                continue
+            previous = np.asfortranarray(poses[order[0]])
+            for i in order[1:]:
+                current = np.asfortranarray(poses[i])
+                if not ipc.is_step_collision_free(mesh, previous, current):
+                    raise ValueError(f'Mistake playback collision: {key} ending at {labels[i]}')
+                previous = current
+    return counts
+
+
+def sweep(path, steps, exercises, replay=False, mistake_rates=False):
     script = path / 'export.mjs'
     exporter = 'replayCycle.mjs' if replay else 'surfaceSamples.mjs'
     subprocess.run(['node_modules/.bin/esbuild', 'src/scripts/' + exporter,
                     '--bundle', '--platform=node', '--format=esm', '--outfile=' + str(script)], check=True)
     # Use bounded batches so even a detailed sweep fits in a temporary directory.
-    results, cycles = {}, {}
+    results, cycles, rates = {}, {}, {}
     for batch in range(0, len(exercises), 4):
         ids = ','.join(str(i) for i in exercises[batch:batch+4])
         subprocess.run(['node', script, path, ids, str(steps)], check=True)
@@ -66,13 +91,19 @@ def sweep(path, steps, exercises, replay=False):
             if index and not ipc.is_step_collision_free(mesh, previous, current):
                 record['swept'].append(index)
             previous = current
+        if mistake_rates:
+            for number in ids.split(','):
+                rates[number] = check_mistake_rates(mesh, labels, poses, number)
         del poses
         print('Scanned', ids, flush=True)
     if set(results) != set(map(str, exercises)):
         raise ValueError('The exported catalogue is incomplete')
     if replay:
         return {'fps': 60, 'cycles': cycles, 'exercises': results}
-    return {'steps': steps, 'breath': float(os.environ.get('STRETCH_BREATH', 0)), 'exercises': results}
+    report = {'steps': steps, 'breath': float(os.environ.get('STRETCH_BREATH', 0)), 'exercises': results}
+    if mistake_rates:
+        report['mistakeIntervals60Hz'] = rates
+    return report
 
 
 def compare(current, baseline):
@@ -103,6 +134,8 @@ if __name__ == '__main__':
     sampling = parser.add_mutually_exclusive_group()
     sampling.add_argument('--steps', type=int, default=10)
     sampling.add_argument('--replay', action='store_true', help='Run an uninterrupted 60 Hz playback cycle with breathing and contraction')
+    sampling.add_argument('--mistake-rates', action='store_true',
+                          help='Check 144 steps and both directions of mistake playback at all three speeds')
     parser.add_argument('--threads', type=int, help='Limit IPC worker threads during parallel atlas checks')
     parser.add_argument('--strict', action='store_true', help='Reject any static or swept contact')
     parser.add_argument('--output', type=Path, default=Path('contact-survey.json'))
@@ -110,6 +143,10 @@ if __name__ == '__main__':
     parser.add_argument('--ids', type=int, nargs='+', default=list(range(1, 41)),
                         help='Recheck selected exercise numbers (default: all 40)')
     args = parser.parse_args()
+    if args.mistake_rates:
+        if not args.strict or args.baseline or float(os.environ.get('STRETCH_BREATH', 0)) != 0:
+            parser.error('Mistake playback requires --strict, zero breathing and no baseline')
+        args.steps = 144
     if args.replay and args.baseline:
         parser.error('A playback cycle cannot be compared with a fixed-step path inventory')
     if any(i < 1 or i > 40 for i in args.ids):
@@ -124,7 +161,7 @@ if __name__ == '__main__':
         parser.error('Choose a separate output for the new measurements')
     baseline = json.loads(args.baseline.read_text()) if args.baseline else None
     with TemporaryDirectory(prefix='stretch-contact-') as tmp:
-        report = sweep(Path(tmp), args.steps, sorted(set(args.ids)), args.replay)
+        report = sweep(Path(tmp), args.steps, sorted(set(args.ids)), args.replay, args.mistake_rates)
     args.output.write_text(json.dumps(report, indent=1)+'\n')
     for name in ['static', 'swept']:
         counts = {n:sum(len(v[name]) for v in paths.values()) for n, paths in report['exercises'].items()}
@@ -145,6 +182,10 @@ if __name__ == '__main__':
         poses = sum(c['frames'] for c in report['cycles'].values()) if args.replay else paths * (args.steps + 1)
         print(f"Passed {len(report['exercises'])} exercises, {paths} paths, "
               f"{poses} poses and {poses - paths} swept intervals")
+        if args.mistake_rates:
+            rates = report['mistakeIntervals60Hz']
+            total = sum(sum(row.values()) for row in rates.values())
+            print(f'Mistake playback at 60 Hz: {total} intervals including the 0.5x entry above', rates)
     if baseline is not None:
         compare(report, baseline)
         print('No increase in contacts on any selected path')

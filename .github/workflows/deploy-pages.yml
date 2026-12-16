@@ -94,7 +94,9 @@ jobs:
       - uses: actions/setup-python@v5
         if: matrix.check == 'surface' || matrix.check == 'bone-contact'
         with:
-          python-version: '3.12'
+          # The ipctk 1.6.1 cp312 manylinux x64 wheel uses AVX-512, which
+          # is not available on every runner. Keep libigl on its own Python.
+          python-version: ${{ matrix.check == 'surface' && '3.11' || '3.12' }}
       - name: Test scan limits, checkpoints and both CPU searches against reference contacts
         if: matrix.check == 'suite'
         run: npm run test:scan
@@ -171,8 +173,11 @@ jobs:
         env:
           FIRST: ${{ matrix.first }}
           LAST: ${{ matrix.last }}
+          PYTHONFAULTHANDLER: '1'
         run: |
-          python -m pip install ipctk==1.6.1 numpy
+          python -m pip install --only-binary=ipctk ipctk==1.6.1 numpy
+          awk '/^flags/ {print "AVX2:", / avx2 /, "AVX-512F:", / avx512f /; exit}' /proc/cpuinfo
+          python -B scripts/ipc_runtime.py
           # Disjoint exports and output files. Keep a playback cycle intact.
           threads=1
           if [[ $(nproc) -ge 4 ]]; then threads=2; fi
@@ -194,6 +199,9 @@ jobs:
       - name: Cross-check posterior shoulder angles and full-body CCD for exercises 9, 13 and 14
         if: matrix.check == 'surface' && matrix.first == 1
         run: npm run validate:shoulders
+      - name: Check the guided wrist arc in exercise 39 at all three playback speeds
+        if: matrix.check == 'surface' && matrix.first == 31
+        run: npm run validate:collisions -- --mistake-rates --ids 39 --output "$RUNNER_TEMP/mistake-rates.json"
       - name: Reject any bone crossings or positive joint penetration across both skeletons
         if: matrix.check == 'bone-contact'
         run: |

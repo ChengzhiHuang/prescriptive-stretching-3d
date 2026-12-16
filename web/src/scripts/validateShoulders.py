@@ -7,7 +7,13 @@ from collections import defaultdict
 import json
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
+import scan_budget
+
+scan_budget.limit_native_threads()
 
 import ipctk as ipc
 import numpy as np
@@ -118,6 +124,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--samples', type=Path, help='Reuse a 100-step surfaceSamples export')
     args = parser.parse_args()
+    scan_budget.reserve()
+    ipc.set_num_threads(scan_budget.MAX_WORKERS)
     if args.samples:
         validate(args.samples)
     else:
