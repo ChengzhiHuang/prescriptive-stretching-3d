@@ -34,25 +34,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check all actions, both pectoral stretches, bilateral contours, bundle containment and tissue shape
-        run: npm run validate
-
-      - name: Check both arms every 1% of movement 37
-        run: npm run validate:arm-volume -- --output "$RUNNER_TEMP/arm-volume.json"
-
-      - name: Replay prior internal folds and contacts at both detail levels
-        run: |
-          npm run validate:atlas-cases -- --output "$RUNNER_TEMP/atlas-cases.json"
-          node scripts/anatomy/checkAtlasCases.mjs "$RUNNER_TEMP/atlas-cases.json"
-
       - name: Build static site
         run: npm run build
 
       - name: Verify and include the standalone comparison page
         run: npm run build:review
 
-      - name: Recompute the recorded same-machine performance comparison
-        run: python3 scripts/compare_performance.py --verify ../docs/九期-网页性能.json
+      - name: Recompute the same-machine comparison and match measured anatomy assets to the build
+        run: python3 scripts/compare_performance.py --verify ../docs/九期-网页性能.json --assets dist
 
       - name: Compare the shipped surface and incremental uploads over all paths and playback cycles
         run: npm run validate:packed -- --dist dist --dense
@@ -69,9 +58,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {check: suite}
           - {check: contours}
           - {check: profiles}
           - {check: volume}
+          - {check: precision, breath: 0}
+          - {check: precision, breath: 0.5}
+          - {check: precision, breath: 1}
           - {check: surface, first: 1, last: 10}
           - {check: surface, first: 11, last: 20}
           - {check: surface, first: 21, last: 30}
@@ -92,6 +85,24 @@ jobs:
         if: matrix.check == 'surface' || matrix.check == 'bone-contact'
         with:
           python-version: '3.12'
+      - name: Test scan limits, checkpoints and both CPU searches against reference contacts
+        if: matrix.check == 'suite'
+        run: npm run test:scan
+
+      - name: Check all actions, both pectoral stretches, bilateral contours, bundle containment and tissue shape
+        if: matrix.check == 'suite'
+        run: npm run validate
+
+      - name: Check both arms every 1% of movement 37
+        if: matrix.check == 'suite'
+        run: npm run validate:arm-volume -- --output "$RUNNER_TEMP/arm-volume.json"
+
+      - name: Replay prior internal folds and contacts at both detail levels
+        if: matrix.check == 'suite'
+        run: |
+          npm run validate:atlas-cases -- --output "$RUNNER_TEMP/atlas-cases.json"
+          node scripts/anatomy/checkAtlasCases.mjs "$RUNNER_TEMP/atlas-cases.json"
+
       - name: Check dense shoulder contours on all 211 paths
         if: matrix.check == 'contours'
         run: npm run validate:arm-shape -- --steps 100 --output "$RUNNER_TEMP/contours.json"
@@ -108,24 +119,58 @@ jobs:
       - name: Recheck joint contours and fascicles at half-percent intervals and three breathing levels
         if: matrix.check == 'profiles'
         run: CONTOUR_STRESS=1 npm run validate:profiles
+      - name: Check the finger, pectoral and axillary folds at sub-percent intervals and replay captured boundaries
+        if: matrix.check == 'precision'
+        env:
+          BREATH: ${{ matrix.breath }}
+        run: |
+          # One exercise uses one scanner. Compile once, then scan both detail
+          # levels independently without racing on a shared bundle or report.
+          node_modules/.bin/esbuild scripts/anatomy/survey.mjs --platform=node --format=esm \
+            --bundle '--define:import.meta.env.BASE_URL="/"' --outfile="$RUNNER_TEMP/precision.mjs"
+          pids=()
+          for lod in desktop mobile; do
+            (
+              # Keep the non-percent witnesses in 13 and 40 on Linux
+              # too. Neither path lands on the regular 0.5% grid.
+              node "$RUNNER_TEMP/precision.mjs" --ids 13,40 --strict --indexed --steps 21 \
+                --lod "$lod" --breath "$BREATH" --output "$RUNNER_TEMP/$lod-between-$BREATH.json" || exit 1
+              node "$RUNNER_TEMP/precision.mjs" --precision --strict --indexed --steps 10000 --fine \
+                --lod "$lod" --breath "$BREATH" --output "$RUNNER_TEMP/$lod-dense-$BREATH.json"
+            ) &
+            pids+=("$!")
+          done
+          failed=0
+          for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+          exit "$failed"
       - name: Reject inverted cells, boundary drift and pressure loss in distant limbs
         if: matrix.check == 'volume'
         run: node scripts/anatomy/cage/verify.mjs --report "$RUNNER_TEMP/tissue-volume.json"
-      - name: Check skin intersections and swept intervals at three breathing levels
+      - name: Check all skin sweeps and the uninterrupted 60 Hz playback
         if: matrix.check == 'surface'
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
         run: |
           python -m pip install ipctk==1.6.1 numpy
-          for breath in 0 1; do
-            STRETCH_BREATH=$breath npm run validate:collisions -- --steps 100 \
-              --output "$RUNNER_TEMP/surface-$breath.json" --ids $(seq ${{ matrix.first }} ${{ matrix.last }})
-          done
-          STRETCH_BREATH=0.5 npm run validate:collisions -- --steps 200 \
-            --output "$RUNNER_TEMP/surface-mid.json" --ids $(seq ${{ matrix.first }} ${{ matrix.last }})
-      - name: Replay a full breathing and contraction cycle without resetting at phase boundaries
-        if: matrix.check == 'surface'
-        run: |
-          npm run validate:collisions -- --replay \
-            --output "$RUNNER_TEMP/replay.json" --ids $(seq ${{ matrix.first }} ${{ matrix.last }})
+          # Disjoint exports and output files. Keep a playback cycle intact.
+          threads=1
+          if [[ $(nproc) -ge 4 ]]; then threads=2; fi
+          mapfile -t ids < <(seq "$FIRST" "$LAST")
+          (
+            for breath in 0 1 0.5; do
+              steps=100
+              if [[ $breath == 0.5 ]]; then steps=200; fi
+              STRETCH_BREATH=$breath npm run validate:collisions -- --steps "$steps" --threads "$threads" \
+                --output "$RUNNER_TEMP/surface-$breath.json" --ids "${ids[@]}" || exit 1
+            done
+          ) &
+          grid=$!
+          failed=0
+          npm run validate:collisions -- --replay --threads "$threads" \
+            --output "$RUNNER_TEMP/replay.json" --ids "${ids[@]}" || failed=1
+          wait "$grid" || failed=1
+          exit "$failed"
       - name: Cross-check posterior shoulder angles and full-body CCD for exercises 9, 13 and 14
         if: matrix.check == 'surface' && matrix.first == 1
         run: npm run validate:shoulders
@@ -167,7 +212,7 @@ jobs:
           for breath in 0 0.5 1; do
             sample=("${extra[@]}")
             if [[ $breath == 0.5 ]]; then sample+=(--returns); fi
-            npm run survey:atlas -- --strict --steps 100 --lod "$LOD" --jobs 2 --breath "$breath" \
+            npm run survey:atlas -- --strict --indexed --steps 100 --lod "$LOD" --jobs 3 --breath "$breath" \
               --ids "$(seq -s, "$FIRST" "$((FIRST + 4))")" "${sample[@]}" --output "$RUNNER_TEMP/atlas-$breath.json"
           done
 

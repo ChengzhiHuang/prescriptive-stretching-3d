@@ -3,9 +3,17 @@
 import ctypes as ct
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+from threading import BoundedSemaphore
 from typing import NamedTuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import scan_budget
+
+scan_budget.limit_native_threads()
+_scan_slots = BoundedSemaphore(scan_budget.MAX_WORKERS)
 
 import igl
 import numpy as np
@@ -193,6 +201,7 @@ class Selection:
 
 def initialize(path):
     global lib
+    scan_budget.reserve()
     lib = ct.CDLL(str(path))
     i, p = ct.c_int, ct.c_void_p
     lib.buildSearch.argtypes = [i, i, i, i, i, p, p, p, p]
@@ -246,7 +255,9 @@ class Search:
         if y.shape[0] <= self.count or y.shape[1] != 3 or not np.all(np.isfinite(y)):
             raise ValueError("Invalid cage positions")
         dst = np.empty((25000, 2), "i4")
-        n = lib.execute(self.s, y.ctypes.data, self.scale, len(dst), dst.ctypes.data, len(y))
+        # Also cover callers with their own ThreadPoolExecutor.
+        with _scan_slots:
+            n = lib.execute(self.s, y.ctypes.data, self.scale, len(dst), dst.ctypes.data, len(y))
         if n > len(dst):
             raise ValueError(n)
         return dst[:n].copy()
@@ -276,6 +287,7 @@ class Cage:
 
 def build_tools(folder):
     global CUTTER
+    scan_budget.reserve()
     here = Path(__file__).parent
     CUTTER = folder / "tetcut"
     flags = [os.environ.get("CXX", "c++"), "-std=c++17", "-O3"]

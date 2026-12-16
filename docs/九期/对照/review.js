@@ -210,6 +210,12 @@ function measure(r) {
     ' 个采样点均在体表内。另检查三角面相交、抗阻形变及 ' +
     format.format(f.intervals) +
     ' 段肌束与体表同步移动的线性过渡。';
+  if (f.anteriorFold) {
+    $('fine').textContent +=
+      ' 后斜机位共检查 ' + format.format(f.anteriorFold.samples) +
+      ' 次投影。四束胸大肌的上臂端连续可见，最低显示权重为 ' +
+      f.anteriorFold.min.toFixed(3) + '，胸前起点均被身体遮挡。';
+  }
   $('playback').textContent =
     '按每秒 60 帧复测整轮正确示范，共 ' +
     format.format(f.playback) +

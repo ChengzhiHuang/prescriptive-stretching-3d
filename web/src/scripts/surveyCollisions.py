@@ -6,7 +6,13 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
+import scan_budget
+
+scan_budget.limit_native_threads()
 
 import ipctk as ipc
 import numpy as np
@@ -110,10 +116,10 @@ if __name__ == '__main__':
         parser.error('Exercise numbers must be between 1 and 40')
     if args.steps < 2:
         parser.error('Each path needs at least two intervals')
-    if args.threads is not None:
-        if args.threads < 1:
-            parser.error('The IPC thread limit must be positive')
-        ipc.set_num_threads(args.threads)
+    if args.threads is not None and args.threads < 1:
+        parser.error('The IPC thread limit must be positive')
+    scan_budget.reserve()
+    ipc.set_num_threads(scan_budget.workers(args.threads or scan_budget.MAX_WORKERS))
     if args.baseline and args.baseline.resolve() == args.output.resolve():
         parser.error('Choose a separate output for the new measurements')
     baseline = json.loads(args.baseline.read_text()) if args.baseline else None

@@ -8,8 +8,9 @@ import { HumanRig, sampleTransition } from '../../src/engine/HumanRig.ts';
 import { loadHumanSurface } from '../../src/engine/HumanSurface.ts';
 import { ALL_STRETCH_3D_LIST as exercises } from '../../src/data/stretches/index.ts';
 import { posePaths } from '../../src/scripts/posePaths.mjs';
+import { scanner } from './metal/backend.mjs';
 
-const [directory, lod, arg] = process.argv.slice(2);
+const [directory, lod, arg, metalModule] = process.argv.slice(2);
 const steps = Number(arg);
 assert.ok(directory && ['desktop','mobile'].includes(lod));
 assert.ok(Number.isSafeInteger(steps) && steps >= 0);
@@ -112,9 +113,33 @@ try {
   const frames = steps ? pathCount*(steps+1)+1 : 201;
   // Same packed format as intersections.cpp. In --bones mode the scanner
   // visits ALL labels. There is no muscle label partition in this stream.
-  writeFileSync(fd,Uint32Array.of(total,index.length/3,0,parts.length,frames));
-  writeFileSync(fd,Uint32Array.from(offsets));
-  writeFileSync(fd,Uint32Array.from(index));
+  const header=Uint32Array.of(total,index.length/3,0,parts.length,0);
+  const faceOffsets=Uint32Array.from(offsets), faces=Uint32Array.from(index);
+  const device=metalModule && scanner(metalModule,header,faceOffsets,faces);
+  // Stream every frame into the GPU. Keep only the neutral pose and 200
+  // endpoints on disk for the independent CPU BVH and winding-number checks.
+  // Reuse only byte-identical consecutive rendered skeletons. Reconstruct
+  // the full contact stream before the independent endpoint comparisons.
+  const bytes = Buffer.from(xyz.buffer, xyz.byteOffset, xyz.byteLength);
+  const prior = device && Buffer.allocUnsafe(bytes.length);
+  const contacts = [], slots = [];
+  let seeded = false, submitted = 0;
+  function result(text) {
+    if (text) {
+      assert.ok(text.endsWith('-\n'));
+      contacts.push(text);
+    }
+  }
+  function flush() {
+    if (!device) return;
+    result(device.finish());
+    assert.equal(contacts.length,submitted);
+    seeded=false;
+  }
+  header[4]=device ? 201 : frames;
+  writeFileSync(fd,header);
+  writeFileSync(fd,faceOffsets);
+  writeFileSync(fd,faces);
   function capture(pose,tag,endpoint) {
     rig.applyPose(pose);
     atlas.update();
@@ -125,9 +150,19 @@ try {
     if (steps) track(tag);
     if (endpoint) endpoints.push(records.length);
     records.push(tag);
-    writeFileSync(fd,xyz);
+    if (device) {
+      if (!seeded || !bytes.equals(prior)) {
+        result(device.submit(xyz));
+        bytes.copy(prior);
+        submitted++;
+        seeded = true;
+      }
+      slots.push(submitted - 1);
+    }
+    if (!device || endpoint) writeFileSync(fd,xyz);
   }
   capture({}, {id:0, phase:'neutral'},true);
+  flush();
   // A calibrated socket can fold back on itself without intersecting a
   // different bone. Store the fitted surfaces before applying pose matrices.
   const fitted = new Float32Array(xyz.length);
@@ -145,10 +180,18 @@ try {
       seen.add(phase);
     }
     assert.deepEqual([...seen].sort(),['deepen','mistake','resist','setup','stretch']);
+    flush();
   }
   assert.equal(records.length,frames);
   assert.equal(endpoints.length,201);
   assert.equal(motion.intervals,pathCount*steps);
+  if (device) {
+    assert.equal(device.stats().frames,submitted);
+    assert.equal(slots.length,frames);
+    assert.equal(contacts.length,submitted);
+    console.log(lod, 'skeleton samples',frames, 'scanned',submitted);
+    writeFileSync(base+'.contacts',slots.map(index=>contacts[index]).join(''));
+  }
   writeFileSync(base+'.json',JSON.stringify({records,endpoints,selected,total,steps,pathCount,motion}));
 } finally {
   closeSync(fd);

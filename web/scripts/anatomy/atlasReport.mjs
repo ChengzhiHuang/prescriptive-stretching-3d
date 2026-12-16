@@ -26,6 +26,7 @@ const method = [
   'frames 保留公共端点。scannedFrames 为按位置缓冲逐字节比对、复用相邻相同帧结果后的实际扫描量。中立位单列。',
   '呼吸参数 0、0.5 和 1 各按每段 101 帧复测。六项重点动作每段另加 100 帧。第 27 项增加七个历史姿态。',
   '在 0.5 组另附 returnSamplesWithHolds。按每秒 60 帧重放网页时钟，逐帧核对自然呼吸下的回程及前后各一帧。',
+  '逐姿态测量右手食指末节指骨全部三角面的最短高，记录各动作最低值和进度。最低值须达到一个 2⁻²³ m 坐标网格单位。',
 ];
 const scans = inputs.map(read);
 const stored = inputs.length ? null : read(destination);
@@ -78,10 +79,17 @@ for (const lod of lods) {
       const returning = id && breath === 0.5 ? playback.cycles[id].returnFrames + 2 : 0;
       assert.equal(row.returnSamplesWithHolds ?? 0, returning, context);
       assert.equal(row.frames, id ? row.paths * (steps + 1) + (id === 27 ? 7 : 0) + returning : 1, context);
+      const finger = row.fingerMinimum;
+      assert.ok(finger?.at && Number.isInteger(finger.triangles) && finger.triangles > 0, context);
+      assert.ok(Number.isFinite(finger.minGridUnits) && finger.minGridUnits >= 1, context + ' finger altitude');
       assert.ok(
         Number.isInteger(row.scannedFrames) && row.scannedFrames > 0 && row.scannedFrames <= row.frames,
         context
       );
+      // Even a fully resumed exercise must seed the tree with a fresh pose.
+      const reused = row.resumedFrames ?? 0;
+      assert.ok(Number.isInteger(reused) && reused >= 0 && reused < row.scannedFrames,
+        context + ' invalid checkpoint count');
       for (const pair of pairs) {
         assert.deepEqual(
           row[pair],

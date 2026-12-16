@@ -1,0 +1,1753 @@
+{
+  "reference": "e35ac2082d19fb0009693f592457c398cd951199",
+  "captureSHA256": "500d25b922173321c3f03ff26598a6486d72d24fd880b13cf68bdea3139d69c7",
+  "skinDifferenceAt23PercentMM": 4.440892098500626e-13,
+  "minimumAltitudeUnitM": 1.1920928955078125e-7,
+  "contactTypes": [
+    "muscleMuscle",
+    "muscleBone",
+    "boneBone",
+    "muscleSkin",
+    "boneSkin",
+    "muscleSelf",
+    "boneSelf"
+  ],
+  "method": [
+    "第 39 项逐帧检查肌肉视图中的肌肉、骨骼和体表。接触记录中的 mm 为横向交线的总长度，n 为相交三角面对数。",
+    "focused 在两种指令集上各查 54 个实时姿态，另重放 9 份双精度体表输入。reference 为同样检查在修正前的结果。",
+    "dense 为 5 条路径各 1001 帧，定姿进入错误示范的 22%–24%、94%–100% 和回程的 70%–77% 各加密至 0.01%。每档每个呼吸值加上固定输入共 6364 帧。",
+    "fingerMinimum 是右手食指末节指骨全部三角面的最短高。单位为坐标网格间距。at 末段的小数以百分比表示路径进度。"
+  ],
+  "desktop": {
+    "hashes": {
+      "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+      "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+      "muscle.bin": "08af90bc896a1f2742f3f13753a73da6b8ab2e5898bf79a7fa836a3c2d626ecb",
+      "skeleton.bin": "0e3e53a20b986dfb5c50b68045f4c5fd447d5bd55c631ea1be813751ce183c9f"
+    },
+    "reference": {
+      "arm64": {
+        "hashes": {
+          "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+          "skeleton.bin": "c61b92b1b861a54cdfde9ba44892261007ca80db25f382eef15464482d8347bb",
+          "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+          "muscle.bin": "6c189e959e67f4a3b83ab84763c1c73ce25268cfb44fc5084d68078efd66b5ae"
+        },
+        "result": {
+          "frames": 63,
+          "labelsSHA256": "8b7aa742eb2d1979403f8f6493ed9a38f0249182a778bdf65ae205963e604001",
+          "fingerMinimum": {
+            "at": "x64/39/setup-mistake/23.33",
+            "triangles": 3162,
+            "minGridUnits": 1.8964240132663965
+          },
+          "contacts": [
+            {
+              "at": "live/0/39/deepen-setup/75.57",
+              "type": "muscleSelf",
+              "a": "acromial part of deltoid muscle.r",
+              "b": "acromial part of deltoid muscle.r",
+              "mm": 0.215604,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.86",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 1.67207,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.86",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 1.67207,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.52",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.0302223,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.52",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.0302223,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.62",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.0991557,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.62",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.0991557,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/26.8",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.179189,
+              "n": 10
+            },
+            {
+              "at": "live/0/39/setup-mistake/26.8",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.179189,
+              "n": 10
+            },
+            {
+              "at": "live/0/39/setup-mistake/31.6",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.111599,
+              "n": 5
+            },
+            {
+              "at": "live/0/39/setup-mistake/31.6",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.111599,
+              "n": 5
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.04",
+              "type": "muscleSelf",
+              "a": "external intercostal muscles.l",
+              "b": "external intercostal muscles.l",
+              "mm": 0.0162225,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.04",
+              "type": "muscleSelf",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0162225,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.04",
+              "type": "muscleMuscle",
+              "a": "external intercostal muscles.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0324449,
+              "n": 6
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.28",
+              "type": "muscleSelf",
+              "a": "external intercostal muscles.l",
+              "b": "external intercostal muscles.l",
+              "mm": 0.0161841,
+              "n": 2
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.28",
+              "type": "muscleSelf",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0161841,
+              "n": 2
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.28",
+              "type": "muscleMuscle",
+              "a": "external intercostal muscles.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0323682,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.3",
+              "type": "muscleSkin",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "HumanSurface",
+              "mm": 7.48919,
+              "n": 10
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.5",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 1.86387,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.57",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.87266,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.57",
+              "type": "muscleSelf",
+              "a": "external intercostal muscles.l",
+              "b": "external intercostal muscles.l",
+              "mm": 0.0162235,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.57",
+              "type": "muscleSelf",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0162235,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.57",
+              "type": "muscleMuscle",
+              "a": "external intercostal muscles.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.032447,
+              "n": 6
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.59",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.92837,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.6",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.96511,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.7",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.99482,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.7",
+              "type": "muscleSelf",
+              "a": "latissimus dorsi muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1.07693,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.73",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.9964,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.73",
+              "type": "muscleSelf",
+              "a": "external abdominal oblique muscle.l",
+              "b": "external abdominal oblique muscle.l",
+              "mm": 0.364544,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.73",
+              "type": "muscleSelf",
+              "a": "latissimus dorsi muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1.05467,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.73",
+              "type": "muscleSelf",
+              "a": "serratus anterior muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 0.364544,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.73",
+              "type": "muscleMuscle",
+              "a": "external abdominal oblique muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 0.729087,
+              "n": 6
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.77",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.99879,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.77",
+              "type": "muscleSelf",
+              "a": "external abdominal oblique muscle.l",
+              "b": "external abdominal oblique muscle.l",
+              "mm": 0.364129,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.77",
+              "type": "muscleSelf",
+              "a": "serratus anterior muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 0.364129,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.77",
+              "type": "muscleMuscle",
+              "a": "external abdominal oblique muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 0.728257,
+              "n": 6
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.78",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.99396,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.8",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.9887,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.88",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 7.18448,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.88",
+              "type": "muscleSkin",
+              "a": "external abdominal oblique muscle.l",
+              "b": "HumanSurface",
+              "mm": 0.536944,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.9",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 13.5905,
+              "n": 10
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.9",
+              "type": "muscleSkin",
+              "a": "external abdominal oblique muscle.l",
+              "b": "HumanSurface",
+              "mm": 0.344926,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.95",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 3.28853,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.95",
+              "type": "muscleSelf",
+              "a": "rectus abdominis muscle.l",
+              "b": "rectus abdominis muscle.l",
+              "mm": 0.00171626,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.95",
+              "type": "boneSelf",
+              "a": "left sixth costal cartilage",
+              "b": "left sixth costal cartilage",
+              "mm": 0.00171626,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.95",
+              "type": "muscleBone",
+              "a": "rectus abdominis muscle.l",
+              "b": "left sixth costal cartilage",
+              "mm": 0.00343253,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/99.55",
+              "type": "muscleSelf",
+              "a": "external intercostal muscles.l",
+              "b": "external intercostal muscles.l",
+              "mm": 0.0163671,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/99.55",
+              "type": "muscleSelf",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0163671,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/99.55",
+              "type": "muscleMuscle",
+              "a": "external intercostal muscles.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0327343,
+              "n": 6
+            },
+            {
+              "at": "x64/39/setup-mistake/23.33",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.303315,
+              "n": 4
+            },
+            {
+              "at": "x64/39/setup-mistake/23.33",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.303315,
+              "n": 4
+            },
+            {
+              "at": "arm64/39/setup-mistake/26.8",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.179189,
+              "n": 10
+            },
+            {
+              "at": "arm64/39/setup-mistake/26.8",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.179189,
+              "n": 10
+            },
+            {
+              "at": "x64/39/setup-mistake/95.28",
+              "type": "muscleSelf",
+              "a": "external intercostal muscles.l",
+              "b": "external intercostal muscles.l",
+              "mm": 0.0161841,
+              "n": 2
+            },
+            {
+              "at": "x64/39/setup-mistake/95.28",
+              "type": "muscleSelf",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0161841,
+              "n": 2
+            },
+            {
+              "at": "x64/39/setup-mistake/95.28",
+              "type": "muscleMuscle",
+              "a": "external intercostal muscles.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0323682,
+              "n": 4
+            },
+            {
+              "at": "x64/39/setup-mistake/97.88",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 7.18448,
+              "n": 7
+            },
+            {
+              "at": "x64/39/setup-mistake/97.88",
+              "type": "muscleSkin",
+              "a": "external abdominal oblique muscle.l",
+              "b": "HumanSurface",
+              "mm": 0.536944,
+              "n": 4
+            }
+          ],
+          "captured": [
+            {
+              "at": "arm64/39/setup-mistake/23",
+              "triangles": 3162,
+              "minGridUnits": 8.182776504665222
+            },
+            {
+              "at": "x64/39/setup-mistake/23",
+              "triangles": 3162,
+              "minGridUnits": 7.58430874440346
+            },
+            {
+              "at": "x64/39/setup-mistake/22.1",
+              "triangles": 3162,
+              "minGridUnits": 7.865267798359958
+            },
+            {
+              "at": "x64/39/setup-mistake/22.78",
+              "triangles": 3162,
+              "minGridUnits": 8.238755668914271
+            },
+            {
+              "at": "x64/39/setup-mistake/23.33",
+              "triangles": 3162,
+              "minGridUnits": 1.8964240132663965
+            },
+            {
+              "at": "arm64/39/setup-mistake/26.8",
+              "triangles": 3162,
+              "minGridUnits": 6.1954596530376165
+            },
+            {
+              "at": "x64/39/setup-mistake/95.28",
+              "triangles": 3162,
+              "minGridUnits": 10.110634299666845
+            },
+            {
+              "at": "arm64/39/setup-mistake/97.41",
+              "triangles": 3162,
+              "minGridUnits": 9.603933603155214
+            },
+            {
+              "at": "x64/39/setup-mistake/97.88",
+              "triangles": 3162,
+              "minGridUnits": 10.16863838655406
+            }
+          ]
+        }
+      },
+      "x64": {
+        "hashes": {
+          "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+          "skeleton.bin": "c61b92b1b861a54cdfde9ba44892261007ca80db25f382eef15464482d8347bb",
+          "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+          "muscle.bin": "6c189e959e67f4a3b83ab84763c1c73ce25268cfb44fc5084d68078efd66b5ae"
+        },
+        "result": {
+          "frames": 63,
+          "labelsSHA256": "8b7aa742eb2d1979403f8f6493ed9a38f0249182a778bdf65ae205963e604001",
+          "fingerMinimum": {
+            "at": "live/0/39/setup-mistake/23.33",
+            "triangles": 3162,
+            "minGridUnits": 1.8964240132663965
+          },
+          "contacts": [
+            {
+              "at": "live/0/39/deepen-setup/75.57",
+              "type": "muscleSelf",
+              "a": "acromial part of deltoid muscle.r",
+              "b": "acromial part of deltoid muscle.r",
+              "mm": 0.215604,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.86",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 1.67207,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.86",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 1.67207,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.18",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.149861,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.18",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.149861,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.33",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.303315,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.33",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.303315,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.52",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.0302223,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.52",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.0302223,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.62",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.0991557,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/23.62",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.0991557,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/31.6",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.111599,
+              "n": 5
+            },
+            {
+              "at": "live/0/39/setup-mistake/31.6",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.111599,
+              "n": 5
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.04",
+              "type": "muscleSelf",
+              "a": "external intercostal muscles.l",
+              "b": "external intercostal muscles.l",
+              "mm": 0.0162225,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.04",
+              "type": "muscleSelf",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0162225,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.04",
+              "type": "muscleMuscle",
+              "a": "external intercostal muscles.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0324449,
+              "n": 6
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.28",
+              "type": "muscleSelf",
+              "a": "external intercostal muscles.l",
+              "b": "external intercostal muscles.l",
+              "mm": 0.0161841,
+              "n": 2
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.28",
+              "type": "muscleSelf",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0161841,
+              "n": 2
+            },
+            {
+              "at": "live/0/39/setup-mistake/95.28",
+              "type": "muscleMuscle",
+              "a": "external intercostal muscles.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0323682,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.3",
+              "type": "muscleSkin",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "HumanSurface",
+              "mm": 7.48919,
+              "n": 10
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.5",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 1.86387,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.57",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.87266,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.57",
+              "type": "muscleSelf",
+              "a": "external intercostal muscles.l",
+              "b": "external intercostal muscles.l",
+              "mm": 0.0162235,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.57",
+              "type": "muscleSelf",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0162235,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.57",
+              "type": "muscleMuscle",
+              "a": "external intercostal muscles.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.032447,
+              "n": 6
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.59",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.92837,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.6",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.96511,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.7",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.99482,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.7",
+              "type": "muscleSelf",
+              "a": "latissimus dorsi muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1.07693,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.73",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.9964,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.73",
+              "type": "muscleSelf",
+              "a": "external abdominal oblique muscle.l",
+              "b": "external abdominal oblique muscle.l",
+              "mm": 0.364544,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.73",
+              "type": "muscleSelf",
+              "a": "latissimus dorsi muscle.l",
+              "b": "latissimus dorsi muscle.l",
+              "mm": 1.05467,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.73",
+              "type": "muscleSelf",
+              "a": "serratus anterior muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 0.364544,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.73",
+              "type": "muscleMuscle",
+              "a": "external abdominal oblique muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 0.729087,
+              "n": 6
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.77",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.99879,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.77",
+              "type": "muscleSelf",
+              "a": "external abdominal oblique muscle.l",
+              "b": "external abdominal oblique muscle.l",
+              "mm": 0.364129,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.77",
+              "type": "muscleSelf",
+              "a": "serratus anterior muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 0.364129,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.77",
+              "type": "muscleMuscle",
+              "a": "external abdominal oblique muscle.l",
+              "b": "serratus anterior muscle.l",
+              "mm": 0.728257,
+              "n": 6
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.78",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.99396,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.8",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 2.9887,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.88",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 7.18448,
+              "n": 7
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.88",
+              "type": "muscleSkin",
+              "a": "external abdominal oblique muscle.l",
+              "b": "HumanSurface",
+              "mm": 0.536944,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.9",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 13.5905,
+              "n": 10
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.9",
+              "type": "muscleSkin",
+              "a": "external abdominal oblique muscle.l",
+              "b": "HumanSurface",
+              "mm": 0.344926,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.95",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 3.28853,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.95",
+              "type": "muscleSelf",
+              "a": "rectus abdominis muscle.l",
+              "b": "rectus abdominis muscle.l",
+              "mm": 0.00171626,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.95",
+              "type": "boneSelf",
+              "a": "left sixth costal cartilage",
+              "b": "left sixth costal cartilage",
+              "mm": 0.00171626,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.95",
+              "type": "muscleBone",
+              "a": "rectus abdominis muscle.l",
+              "b": "left sixth costal cartilage",
+              "mm": 0.00343253,
+              "n": 8
+            },
+            {
+              "at": "live/0/39/setup-mistake/99.55",
+              "type": "muscleSelf",
+              "a": "external intercostal muscles.l",
+              "b": "external intercostal muscles.l",
+              "mm": 0.0163671,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/99.55",
+              "type": "muscleSelf",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0163671,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/99.55",
+              "type": "muscleMuscle",
+              "a": "external intercostal muscles.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0327343,
+              "n": 6
+            },
+            {
+              "at": "x64/39/setup-mistake/23.33",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.303315,
+              "n": 4
+            },
+            {
+              "at": "x64/39/setup-mistake/23.33",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.303315,
+              "n": 4
+            },
+            {
+              "at": "arm64/39/setup-mistake/26.8",
+              "type": "muscleSelf",
+              "a": "flexor digitorum profundus.r",
+              "b": "flexor digitorum profundus.r",
+              "mm": 0.179189,
+              "n": 10
+            },
+            {
+              "at": "arm64/39/setup-mistake/26.8",
+              "type": "muscleBone",
+              "a": "flexor digitorum profundus.r",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.179189,
+              "n": 10
+            },
+            {
+              "at": "x64/39/setup-mistake/95.28",
+              "type": "muscleSelf",
+              "a": "external intercostal muscles.l",
+              "b": "external intercostal muscles.l",
+              "mm": 0.0161841,
+              "n": 2
+            },
+            {
+              "at": "x64/39/setup-mistake/95.28",
+              "type": "muscleSelf",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0161841,
+              "n": 2
+            },
+            {
+              "at": "x64/39/setup-mistake/95.28",
+              "type": "muscleMuscle",
+              "a": "external intercostal muscles.l",
+              "b": "sternocostal head of pectoralis major muscle.l",
+              "mm": 0.0323682,
+              "n": 4
+            },
+            {
+              "at": "x64/39/setup-mistake/97.88",
+              "type": "muscleSelf",
+              "a": "lateral head of triceps brachii.l",
+              "b": "lateral head of triceps brachii.l",
+              "mm": 7.18448,
+              "n": 7
+            },
+            {
+              "at": "x64/39/setup-mistake/97.88",
+              "type": "muscleSkin",
+              "a": "external abdominal oblique muscle.l",
+              "b": "HumanSurface",
+              "mm": 0.536944,
+              "n": 4
+            }
+          ],
+          "captured": [
+            {
+              "at": "arm64/39/setup-mistake/23",
+              "triangles": 3162,
+              "minGridUnits": 8.182776504665222
+            },
+            {
+              "at": "x64/39/setup-mistake/23",
+              "triangles": 3162,
+              "minGridUnits": 7.58430874440346
+            },
+            {
+              "at": "x64/39/setup-mistake/22.1",
+              "triangles": 3162,
+              "minGridUnits": 7.865267798359958
+            },
+            {
+              "at": "x64/39/setup-mistake/22.78",
+              "triangles": 3162,
+              "minGridUnits": 8.238755668914271
+            },
+            {
+              "at": "x64/39/setup-mistake/23.33",
+              "triangles": 3162,
+              "minGridUnits": 1.8964240132663965
+            },
+            {
+              "at": "arm64/39/setup-mistake/26.8",
+              "triangles": 3162,
+              "minGridUnits": 6.1954596530376165
+            },
+            {
+              "at": "x64/39/setup-mistake/95.28",
+              "triangles": 3162,
+              "minGridUnits": 10.110634299666845
+            },
+            {
+              "at": "arm64/39/setup-mistake/97.41",
+              "triangles": 3162,
+              "minGridUnits": 9.603933603155214
+            },
+            {
+              "at": "x64/39/setup-mistake/97.88",
+              "triangles": 3162,
+              "minGridUnits": 10.16863838655406
+            }
+          ]
+        }
+      }
+    },
+    "focused": {
+      "arm64": {
+        "frames": 63,
+        "labelsSHA256": "8b7aa742eb2d1979403f8f6493ed9a38f0249182a778bdf65ae205963e604001",
+        "fingerMinimum": {
+          "at": "live/0/39/deepen-setup/77",
+          "triangles": 3152,
+          "minGridUnits": 2.920832899935979
+        },
+        "contacts": [],
+        "captured": [
+          {
+            "at": "arm64/39/setup-mistake/23",
+            "triangles": 3152,
+            "minGridUnits": 8.182776504665222
+          },
+          {
+            "at": "x64/39/setup-mistake/23",
+            "triangles": 3152,
+            "minGridUnits": 7.58430874440346
+          },
+          {
+            "at": "x64/39/setup-mistake/22.1",
+            "triangles": 3152,
+            "minGridUnits": 7.865267798359958
+          },
+          {
+            "at": "x64/39/setup-mistake/22.78",
+            "triangles": 3152,
+            "minGridUnits": 8.238755668914271
+          },
+          {
+            "at": "x64/39/setup-mistake/23.33",
+            "triangles": 3152,
+            "minGridUnits": 3.885405464173628
+          },
+          {
+            "at": "arm64/39/setup-mistake/26.8",
+            "triangles": 3152,
+            "minGridUnits": 6.1954596530376165
+          },
+          {
+            "at": "x64/39/setup-mistake/95.28",
+            "triangles": 3152,
+            "minGridUnits": 10.110634299666845
+          },
+          {
+            "at": "arm64/39/setup-mistake/97.41",
+            "triangles": 3152,
+            "minGridUnits": 9.603933603155214
+          },
+          {
+            "at": "x64/39/setup-mistake/97.88",
+            "triangles": 3152,
+            "minGridUnits": 10.16863838655406
+          }
+        ]
+      },
+      "x64": {
+        "frames": 63,
+        "labelsSHA256": "8b7aa742eb2d1979403f8f6493ed9a38f0249182a778bdf65ae205963e604001",
+        "fingerMinimum": {
+          "at": "live/0/39/setup-mistake/26.8",
+          "triangles": 3152,
+          "minGridUnits": 2.166441342723562
+        },
+        "contacts": [],
+        "captured": [
+          {
+            "at": "arm64/39/setup-mistake/23",
+            "triangles": 3152,
+            "minGridUnits": 8.182776504665222
+          },
+          {
+            "at": "x64/39/setup-mistake/23",
+            "triangles": 3152,
+            "minGridUnits": 7.58430874440346
+          },
+          {
+            "at": "x64/39/setup-mistake/22.1",
+            "triangles": 3152,
+            "minGridUnits": 7.865267798359958
+          },
+          {
+            "at": "x64/39/setup-mistake/22.78",
+            "triangles": 3152,
+            "minGridUnits": 8.238755668914271
+          },
+          {
+            "at": "x64/39/setup-mistake/23.33",
+            "triangles": 3152,
+            "minGridUnits": 3.885405464173628
+          },
+          {
+            "at": "arm64/39/setup-mistake/26.8",
+            "triangles": 3152,
+            "minGridUnits": 6.1954596530376165
+          },
+          {
+            "at": "x64/39/setup-mistake/95.28",
+            "triangles": 3152,
+            "minGridUnits": 10.110634299666845
+          },
+          {
+            "at": "arm64/39/setup-mistake/97.41",
+            "triangles": 3152,
+            "minGridUnits": 9.603933603155214
+          },
+          {
+            "at": "x64/39/setup-mistake/97.88",
+            "triangles": 3152,
+            "minGridUnits": 10.16863838655406
+          }
+        ]
+      }
+    },
+    "dense": {
+      "0": {
+        "frames": 6364,
+        "labelsSHA256": "98ae738470c392d229d6e2393935a1ebd0140fd16624c23e1e558ab9a1f5cef5",
+        "fingerMinimum": {
+          "at": "live/0/39/deepen-setup/71.4",
+          "triangles": 3152,
+          "minGridUnits": 1.3185414507737858
+        },
+        "contacts": []
+      },
+      "1": {
+        "frames": 6364,
+        "labelsSHA256": "b11274aed6a6d454ed1008d4f3a26b210729d9acdfc08bf1a19923e69100d4f3",
+        "fingerMinimum": {
+          "at": "live/1/39/deepen-setup/71.4",
+          "triangles": 3152,
+          "minGridUnits": 1.3185414507737858
+        },
+        "contacts": []
+      },
+      "0.5": {
+        "frames": 6364,
+        "labelsSHA256": "37812bb69a34cb4f7103498bb97ebc403330f8deee5f067b307df5ede1f20306",
+        "fingerMinimum": {
+          "at": "live/0.5/39/deepen-setup/71.4",
+          "triangles": 3152,
+          "minGridUnits": 1.3185414507737858
+        },
+        "contacts": []
+      }
+    }
+  },
+  "mobile": {
+    "hashes": {
+      "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+      "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+      "muscle-mobile.bin": "997418d89f9be65c842e775009cd4bd705b7f2070735943976b3f2f484285c65",
+      "skeleton-mobile.bin": "ce6412e0951b7e56bfff405361394f92b6971abdd2c105e266e69cf80c956246"
+    },
+    "reference": {
+      "arm64": {
+        "hashes": {
+          "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+          "skeleton-mobile.bin": "9e750f710063fc26a7b78ba68d5d2927e3269e6b2d4f9b690ce2c2611436fbe8",
+          "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+          "muscle-mobile.bin": "e70608b04b593e830e6a4367ab400e35dda3f3f3c1e9e8e1d14696320d694155"
+        },
+        "result": {
+          "frames": 63,
+          "labelsSHA256": "8b7aa742eb2d1979403f8f6493ed9a38f0249182a778bdf65ae205963e604001",
+          "fingerMinimum": {
+            "at": "x64/39/setup-mistake/23.33",
+            "triangles": 3230,
+            "minGridUnits": 0.18618289423872453
+          },
+          "contacts": [
+            {
+              "at": "live/0/39/setup-mistake/17.6",
+              "type": "boneSelf",
+              "a": "distal phalanx of right index finger",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.00649526,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.1",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.16812,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.11",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.16379,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.12",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.12686,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.13",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.11886,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.14",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.11002,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/45.1",
+              "type": "boneSelf",
+              "a": "distal phalanx of right index finger",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.00550535,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.77",
+              "type": "muscleSkin",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "HumanSurface",
+              "mm": 2.04493,
+              "n": 6
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.78",
+              "type": "muscleSkin",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "HumanSurface",
+              "mm": 2.29739,
+              "n": 6
+            },
+            {
+              "at": "x64/39/setup-mistake/23",
+              "type": "boneSelf",
+              "a": "distal phalanx of right index finger",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.0244391,
+              "n": 5
+            },
+            {
+              "at": "x64/39/setup-mistake/22.1",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.16812,
+              "n": 3
+            },
+            {
+              "at": "x64/39/setup-mistake/22.78",
+              "type": "boneSelf",
+              "a": "distal phalanx of right index finger",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.0908043,
+              "n": 3
+            }
+          ],
+          "captured": [
+            {
+              "at": "arm64/39/setup-mistake/23",
+              "triangles": 3230,
+              "minGridUnits": 1.4052677069534774
+            },
+            {
+              "at": "x64/39/setup-mistake/23",
+              "triangles": 3230,
+              "minGridUnits": 0.5332416491297345
+            },
+            {
+              "at": "x64/39/setup-mistake/22.1",
+              "triangles": 3230,
+              "minGridUnits": 1.4689352008523626
+            },
+            {
+              "at": "x64/39/setup-mistake/22.78",
+              "triangles": 3230,
+              "minGridUnits": 1.4170920125951558
+            },
+            {
+              "at": "x64/39/setup-mistake/23.33",
+              "triangles": 3230,
+              "minGridUnits": 0.18618289423872453
+            },
+            {
+              "at": "arm64/39/setup-mistake/26.8",
+              "triangles": 3230,
+              "minGridUnits": 2.265202925536157
+            },
+            {
+              "at": "x64/39/setup-mistake/95.28",
+              "triangles": 3230,
+              "minGridUnits": 1.637180422045926
+            },
+            {
+              "at": "arm64/39/setup-mistake/97.41",
+              "triangles": 3230,
+              "minGridUnits": 1.5978833497276876
+            },
+            {
+              "at": "x64/39/setup-mistake/97.88",
+              "triangles": 3230,
+              "minGridUnits": 1.5943408604136864
+            }
+          ]
+        }
+      },
+      "x64": {
+        "hashes": {
+          "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
+          "skeleton-mobile.bin": "9e750f710063fc26a7b78ba68d5d2927e3269e6b2d4f9b690ce2c2611436fbe8",
+          "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
+          "muscle-mobile.bin": "e70608b04b593e830e6a4367ab400e35dda3f3f3c1e9e8e1d14696320d694155"
+        },
+        "result": {
+          "frames": 63,
+          "labelsSHA256": "8b7aa742eb2d1979403f8f6493ed9a38f0249182a778bdf65ae205963e604001",
+          "fingerMinimum": {
+            "at": "live/0/39/setup-mistake/23.33",
+            "triangles": 3230,
+            "minGridUnits": 0.18618289423872453
+          },
+          "contacts": [
+            {
+              "at": "live/0/39/setup-mistake/17.6",
+              "type": "boneSelf",
+              "a": "distal phalanx of right index finger",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.00649526,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.1",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.16812,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.11",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.16379,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.12",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.12686,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.13",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.11886,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.14",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.11002,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/22.78",
+              "type": "boneSelf",
+              "a": "distal phalanx of right index finger",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.0908043,
+              "n": 3
+            },
+            {
+              "at": "live/0/39/setup-mistake/23",
+              "type": "boneSelf",
+              "a": "distal phalanx of right index finger",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.0244391,
+              "n": 5
+            },
+            {
+              "at": "live/0/39/setup-mistake/45.1",
+              "type": "boneSelf",
+              "a": "distal phalanx of right index finger",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.00550535,
+              "n": 4
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.77",
+              "type": "muscleSkin",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "HumanSurface",
+              "mm": 2.04493,
+              "n": 6
+            },
+            {
+              "at": "live/0/39/setup-mistake/97.78",
+              "type": "muscleSkin",
+              "a": "sternocostal head of pectoralis major muscle.l",
+              "b": "HumanSurface",
+              "mm": 2.29739,
+              "n": 6
+            },
+            {
+              "at": "x64/39/setup-mistake/23",
+              "type": "boneSelf",
+              "a": "distal phalanx of right index finger",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.0244391,
+              "n": 5
+            },
+            {
+              "at": "x64/39/setup-mistake/22.1",
+              "type": "muscleSelf",
+              "a": "short head of biceps brachii.l",
+              "b": "short head of biceps brachii.l",
+              "mm": 3.16812,
+              "n": 3
+            },
+            {
+              "at": "x64/39/setup-mistake/22.78",
+              "type": "boneSelf",
+              "a": "distal phalanx of right index finger",
+              "b": "distal phalanx of right index finger",
+              "mm": 0.0908043,
+              "n": 3
+            }
+          ],
+          "captured": [
+            {
+              "at": "arm64/39/setup-mistake/23",
+              "triangles": 3230,
+              "minGridUnits": 1.4052677069534774
+            },
+            {
+              "at": "x64/39/setup-mistake/23",
+              "triangles": 3230,
+              "minGridUnits": 0.5332416491297345
+            },
+            {
+              "at": "x64/39/setup-mistake/22.1",
+              "triangles": 3230,
+              "minGridUnits": 1.4689352008523626
+            },
+            {
+              "at": "x64/39/setup-mistake/22.78",
+              "triangles": 3230,
+              "minGridUnits": 1.4170920125951558
+            },
+            {
+              "at": "x64/39/setup-mistake/23.33",
+              "triangles": 3230,
+              "minGridUnits": 0.18618289423872453
+            },
+            {
+              "at": "arm64/39/setup-mistake/26.8",
+              "triangles": 3230,
+              "minGridUnits": 2.265202925536157
+            },
+            {
+              "at": "x64/39/setup-mistake/95.28",
+              "triangles": 3230,
+              "minGridUnits": 1.637180422045926
+            },
+            {
+              "at": "arm64/39/setup-mistake/97.41",
+              "triangles": 3230,
+              "minGridUnits": 1.5978833497276876
+            },
+            {
+              "at": "x64/39/setup-mistake/97.88",
+              "triangles": 3230,
+              "minGridUnits": 1.5943408604136864
+            }
+          ]
+        }
+      }
+    },
+    "focused": {
+      "arm64": {
+        "frames": 63,
+        "labelsSHA256": "8b7aa742eb2d1979403f8f6493ed9a38f0249182a778bdf65ae205963e604001",
+        "fingerMinimum": {
+          "at": "live/0/39/setup-mistake/17.6",
+          "triangles": 3226,
+          "minGridUnits": 1.9567879246696875
+        },
+        "contacts": [],
+        "captured": [
+          {
+            "at": "arm64/39/setup-mistake/23",
+            "triangles": 3226,
+            "minGridUnits": 2.507902709492425
+          },
+          {
+            "at": "x64/39/setup-mistake/23",
+            "triangles": 3226,
+            "minGridUnits": 2.6007777574833697
+          },
+          {
+            "at": "x64/39/setup-mistake/22.1",
+            "triangles": 3226,
+            "minGridUnits": 3.1446603773522015
+          },
+          {
+            "at": "x64/39/setup-mistake/22.78",
+            "triangles": 3226,
+            "minGridUnits": 2.4210614328303324
+          },
+          {
+            "at": "x64/39/setup-mistake/23.33",
+            "triangles": 3226,
+            "minGridUnits": 2.5742000746049998
+          },
+          {
+            "at": "arm64/39/setup-mistake/26.8",
+            "triangles": 3226,
+            "minGridUnits": 2.924333109946785
+          },
+          {
+            "at": "x64/39/setup-mistake/95.28",
+            "triangles": 3226,
+            "minGridUnits": 4.357008369219509
+          },
+          {
+            "at": "arm64/39/setup-mistake/97.41",
+            "triangles": 3226,
+            "minGridUnits": 4.475331064439601
+          },
+          {
+            "at": "x64/39/setup-mistake/97.88",
+            "triangles": 3226,
+            "minGridUnits": 4.4777067986699945
+          }
+        ]
+      },
+      "x64": {
+        "frames": 63,
+        "labelsSHA256": "8b7aa742eb2d1979403f8f6493ed9a38f0249182a778bdf65ae205963e604001",
+        "fingerMinimum": {
+          "at": "live/0/39/setup-mistake/17.6",
+          "triangles": 3226,
+          "minGridUnits": 1.9567879246696875
+        },
+        "contacts": [],
+        "captured": [
+          {
+            "at": "arm64/39/setup-mistake/23",
+            "triangles": 3226,
+            "minGridUnits": 2.507902709492425
+          },
+          {
+            "at": "x64/39/setup-mistake/23",
+            "triangles": 3226,
+            "minGridUnits": 2.6007777574833697
+          },
+          {
+            "at": "x64/39/setup-mistake/22.1",
+            "triangles": 3226,
+            "minGridUnits": 3.1446603773522015
+          },
+          {
+            "at": "x64/39/setup-mistake/22.78",
+            "triangles": 3226,
+            "minGridUnits": 2.4210614328303324
+          },
+          {
+            "at": "x64/39/setup-mistake/23.33",
+            "triangles": 3226,
+            "minGridUnits": 2.5742000746049998
+          },
+          {
+            "at": "arm64/39/setup-mistake/26.8",
+            "triangles": 3226,
+            "minGridUnits": 2.924333109946785
+          },
+          {
+            "at": "x64/39/setup-mistake/95.28",
+            "triangles": 3226,
+            "minGridUnits": 4.357008369219509
+          },
+          {
+            "at": "arm64/39/setup-mistake/97.41",
+            "triangles": 3226,
+            "minGridUnits": 4.475331064439601
+          },
+          {
+            "at": "x64/39/setup-mistake/97.88",
+            "triangles": 3226,
+            "minGridUnits": 4.4777067986699945
+          }
+        ]
+      }
+    },
+    "dense": {
+      "0": {
+        "frames": 6364,
+        "labelsSHA256": "98ae738470c392d229d6e2393935a1ebd0140fd16624c23e1e558ab9a1f5cef5",
+        "fingerMinimum": {
+          "at": "live/0/39/setup-mistake/22.53",
+          "triangles": 3226,
+          "minGridUnits": 1.4764262940890944
+        },
+        "contacts": []
+      },
+      "1": {
+        "frames": 6364,
+        "labelsSHA256": "b11274aed6a6d454ed1008d4f3a26b210729d9acdfc08bf1a19923e69100d4f3",
+        "fingerMinimum": {
+          "at": "live/1/39/setup-mistake/22.53",
+          "triangles": 3226,
+          "minGridUnits": 1.4764262940890944
+        },
+        "contacts": []
+      },
+      "0.5": {
+        "frames": 6364,
+        "labelsSHA256": "37812bb69a34cb4f7103498bb97ebc403330f8deee5f067b307df5ede1f20306",
+        "fingerMinimum": {
+          "at": "live/0.5/39/setup-mistake/22.53",
+          "triangles": 3226,
+          "minGridUnits": 1.4764262940890944
+        },
+        "contacts": []
+      }
+    }
+  }
+}

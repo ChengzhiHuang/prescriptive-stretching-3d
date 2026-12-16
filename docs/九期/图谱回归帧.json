@@ -29,9 +29,9 @@
     },
     "after": {
       "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
-      "skeleton.bin": "c61b92b1b861a54cdfde9ba44892261007ca80db25f382eef15464482d8347bb",
+      "skeleton.bin": "0e3e53a20b986dfb5c50b68045f4c5fd447d5bd55c631ea1be813751ce183c9f",
       "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
-      "muscle.bin": "6c189e959e67f4a3b83ab84763c1c73ce25268cfb44fc5084d68078efd66b5ae"
+      "muscle.bin": "08af90bc896a1f2742f3f13753a73da6b8ab2e5898bf79a7fa836a3c2d626ecb"
     },
     "cases": [
       {
@@ -563,9 +563,9 @@
     },
     "after": {
       "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
-      "skeleton-mobile.bin": "9e750f710063fc26a7b78ba68d5d2927e3269e6b2d4f9b690ce2c2611436fbe8",
+      "skeleton-mobile.bin": "ce6412e0951b7e56bfff405361394f92b6971abdd2c105e266e69cf80c956246",
       "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
-      "muscle-mobile.bin": "e70608b04b593e830e6a4367ab400e35dda3f3f3c1e9e8e1d14696320d694155"
+      "muscle-mobile.bin": "997418d89f9be65c842e775009cd4bd705b7f2070735943976b3f2f484285c65"
     },
     "cases": [
       {

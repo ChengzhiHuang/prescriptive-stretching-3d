@@ -6,6 +6,7 @@
 // An additional dense export can select e.g. --ids 13,18,19,27,29,40 --steps 200.
 // The regular all-book pass and the independent release checks stay unchanged.
 // --spatial exports the original motion path before playback retiming.
+// --precision adds the dense #39 motion path for a new offline fit.
 import { execFileSync } from 'node:child_process';
 import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, readSync,
          rmSync, writeFileSync, writeSync } from 'node:fs';
@@ -17,6 +18,7 @@ import { gunzipSync } from 'node:zlib';
 import { buildSync } from 'esbuild';
 import { check, topology } from './checks.mjs';
 import { replayFold } from './foldRegression.mjs';
+import { replayPrecision } from './precisionRegression.mjs';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const { values } = parseArgs({ options: {
@@ -25,6 +27,7 @@ const { values } = parseArgs({ options: {
   reference: { type: 'string' },
   cage: { type: 'string', default: join(root, 'public/anatomy/cage.bin') },
   dense: { type: 'boolean', default: false },
+  precision: { type: 'boolean', default: false },
   ids: { type: 'string' },
   steps: { type: 'string' },
   spatial: { type: 'boolean', default: false },
@@ -33,6 +36,9 @@ const { values } = parseArgs({ options: {
   breath: { type: 'string', default: process.env.STRETCH_BREATH ?? '0' },
 } });
 const steps = Number(values.steps ?? 100);
+if (values.precision && (!values.work || values.report || values.spatial)) {
+  throw Error('--precision requires --work and the playback time grid');
+}
 if (values.steps !== undefined || values.ids !== undefined) {
   if (!values.dense || values.report) throw Error('--steps and --ids require a dense pose export');
   if (!Number.isSafeInteger(steps) || steps < 100 || steps % 100) {
@@ -52,7 +58,7 @@ const bundle = (name, entry) => {
 
 function verify(cage, script, base, refined, steps, ids, stream) {
   const source = join(scratch, 'skin-' + steps);
-  const grid = stream === 'returns' ? 'returns' : values.spatial ? 'spatial' : 'time';
+  const grid = stream === 'returns' ? 'returns' : stream === 'motion39' ? 'precision' : values.spatial ? 'spatial' : 'time';
   execFileSync(process.execPath, [script, source, ids, String(steps), grid], { cwd: root,
     env: { ...process.env, JOINT_MODEL: 'src/assets/human.glb', STRETCH_BREATH: values.breath } });
   const meta = JSON.parse(readFileSync(join(source, 'index.json'), 'utf8'));
@@ -120,6 +126,7 @@ try {
     const base = topology(cage, false), refined = topology(cage, true);
     if (values.returns) verify(cage, script, base, refined, 60, '', 'returns');
     if (values.pectoral) verify(cage, script, base, refined, 100, '7,8', 'pectoral');
+    if (values.precision) verify(cage, script, base, refined, 10000, '39', 'motion39');
     verify(cage, script, base, refined, 10, '', 'production');
     verify(cage, script, base, refined, steps, values.dense ? values.ids ?? '' : '27', 'extra');
     if (values.work) {
@@ -132,6 +139,18 @@ try {
       }
       writeFileSync(join(dir, 'index.json'), JSON.stringify({ frames }));
       writeFileSync(join(dir, 'poses.f64'), Buffer.concat(chunks));
+
+      // Preserve the original projection inputs in the offline fit, too.
+      // The regular grid alone takes only one numerical branch per machine.
+      const precision = resolve(values.work, 'precision');
+      mkdirSync(precision, { recursive: true });
+      const labels = [], positions = [];
+      for (const name of replayPrecision(cage, root)) {
+        labels.push(name);
+        positions.push(Buffer.from(cage.positions.slice().buffer));
+      }
+      writeFileSync(join(precision, 'index.json'), JSON.stringify({ frames:labels }));
+      writeFileSync(join(precision, 'poses.f64'), Buffer.concat(positions));
     }
   }
 } finally {

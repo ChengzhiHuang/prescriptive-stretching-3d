@@ -1,0 +1,668 @@
+{
+  "host": {
+    "cpu": "Apple M5 Pro",
+    "arch": "arm64",
+    "platform": "darwin",
+    "node": "v22.23.2"
+  },
+  "reports": {
+    "图谱与体表": "af1946f74b11f0a6004a8ce1a66f619ce6306d7c8fa147b7f3eaba1d558d93b1",
+    "指骨精度": "e00a39413c18fcb167db0cae561f9c2ce44d0648bb4352297ba8f9eb2ead842b",
+    "图谱回归帧": "799d89ef9711994fca2f13f80eb865e281fd508c82835dad3302d0f6af765e8f"
+  },
+  "combined": {
+    "budgetMS": 1800000,
+    "elapsedMS": 1457546,
+    "atlasMS": 1104810,
+    "skeletonMS": 352730,
+    "atlasWorkers": 4,
+    "skeletonWorkers": 2,
+    "skeletonFrames": 42624,
+    "endpoints": 402,
+    "sha256": {
+      "merged.json": "af1946f74b11f0a6004a8ce1a66f619ce6306d7c8fa147b7f3eaba1d558d93b1",
+      "complete.json": "4f63291b1089e321bb2138c73797d5bdf32b6825e5783982b8726b980998d711",
+      "bones.json": "9c1ed235cfa0b465a25ea9c413016d5e0ef7797235b0992df9a2b512f219a34f"
+    }
+  },
+  "jobs": 4,
+  "budgetMS": 1800000,
+  "elapsedMS": 1104734,
+  "sample": {
+    "frames": 8146,
+    "scanned": 6646,
+    "ms": 47482
+  },
+  "estimateMS": 1292205,
+  "series": {
+    "frames": 190560,
+    "scanned": 159606,
+    "ms": 1055080
+  },
+  "totalFrames": 152284,
+  "scannedFrames": 127354,
+  "denseFrames": 38184,
+  "denseScanned": 32160,
+  "timings": [
+    {
+      "key": "pilot-mobile-0-4",
+      "ms": 22468,
+      "labels": 1101,
+      "gpuMS": 8575.888659339398,
+      "frames": 851,
+      "blocks": 2019845658,
+      "candidates": 16165152,
+      "builds": 11
+    },
+    {
+      "key": "pilot-desktop-0-4",
+      "ms": 26631,
+      "labels": 1101,
+      "gpuMS": 11259.273745119572,
+      "frames": 851,
+      "blocks": 2708474879,
+      "candidates": 14895797,
+      "builds": 11
+    },
+    {
+      "key": "pilot-mobile-0.5-4",
+      "ms": 39011,
+      "labels": 1871,
+      "gpuMS": 16301.406988408417,
+      "frames": 1621,
+      "blocks": 3844634214,
+      "candidates": 30631380,
+      "builds": 11
+    },
+    {
+      "key": "pilot-desktop-0.5-4",
+      "ms": 43488,
+      "labels": 1871,
+      "gpuMS": 20738.164375070482,
+      "frames": 1621,
+      "blocks": 5155126313,
+      "candidates": 28170798,
+      "builds": 11
+    },
+    {
+      "key": "pilot-desktop-1-4",
+      "ms": 24810,
+      "labels": 1101,
+      "gpuMS": 10645.677449647337,
+      "frames": 851,
+      "blocks": 2708112825,
+      "candidates": 14797992,
+      "builds": 11
+    },
+    {
+      "key": "pilot-mobile-1-4",
+      "ms": 20850,
+      "labels": 1101,
+      "gpuMS": 8095.141537487507,
+      "frames": 851,
+      "blocks": 2019365541,
+      "candidates": 16106253,
+      "builds": 11
+    },
+    {
+      "key": "dense-mobile-0",
+      "ms": 129882,
+      "labels": 6365,
+      "gpuMS": 52346.893943846226,
+      "frames": 5361,
+      "blocks": 12675315419,
+      "candidates": 98723496,
+      "builds": 2
+    },
+    {
+      "key": "dense-mobile-0.5",
+      "ms": 131050,
+      "labels": 6365,
+      "gpuMS": 53105.26817385107,
+      "frames": 5361,
+      "blocks": 12681890841,
+      "candidates": 98428671,
+      "builds": 2
+    },
+    {
+      "key": "dense-desktop-0",
+      "ms": 141399,
+      "labels": 6365,
+      "gpuMS": 70657.67896873876,
+      "frames": 5361,
+      "blocks": 17018604251,
+      "candidates": 89427208,
+      "builds": 2
+    },
+    {
+      "key": "dense-desktop-0.5",
+      "ms": 144284,
+      "labels": 6365,
+      "gpuMS": 70991.92656157538,
+      "frames": 5361,
+      "blocks": 17043883595,
+      "candidates": 88789785,
+      "builds": 2
+    },
+    {
+      "key": "atlas-mobile-0.5-1",
+      "ms": 66724,
+      "labels": 3113,
+      "gpuMS": 33154.43320060149,
+      "frames": 2693,
+      "blocks": 6540883217,
+      "candidates": 47972489,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0.5-1",
+      "ms": 69759,
+      "labels": 3113,
+      "gpuMS": 37257.146284449846,
+      "frames": 2693,
+      "blocks": 8704660639,
+      "candidates": 43450196,
+      "builds": 6
+    },
+    {
+      "key": "dense-mobile-1",
+      "ms": 142355,
+      "labels": 6365,
+      "gpuMS": 57137.50447705388,
+      "frames": 5361,
+      "blocks": 12668373234,
+      "candidates": 98240605,
+      "builds": 2
+    },
+    {
+      "key": "dense-desktop-1",
+      "ms": 144589,
+      "labels": 6365,
+      "gpuMS": 67382.64486007392,
+      "frames": 5361,
+      "blocks": 17027331644,
+      "candidates": 88451993,
+      "builds": 2
+    },
+    {
+      "key": "atlas-mobile-0-1",
+      "ms": 67724,
+      "labels": 2728,
+      "gpuMS": 30720.15679301694,
+      "frames": 2308,
+      "blocks": 5612363310,
+      "candidates": 41187236,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0-1",
+      "ms": 74059,
+      "labels": 2728,
+      "gpuMS": 35830.97258256748,
+      "frames": 2308,
+      "blocks": 7450340601,
+      "candidates": 37280923,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-1-1",
+      "ms": 72321,
+      "labels": 2728,
+      "gpuMS": 35021.39259129763,
+      "frames": 2308,
+      "blocks": 7481665698,
+      "candidates": 37189604,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-1-1",
+      "ms": 72133,
+      "labels": 2728,
+      "gpuMS": 33020.18002746627,
+      "frames": 2308,
+      "blocks": 5606822440,
+      "candidates": 41103322,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0.5-6",
+      "ms": 82207,
+      "labels": 3113,
+      "gpuMS": 39139.2565802671,
+      "frames": 2693,
+      "blocks": 8397145177,
+      "candidates": 46619993,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0.5-6",
+      "ms": 76363,
+      "labels": 3113,
+      "gpuMS": 33296.59691825509,
+      "frames": 2693,
+      "blocks": 6247537242,
+      "candidates": 50063570,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0-6",
+      "ms": 65334,
+      "labels": 2728,
+      "gpuMS": 27314.198292326182,
+      "frames": 2308,
+      "blocks": 5354479752,
+      "candidates": 42992915,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0-6",
+      "ms": 66764,
+      "labels": 2728,
+      "gpuMS": 32094.971161801368,
+      "frames": 2308,
+      "blocks": 7210354613,
+      "candidates": 40015959,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-1-6",
+      "ms": 59539,
+      "labels": 2728,
+      "gpuMS": 26055.607766844332,
+      "frames": 2308,
+      "blocks": 5345075200,
+      "candidates": 42810804,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-1-6",
+      "ms": 63648,
+      "labels": 2728,
+      "gpuMS": 32025.07709665224,
+      "frames": 2308,
+      "blocks": 7205638500,
+      "candidates": 39852668,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0-11",
+      "ms": 60891,
+      "labels": 3026,
+      "gpuMS": 27544.046913739294,
+      "frames": 2407,
+      "blocks": 5737900576,
+      "candidates": 44327060,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0-11",
+      "ms": 67534,
+      "labels": 3026,
+      "gpuMS": 32679.927072953433,
+      "frames": 2407,
+      "blocks": 7700693529,
+      "candidates": 40949930,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0.5-11",
+      "ms": 76444,
+      "labels": 3411,
+      "gpuMS": 32829.0130821988,
+      "frames": 2792,
+      "blocks": 6654597120,
+      "candidates": 51545409,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0.5-11",
+      "ms": 77638,
+      "labels": 3411,
+      "gpuMS": 37535.60553304851,
+      "frames": 2792,
+      "blocks": 8923706266,
+      "candidates": 47558794,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-1-11",
+      "ms": 59060,
+      "labels": 3026,
+      "gpuMS": 24701.606205198914,
+      "frames": 2407,
+      "blocks": 5732466233,
+      "candidates": 44278865,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-1-11",
+      "ms": 66160,
+      "labels": 3026,
+      "gpuMS": 31644.82209458947,
+      "frames": 2407,
+      "blocks": 7691539665,
+      "candidates": 40859602,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0.5-16",
+      "ms": 85263,
+      "labels": 3911,
+      "gpuMS": 35948.790546972305,
+      "frames": 3193,
+      "blocks": 7490953324,
+      "candidates": 64436009,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0.5-16",
+      "ms": 86715,
+      "labels": 3911,
+      "gpuMS": 41632.25167291239,
+      "frames": 3193,
+      "blocks": 10057304043,
+      "candidates": 58733178,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0-16",
+      "ms": 67248,
+      "labels": 3526,
+      "gpuMS": 29265.04733040929,
+      "frames": 2808,
+      "blocks": 6591004604,
+      "candidates": 56897235,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0-16",
+      "ms": 74702,
+      "labels": 3526,
+      "gpuMS": 35851.724297273904,
+      "frames": 2808,
+      "blocks": 8842228373,
+      "candidates": 52205270,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-1-16",
+      "ms": 76330,
+      "labels": 3526,
+      "gpuMS": 36723.166041541845,
+      "frames": 2808,
+      "blocks": 8846050257,
+      "candidates": 51456764,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-1-16",
+      "ms": 75535,
+      "labels": 3526,
+      "gpuMS": 32144.56500345841,
+      "frames": 2808,
+      "blocks": 6590938205,
+      "candidates": 56563667,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0.5-21",
+      "ms": 61748,
+      "labels": 3113,
+      "gpuMS": 27536.131754051894,
+      "frames": 2693,
+      "blocks": 6243250579,
+      "candidates": 50032153,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0.5-21",
+      "ms": 67771,
+      "labels": 3113,
+      "gpuMS": 33990.00648688525,
+      "frames": 2693,
+      "blocks": 8449945464,
+      "candidates": 45664901,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0-21",
+      "ms": 55411,
+      "labels": 2728,
+      "gpuMS": 23863.224592525512,
+      "frames": 2308,
+      "blocks": 5355721185,
+      "candidates": 42870724,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0-21",
+      "ms": 63081,
+      "labels": 2728,
+      "gpuMS": 30940.61192125082,
+      "frames": 2308,
+      "blocks": 7247990805,
+      "candidates": 39138608,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-1-21",
+      "ms": 55429,
+      "labels": 2728,
+      "gpuMS": 24503.260532859713,
+      "frames": 2308,
+      "blocks": 5355267956,
+      "candidates": 42805224,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-1-21",
+      "ms": 60837,
+      "labels": 2728,
+      "gpuMS": 30052.609000355005,
+      "frames": 2308,
+      "blocks": 7249832344,
+      "candidates": 39079519,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0.5-26",
+      "ms": 88851,
+      "labels": 3918,
+      "gpuMS": 43264.802403282374,
+      "frames": 3300,
+      "blocks": 10581601913,
+      "candidates": 54943869,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0.5-26",
+      "ms": 86969,
+      "labels": 3918,
+      "gpuMS": 36355.904824100435,
+      "frames": 3300,
+      "blocks": 7854544000,
+      "candidates": 59681530,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0-26",
+      "ms": 70136,
+      "labels": 3533,
+      "gpuMS": 30560.32426096499,
+      "frames": 2915,
+      "blocks": 6943437651,
+      "candidates": 52717683,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0-26",
+      "ms": 78164,
+      "labels": 3533,
+      "gpuMS": 37817.07047391683,
+      "frames": 2915,
+      "blocks": 9358385571,
+      "candidates": 48553326,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-1-26",
+      "ms": 80111,
+      "labels": 3533,
+      "gpuMS": 37962.65147905797,
+      "frames": 2915,
+      "blocks": 9359318847,
+      "candidates": 48402776,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-1-26",
+      "ms": 75208,
+      "labels": 3533,
+      "gpuMS": 30992.603943217546,
+      "frames": 2915,
+      "blocks": 6947033358,
+      "candidates": 52560173,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0.5-31",
+      "ms": 69318,
+      "labels": 3521,
+      "gpuMS": 30110.091330483556,
+      "frames": 3200,
+      "blocks": 7094123655,
+      "candidates": 64094775,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0.5-31",
+      "ms": 75845,
+      "labels": 3521,
+      "gpuMS": 37367.92237171903,
+      "frames": 3200,
+      "blocks": 9636478507,
+      "candidates": 57627012,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0-31",
+      "ms": 63385,
+      "labels": 3031,
+      "gpuMS": 26666.52232268825,
+      "frames": 2710,
+      "blocks": 6005641355,
+      "candidates": 54810001,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0-31",
+      "ms": 64807,
+      "labels": 3031,
+      "gpuMS": 31950.14005061239,
+      "frames": 2710,
+      "blocks": 8157790878,
+      "candidates": 49384986,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-1-31",
+      "ms": 58019,
+      "labels": 3031,
+      "gpuMS": 25634.14500420913,
+      "frames": 2710,
+      "blocks": 6004920589,
+      "candidates": 54242343,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-1-31",
+      "ms": 63108,
+      "labels": 3031,
+      "gpuMS": 31448.243292979896,
+      "frames": 2710,
+      "blocks": 8154742659,
+      "candidates": 48727800,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0.5-36",
+      "ms": 69237,
+      "labels": 3411,
+      "gpuMS": 29797.397260554135,
+      "frames": 2792,
+      "blocks": 6608951778,
+      "candidates": 53695937,
+      "builds": 6
+    },
+    {
+      "key": "atlas-mobile-0-36",
+      "ms": 59850,
+      "labels": 3026,
+      "gpuMS": 25526.571802329272,
+      "frames": 2407,
+      "blocks": 5702452792,
+      "candidates": 46468676,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0.5-36",
+      "ms": 73265,
+      "labels": 3411,
+      "gpuMS": 35782.521531917155,
+      "frames": 2792,
+      "blocks": 8842512957,
+      "candidates": 48844603,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-0-36",
+      "ms": 66782,
+      "labels": 3026,
+      "gpuMS": 31352.14649979025,
+      "frames": 2407,
+      "blocks": 7624715597,
+      "candidates": 42484632,
+      "builds": 6
+    },
+    {
+      "key": "cases-desktop-0.5",
+      "ms": 3921,
+      "labels": 22,
+      "gpuMS": 233.89095766469836,
+      "frames": 22,
+      "blocks": 68540953,
+      "candidates": 408682,
+      "builds": 12
+    },
+    {
+      "key": "cases-mobile-0.5",
+      "ms": 2752,
+      "labels": 22,
+      "gpuMS": 187.1442925184965,
+      "frames": 22,
+      "blocks": 50827034,
+      "candidates": 442849,
+      "builds": 12
+    },
+    {
+      "key": "atlas-mobile-1-36",
+      "ms": 36600,
+      "labels": 3026,
+      "gpuMS": 19865.160901565105,
+      "frames": 2407,
+      "blocks": 5701952264,
+      "candidates": 46215901,
+      "builds": 6
+    },
+    {
+      "key": "atlas-desktop-1-36",
+      "ms": 45478,
+      "labels": 3026,
+      "gpuMS": 28063.22052842006,
+      "frames": 2407,
+      "blocks": 7632356187,
+      "candidates": 41961387,
+      "builds": 6
+    }
+  ]
+}

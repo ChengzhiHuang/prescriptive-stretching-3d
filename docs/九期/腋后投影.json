@@ -136,5 +136,27 @@
       "occluded": 43078,
       "maxLeak": 0.0010182716813410303
     }
+  ],
+  "anteriorFold": [
+    {
+      "slug": "pectoralis-major-2",
+      "preset": "back34",
+      "poses": 1010,
+      "samples": 48480,
+      "min": 0.5324468870063519,
+      "failed": 0,
+      "occluded": 24240,
+      "maxLeak": 0,
+      "minSection": 0.5,
+      "minPeak": 0.9966335057108693,
+      "worst": {
+        "breath": 0,
+        "from": "setup",
+        "to": "mistake",
+        "step": 38,
+        "bundle": "pec2-l-clav",
+        "fraction": 0.8928571428571429
+      }
+    }
   ]
 }

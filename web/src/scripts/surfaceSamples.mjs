@@ -3,6 +3,7 @@
 import { mkdirSync, openSync, writeFileSync, writeSync, closeSync } from 'node:fs';
 import { posePaths } from './posePaths.mjs';
 import { returnSamples } from './returnSamples.mjs';
+import { precisionGrid } from '../../scripts/anatomy/cage/precisionRegression.mjs';
 import { Vector3 } from 'three';
 import { loadHumanSurface } from '../engine/HumanSurface';
 import { HumanRig, sampleTransition } from '../engine/HumanRig';
@@ -10,7 +11,8 @@ import { ALL_STRETCH_3D_LIST } from '../data/stretches/index';
 import { readFile } from 'node:fs/promises';
 
 const [dir, ids = '', count = '0', grid = 'time'] = process.argv.slice(2);
-if (!['time', 'spatial', 'returns'].includes(grid)) throw new Error('Expected time, spatial or returns sampling');
+if (!['time', 'spatial', 'returns', 'precision'].includes(grid)) throw new Error('Unknown sampling grid ' + grid);
+if (grid === 'precision' && (ids !== '39' || count !== '10000')) throw new Error('Expected the #39 precision grid');
 mkdirSync(dir, { recursive: true });
 const file = await readFile(process.env.JOINT_MODEL || 'src/assets/human.glb');
 const surface = await loadHumanSurface(Promise.resolve(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength)));
@@ -33,7 +35,8 @@ const points = new Float64Array(position.array.length);
 const fd = openSync(dir + '/poses.f64', 'w');
 const record = (pose, tag) => {
   rig.applyPose(pose);
-  for (let i = 0; i < position.count; i++) mesh.getVertexPosition(i, point).toArray(points, i * 3);
+  if (grid === 'precision') mesh.writeBoundary(points, point);
+  else for (let i = 0; i < position.count; i++) mesh.getVertexPosition(i, point).toArray(points, i * 3);
   writeSync(fd, points);
   frames.push(tag);
 };
@@ -42,6 +45,12 @@ writeFileSync(dir + '/faces.u32', Uint32Array.from(geometry.index.array));
 record({}, 'neutral');
 for (const [i, authored] of ALL_STRETCH_3D_LIST.entries()) {
   if (ids && !ids.split(',').map(Number).includes(i + 1)) continue;
+  if (grid === 'precision') {
+    for (const [a, b, step] of precisionGrid(posePaths(authored), true)) {
+      record(sampleTransition(authored, a, b, step / 10000), '39/' + a + '-' + b + '/' + step);
+    }
+    continue;
+  }
   if (grid === 'returns') {
     for (const frame of returnSamples(authored)) {
       rig.setBreathing(frame.breath);

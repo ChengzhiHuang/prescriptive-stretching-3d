@@ -8,6 +8,8 @@ import { pipeline } from 'node:stream/promises';
 import { tmpdir } from 'node:os';
 import { parseArgs, promisify } from 'node:util';
 import { gunzipSync } from 'node:zlib';
+import { isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { bindingWords, scanner } from './metal/backend.mjs';
 import { Vector3 } from 'three';
 import { AnatomyAtlas } from '../../src/engine/AnatomyAtlas.ts';
 import { HumanRig, sampleTransition } from '../../src/engine/HumanRig.ts';
@@ -17,15 +19,22 @@ import { posePaths } from '../../src/scripts/posePaths.mjs';
 import { returnSamples } from '../../src/scripts/returnSamples.mjs';
 import { jointGrid } from '../../src/scripts/contourGrid.mjs';
 import { replayFold } from './cage/foldRegression.mjs';
+import { reserveScan, scanJobs } from './scanBudget.mjs';
+import { checkpointScope } from './scanCheckpoint.mjs';
+import { captures, fingerGauge, label as precisionLabel, precisionGrid, replayPrecision, verifyPrecisionCounts } from './cage/precisionRegression.mjs';
 
+// The local Metal driver reserves the common lock once for the entire pool.
+const metalModule = !isMainThread && workerData?.metalModule;
 const {values} = parseArgs({options: {
-  ids:{type:'string'}, steps:{type:'string', default:'10'}, jobs:{type:'string', default:'3'},
-  output:{type:'string', default:'atlas-survey.json'}, lod:{type:'string', default:'both'},
+  ids:{type:'string'}, steps:{type:'string', default:'10'}, jobs:{type:'string', default:'1'},
+  output:{type:'string'}, lod:{type:'string', default:'both'},
+  checkpoint:{type:'string'}, plan:{type:'boolean'}, indexed:{type:'boolean'},
   breath:{type:'string', default:'0'},
   jointGrid:{type:'boolean'}, returns:{type:'boolean'}, cases:{type:'boolean'},
+  precision:{type:'boolean'}, fine:{type:'boolean'},
   extraFold:{type:'boolean'}, pectoral:{type:'boolean'}, detail:{type:'boolean'}, strict:{type:'boolean'}, baseline:{type:'string'},
 }});
-const steps = Number(values.steps), jobs = Number(values.jobs);
+const steps = Number(values.steps), requestedJobs = Number(values.jobs);
 const breath = Number(values.breath);
 assert.ok(breath >= 0 && breath <= 1, 'Expected --breath in [0,1]');
 // These contacts were missed at the breathing endpoints. Keep the original
@@ -49,15 +58,29 @@ const cases = {
 if (values.cases) {
   assert.ok(!values.ids && !values.returns && !values.extraFold && !values.jointGrid &&
     !values.pectoral && !values.baseline && steps===100 && breath===0.5, 'Use validate:atlas-cases for the focused regression');
-  console.log('Focused regression only. The full atlas grids are required separately.');
+  if (!values.plan) console.log('Focused regression only. The full atlas grids are required separately.');
 }
-const ids = values.cases ? Object.keys(cases).map(Number) :
+assert.ok(!values.fine || values.precision, '--fine requires --precision');
+if (values.precision) {
+  assert.ok(values.strict && !values.cases && !values.ids && !values.returns && !values.extraFold &&
+    !values.jointGrid && !values.pectoral && !values.baseline && (values.fine || values.lod==='both') &&
+    steps===10000 && (values.fine ? [0,0.5,1].includes(breath) : breath===0),
+    'Use validate:atlas-precision for the cross-platform regression');
+}
+const ids = values.precision ? [39] : values.cases ? Object.keys(cases).map(Number) :
   values.ids ? values.ids.split(',').map(Number) : exercises.map((_, i) => i+1);
-assert.ok(Number.isInteger(steps) && steps > 0 && Number.isInteger(jobs) && jobs > 0 && jobs <= 16);
+assert.ok(Number.isInteger(steps) && steps > 0 && Number.isInteger(requestedJobs) && requestedJobs > 0 && requestedJobs <= 16);
+const jobs = scanJobs(requestedJobs);
+if (metalModule) assert.ok(jobs===1 && values.strict && !values.checkpoint && !values.baseline && !values.output);
+if (values.indexed)
+  assert.ok(values.strict && !metalModule && !values.checkpoint && !values.baseline,
+    'Indexed CPU scans need a fresh strict atlas run');
+if (values.checkpoint !== undefined)
+  assert.ok(values.strict && values.checkpoint && !values.baseline && process.env.GITHUB_ACTIONS!=='true',
+    'Use --checkpoint DIR only for a local strict scan');
 assert.ok(ids.every(id => Number.isInteger(id) && exercises[id-1]) && ids.length === new Set(ids).size);
 assert.ok(['both','mobile','desktop'].includes(values.lod));
-const dir = mkdtempSync(tmpdir()+'/stretch-tissue-');
-const scan = dir+'/scan';
+let dir, scan;
 const run = promisify(execFile);
 const point = new Vector3(), other = new Vector3();
 
@@ -89,6 +112,39 @@ function boundHand(mesh, first, end) {
 }
 
 const contactTypes = ['muscleMuscle','muscleBone','boneBone','muscleSkin','boneSkin','muscleSelf','boneSelf'];
+
+// Count labels before any byte-level reuse. This also checks the measured
+// stream, so the cheap preflight cannot silently drift from the real grid.
+function sampleCount(id, returns) {
+  if (!id) return 1;
+  if (values.cases) return cases[id].length;
+  const paths=posePaths(exercises[id-1]);
+  if (values.precision) return precisionGrid(paths,values.fine).length+captures.length;
+  let perPath=steps+1;
+  const extra = (grid,first=1,end=grid-1) => {
+    let n=0;
+    for (let i=first;i<=end;i++) if ((i*steps)%grid) n++;
+    return n;
+  };
+  if (values.pectoral && (id===7 || id===8)) perPath+=extra(100);
+  if (values.jointGrid && jointGrid.includes(id)) perPath+=extra(200);
+  const fold=id===27 && values.extraFold ? 7+(values.jointGrid ? 0 : extra(100,52,58)) : 0;
+  return paths.length*perPath+fold+returns;
+}
+
+function printPlan() {
+  let frames=0, timed=0;
+  for (const id of ids) {
+    let count=0;
+    if (values.returns) for (const _ of returnSamples(exercises[id-1])) count++;
+    timed+=count;
+    frames+=sampleCount(id,count);
+  }
+  const lods=values.lod==='both' ? ['desktop','mobile'] : [values.lod];
+  console.log(JSON.stringify({planOnly:true,exercises:ids.length,lods,breath,workers:Math.min(jobs,ids.length),
+    posesPerLod:frames,timedReturnPosesPerLod:timed,neutralPerLod:1,
+    totalBeforeReuse:(frames+1)*lods.length}));
+}
 
 function topology(layers, skin) {
   const parts=[], offsets=[0];
@@ -141,7 +197,7 @@ async function survey(mobile) {
   const digest = bytes => createHash('sha256').update(bytes).digest('hex');
   globalThis.fetch = async url => {
     const requestURL = new URL(url,'https://localhost');
-    assert.equal(requestURL.searchParams.get('atlas'),'6');
+    assert.equal(requestURL.searchParams.get('atlas'),'7');
     url = requestURL.pathname;
     const bytes=readFileSync('public'+url);
     hashes[url.split('/').at(-1)] = digest(bytes);
@@ -164,17 +220,31 @@ async function survey(mobile) {
   await atlas.show('muscle',exercises[0]);
   const layers = ['muscle','skeleton'].map(key => [atlas.layers.get(key).mesh,files.get(key)]);
   const {parts, nv, faces, offsets}=topology(layers,atlas.surface.geometry);
+  const measure = values.strict ? fingerGauge(parts,offsets,faces) : null;
   const skin=parts.length-1;
   const nm=files.get('muscle').parts.length;
+  const header=Uint32Array.of(nv,faces.length/3,nm,parts.length,0);
+  const receipts=checkpointScope(values.checkpoint,scan,hashes,header,offsets,faces);
+  const device=metalModule && scanner(metalModule,header,offsets,faces,atlas);
+  const streamHeader=[header,offsets,faces];
+  if (values.indexed) {
+    const bindings=bindingWords(atlas);
+    assert.equal(bindings.length,6*(nv-atlas.cage.surfaceCount));
+    streamHeader[0]=Uint32Array.of(...header,bindings.length/6);
+    streamHeader.push(bindings);
+  }
   const out=new Float32Array(nv*3);
   const bytes=Buffer.from(out.buffer);
   const reference = new Map();
   async function check(id) {
     const spec=exercises[id-1], labels=[];
+    const resolution=[], identicalRuns=[];
+    let worstFinger;
     const paths=id ? posePaths(spec) : [];
-    const header=Uint32Array.of(nv,faces.length/3,nm,parts.length,0);
+    const checkpoint=receipts?.(id);
     const slots=[];
     let prior, sent=0, returnSamplesWithHolds=0;
+    let lastProgress=performance.now();
     // Stream complete meshes with backpressure rather than writing several
     // GB per path to disk. Pose evaluation and snapshotting are synchronous.
     // Each scanner owns its last snapshot; never yield the shared scratch.
@@ -184,9 +254,9 @@ async function survey(mobile) {
       rig.setBreathing(expansion);
       rig.applyPose(pose);
       atlas.update();
-      yield* collect(tag);
+      yield* collect(tag,!values.precision || values.fine);
     }
-    function* collect(tag) {
+    function* collect(tag,allowReuse=!values.precision) {
       rig.root.updateMatrixWorld(true);
       assert.ok(layers[0][0].matrixWorld.equals(layers[1][0].matrixWorld), 'Different atlas coordinate frames');
       let base=0;
@@ -198,17 +268,60 @@ async function survey(mobile) {
       assert.equal(out.length-base,3*atlas.cage.surfaceCount);
       out.set(atlas.cage.positions.subarray(0,out.length-base),base);
       labels.push(tag);
-      if (prior && bytes.equals(prior)) {
-        slots.push(sent-1);
+      if (measure) {
+        const sample={at:tag,...measure(out)};
+        if (!worstFinger || sample.minGridUnits < worstFinger.minGridUnits) worstFinger=sample;
+        if (values.precision && id) resolution.push(sample);
+      }
+      if (performance.now()-lastProgress>=120000) {
+        console.log(mobile?'mobile':'desktop',id,tag,'poses',labels.length,'sent',sent,'resumed',checkpoint?.reused ?? 0);
+        lastProgress=performance.now();
+      }
+      if (allowReuse && prior && bytes.equals(prior)) {
+        if (values.precision) {
+          const index=labels.length-1;
+          const previous=identicalRuns.at(-1);
+          if (previous?.end===index-1) previous.end=index;
+          else identicalRuns.push({first:index-1,end:index,sha256:digest(bytes)});
+        }
+        slots.push(slots.at(-1));
+        return;
+      }
+      if (checkpoint?.reuse(tag,bytes)) {
+        slots.push(-1);
+        if (allowReuse) prior=Buffer.from(bytes);
         return;
       }
       slots.push(sent++);
-      prior=Buffer.from(bytes);
+      if (device) {
+        prior ??= Buffer.allocUnsafe(bytes.length);
+        bytes.copy(prior);
+      } else prior=Buffer.from(bytes);
       yield prior;
     }
     function* stream() {
-      for (const block of [header,offsets,faces])
+      if (!device) for (const block of streamHeader)
         yield Buffer.from(block.buffer,block.byteOffset,block.byteLength);
+      if (id && values.precision) {
+        assert.ok(paths.some(([a,b]) => a==='setup' && b==='mistake'));
+        const grid=precisionGrid(paths,values.fine);
+        const origin='live/'+breath;
+        for (const [a,b,step] of grid) {
+          const pose=sampleTransition(spec,a,b,step/steps);
+          yield* record(pose,precisionLabel(origin,step,a+'-'+b));
+        }
+        for (const name of replayPrecision(atlas.cage)) {
+          atlas.updateLayers(atlas.cage, atlas.nodes, atlas.surface);
+          yield* collect(name);
+        }
+        assert.deepEqual(labels,[
+          ...grid.map(([a,b,step]) => precisionLabel(origin,step,a+'-'+b)),
+          ...captures.map(([arch,step]) => precisionLabel(arch,step)),
+        ]);
+        assert.equal(new Set(labels).size,labels.length,'Duplicated precision sample');
+        assert.equal(labels.length,values.fine ? 6364 : 63,'Missing precision samples');
+        return;
+      }
       if (id && values.cases) {
         for (const label of cases[id]) {
           const [path, step] = label.split('/');
@@ -265,15 +378,47 @@ async function survey(mobile) {
         assert.ok(returnSamplesWithHolds > 2);
       }
     }
-    const child=run(scan,['-','--atlas'],{maxBuffer:128<<20});
-    const [{stdout}]=await Promise.all([child,pipeline(stream(),child.child.stdin)]);
+    let stdout='';
+    if (device) {
+      for (const _ of stream()) stdout+=device.submit(out);
+      stdout+=device.finish();
+    } else {
+      const child=run(scan,values.indexed ? [] : ['-','--atlas'],{maxBuffer:128<<20});
+      let receiptError;
+      if (checkpoint) child.child.stdout.on('data',chunk => {
+        try { checkpoint.consume(chunk); }
+        catch (error) { receiptError=error; child.child.kill(); }
+      });
+      try {
+        [{stdout}]=await Promise.all([child,pipeline(stream(),child.child.stdin)]);
+        if (receiptError) throw receiptError;
+        checkpoint?.finish(sent);
+      } catch (error) {
+        child.child.kill();
+        await child.catch(() => {});
+        throw receiptError ?? error;
+      }
+    }
     const unique=stdout.split('-\n');
     assert.equal(unique.pop(),''); assert.equal(unique.length,sent);
     // Restore the original frame multiplicity, order and labels before
     // computing means, peaks, per-pair maxima and hand contacts.
-    const frames=slots.map(slot => unique[slot]);
-    const row={paths:values.cases?0:paths.length,frames:frames.length,scannedFrames:unique.length};
-    if (values.cases) {
+    const frames=slots.map(slot => slot===-1 ? '' : unique[slot]);
+    assert.equal(frames.length,sampleCount(id,returnSamplesWithHolds),'Unexpected pose count for #'+id);
+    // scannedFrames is cumulative across an interrupted run and its resume.
+    const resumed=checkpoint?.reused ?? 0;
+    const row={paths:values.cases || values.precision ? 0 : paths.length,frames:frames.length,scannedFrames:unique.length+resumed};
+    if (checkpoint) row.resumedFrames=resumed;
+    if (measure) {
+      assert.ok(worstFinger);
+      row.fingerMinimum=worstFinger;
+    }
+    if (values.precision && id) {
+      row.finger=resolution;
+      if (values.fine) row.identicalRuns=identicalRuns;
+      verifyPrecisionCounts(row, values.fine);
+    }
+    if (values.cases || values.precision) {
       row.labels=labels;
       row.observations=[];
     }
@@ -303,7 +448,7 @@ async function survey(mobile) {
             handPairs.set(key,{a:a.name,b:b.name,mm,at:labels[f]});
         }
         const kind=i===j ? (i<nm ? 5 : 6) : j===skin ? (i<nm ? 3 : 4) : (i>=nm ? 2 : Number(j>=nm));
-        if (values.cases) row.observations.push({at:labels[f],type:contactTypes[kind],a:parts[i].name,b:parts[j].name,mm,n});
+        if (row.observations) row.observations.push({at:labels[f],type:contactTypes[kind],a:parts[i].name,b:parts[j].name,mm,n});
         const map=maps[kind];
         const sum=sums[kind];
         sum[0]+=n; sum[1]++; sum[2]+=mm;
@@ -328,14 +473,16 @@ async function survey(mobile) {
       row.crossHandBones=[...handPairs.values()];
       row.crossHandTissues=[...fingerContacts.values()];
     }
-    console.log(mobile?'mobile':'desktop',id,labels.length,'scanned',unique.length,...contactTypes.map(t=>row[t].peakTriangles));
+    if (device) parentPort.postMessage({id, lod:mobile?'mobile':'desktop', frames:labels.length, scanned:unique.length, stats:device.stats()});
+    else console.log(mobile?'mobile':'desktop',id,labels.length,'scanned',unique.length,'resumed',resumed,...contactTypes.map(t=>row[t].peakTriangles));
     return row;
   }
   const neutral=await check(0), queue=ids.slice(), results={};
   const workers=await Promise.allSettled(Array.from({length:jobs},async () => {
     while(queue.length) {
       const id=queue.shift();
-      results[id]=await check(id);
+      try { results[id]=await check(id); }
+      catch (error) { queue.length=0; throw error; }
     }
   }));
   for (const worker of workers) if(worker.status==='rejected') throw worker.reason;
@@ -344,6 +491,7 @@ async function survey(mobile) {
 }
 const report={steps,breath};
 if (values.cases) report.focusedRegression=true;
+if (values.precision) report.precisionRegression=values.fine ? 'dense' : 'focused';
 if (values.jointGrid) report.jointGrid={ids:jointGrid.filter(id=>ids.includes(id)),steps:200};
 if (values.pectoral) {
   assert.ok(ids.includes(7) && ids.includes(8), 'Include both pectoral stretches');
@@ -353,32 +501,57 @@ if (values.extraFold) {
   assert.ok(ids.includes(27), 'The additional fold samples require exercise 27');
   report.extraFold={id:27, path:'setup-mistake', percent:[52,53,54,55,56,57,58], historicalAdaptiveFrames:7};
 }
-try {
-  execFileSync(process.env.CXX || 'c++',['-std=c++17','-O3','scripts/anatomy/intersections.cpp','-o',scan]);
-  for (const lod of ['desktop','mobile']) if (values.lod==='both' || values.lod===lod)
-    report[lod]=await survey(lod==='mobile');
-  writeFileSync(values.output,JSON.stringify(report,null,2)+'\n');
-} finally {rmSync(dir,{recursive:true,force:true});}
+if (values.plan) printPlan();
+else await runSurvey();
 
-for (const lod of ['desktop','mobile']) {
-  const hands=report[lod]?.exercises[4];
-  if (!hands) continue;
-  assert.deepEqual(hands.crossHandBones,[],lod+' opposite hand bones intersect');
-  assert.deepEqual(hands.crossHandTissues,[],lod+' opposite hand tissues intersect');
-}
-const baseline=values.baseline && JSON.parse(readFileSync(values.baseline));
-if (baseline) assert.equal(baseline.steps,steps);
-if (baseline || values.strict) {
-  const errors=[];
-  const checks=values.strict ? [0,...ids] : ids;
-  for (const lod of ['desktop','mobile']) if (report[lod]) for (const id of checks) {
-    const ref=id ? baseline?.[lod]?.exercises[id] : baseline?.[lod]?.neutral;
-    const row=id ? report[lod].exercises[id] : report[lod].neutral;
-    if (baseline) assert.equal(ref?.frames,row.frames);
-    for (const type of contactTypes) for (const stat of ['peakTriangles','peakPairs','peakContourMM']) {
-      const limit=values.strict ? 0 : (ref[type]?.[stat] ?? 0);
-      if (row[type][stat]>limit) errors.push([lod,id||'neutral',type,stat,row[type][stat],limit].join(' '));
+async function runSurvey() {
+  const release = metalModule ? null : await reserveScan();
+  try {
+    if (!metalModule) {
+      dir=mkdtempSync(tmpdir()+'/stretch-tissue-');
+      scan=dir+'/scan';
+      const source=values.indexed ? ['-ffp-contract=off','scripts/anatomy/indexedScan.cpp'] :
+        ['scripts/anatomy/intersections.cpp'];
+      execFileSync(process.env.CXX || 'c++',['-std=c++17','-O3',...source,'-o',scan]);
     }
+    for (const lod of ['desktop','mobile']) if (values.lod==='both' || values.lod===lod)
+      report[lod]=await survey(lod==='mobile');
+    if (!metalModule && (!values.precision || values.output))
+      writeFileSync(values.output ?? 'atlas-survey.json',JSON.stringify(report,null,2)+'\n');
+  } finally {
+    try { if (dir) rmSync(dir,{recursive:true,force:true}); }
+    finally { await release?.(); }
   }
-  assert.equal(errors.length,0,errors.join('\n'));
+
+  for (const lod of ['desktop','mobile']) {
+    const hands=report[lod]?.exercises[4];
+    if (!hands) continue;
+    assert.deepEqual(hands.crossHandBones,[],lod+' opposite hand bones intersect');
+    assert.deepEqual(hands.crossHandTissues,[],lod+' opposite hand tissues intersect');
+  }
+  const baseline=values.baseline && JSON.parse(readFileSync(values.baseline));
+  if (baseline) assert.equal(baseline.steps,steps);
+  if (baseline || values.strict) {
+    const errors=[];
+    const checks=values.strict ? [0,...ids] : ids;
+    for (const lod of ['desktop','mobile']) if (report[lod]) for (const id of checks) {
+      const ref=id ? baseline?.[lod]?.exercises[id] : baseline?.[lod]?.neutral;
+      const row=id ? report[lod].exercises[id] : report[lod].neutral;
+      if (values.strict && row.fingerMinimum.minGridUnits < 1) {
+        const sample=row.fingerMinimum;
+        errors.push(lod+' #'+id+' '+sample.at+' finger altitude below one grid unit: '+sample.minGridUnits);
+      }
+      if (baseline) assert.equal(ref?.frames,row.frames);
+      for (const type of contactTypes) for (const stat of ['peakTriangles','peakPairs','peakContourMM']) {
+        const limit=values.strict ? 0 : (ref[type]?.[stat] ?? 0);
+        if (row[type][stat]>limit) {
+          const witness = row[type].largestIncreases[0];
+          const detail = witness ? ' at '+witness.at+' ('+witness.a+' / '+witness.b+', '+witness.mm+' mm)' : '';
+          errors.push([lod,id||'neutral',type,stat,row[type][stat],limit].join(' ')+detail);
+        }
+      }
+    }
+    assert.equal(errors.length,0,errors.join('\n'));
+  }
+  if (metalModule) parentPort.postMessage({report});
 }

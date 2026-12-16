@@ -16,7 +16,8 @@
     "使用实际解码坐标和渲染精度的体表边界。排除相切和共享的共面接触。横向交线长度大于 10⁻⁹ m 就计入相交。",
     "frames 保留公共端点。scannedFrames 为按位置缓冲逐字节比对、复用相邻相同帧结果后的实际扫描量。中立位单列。",
     "呼吸参数 0、0.5 和 1 各按每段 101 帧复测。六项重点动作每段另加 100 帧。第 27 项增加七个历史姿态。",
-    "在 0.5 组另附 returnSamplesWithHolds。按每秒 60 帧重放网页时钟，逐帧核对自然呼吸下的回程及前后各一帧。"
+    "在 0.5 组另附 returnSamplesWithHolds。按每秒 60 帧重放网页时钟，逐帧核对自然呼吸下的回程及前后各一帧。",
+    "逐姿态测量右手食指末节指骨全部三角面的最短高，记录各动作最低值和进度。最低值须达到一个 2⁻²³ m 坐标网格单位。"
   ],
   "totalFrames": 152284,
   "scannedFrames": 127354,
@@ -29,14 +30,19 @@
       "skinTriangles": 23798,
       "hashes": {
         "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
-        "skeleton.bin": "c61b92b1b861a54cdfde9ba44892261007ca80db25f382eef15464482d8347bb",
+        "skeleton.bin": "0e3e53a20b986dfb5c50b68045f4c5fd447d5bd55c631ea1be813751ce183c9f",
         "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
-        "muscle.bin": "6c189e959e67f4a3b83ab84763c1c73ce25268cfb44fc5084d68078efd66b5ae"
+        "muscle.bin": "08af90bc896a1f2742f3f13753a73da6b8ab2e5898bf79a7fa836a3c2d626ecb"
       },
       "neutral": {
         "paths": 0,
         "frames": 1,
         "scannedFrames": 1,
+        "fingerMinimum": {
+          "at": "neutral",
+          "triangles": 3152,
+          "minGridUnits": 10.19602421796111
+        },
         "muscleMuscle": {
           "meanTriangles": 0,
           "peakTriangles": 0,
@@ -106,6 +112,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/85",
+            "triangles": 3152,
+            "minGridUnits": 4.358898943540674
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -174,6 +185,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "setup-mistake/76",
+            "triangles": 3152,
+            "minGridUnits": 9.136691730397747
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -242,6 +258,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/38",
+            "triangles": 3152,
+            "minGridUnits": 4.600599661063686
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -310,6 +331,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/50",
+            "triangles": 3152,
+            "minGridUnits": 7.89289255019912
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -380,6 +406,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/72",
+            "triangles": 3152,
+            "minGridUnits": 4.600599661063686
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -448,6 +479,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/15",
+            "triangles": 3152,
+            "minGridUnits": 8.889268969480122
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -516,6 +552,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/30",
+            "triangles": 3152,
+            "minGridUnits": 9.185756245133632
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -584,6 +625,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/16",
+            "triangles": 3152,
+            "minGridUnits": 9.1314874235282
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -652,6 +698,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/12",
+            "triangles": 3152,
+            "minGridUnits": 9.015366533185624
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -720,6 +771,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "stretch-resist/28",
+            "triangles": 3152,
+            "minGridUnits": 9.11956622367491
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -788,6 +844,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/60",
+            "triangles": 3152,
+            "minGridUnits": 9.125649345201895
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -856,6 +917,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/76",
+            "triangles": 3152,
+            "minGridUnits": 9.254109291215784
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -924,6 +990,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "deepen-setup/66.5%",
+            "triangles": 3152,
+            "minGridUnits": 3.297304167775093
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -992,6 +1063,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/79",
+            "triangles": 3152,
+            "minGridUnits": 9.180481292616582
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1060,6 +1136,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/60",
+            "triangles": 3152,
+            "minGridUnits": 8.988576274102195
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1128,6 +1209,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/52",
+            "triangles": 3152,
+            "minGridUnits": 9.156564593734688
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1196,6 +1282,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/95",
+            "triangles": 3152,
+            "minGridUnits": 9.14205140008489
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1264,6 +1355,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/48.5%",
+            "triangles": 3152,
+            "minGridUnits": 9.098508511995641
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1332,6 +1428,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/40",
+            "triangles": 3152,
+            "minGridUnits": 3.9727146913218174
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1400,6 +1501,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/27",
+            "triangles": 3152,
+            "minGridUnits": 9.12756527153501
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1468,6 +1574,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/79",
+            "triangles": 3152,
+            "minGridUnits": 9.274350205611203
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1536,6 +1647,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/50",
+            "triangles": 3152,
+            "minGridUnits": 9.178600456079439
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1604,6 +1720,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/27",
+            "triangles": 3152,
+            "minGridUnits": 9.4284217884394
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1672,6 +1793,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/85",
+            "triangles": 3152,
+            "minGridUnits": 9.179805359161822
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1740,6 +1866,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "stretch-resist/89",
+            "triangles": 3152,
+            "minGridUnits": 9.105840023774773
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1808,6 +1939,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 501,
+          "fingerMinimum": {
+            "at": "setup-mistake/5",
+            "triangles": 3152,
+            "minGridUnits": 9.360466175792908
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1876,6 +2012,11 @@
           "paths": 5,
           "frames": 1012,
           "scannedFrames": 809,
+          "fingerMinimum": {
+            "at": "setup-mistake/37.5%",
+            "triangles": 3152,
+            "minGridUnits": 4.177328650859397
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -1944,6 +2085,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/6",
+            "triangles": 3152,
+            "minGridUnits": 9.051301113580509
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2012,6 +2158,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/46.5%",
+            "triangles": 3152,
+            "minGridUnits": 9.081582357802354
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2080,6 +2231,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/26",
+            "triangles": 3152,
+            "minGridUnits": 9.133308427653457
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2148,6 +2304,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/10",
+            "triangles": 3152,
+            "minGridUnits": 9.256230889513468
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2216,6 +2377,11 @@
           "paths": 8,
           "frames": 808,
           "scannedFrames": 803,
+          "fingerMinimum": {
+            "at": "setup-mistake/32",
+            "triangles": 3152,
+            "minGridUnits": 9.155142530761713
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2284,6 +2450,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "setup-mistake/72",
+            "triangles": 3152,
+            "minGridUnits": 9.172811709789189
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2352,6 +2523,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/97",
+            "triangles": 3152,
+            "minGridUnits": 9.045858955272951
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2420,6 +2596,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/1",
+            "triangles": 3152,
+            "minGridUnits": 9.292782554404502
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2488,6 +2669,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/36",
+            "triangles": 3152,
+            "minGridUnits": 4.69327089970243
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2556,6 +2742,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/83",
+            "triangles": 3152,
+            "minGridUnits": 8.962914046661794
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2624,6 +2815,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/6",
+            "triangles": 3152,
+            "minGridUnits": 9.223317281169459
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2692,6 +2888,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/52",
+            "triangles": 3152,
+            "minGridUnits": 1.9970654356433852
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2760,6 +2961,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/75",
+            "triangles": 3152,
+            "minGridUnits": 1.7665321434473977
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -2834,14 +3040,19 @@
       "skinTriangles": 23798,
       "hashes": {
         "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
-        "skeleton.bin": "c61b92b1b861a54cdfde9ba44892261007ca80db25f382eef15464482d8347bb",
+        "skeleton.bin": "0e3e53a20b986dfb5c50b68045f4c5fd447d5bd55c631ea1be813751ce183c9f",
         "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
-        "muscle.bin": "6c189e959e67f4a3b83ab84763c1c73ce25268cfb44fc5084d68078efd66b5ae"
+        "muscle.bin": "08af90bc896a1f2742f3f13753a73da6b8ab2e5898bf79a7fa836a3c2d626ecb"
       },
       "neutral": {
         "paths": 0,
         "frames": 1,
         "scannedFrames": 1,
+        "fingerMinimum": {
+          "at": "neutral",
+          "triangles": 3152,
+          "minGridUnits": 10.19602421796111
+        },
         "muscleMuscle": {
           "meanTriangles": 0,
           "peakTriangles": 0,
@@ -2911,6 +3122,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "resist-deepen/85",
+            "triangles": 3152,
+            "minGridUnits": 4.358898943540674
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -2980,6 +3196,11 @@
           "paths": 7,
           "frames": 784,
           "scannedFrames": 780,
+          "fingerMinimum": {
+            "at": "setup-mistake/76",
+            "triangles": 3152,
+            "minGridUnits": 9.136691730397747
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3049,6 +3270,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/38",
+            "triangles": 3152,
+            "minGridUnits": 4.600599661063686
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3118,6 +3344,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/50",
+            "triangles": 3152,
+            "minGridUnits": 7.89289255019912
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3189,6 +3420,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "playback/3110",
+            "triangles": 3152,
+            "minGridUnits": 4.330907151712763
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3258,6 +3494,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "resist-deepen/15",
+            "triangles": 3152,
+            "minGridUnits": 8.889268969480122
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3327,6 +3568,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "resist-deepen/30",
+            "triangles": 3152,
+            "minGridUnits": 9.185756245133632
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3396,6 +3642,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "deepen-setup/16",
+            "triangles": 3152,
+            "minGridUnits": 9.1314874235282
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3465,6 +3716,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/12",
+            "triangles": 3152,
+            "minGridUnits": 9.015366533185624
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3534,6 +3790,11 @@
           "paths": 7,
           "frames": 784,
           "scannedFrames": 780,
+          "fingerMinimum": {
+            "at": "stretch-resist/28",
+            "triangles": 3152,
+            "minGridUnits": 9.11956622367491
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3603,6 +3864,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/60",
+            "triangles": 3152,
+            "minGridUnits": 9.125649345201895
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3672,6 +3938,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "playback/3043",
+            "triangles": 3152,
+            "minGridUnits": 9.15831384061842
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3741,6 +4012,11 @@
           "paths": 5,
           "frames": 1082,
           "scannedFrames": 879,
+          "fingerMinimum": {
+            "at": "playback/3066",
+            "triangles": 3152,
+            "minGridUnits": 2.370847778815172
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3810,6 +4086,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/79",
+            "triangles": 3152,
+            "minGridUnits": 9.180481292616582
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3879,6 +4160,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/60",
+            "triangles": 3152,
+            "minGridUnits": 8.988576274102195
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -3948,6 +4234,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/52",
+            "triangles": 3152,
+            "minGridUnits": 9.156564593734688
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4017,6 +4308,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "resist-deepen/95",
+            "triangles": 3152,
+            "minGridUnits": 9.14205140008489
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4086,6 +4382,11 @@
           "paths": 5,
           "frames": 1082,
           "scannedFrames": 879,
+          "fingerMinimum": {
+            "at": "setup-mistake/48.5%",
+            "triangles": 3152,
+            "minGridUnits": 9.098508511995641
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4155,6 +4456,11 @@
           "paths": 5,
           "frames": 1082,
           "scannedFrames": 879,
+          "fingerMinimum": {
+            "at": "setup-mistake/40",
+            "triangles": 3152,
+            "minGridUnits": 3.9727146913218174
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4224,6 +4530,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/27",
+            "triangles": 3152,
+            "minGridUnits": 9.12756527153501
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4293,6 +4604,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/79",
+            "triangles": 3152,
+            "minGridUnits": 9.274350205611203
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4362,6 +4678,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/50",
+            "triangles": 3152,
+            "minGridUnits": 9.178600456079439
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4431,6 +4752,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/27",
+            "triangles": 3152,
+            "minGridUnits": 9.4284217884394
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4500,6 +4826,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "playback/2645",
+            "triangles": 3152,
+            "minGridUnits": 9.119548898208997
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4569,6 +4900,11 @@
           "paths": 7,
           "frames": 784,
           "scannedFrames": 780,
+          "fingerMinimum": {
+            "at": "stretch-resist/89",
+            "triangles": 3152,
+            "minGridUnits": 9.105840023774773
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4638,6 +4974,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 578,
+          "fingerMinimum": {
+            "at": "setup-mistake/5",
+            "triangles": 3152,
+            "minGridUnits": 9.360466175792908
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4707,6 +5048,11 @@
           "paths": 5,
           "frames": 1089,
           "scannedFrames": 886,
+          "fingerMinimum": {
+            "at": "setup-mistake/37.5%",
+            "triangles": 3152,
+            "minGridUnits": 4.177328650859397
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4776,6 +5122,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "deepen-setup/6",
+            "triangles": 3152,
+            "minGridUnits": 9.051301113580509
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4845,6 +5196,11 @@
           "paths": 5,
           "frames": 1082,
           "scannedFrames": 879,
+          "fingerMinimum": {
+            "at": "setup-mistake/46.5%",
+            "triangles": 3152,
+            "minGridUnits": 9.081582357802354
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4914,6 +5270,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/26",
+            "triangles": 3152,
+            "minGridUnits": 9.133308427653457
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -4983,6 +5344,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/10",
+            "triangles": 3152,
+            "minGridUnits": 9.256230889513468
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -5052,6 +5418,11 @@
           "paths": 8,
           "frames": 990,
           "scannedFrames": 985,
+          "fingerMinimum": {
+            "at": "setup-mistake/32",
+            "triangles": 3152,
+            "minGridUnits": 9.155142530761713
+          },
           "returnSamplesWithHolds": 182,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -5121,6 +5492,11 @@
           "paths": 7,
           "frames": 784,
           "scannedFrames": 780,
+          "fingerMinimum": {
+            "at": "setup-mistake/72",
+            "triangles": 3152,
+            "minGridUnits": 9.172811709789189
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -5190,6 +5566,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/97",
+            "triangles": 3152,
+            "minGridUnits": 9.045858955272951
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -5259,6 +5640,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "playback/3002",
+            "triangles": 3152,
+            "minGridUnits": 9.292419308434892
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -5328,6 +5714,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/36",
+            "triangles": 3152,
+            "minGridUnits": 4.69327089970243
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -5397,6 +5788,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "deepen-setup/83",
+            "triangles": 3152,
+            "minGridUnits": 8.962914046661794
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -5466,6 +5862,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/6",
+            "triangles": 3152,
+            "minGridUnits": 9.223317281169459
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -5535,6 +5936,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/52",
+            "triangles": 3152,
+            "minGridUnits": 1.9970654356433852
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -5604,6 +6010,11 @@
           "paths": 5,
           "frames": 1082,
           "scannedFrames": 879,
+          "fingerMinimum": {
+            "at": "setup-mistake/75",
+            "triangles": 3152,
+            "minGridUnits": 1.7665321434473977
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -5679,14 +6090,19 @@
       "skinTriangles": 23798,
       "hashes": {
         "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
-        "skeleton.bin": "c61b92b1b861a54cdfde9ba44892261007ca80db25f382eef15464482d8347bb",
+        "skeleton.bin": "0e3e53a20b986dfb5c50b68045f4c5fd447d5bd55c631ea1be813751ce183c9f",
         "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
-        "muscle.bin": "6c189e959e67f4a3b83ab84763c1c73ce25268cfb44fc5084d68078efd66b5ae"
+        "muscle.bin": "08af90bc896a1f2742f3f13753a73da6b8ab2e5898bf79a7fa836a3c2d626ecb"
       },
       "neutral": {
         "paths": 0,
         "frames": 1,
         "scannedFrames": 1,
+        "fingerMinimum": {
+          "at": "neutral",
+          "triangles": 3152,
+          "minGridUnits": 10.19602421796111
+        },
         "muscleMuscle": {
           "meanTriangles": 0,
           "peakTriangles": 0,
@@ -5756,6 +6172,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/85",
+            "triangles": 3152,
+            "minGridUnits": 4.358898943540674
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -5824,6 +6245,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "setup-mistake/76",
+            "triangles": 3152,
+            "minGridUnits": 9.136691730397747
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -5892,6 +6318,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/38",
+            "triangles": 3152,
+            "minGridUnits": 4.600599661063686
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -5960,6 +6391,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/50",
+            "triangles": 3152,
+            "minGridUnits": 7.89289255019912
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6030,6 +6466,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/72",
+            "triangles": 3152,
+            "minGridUnits": 4.600599661063686
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6098,6 +6539,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/15",
+            "triangles": 3152,
+            "minGridUnits": 8.889268969480122
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6166,6 +6612,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/30",
+            "triangles": 3152,
+            "minGridUnits": 9.185756245133632
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6234,6 +6685,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/16",
+            "triangles": 3152,
+            "minGridUnits": 9.1314874235282
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6302,6 +6758,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/12",
+            "triangles": 3152,
+            "minGridUnits": 9.015366533185624
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6370,6 +6831,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "stretch-resist/28",
+            "triangles": 3152,
+            "minGridUnits": 9.11956622367491
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6438,6 +6904,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/60",
+            "triangles": 3152,
+            "minGridUnits": 9.125649345201895
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6506,6 +6977,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/76",
+            "triangles": 3152,
+            "minGridUnits": 9.254109291215784
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6574,6 +7050,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "deepen-setup/66.5%",
+            "triangles": 3152,
+            "minGridUnits": 3.297304167775093
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6642,6 +7123,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/79",
+            "triangles": 3152,
+            "minGridUnits": 9.180481292616582
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6710,6 +7196,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/60",
+            "triangles": 3152,
+            "minGridUnits": 8.988576274102195
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6778,6 +7269,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/52",
+            "triangles": 3152,
+            "minGridUnits": 9.156564593734688
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6846,6 +7342,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/95",
+            "triangles": 3152,
+            "minGridUnits": 9.14205140008489
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6914,6 +7415,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/48.5%",
+            "triangles": 3152,
+            "minGridUnits": 9.098508511995641
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -6982,6 +7488,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/40",
+            "triangles": 3152,
+            "minGridUnits": 3.9727146913218174
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7050,6 +7561,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/27",
+            "triangles": 3152,
+            "minGridUnits": 9.12756527153501
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7118,6 +7634,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/79",
+            "triangles": 3152,
+            "minGridUnits": 9.274350205611203
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7186,6 +7707,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/50",
+            "triangles": 3152,
+            "minGridUnits": 9.178600456079439
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7254,6 +7780,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/27",
+            "triangles": 3152,
+            "minGridUnits": 9.4284217884394
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7322,6 +7853,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/85",
+            "triangles": 3152,
+            "minGridUnits": 9.179805359161822
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7390,6 +7926,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "stretch-resist/89",
+            "triangles": 3152,
+            "minGridUnits": 9.105840023774773
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7458,6 +7999,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 501,
+          "fingerMinimum": {
+            "at": "setup-mistake/5",
+            "triangles": 3152,
+            "minGridUnits": 9.360466175792908
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7526,6 +8072,11 @@
           "paths": 5,
           "frames": 1012,
           "scannedFrames": 809,
+          "fingerMinimum": {
+            "at": "setup-mistake/37.5%",
+            "triangles": 3152,
+            "minGridUnits": 4.177328650859397
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7594,6 +8145,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/6",
+            "triangles": 3152,
+            "minGridUnits": 9.051301113580509
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7662,6 +8218,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/46.5%",
+            "triangles": 3152,
+            "minGridUnits": 9.081582357802354
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7730,6 +8291,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/26",
+            "triangles": 3152,
+            "minGridUnits": 9.133308427653457
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7798,6 +8364,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/10",
+            "triangles": 3152,
+            "minGridUnits": 9.256230889513468
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7866,6 +8437,11 @@
           "paths": 8,
           "frames": 808,
           "scannedFrames": 803,
+          "fingerMinimum": {
+            "at": "setup-mistake/32",
+            "triangles": 3152,
+            "minGridUnits": 9.155142530761713
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -7934,6 +8510,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "setup-mistake/72",
+            "triangles": 3152,
+            "minGridUnits": 9.172811709789189
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8002,6 +8583,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/97",
+            "triangles": 3152,
+            "minGridUnits": 9.045858955272951
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8070,6 +8656,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/1",
+            "triangles": 3152,
+            "minGridUnits": 9.292782554404502
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8138,6 +8729,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/36",
+            "triangles": 3152,
+            "minGridUnits": 4.69327089970243
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8206,6 +8802,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/83",
+            "triangles": 3152,
+            "minGridUnits": 8.962914046661794
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8274,6 +8875,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/6",
+            "triangles": 3152,
+            "minGridUnits": 9.223317281169459
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8342,6 +8948,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/52",
+            "triangles": 3152,
+            "minGridUnits": 1.9970654356433852
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8410,6 +9021,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/75",
+            "triangles": 3152,
+            "minGridUnits": 1.7665321434473977
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8484,14 +9100,19 @@
       "skinTriangles": 23798,
       "hashes": {
         "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
-        "skeleton-mobile.bin": "9e750f710063fc26a7b78ba68d5d2927e3269e6b2d4f9b690ce2c2611436fbe8",
+        "skeleton-mobile.bin": "ce6412e0951b7e56bfff405361394f92b6971abdd2c105e266e69cf80c956246",
         "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
-        "muscle-mobile.bin": "e70608b04b593e830e6a4367ab400e35dda3f3f3c1e9e8e1d14696320d694155"
+        "muscle-mobile.bin": "997418d89f9be65c842e775009cd4bd705b7f2070735943976b3f2f484285c65"
       },
       "neutral": {
         "paths": 0,
         "frames": 1,
         "scannedFrames": 1,
+        "fingerMinimum": {
+          "at": "neutral",
+          "triangles": 3226,
+          "minGridUnits": 4.08562206919677
+        },
         "muscleMuscle": {
           "meanTriangles": 0,
           "peakTriangles": 0,
@@ -8561,6 +9182,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/44",
+            "triangles": 3226,
+            "minGridUnits": 1.3838560620054452
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8629,6 +9255,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "deepen-setup/2",
+            "triangles": 3226,
+            "minGridUnits": 3.7968000969757205
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8697,6 +9328,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/93",
+            "triangles": 3226,
+            "minGridUnits": 1.3661873325639868
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8765,6 +9401,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/87",
+            "triangles": 3226,
+            "minGridUnits": 3.106217187777424
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8835,6 +9476,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/71",
+            "triangles": 3226,
+            "minGridUnits": 1.3953337179681462
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8903,6 +9549,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/45",
+            "triangles": 3226,
+            "minGridUnits": 3.536939525914936
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -8971,6 +9622,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/14",
+            "triangles": 3226,
+            "minGridUnits": 3.5074091185062937
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9039,6 +9695,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/21",
+            "triangles": 3226,
+            "minGridUnits": 3.4583316690026877
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9107,6 +9768,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/45",
+            "triangles": 3226,
+            "minGridUnits": 3.485955866989605
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9175,6 +9841,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "resist-deepen/68",
+            "triangles": 3226,
+            "minGridUnits": 3.802832952094854
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9243,6 +9914,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/94",
+            "triangles": 3226,
+            "minGridUnits": 3.571595475470447
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9311,6 +9987,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/4",
+            "triangles": 3226,
+            "minGridUnits": 3.572822712069798
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9379,6 +10060,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "resist-deepen/98",
+            "triangles": 3226,
+            "minGridUnits": 2.17644618618974
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9447,6 +10133,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/7",
+            "triangles": 3226,
+            "minGridUnits": 3.3789918736750253
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9515,6 +10206,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/24",
+            "triangles": 3226,
+            "minGridUnits": 3.334065969675524
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9583,6 +10279,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/54",
+            "triangles": 3226,
+            "minGridUnits": 3.4147093839254934
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9651,6 +10352,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/37",
+            "triangles": 3226,
+            "minGridUnits": 3.5269814714662
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9719,6 +10425,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-stretch/63.5%",
+            "triangles": 3226,
+            "minGridUnits": 3.486069576923468
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9787,6 +10498,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/83",
+            "triangles": 3226,
+            "minGridUnits": 1.7585867782129214
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9855,6 +10571,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/68",
+            "triangles": 3226,
+            "minGridUnits": 3.5978388574871505
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9923,6 +10644,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/20",
+            "triangles": 3226,
+            "minGridUnits": 3.7457034821249446
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -9991,6 +10717,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/2",
+            "triangles": 3226,
+            "minGridUnits": 3.714544050272863
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10059,6 +10790,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/12",
+            "triangles": 3226,
+            "minGridUnits": 3.502938151982231
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10127,6 +10863,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/38",
+            "triangles": 3226,
+            "minGridUnits": 3.3303598566667967
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10195,6 +10936,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "setup-mistake/57",
+            "triangles": 3226,
+            "minGridUnits": 3.387438502923694
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10263,6 +11009,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 501,
+          "fingerMinimum": {
+            "at": "stretch-resist/12",
+            "triangles": 3226,
+            "minGridUnits": 3.3258742502178795
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10331,6 +11082,11 @@
           "paths": 5,
           "frames": 1012,
           "scannedFrames": 809,
+          "fingerMinimum": {
+            "at": "setup-mistake/70",
+            "triangles": 3226,
+            "minGridUnits": 1.4142135623730951
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10399,6 +11155,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/51",
+            "triangles": 3226,
+            "minGridUnits": 3.4952241188622657
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10467,6 +11228,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "deepen-setup/68.5%",
+            "triangles": 3226,
+            "minGridUnits": 3.542715874877373
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10535,6 +11301,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/51",
+            "triangles": 3226,
+            "minGridUnits": 3.8051875190054067
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10603,6 +11374,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/51",
+            "triangles": 3226,
+            "minGridUnits": 3.658833692973277
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10671,6 +11447,11 @@
           "paths": 8,
           "frames": 808,
           "scannedFrames": 803,
+          "fingerMinimum": {
+            "at": "setup-mistake/85",
+            "triangles": 3226,
+            "minGridUnits": 3.787633421955613
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10739,6 +11520,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "setup-mistake/98",
+            "triangles": 3226,
+            "minGridUnits": 3.481553119113957
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10807,6 +11593,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/83",
+            "triangles": 3226,
+            "minGridUnits": 3.364023642126935
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10875,6 +11666,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/89",
+            "triangles": 3226,
+            "minGridUnits": 3.5205160091499743
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -10943,6 +11739,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/29",
+            "triangles": 3226,
+            "minGridUnits": 1.8648786180350168
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -11011,6 +11812,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/38",
+            "triangles": 3226,
+            "minGridUnits": 3.163150572678978
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -11079,6 +11885,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/44",
+            "triangles": 3226,
+            "minGridUnits": 3.641095406272096
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -11147,6 +11958,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/26",
+            "triangles": 3226,
+            "minGridUnits": 1.6922282244532987
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -11215,6 +12031,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/68",
+            "triangles": 3226,
+            "minGridUnits": 1.156377664228076
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -11289,14 +12110,19 @@
       "skinTriangles": 23798,
       "hashes": {
         "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
-        "skeleton-mobile.bin": "9e750f710063fc26a7b78ba68d5d2927e3269e6b2d4f9b690ce2c2611436fbe8",
+        "skeleton-mobile.bin": "ce6412e0951b7e56bfff405361394f92b6971abdd2c105e266e69cf80c956246",
         "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
-        "muscle-mobile.bin": "e70608b04b593e830e6a4367ab400e35dda3f3f3c1e9e8e1d14696320d694155"
+        "muscle-mobile.bin": "997418d89f9be65c842e775009cd4bd705b7f2070735943976b3f2f484285c65"
       },
       "neutral": {
         "paths": 0,
         "frames": 1,
         "scannedFrames": 1,
+        "fingerMinimum": {
+          "at": "neutral",
+          "triangles": 3226,
+          "minGridUnits": 4.08562206919677
+        },
         "muscleMuscle": {
           "meanTriangles": 0,
           "peakTriangles": 0,
@@ -11366,6 +12192,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "playback/2714",
+            "triangles": 3226,
+            "minGridUnits": 1.3391693001735903
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -11435,6 +12266,11 @@
           "paths": 7,
           "frames": 784,
           "scannedFrames": 780,
+          "fingerMinimum": {
+            "at": "deepen-setup/2",
+            "triangles": 3226,
+            "minGridUnits": 3.7968000969757205
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -11504,6 +12340,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/93",
+            "triangles": 3226,
+            "minGridUnits": 1.3661873325639868
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -11573,6 +12414,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "deepen-setup/87",
+            "triangles": 3226,
+            "minGridUnits": 3.106217187777424
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -11644,6 +12490,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/71",
+            "triangles": 3226,
+            "minGridUnits": 1.3953337179681462
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -11713,6 +12564,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/45",
+            "triangles": 3226,
+            "minGridUnits": 3.536939525914936
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -11782,6 +12638,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "playback/3041",
+            "triangles": 3226,
+            "minGridUnits": 3.4792729086672303
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -11851,6 +12712,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "deepen-setup/21",
+            "triangles": 3226,
+            "minGridUnits": 3.4583316690026877
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -11920,6 +12786,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/45",
+            "triangles": 3226,
+            "minGridUnits": 3.485955866989605
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -11989,6 +12860,11 @@
           "paths": 7,
           "frames": 784,
           "scannedFrames": 780,
+          "fingerMinimum": {
+            "at": "resist-deepen/68",
+            "triangles": 3226,
+            "minGridUnits": 3.802832952094854
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12058,6 +12934,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/94",
+            "triangles": 3226,
+            "minGridUnits": 3.571595475470447
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12127,6 +13008,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "playback/3010",
+            "triangles": 3226,
+            "minGridUnits": 3.5388415181251904
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12196,6 +13082,11 @@
           "paths": 5,
           "frames": 1082,
           "scannedFrames": 879,
+          "fingerMinimum": {
+            "at": "resist-deepen/98",
+            "triangles": 3226,
+            "minGridUnits": 2.17644618618974
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12265,6 +13156,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "resist-deepen/7",
+            "triangles": 3226,
+            "minGridUnits": 3.3789918736750253
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12334,6 +13230,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/24",
+            "triangles": 3226,
+            "minGridUnits": 3.334065969675524
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12403,6 +13304,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "deepen-setup/54",
+            "triangles": 3226,
+            "minGridUnits": 3.4147093839254934
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12472,6 +13378,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "resist-deepen/37",
+            "triangles": 3226,
+            "minGridUnits": 3.5269814714662
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12541,6 +13452,11 @@
           "paths": 5,
           "frames": 1082,
           "scannedFrames": 879,
+          "fingerMinimum": {
+            "at": "setup-stretch/63.5%",
+            "triangles": 3226,
+            "minGridUnits": 3.486069576923468
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12610,6 +13526,11 @@
           "paths": 5,
           "frames": 1082,
           "scannedFrames": 879,
+          "fingerMinimum": {
+            "at": "setup-mistake/83",
+            "triangles": 3226,
+            "minGridUnits": 1.7585867782129214
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12679,6 +13600,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/68",
+            "triangles": 3226,
+            "minGridUnits": 3.5978388574871505
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12748,6 +13674,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/20",
+            "triangles": 3226,
+            "minGridUnits": 3.7457034821249446
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12817,6 +13748,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/2",
+            "triangles": 3226,
+            "minGridUnits": 3.714544050272863
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12886,6 +13822,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "resist-deepen/12",
+            "triangles": 3226,
+            "minGridUnits": 3.502938151982231
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -12955,6 +13896,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "resist-deepen/38",
+            "triangles": 3226,
+            "minGridUnits": 3.3303598566667967
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13024,6 +13970,11 @@
           "paths": 7,
           "frames": 784,
           "scannedFrames": 780,
+          "fingerMinimum": {
+            "at": "setup-mistake/57",
+            "triangles": 3226,
+            "minGridUnits": 3.387438502923694
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13093,6 +14044,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 578,
+          "fingerMinimum": {
+            "at": "stretch-resist/12",
+            "triangles": 3226,
+            "minGridUnits": 3.3258742502178795
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13162,6 +14118,11 @@
           "paths": 5,
           "frames": 1089,
           "scannedFrames": 886,
+          "fingerMinimum": {
+            "at": "setup-mistake/70",
+            "triangles": 3226,
+            "minGridUnits": 1.4142135623730951
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13231,6 +14192,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/51",
+            "triangles": 3226,
+            "minGridUnits": 3.4952241188622657
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13300,6 +14266,11 @@
           "paths": 5,
           "frames": 1082,
           "scannedFrames": 879,
+          "fingerMinimum": {
+            "at": "deepen-setup/68.5%",
+            "triangles": 3226,
+            "minGridUnits": 3.542715874877373
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13369,6 +14340,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-stretch/51",
+            "triangles": 3226,
+            "minGridUnits": 3.8051875190054067
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13438,6 +14414,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/51",
+            "triangles": 3226,
+            "minGridUnits": 3.658833692973277
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13507,6 +14488,11 @@
           "paths": 8,
           "frames": 990,
           "scannedFrames": 985,
+          "fingerMinimum": {
+            "at": "setup-mistake/85",
+            "triangles": 3226,
+            "minGridUnits": 3.787633421955613
+          },
           "returnSamplesWithHolds": 182,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13576,6 +14562,11 @@
           "paths": 7,
           "frames": 784,
           "scannedFrames": 780,
+          "fingerMinimum": {
+            "at": "setup-mistake/98",
+            "triangles": 3226,
+            "minGridUnits": 3.481553119113957
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13645,6 +14636,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "deepen-setup/83",
+            "triangles": 3226,
+            "minGridUnits": 3.364023642126935
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13714,6 +14710,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "resist-deepen/89",
+            "triangles": 3226,
+            "minGridUnits": 3.5205160091499743
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13783,6 +14784,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "deepen-setup/29",
+            "triangles": 3226,
+            "minGridUnits": 1.8648786180350168
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13852,6 +14858,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "resist-deepen/38",
+            "triangles": 3226,
+            "minGridUnits": 3.163150572678978
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13921,6 +14932,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "playback/3032",
+            "triangles": 3226,
+            "minGridUnits": 3.6184324130730574
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -13990,6 +15006,11 @@
           "paths": 5,
           "frames": 582,
           "scannedFrames": 478,
+          "fingerMinimum": {
+            "at": "setup-mistake/26",
+            "triangles": 3226,
+            "minGridUnits": 1.6922282244532987
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -14059,6 +15080,11 @@
           "paths": 5,
           "frames": 1082,
           "scannedFrames": 879,
+          "fingerMinimum": {
+            "at": "setup-mistake/68",
+            "triangles": 3226,
+            "minGridUnits": 1.156377664228076
+          },
           "returnSamplesWithHolds": 77,
           "muscleMuscle": {
             "meanTriangles": 0,
@@ -14134,14 +15160,19 @@
       "skinTriangles": 23798,
       "hashes": {
         "human.glb": "3400900b3011b5f645cea2bc3fed0be5b373da24124a4e3c66829c45cb7d8438",
-        "skeleton-mobile.bin": "9e750f710063fc26a7b78ba68d5d2927e3269e6b2d4f9b690ce2c2611436fbe8",
+        "skeleton-mobile.bin": "ce6412e0951b7e56bfff405361394f92b6971abdd2c105e266e69cf80c956246",
         "cage.bin": "640012b48858303b3b457edfb372e12b1fdbaaf0174b65f067a5d5ad46aa19b7",
-        "muscle-mobile.bin": "e70608b04b593e830e6a4367ab400e35dda3f3f3c1e9e8e1d14696320d694155"
+        "muscle-mobile.bin": "997418d89f9be65c842e775009cd4bd705b7f2070735943976b3f2f484285c65"
       },
       "neutral": {
         "paths": 0,
         "frames": 1,
         "scannedFrames": 1,
+        "fingerMinimum": {
+          "at": "neutral",
+          "triangles": 3226,
+          "minGridUnits": 4.08562206919677
+        },
         "muscleMuscle": {
           "meanTriangles": 0,
           "peakTriangles": 0,
@@ -14211,6 +15242,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/44",
+            "triangles": 3226,
+            "minGridUnits": 1.3838560620054452
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14279,6 +15315,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "deepen-setup/2",
+            "triangles": 3226,
+            "minGridUnits": 3.7968000969757205
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14347,6 +15388,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/93",
+            "triangles": 3226,
+            "minGridUnits": 1.3661873325639868
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14415,6 +15461,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/87",
+            "triangles": 3226,
+            "minGridUnits": 3.106217187777424
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14485,6 +15536,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/71",
+            "triangles": 3226,
+            "minGridUnits": 1.3953337179681462
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14553,6 +15609,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/45",
+            "triangles": 3226,
+            "minGridUnits": 3.536939525914936
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14621,6 +15682,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/14",
+            "triangles": 3226,
+            "minGridUnits": 3.5074091185062937
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14689,6 +15755,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/21",
+            "triangles": 3226,
+            "minGridUnits": 3.4583316690026877
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14757,6 +15828,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/45",
+            "triangles": 3226,
+            "minGridUnits": 3.485955866989605
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14825,6 +15901,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "resist-deepen/68",
+            "triangles": 3226,
+            "minGridUnits": 3.802832952094854
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14893,6 +15974,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/94",
+            "triangles": 3226,
+            "minGridUnits": 3.571595475470447
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -14961,6 +16047,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/4",
+            "triangles": 3226,
+            "minGridUnits": 3.572822712069798
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15029,6 +16120,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "resist-deepen/98",
+            "triangles": 3226,
+            "minGridUnits": 2.17644618618974
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15097,6 +16193,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/7",
+            "triangles": 3226,
+            "minGridUnits": 3.3789918736750253
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15165,6 +16266,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/24",
+            "triangles": 3226,
+            "minGridUnits": 3.334065969675524
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15233,6 +16339,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/54",
+            "triangles": 3226,
+            "minGridUnits": 3.4147093839254934
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15301,6 +16412,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/37",
+            "triangles": 3226,
+            "minGridUnits": 3.5269814714662
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15369,6 +16485,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-stretch/63.5%",
+            "triangles": 3226,
+            "minGridUnits": 3.486069576923468
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15437,6 +16558,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/83",
+            "triangles": 3226,
+            "minGridUnits": 1.7585867782129214
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15505,6 +16631,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/68",
+            "triangles": 3226,
+            "minGridUnits": 3.5978388574871505
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15573,6 +16704,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/20",
+            "triangles": 3226,
+            "minGridUnits": 3.7457034821249446
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15641,6 +16777,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/2",
+            "triangles": 3226,
+            "minGridUnits": 3.714544050272863
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15709,6 +16850,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/12",
+            "triangles": 3226,
+            "minGridUnits": 3.502938151982231
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15777,6 +16923,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/38",
+            "triangles": 3226,
+            "minGridUnits": 3.3303598566667967
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15845,6 +16996,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "setup-mistake/57",
+            "triangles": 3226,
+            "minGridUnits": 3.387438502923694
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15913,6 +17069,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 501,
+          "fingerMinimum": {
+            "at": "stretch-resist/12",
+            "triangles": 3226,
+            "minGridUnits": 3.3258742502178795
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -15981,6 +17142,11 @@
           "paths": 5,
           "frames": 1012,
           "scannedFrames": 809,
+          "fingerMinimum": {
+            "at": "setup-mistake/70",
+            "triangles": 3226,
+            "minGridUnits": 1.4142135623730951
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16049,6 +17215,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/51",
+            "triangles": 3226,
+            "minGridUnits": 3.4952241188622657
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16117,6 +17288,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "deepen-setup/68.5%",
+            "triangles": 3226,
+            "minGridUnits": 3.542715874877373
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16185,6 +17361,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-stretch/51",
+            "triangles": 3226,
+            "minGridUnits": 3.8051875190054067
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16253,6 +17434,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/51",
+            "triangles": 3226,
+            "minGridUnits": 3.658833692973277
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16321,6 +17507,11 @@
           "paths": 8,
           "frames": 808,
           "scannedFrames": 803,
+          "fingerMinimum": {
+            "at": "setup-mistake/85",
+            "triangles": 3226,
+            "minGridUnits": 3.787633421955613
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16389,6 +17580,11 @@
           "paths": 7,
           "frames": 707,
           "scannedFrames": 703,
+          "fingerMinimum": {
+            "at": "setup-mistake/98",
+            "triangles": 3226,
+            "minGridUnits": 3.481553119113957
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16457,6 +17653,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/83",
+            "triangles": 3226,
+            "minGridUnits": 3.364023642126935
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16525,6 +17726,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/89",
+            "triangles": 3226,
+            "minGridUnits": 3.5205160091499743
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16593,6 +17799,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "deepen-setup/29",
+            "triangles": 3226,
+            "minGridUnits": 1.8648786180350168
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16661,6 +17872,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "resist-deepen/38",
+            "triangles": 3226,
+            "minGridUnits": 3.163150572678978
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16729,6 +17945,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/44",
+            "triangles": 3226,
+            "minGridUnits": 3.641095406272096
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16797,6 +18018,11 @@
           "paths": 5,
           "frames": 505,
           "scannedFrames": 401,
+          "fingerMinimum": {
+            "at": "setup-mistake/26",
+            "triangles": 3226,
+            "minGridUnits": 1.6922282244532987
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,
@@ -16865,6 +18091,11 @@
           "paths": 5,
           "frames": 1005,
           "scannedFrames": 802,
+          "fingerMinimum": {
+            "at": "setup-mistake/68",
+            "triangles": 3226,
+            "minGridUnits": 1.156377664228076
+          },
           "muscleMuscle": {
             "meanTriangles": 0,
             "peakTriangles": 0,

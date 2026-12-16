@@ -11,7 +11,8 @@ const fine = require(path.join(base, '加密复测.json'));
 const replay = require(path.join(base, '整轮播放.json'));
 const atlas = require(path.join(base, '图谱与体表.json'));
 const projections = require(path.join(base, '肩带投影.json'));
-const windows = require(path.join(base, '腋后投影.json')).results;
+const projection = require(path.join(base, '腋后投影.json'));
+const windows = projection.results;
 const reference = require(path.join(base, '旧版关节轮廓.json'));
 const current = require(path.join(base, '关节轮廓.json'));
 const referenceArms = require(path.join(base, '旧版双臂截面.json'));
@@ -208,6 +209,19 @@ const rows = stretches.map(({ order: id, slug, chinese, english, regionName }, i
   assert.equal(a.poses, b.poses);
   assert.equal(b.poses, 202 * b.pathCount);
   assert.equal(c.frames, 603 * b.pathCount);
+  let anteriorFold;
+  if (slug === 'pectoralis-major-2') {
+    for (const [grid, poses] of [[projection, b.poses], [fine.projection, c.frames]]) {
+      assert.equal(grid.anteriorFold.length, 1);
+      const [test] = grid.anteriorFold;
+      assert.deepEqual([test.slug, test.poses, test.failed, test.maxLeak], [slug, poses, 0, 0]);
+      assert.equal(test.poses, b.pathCount * (grid.steps + 1) * grid.breaths.length);
+      assert.ok(test.occluded >= poses * b.bundles && test.samples - test.occluded >= poses * b.bundles);
+      assert.ok(test.min >= test.minSection && test.minSection >= 0.5);
+      assert.ok(test.minPeak >= grid.minimum && grid.minimum >= 0.7);
+      if (grid === fine.projection) anteriorFold = { samples: test.samples, min: test.min };
+    }
+  }
   const cycle = replay.cycles[id];
   const armReturn = returnArms.results[index],
     contourReturn = returnContours.results[index];
@@ -295,6 +309,7 @@ const rows = stretches.map(({ order: id, slug, chinese, english, regionName }, i
       measurements(current, currentArms, id, slug, b.pathCount),
     ],
     fine: {
+      anteriorFold,
       playback: cycle.frames,
       returning: cycle.returnFrames,
       previousReturnWidth,

@@ -11,7 +11,7 @@ interface CageExports {
 // Bindings and their cell table must be from the same release. Version
 // asset requests separately from the application bundle on static hosts.
 export async function loadTissueData(url: string, signal?: AbortSignal): Promise<ArrayBuffer> {
-  const response = await fetch(url + '?atlas=6', { signal });
+  const response = await fetch(url + '?atlas=7', { signal });
   if (!response.ok) throw new Error('Anatomy HTTP ' + response.status);
   if (response.body && typeof DecompressionStream !== 'undefined') {
     return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();

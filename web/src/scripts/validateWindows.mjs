@@ -38,7 +38,7 @@ rig.setTargetMuscles(seated.fascicles); // Deep-link selection can precede GLB l
 rig.applyPose(seated.poses.setup);
 assert(rig.attachSurface(surface));
 const mesh = rig.root.getObjectByName('HumanSurface');
-const { position, muscleWindow } = mesh.geometry.attributes;
+const { position, normal, muscleWindow } = mesh.geometry.attributes;
 const regions = vertexRegions(mesh);
 const upperLimbs = [...regions].filter(([name]) => /^(shoulder|elbow|wrist)/.test(name)).flatMap(([, vertices]) => vertices);
 const owners = [];
@@ -65,8 +65,24 @@ for (const spec of ALL_STRETCH_3D_LIST) {
       if (mask[i] >= 128) core++;
     }
     assert(core >= 5, bundle.id + ': insufficient target coverage ' + core);
+    if (spec.slug === 'pectoralis-major-2') {
+      // In a corner stretch the outer arm rotates into the rear preset.
+      // Check the bind-space fold for each head, before unioning the masks.
+      const arm = 'shoulder' + (left ? 'L' : 'R');
+      const fold = regions.get(arm).filter(i => Math.abs(position.getX(i)) > .12 && normal.getZ(i) < -.83);
+      assert(fold.some(i => mask[i] >= 128), bundle.id + ': missing wrap onto the upper arm');
+      for (let i = 0; i < mask.length; i++) {
+        if (mask[i] && normal.getZ(i) < -.83) {
+          assert(owners[i] === arm && Math.abs(position.getX(i)) > .12, bundle.id + ': posterior leak');
+        }
+      }
+    }
   }
   rig.setTargetMuscles(spec.fascicles);
+  if (spec.slug === 'pectoralis-major-2') {
+    const back = regions.get('thoracic').filter(i => Math.abs(position.getX(i)) < .115 && position.getZ(i) < -.035);
+    assert(back.length && back.every(i => !muscleWindow.array[i]), spec.slug + ': chest visible through back');
+  }
   if (spec.slug.startsWith('latissimus-dorsi-') || spec.slug === 'teres-major') {
     // The posterior tendon can wrap around the proximal humerus. The
     // anterior chest must still occlude the belly in the opposite view.

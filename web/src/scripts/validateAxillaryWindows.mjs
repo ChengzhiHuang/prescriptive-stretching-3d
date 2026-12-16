@@ -105,12 +105,14 @@ const axilla = ['latissimus-dorsi-standing', 'latissimus-dorsi-seated', 'teres-m
 // crossing in front of the torso in other views should still occlude it.
 const other = ['supraspinatus-1', 'supraspinatus-2', 'gluteus-maximus'];
 const levator = ['levator-scapulae-1', 'levator-scapulae-2'];
+const corner = 'pectoralis-major-2';
 const results = [],
   shoulderAndHip = [],
-  neck = [];
+  neck = [],
+  anteriorFold = [];
 const maxThroughArm = 0.05;
 const views = [...axilla, ...other, ...levator].map((slug) => [slug, 0]);
-views.push([levator[1], 2]);
+views.push([levator[1], 2], [corner, 0]);
 for (const [slug, preset] of views) {
   const sideView = preset === 2;
   const spec = exercises.find((s) => s.slug === slug);
@@ -127,7 +129,11 @@ for (const [slug, preset] of views) {
   const bundles = muscles.group.children.filter((m) => m.geometry.ringCount);
   assert.equal(bundles.length, spec.fascicles.length);
   const row = { slug, preset: spec.cameras[preset].id, poses: 0, samples: 0, min: 1, failed: 0 };
-  if (levator.includes(slug)) {
+  if (slug === corner) {
+    assert.equal(bundles.length, 4);
+    Object.assign(row, { occluded: 0, maxLeak: 0, minSection: 0.5, minPeak: 1 });
+    anteriorFold.push(row);
+  } else if (levator.includes(slug)) {
     row.occluded = 0;
     row.maxLeak = 0;
     neck.push(row);
@@ -150,7 +156,13 @@ for (const [slug, preset] of views) {
             attributes: { position: p },
           } = m.geometry;
           view.multiplyMatrices(camera.matrixWorldInverse, m.matrixWorld);
+          const tendon = spec.fascicles[bi].tendonRatio ?? .2;
+          let peak = 0;
           for (let k = 0; k < ringCount; k++) {
+            const fraction = k / (ringCount - 1);
+            // In the rear corner view we expect opposite outcomes at the
+            // two ends. Follow each head's own tendon length, not ring IDs.
+            if (slug === corner && fraction > tendon && fraction < 1 - tendon) continue;
             point.fromBufferAttribute(p, k * ringStride);
             opposite.fromBufferAttribute(p, k * ringStride + (ringStride - 1) / 2);
             project(point.lerp(opposite, 0.5));
@@ -159,7 +171,7 @@ for (const [slug, preset] of views) {
             // The rear view must retain every exposed section, including
             // the tips. A foreground hand has to remain opaque. The side
             // view independently checks the deltoid over the scapular tip.
-            if (sideView || (levator.includes(slug) && hit.y < 1)) {
+            if (sideView || (levator.includes(slug) && hit.y < 1) || (slug === corner && fraction <= tendon)) {
               if (sideView && !(hit.x < -0.145 && hit.depth > 0.1)) continue;
               row.samples++;
               row.occluded++;
@@ -172,7 +184,17 @@ for (const [slug, preset] of views) {
               row.min = value;
               row.worst = { breath, from, to, step, bundle: spec.fascicles[bi].id, fraction: k / (ringCount - 1) };
             }
-            if (value < minimum) row.failed++;
+            if (slug === corner) {
+              const sign = spec.fascicles[bi].insertion.endsWith('L') ? 1 : -1;
+              // A continuous wrap must stay on this arm, with at least
+              // one strong section on every tendon at every pose.
+              if (value < row.minSection || sign * hit.x <= .12) row.failed++;
+              peak = Math.max(peak, value);
+            } else if (value < minimum) row.failed++;
+          }
+          if (slug === corner) {
+            row.minPeak = Math.min(row.minPeak, peak);
+            if (peak < minimum) row.failed++;
           }
         }
       }
@@ -182,6 +204,7 @@ for (const [slug, preset] of views) {
     delete row.min;
   } else {
     assert(row.samples > (row.occluded || 0));
+    if (slug === corner) assert(row.occluded >= row.poses * bundles.length);
     if (slug === levator[1])
       assert(row.occluded > 0 && row.occluded < 0.02 * row.samples, 'Hand occlusion changed');
   }
@@ -193,9 +216,9 @@ const dir = process.env.VALIDATION_REPORT_DIR;
 if (dir)
   await writeFile(
     dir + '/axillary-windows.json',
-    JSON.stringify({ steps, breaths, minimum, maxThroughArm, results, shoulderAndHip, neck }, null, 2) + '\n'
+    JSON.stringify({ steps, breaths, minimum, maxThroughArm, results, shoulderAndHip, neck, anteriorFold }, null, 2) + '\n'
   );
 assert(
-  [...results, ...shoulderAndHip, ...neck].every((r) => !r.failed),
+  [...results, ...shoulderAndHip, ...neck, ...anteriorFold].every((r) => !r.failed),
   'Interrupted target window or projection onto foreground tissue'
 );

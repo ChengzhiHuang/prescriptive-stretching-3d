@@ -1,9 +1,10 @@
 // Offline, one BVH per labelled anatomical structure. Topology is constant.
-// Refit every frame. No anatomical pair exclusions (even at tendon insertions).
+// Refit every changed part. No anatomical pair exclusions (even at tendon insertions).
 #include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
+#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <numeric>
@@ -12,88 +13,9 @@
 #include <vector>
 using namespace std;
 
-struct Point {
-    double x, y, z;
-    double operator[](int i) const { return i==0 ? x : i==1 ? y : z; }
-    Point operator-(Point b) const { return {x-b.x, y-b.y, z-b.z}; }
-    Point operator+(Point b) const { return {x+b.x, y+b.y, z+b.z}; }
-    double dot(Point b) const { return x*b.x+y*b.y+z*b.z; }
-    Point cross(Point b) const { return {y*b.z-z*b.y, z*b.x-x*b.z, x*b.y-y*b.x}; }
-};
-// Input coordinates are float32. A box selects original endpoint values,
-// so it needs no additional rounding. Plane and segment tests stay double.
-struct Vertex {
-    float x,y,z;
-    operator Point() const { return {x,y,z}; }
-};
-static_assert(sizeof(Vertex)==3*sizeof(float));
-struct Box {
-    alignas(16) Vertex lo, hi;
-    void include(Vertex p) {
-        lo={min(lo.x,p.x),min(lo.y,p.y),min(lo.z,p.z)};
-        hi={max(hi.x,p.x),max(hi.y,p.y),max(hi.z,p.z)};
-    }
-    bool touches(const Box& b) const {
-        // Evaluate all axes together to permit vector comparisons.
-        return (lo.x<=b.hi.x) & (hi.x>=b.lo.x) & (lo.y<=b.hi.y) & (hi.y>=b.lo.y) &
-               (lo.z<=b.hi.z) & (hi.z>=b.lo.z);
-    }
-};
-struct Face { uint32_t a,b,c; };
-struct Triangle {
-    Point v[3];
-    Point n() const { return (v[1]-v[0]).cross(v[2]-v[0]); }
-};
-struct Slice {
-    double lo, hi;
-    // Strict straddling: tangency and shared coplanar patches have no
-    // transverse intersection. A single vertex on the plane is allowed.
-    double d[3];
-    bool straddles(const Triangle& t, Point normal, Point anchor) {
-        for (int i=0;i<3;i++) d[i]=normal.dot(t.v[i]-anchor);
-        return min(d[0],min(d[1],d[2]))<0 && max(d[0],max(d[1],d[2]))>0;
-    }
-    void cut(const Triangle& t, Point anchor, Point axis) {
-        lo=INFINITY;
-        hi=-INFINITY;
-        for (int i=0; i<3; i++) {
-            int j=(i+1)%3;
-            if ((d[i]<0)==(d[j]<0)) continue;
-            double v=axis.dot(t.v[i]-anchor)+axis.dot(t.v[j]-t.v[i])*(d[i]/(d[i]-d[j]));
-            lo=min(lo,v);
-            hi=max(hi,v);
-        }
-    }
-};
-// Clip both triangles to the line where their planes meet. The length of
-// the common interval is a contour length in metres, NOT penetration depth.
-double crossing(const Triangle& a, const Triangle& b) {
-    Slice ab,ba;
-    const Point v=b.n();
-    if (!ab.straddles(a,v,b.v[0])) return 0;
-    const Point u=a.n();
-    if (!ba.straddles(b,u,a.v[0])) return 0;
-    const Point axis=u.cross(v);
-    ab.cut(a,b.v[0],axis);
-    ba.cut(b,a.v[0],axis);
-    double shift=axis.dot(a.v[0]-b.v[0]);
-    double w=min(ab.hi,ba.hi+shift)-max(ab.lo,ba.lo+shift);
-    double scale=axis.dot(axis);
-    return w>0 && scale>0 ? w/sqrt(scale) : 0;
-}
-// Re-anchor the two intervals at a shared vertex. With unrelated
-// origins, two intervals meeting only at their endpoint may acquire a
-// tiny spurious overlap from the shift/cancellation in crossing().
-double alignedCrossing(Triangle a, Triangle b) {
-    for (int i=0;i<3;++i) for (int j=0;j<3;++j) {
-        Point d=a.v[i]-b.v[j];
-        if (d.x!=0 || d.y!=0 || d.z!=0) continue;
-        swap(a.v[i],a.v[0]);
-        swap(b.v[j],b.v[0]);
-        return crossing(a,b);
-    }
-    return crossing(a,b);
-}
+#include "intersectionPredicates.h"
+using namespace stretch;
+
 struct Node {
     Box box;
     int left=-1,right=-1,first=0,count=0;
@@ -137,8 +59,9 @@ struct Geometry {
         nodes[id].right=r;
         return id;
     }
-    void updateFaces() {
-        for (size_t i=0;i<faces.size();i++) {
+    void updateFaces() { updateFaces(0,faces.size()); }
+    void updateFaces(size_t first,size_t end) {
+        for (size_t i=first;i<end;i++) {
             const Face& f=faces[i];
             Box b{points[f.a],points[f.a]};
             b.include(points[f.b]);
@@ -155,9 +78,10 @@ struct Geometry {
         vector<int>().swap(order);
         updateFaces();
     }
-    void refit() {
-        for (auto it=nodes.rbegin();it!=nodes.rend();++it) {
-            Node& n=*it;
+    void refit() { refit(0,nodes.size()); }
+    void refit(size_t first,size_t end) {
+        while (end>first) {
+            Node& n=nodes[--end];
             if (n.left<0) {
                 n.box=bounds[n.first];
                 for(int i=1;i<n.count;i++){
@@ -277,7 +201,9 @@ void selfTest() {
         if (self.pairs) throw runtime_error("Shared point mistaken for internal fold");
     }
 }
-int main(int argc,char** argv) {
+int main(int argc,char** argv) try {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
     selfTest();
     if (argc==2 && string(argv[1])=="--self-test") return 0;
     const bool atlas=argc==3 && string(argv[2])=="--atlas";
@@ -306,6 +232,17 @@ int main(int argc,char** argv) {
     if(offsets.front()!=0 || offsets.back()!=nf || nm>=np || (!nm && !bonePairs) || (stream ? nframes!=0 : !nframes))
         throw runtime_error("Bad parts or missing frames");
     for (unsigned i=0;i<np;i++) if(offsets[i]>=offsets[i+1]) throw runtime_error("Empty structure");
+    // Use the full index range, not an assumed vertex layout. Non-contiguous
+    // or shared vertices can only cause extra work, never a missed update.
+    struct Span { uint32_t first, end; };
+    vector<Span> spans(np,{nv,0});
+    for (unsigned i=0;i<np;i++) for (unsigned j=offsets[i];j<offsets[i+1];j++) {
+        const auto f=g.faces[j];
+        spans[i].first=min({spans[i].first,f.a,f.b,f.c});
+        spans[i].end=max({spans[i].end,f.a+1,f.b+1,f.c+1});
+    }
+    vector<Vertex> previous(nv);
+    vector<uint8_t> dirty(np,1), recheck(np);
     g.nodes.reserve(nf);
     for (unsigned s=0;stream || s<nframes;s++) {
         // EOF only at a frame boundary. read() still rejects partial data.
@@ -313,28 +250,53 @@ int main(int argc,char** argv) {
             if (!s) throw runtime_error("Missing streamed frames");
             break;
         }
+        g.points.swap(previous);
         read(g.points);
         for (const auto& p:g.points)
             if(!isfinite(p.x) || !isfinite(p.y) || !isfinite(p.z)) throw runtime_error("Invalid posed vertex");
-        g.updateFaces();
         if (!s) {
+            g.updateFaces();
             for(unsigned i=0;i<np;i++) g.roots.push_back(g.build(offsets[i],offsets[i+1]));
             g.pack();
+            g.refit();
+        } else for (unsigned i=0;i<np;i++) {
+            const auto [first,end]=spans[i];
+            const bool moved=memcmp(g.points.data()+first,previous.data()+first,
+                                    (end-first)*sizeof(Vertex))!=0;
+            dirty[i]=moved || recheck[i];
+            if (!moved) continue;
+            g.updateFaces(offsets[i],offsets[i+1]);
+            g.refit(g.roots[i],i+1<np ? g.roots[i+1] : g.nodes.size());
         }
-        g.refit();
+        // Only a proven empty result can be reused, and only if BOTH inputs
+        // are byte-identical. Recompute positive contacts on every occurrence.
+        fill(recheck.begin(),recheck.end(),0);
+        auto emit=[&](unsigned i,unsigned j,const Contact& c) {
+            if (!c.pairs) return;
+            recheck[i]=recheck[j]=1;
+            cout<<i<<' '<<j<<' '<<c.pairs<<' '<<c.length*1000<<'\n';
+        };
         // In an atlas the last label is the closed skin. Its internal
         // collisions are tested independently by IPC.
         if(atlas) for(unsigned i=0;i+1<np;i++) {
+            if(!dirty[i]) continue;
             Contact c;
             g.visit<true>(g.roots[i],g.roots[i],c);
-            if(c.pairs) cout<<i<<' '<<i<<' '<<c.pairs<<' '<<c.length*1000<<'\n';
+            emit(i,i,c);
         }
         // Unordered pairs of distinct structures, including cartilages.
         for(unsigned i=0;i<(bonePairs?np:nm);i++) for(unsigned j=i+1;j<np;j++) {
+            if(!dirty[i] && !dirty[j]) continue;
             Contact c;
             g.visit(g.roots[i],g.roots[j],c);
-            if(c.pairs) cout<<i<<' '<<j<<' '<<c.pairs<<' '<<c.length*1000<<'\n';
+            emit(i,j,c);
         }
-        cout<<"-\n";
+        // The parent can checkpoint only a completed frame, including when
+        // the survey is interrupted before the next input arrives.
+        cout<<"-\n"<<flush;
     }
+    return 0;
+} catch (const exception& error) {
+    cerr<<"Geometry scan failed: "<<error.what()<<'\n';
+    return 1;
 }

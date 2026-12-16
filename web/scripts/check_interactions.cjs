@@ -117,6 +117,25 @@ async function checkControls(page) {
 async function main() {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN });
   try {
+    if (process.env.PROFILE_SEARCH) {
+      const builds = { previous: process.argv[3], current: process.argv[2] };
+      assert.ok(builds.previous && builds.current, 'Expected current and previous builds');
+      const times = { previous: [], current: [] };
+      let reference;
+      for (const key of '01101001'.repeat(2)) {
+        const name = key === '0' ? 'previous' : 'current';
+        const { page, errors } = await openBuild(browser, builds[name]);
+        const { inputs, matches, medianMs } = await measureSearch(page);
+        assert.equal(inputs, 40);
+        reference ??= matches;
+        assert.deepEqual(matches, reference, 'Different results for common search terms');
+        assert.deepEqual(errors, []);
+        times[name].push(medianMs);
+        await page.close();
+      }
+      console.log(JSON.stringify(times));
+      return;
+    }
     const result = {};
     let baseline;
     if (process.argv[3]) {

@@ -4,17 +4,20 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { Vector3 } from 'three';
 import { AnatomyAtlas } from '../../src/engine/AnatomyAtlas.ts';
 import { HumanRig, sampleTransition } from '../../src/engine/HumanRig.ts';
 import { loadHumanSurface } from '../../src/engine/HumanSurface.ts';
 import { ALL_STRETCH_3D_LIST as exercises } from '../../src/data/stretches/index.ts';
 import { posePaths } from '../../src/scripts/posePaths.mjs';
+import { reserveScan, scanJobs } from './scanBudget.mjs';
 
 const { values } = parseArgs({ options: {
   steps: { type: 'string', default: '10' }, output: { type: 'string', default: process.env.VALIDATION_REPORT_DIR && process.env.VALIDATION_REPORT_DIR + '/rigid.json' }, 'self-test': { type: 'boolean' },
   ids: { type: 'string' }, lod: { type: 'string' }, mode: { type: 'string' },
   'atlas-dir': { type: 'string', default: 'public/anatomy' },
+  jobs: { type: 'string', default: '1' },
   strict: {type: 'boolean'},
 } });
 const steps = Number(values.steps);
@@ -29,6 +32,8 @@ function select(name,choices) {
 }
 const lods=select('lod',['desktop','mobile']);
 const modes=select('mode',['skeleton','muscle']);
+assert.match(values.jobs,/^[1-4]$/);
+const jobs=scanJobs(Math.min(Number(values.jobs),lods.length*modes.length));
 // Reduced scans help tune individual cases. The release scan always includes
 // #37 at 70% of resist-deepen, all 211 paths, both LODs and both modes.
 const complete=ids.length===40 && lods.length===2 && modes.length===2 && steps%10===0;
@@ -505,9 +510,36 @@ async function validate(mobile, mode, surfaceFile) {
   } finally { atlas.dispose(); }
 }
 
-async function main() {
+async function measureLayer(lod,mode) {
   const file=await readFile('src/assets/human.glb');
   const surface=file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength);
+  const originalFetch=globalThis.fetch;
+  try {
+    globalThis.fetch=async url=>{
+      const {pathname}=new URL(url,'https://localhost');
+      assert.ok(pathname.startsWith('/anatomy/'));
+      return new Response(await readFile(join(values['atlas-dir'],pathname.slice('/anatomy/'.length))));
+    };
+    return await validate(lod==='mobile',mode,surface);
+  } finally { globalThis.fetch=originalFetch; }
+}
+
+// Keep each whole animation in one isolate. The rig, decoder, pose order and
+// per-transition statistics stay identical to those of the serial pass.
+function inWorker(lod,mode) {
+  return new Promise((resolve,reject)=>{
+    const worker=new Worker(new URL(import.meta.url),{argv:process.argv.slice(2),workerData:{lod,mode}});
+    let result;
+    worker.once('message',value=>{ result=value; });
+    worker.once('error',reject);
+    worker.once('exit',code=>{
+      if (code || !result) reject(Error('Incomplete rigidity pass '+lod+' '+mode));
+      else resolve(result);
+    });
+  });
+}
+
+async function main() {
   if (!complete) console.log('Diagnostic subset only. Run without filters for release acceptance.');
   const report={steps,limits,complete,pass:true,
     reference:'Same LOD and visible mode at rig.applyPose({}). Poses use path/k with t=k/steps.',
@@ -518,23 +550,28 @@ async function main() {
       components:'For each side and pose, test both biceps heads, all three triceps heads and all three deltoid parts independently. Any absolute volume change of 20% or more fails, regardless of group volume.',
       diagnostics:'combinedLoss identifies simultaneous same-side humerus and upper loss. Record minimum, maximum and largest absolute volume change separately.',
     }};
-  const originalFetch=globalThis.fetch;
+  const release=await reserveScan();
   try {
-    globalThis.fetch=async url=>{
-      const {pathname}=new URL(url,'https://localhost');
-      assert.ok(pathname.startsWith('/anatomy/'));
-      return new Response(await readFile(join(values['atlas-dir'],pathname.slice('/anatomy/'.length))));
-    };
+    const queue=lods.flatMap(lod=>modes.map(mode=>({lod,mode})));
+    const results=new Map();
+    const runs=await Promise.allSettled(Array.from({length:jobs},async()=>{
+      while (queue.length) {
+        const {lod,mode}=queue.shift();
+        try { results.set(lod+mode,await (jobs===1 ? measureLayer : inWorker)(lod,mode)); }
+        catch (error) { queue.length=0; throw error; }
+      }
+    }));
+    for (const run of runs) if (run.status==='rejected') throw run.reason;
     for (const lod of lods) {
       report[lod]={};
       for (const mode of modes) {
-        const result=await validate(lod==='mobile',mode,surface);
+        const result=results.get(lod+mode);
         report[lod][mode]=result;
         if (result.summary.failedBones.length || result.summary.failedMuscles.length ||
             result.summary.failedComponents.length || result.summary.joints?.failures.length) report.pass=false;
       }
     }
-  } finally { globalThis.fetch=originalFetch; }
+  } finally { await release(); }
   if (values.output) await writeFile(values.output,JSON.stringify(report,(_,v)=>
     typeof v==='number'?Number(v.toFixed(8)):v,2)+'\n');
   if (!report.pass) {
@@ -543,5 +580,10 @@ async function main() {
   }
 }
 
-selfTest();
-if (!values['self-test']) await main();
+if (isMainThread) {
+  selfTest();
+  if (!values['self-test']) await main();
+} else {
+  assert.ok(lods.includes(workerData.lod) && modes.includes(workerData.mode));
+  parentPort.postMessage(await measureLayer(workerData.lod,workerData.mode));
+}

@@ -8,7 +8,13 @@ from concurrent.futures import ProcessPoolExecutor
 import json
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import scan_budget
+
+scan_budget.limit_native_threads()
 
 import igl
 import numpy as np
@@ -25,7 +31,7 @@ BOTH_SIDES = [
 ]
 
 
-def build(directory):
+def build(directory, metal=False):
     """Keep the bundle, BVH scanner and posed buffers local to this invocation."""
     bundle = directory / "sample.mjs"
     subprocess.run([
@@ -35,14 +41,28 @@ def build(directory):
     ], check=True, cwd=WEB)
     subprocess.run(["c++", "-O3", "-std=c++17", "scripts/anatomy/intersections.cpp",
                     "-o", directory / "scan"], check=True, cwd=WEB)
+    if metal:
+        subprocess.run(["node", "--input-type=module", "-e",
+                        "import {buildNative} from './scripts/anatomy/metal/build.mjs'; buildNative(process.argv[1]);",
+                        directory], check=True, cwd=WEB)
 
 
-def intersections(directory, path, records, labels):
+def intersections(directory, path, records, labels, endpoints=None):
     """One BVH per named part, testing every unordered pair on every frame."""
     text = subprocess.check_output([directory / "scan", path, "--bones"], text=True)
     frames = text.split("-\n")
-    if frames.pop() or len(frames) != len(records):
+    if frames.pop() or len(frames) != (len(endpoints) if endpoints is not None else len(records)):
         raise ValueError("Incomplete BVH scan")
+    if endpoints is not None:
+        # All contacts are measured in double precision. Recompute each
+        # endpoint independently with the reference scanner before using it.
+        stream = path.with_suffix(".contacts").read_text().split("-\n")
+        if stream.pop() or len(stream) != len(records):
+            raise ValueError("Incomplete Metal scan")
+        for i, frame in zip(endpoints, frames):
+            if sorted(frame.splitlines()) != sorted(stream[i].splitlines()):
+                raise ValueError(f"Bone contact disagreement at {records[i]}")
+        frames = stream
     hits, affected, failed = {}, set(), 0
     for pose, frame in zip(records, frames):
         if not frame:
@@ -96,8 +116,9 @@ def depths(surface, faces, sources):
     return result
 
 
-def measure(directory, lod, steps, faces_only):
-    subprocess.run(["node", directory / "sample.mjs", directory, lod, str(steps)],
+def measure(directory, lod, steps, faces_only, metal=False):
+    module = [directory / "scan.node"] if metal else []
+    subprocess.run(["node", directory / "sample.mjs", directory, lod, str(steps), *module],
                    check=True, cwd=WEB)
     meta = json.loads((directory / f"{lod}.json").read_text())
     records, endpoints = meta["records"], meta["endpoints"]
@@ -112,7 +133,7 @@ def measure(directory, lod, steps, faces_only):
             or not np.isfinite([motion["maxStepMM"], motion["maxTenthMM"]]).all()
             or motion["limitMM"] != 30):
         raise ValueError("Invalid driver-relative motion survey")
-    scan = intersections(directory, path, records, list(selected))
+    scan = intersections(directory, path, records, list(selected), endpoints if metal else None)
     print(f"{lod}: {scan['bones']} bones, {scan['frames']} poses, "
           f"{scan['failedFrames']} with crossing faces", flush=True)
     if faces_only:
@@ -120,8 +141,11 @@ def measure(directory, lod, steps, faces_only):
     start = 4*(5+len(selected)+1)
     indices = np.memmap(path, mode="r", dtype=np.uint32, offset=start,
                         shape=(max(v["end"] for v in selected.values()),))
+    stored = len(endpoints) if metal else len(records)
     positions = np.memmap(path, mode="r", dtype=np.float32, offset=start+indices.nbytes,
-                          shape=(len(records),meta["total"],3))
+                          shape=(stored,meta["total"],3))
+    if path.stat().st_size != start + indices.nbytes + positions.nbytes:
+        raise ValueError("Unexpected bone sample file size")
     faces, offsets, neighbours = {}, {}, {}
     for name in sorted({name for pair in BOTH_SIDES for name in pair}):
         part = selected[name]
@@ -150,7 +174,7 @@ def measure(directory, lod, steps, faces_only):
     directed = {(source, target): [] for target, sources in neighbours.items()
                 for source in sources}
     records = [{key: records[i][key] for key in ("id","phase")} for i in endpoints]
-    for i in endpoints:
+    for i in range(stored) if metal else endpoints:
         frame = positions[i]
         # Use each rendered surface directly, without fitting a neutral proxy.
         mm = frame.astype(np.float64) * 1000
@@ -210,6 +234,8 @@ def main():
     parser.add_argument("--steps", type=int, help="Intervals per path, 0 selects endpoints only")
     parser.add_argument("--faces-only", action="store_true", help="Skip libigl for diagnostics only")
     parser.add_argument("--serial", action="store_true", help="Keep only one LOD on disk at a time")
+    parser.add_argument("--metal", action="store_true",
+                        help="Apple Silicon only. Stream all frames and also verify endpoints with the CPU BVH")
     args = parser.parse_args()
     if args.steps is None:
         args.steps = 20 if args.strict else 0
@@ -219,6 +245,8 @@ def main():
         parser.error("Diagnostics cannot replace the independent endpoint check")
     if args.baseline and args.output and args.baseline.resolve() == args.output.resolve():
         parser.error("Do not overwrite the reference measurements")
+    scan_budget.reserve()
+    args.serial = args.serial or scan_budget.MAX_WORKERS == 1
     report = {
         "mode": "skeleton",
         "method": "Refit the BVH of each visible bone. Test all unordered pairs for transverse "
@@ -239,10 +267,10 @@ def main():
     lods = ("desktop", "mobile")
     with TemporaryDirectory(prefix="bone-contact-") as tmp:
         directory = Path(tmp)
-        build(directory)
+        build(directory, args.metal)
         # Independent LOD workers read only their own memory-mapped samples.
         with ProcessPoolExecutor(max_workers=1 if args.serial else 2) as pool:
-            jobs = ((lod, pool.submit(measure, directory, lod, args.steps, args.faces_only))
+            jobs = ((lod, pool.submit(measure, directory, lod, args.steps, args.faces_only, args.metal))
                     for lod in lods)
             # In serial mode submit the next job only after releasing the previous file.
             if not args.serial:

@@ -127,6 +127,7 @@ const regions = [
   [6, 'setup', 69, 2, 'shoulderR'],
   [7, 'deepen', 100, 0, 'shoulderR'],
   [8, 'stretch', 0, 0, 'shoulderR'],
+  [8, 'mistake', 45, 0, 'shoulderL'],
   [9, 'mistake', 70, 2, 'shoulderR'],
   [9, 'setup', 50, 2, 'shoulderR'],
   [12, 'stretch', 0, 0, 'hipL'],
@@ -231,7 +232,7 @@ async function renderContours(page, selected, stream) {
     const name = (atlasContours ? 'atlas-' : '') + String(id).padStart(2,'0') + '-' + to;
     writeFileSync(path.join(output, name + '.png'), Buffer.from(png, 'base64'));
     console.log('Captured', name);
-    if (!stream || (!only && (id === 6 || id === 7 || (id === 27 && to === 'mistake')))) continue;
+    if (!stream) continue;
     for (let i = 0; i <= 100; i++) {
       const jpg = await page.evaluate(t => renderPair(t, 'image/jpeg'), i/100);
       if (!stream.write(Buffer.from(jpg, 'base64'))) await once(stream, 'drain');

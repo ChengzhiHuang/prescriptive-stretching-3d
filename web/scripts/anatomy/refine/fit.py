@@ -4,11 +4,9 @@ Only neutral vertices and triangle subdivision are optimized. Every sheet keeps
 its material pair. Every candidate is rescanned after weight quantization.
 """
 
-from concurrent.futures import ThreadPoolExecutor
-
+from partition import Search, Selection, cut, pack, quantize, scan_budget
 import igl
 import numpy as np
-from partition import Search, Selection, cut, pack, quantize
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
@@ -80,15 +78,19 @@ def tissue_faces(contacts, size):
     return contacts
 
 
-def scan(mesh, frames, changed, pool, boundary):
+def scan(mesh, frames, changed, pose_map, boundary):
     # Full pass on the first iteration. Reuse the geometric fact that two
     # unchanged, previously disjoint triangles remain disjoint.
     dirty = changed[mesh["source"]]
     order = np.r_[np.flatnonzero(~dirty), np.flatnonzero(dirty)]
     search = Search({**mesh, "f": mesh["f"][order]}, len(order) - int(dirty.sum()), boundary=boundary)
-    pairs = list(pool.map(search.scan, frames))
-    hits = tissue_faces(np.vstack(pairs), len(order))
-    return mesh["source"][order[hits]], [len(p) for p in pairs]
+    pairs, counts = [], []
+    for result in pose_map(search.scan, frames):
+        counts.append(len(result))
+        if len(result):
+            pairs.append(result)
+    hits = tissue_faces(np.vstack(pairs), len(order)) if pairs else np.empty((0, 2), dtype=np.int32)
+    return mesh["source"][order[hits]], counts
 
 
 def contact_witnesses(pairs, counts):
@@ -110,7 +112,7 @@ def contact_witnesses(pairs, counts):
     }
 
 
-def improve(v, f, cage, split, source, poses, skin, surface, pool, iteration):
+def improve(v, f, cage, split, source, poses, skin, surface, pose_map, iteration):
     """Improve finite-precision clearance at compressed cells in neutral space.
 
     Form independent neighbourhoods, then minimize transverse contacts under
@@ -160,7 +162,7 @@ def improve(v, f, cage, split, source, poses, skin, surface, pool, iteration):
             {"v": pieces.pose(cells, cage.v), "f": pieces.f, "nodes": nodes, "weights": weights},
             boundary=(skin, surface),
         )
-        pairs = tissue_faces(np.vstack(list(pool.map(query.scan, poses))), len(pieces.f))
+        pairs = tissue_faces(np.vstack(list(pose_map(query.scan, poses))), len(pieces.f))
         zone = labels[local[pieces.source[pairs]]]
         score = np.bincount(zone.ravel(), minlength=groups).astype(float)
         score[labels[local[np.abs(pieces.fraction - 1) > 1.0e-9]]] = np.inf
@@ -186,11 +188,11 @@ def fit(cage, work, source, frames, jobs, initial=None):
     active = set()
     poses = [p for _, p in frames]
     selection = Selection(cage, v, f, source["ids"])
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
+    with scan_budget.pose_map(jobs) as pose_map:
         for iteration in range(48):
             selection.split[:] = split
             mesh = selection.assemble()
-            pairs, counts = scan(mesh, poses, changed, pool, (skin, surface))
+            pairs, counts = scan(mesh, poses, changed, pose_map, (skin, surface))
             print("Pass", iteration, "cuts", int(split.sum()), "crossings", len(pairs), flush=True)
             if not len(pairs):
                 return mesh
@@ -208,7 +210,7 @@ def fit(cage, work, source, frames, jobs, initial=None):
             active.update(contact_witnesses(pairs, counts))
             sample = [poses[i] for i in sorted(active)]
             print("Fitting local clearances on", len(sample), "poses", flush=True)
-            v, moved = improve(v, f, cage, split, pairs, sample, skin, surface, pool, iteration)
+            v, moved = improve(v, f, cage, split, pairs, sample, skin, surface, pose_map, iteration)
             changed = grow(f, moved)
             selection = Selection(cage, v, f, source["ids"])
     raise ValueError("Adaptive refinement did not converge; no recipe was saved")

@@ -109,10 +109,14 @@ export class AnatomicalWindow {
       const lateral = wrapsUpperArm && sign * p.x > .12 && /^(clavicle|shoulder)/.test(this.owners[i]);
       const cutoff = lateral ? -.66 : -.22;
       let wrap = 0;
-      if (axillary) {
-        const owner = this.owners[i];
+      const owner = this.owners[i];
+      // The corner stretch rolls the insertion away from the bind normal.
+      // Follow the same terminal tendon falloff as the posterior fold, but
+      // only on the ipsilateral upper arm. Keep the back opaque.
+      if (axillary || (lateral && owner === 'shoulder' + side)) {
         const sideWall = owner === 'thoracic' || owner === 'clavicle' + side;
-        const access = owner === 'shoulder' + side ? 1 :
+        const access = lateral ? THREE.MathUtils.smoothstep(sign * p.x, .12, .155) :
+          owner === 'shoulder' + side ? 1 :
           sideWall ? THREE.MathUtils.smoothstep(sign * delta.x, .55, .90) : 0;
         if (access) {
           const distance = tendon.closestPointToPoint(p, true, delta).distanceTo(p);

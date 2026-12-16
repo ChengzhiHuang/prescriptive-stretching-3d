@@ -16,11 +16,10 @@ import argparse
 import hashlib
 import json
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from partition import Cage, Search, Selection, SubCage, build_tools, scan_budget
 import numpy as np
-from partition import Cage, Search, Selection, SubCage, build_tools
 
 HERE = Path(__file__).resolve().parent
 
@@ -84,12 +83,25 @@ def samples(folders):
 
 def verify(mesh, frames, jobs, boundary):
     search = Search(mesh, boundary=boundary)
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        results = pool.map(search.scan, [p for _, p in frames])
-        bad = [(name, len(h)) for (name, _), h in zip(frames, results) if len(h)]
-    if bad:
-        raise ValueError(f"{len(bad)} poses have transverse intersections: {bad[:12]}")
-    print("Verified", len(frames), "different poses including self and skin contacts")
+
+    def check(item):
+        name, pose = item
+        return name, len(search.scan(pose))
+
+    count = failed = 0
+    examples = []
+    with scan_budget.pose_map(jobs) as scan:
+        for name, hits in scan(check, frames):
+            count += 1
+            if hits:
+                failed += 1
+                if len(examples) < 12:
+                    examples.append((name, hits))
+    if not count:
+        raise ValueError("No poses verified")
+    if failed:
+        raise ValueError(f"{failed} poses have transverse intersections: {examples}")
+    print("Verified", count, "different poses including self and skin contacts")
 
 
 def main():
@@ -98,7 +110,7 @@ def main():
     parser.add_argument("spacing", choices=("5.1", "6.7"))
     parser.add_argument("out", type=Path)
     parser.add_argument("--verify", type=Path, nargs="+", metavar="POSE_DIR")
-    parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--recipe", type=Path)
     parser.add_argument("--base-recipe", type=Path,
                         help="Start fitting from an earlier subdivision of the same neutral mesh")
@@ -111,6 +123,8 @@ def main():
     if args.base_recipe and (not args.fit or args.base_recipe.resolve() in
                              (args.recipe.resolve(), args.out.resolve())):
         parser.error("--base-recipe requires --fit and must be separate from both output files")
+    args.jobs = scan_budget.workers(args.jobs)
+    scan_budget.reserve()
     source = dict(np.load(args.work / f"tissues-{args.spacing}.npz"))
     v, f = source["v"], source["f"]
     if (
@@ -130,7 +144,10 @@ def main():
     recipe = args.recipe or HERE / f"cuts-{args.spacing}.npz"
     if args.fit and recipe.resolve() == args.out.resolve():
         parser.error("Choose separate output files for the recipe and mesh")
-    frames = list(samples(args.verify)) if args.verify else []
+    # Fitting revisits the same poses. Verification alone needs only one pass.
+    frames = samples(args.verify) if args.verify else None
+    if args.fit:
+        frames = list(frames)
     cage = SubCage(Cage(args.work / "final.npz"))
     with tempfile.TemporaryDirectory() as tmp:
         build_tools(Path(tmp))
@@ -143,7 +160,7 @@ def main():
             mesh = restore(source, cage, recipe)
         if not np.array_equal(np.unique(mesh["ids"]), np.arange(601)):
             raise ValueError("Lost material during subdivision")
-        if frames:
+        if args.verify:
             surface = np.fromfile(args.work / "scan/faces.u32", "<u4").reshape(-1, 3)
             verify(mesh, frames, args.jobs, (cage.v[:int(surface.max()) + 1], surface))
         if args.fit:

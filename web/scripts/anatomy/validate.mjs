@@ -111,7 +111,7 @@ async function validate(mobile) {
   const files = new Map();
   globalThis.fetch = async url => {
     const requestURL = new URL(url,'https://localhost');
-    assert.equal(requestURL.searchParams.get('atlas'),'6');
+    assert.equal(requestURL.searchParams.get('atlas'),'7');
     url = requestURL.pathname;
     urls.push(url);
     if (url === '/anatomy/cage.bin') return new Response(await readFile('public' + url));

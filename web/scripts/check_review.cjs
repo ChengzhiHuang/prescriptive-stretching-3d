@@ -84,6 +84,7 @@ async function check(browser, width, height) {
   await page.click('#expand');
   await page.keyboard.press('ArrowRight');
   await wait(8, 2);
+  assert.match(await page.locator('#fine').textContent(), /四束胸大肌.*最低显示权重为 \d\.\d{3}/);
   await page.keyboard.press('3');
   await wait(8, 3);
   await page.keyboard.press('Escape');
@@ -91,6 +92,7 @@ async function check(browser, width, height) {
   await page.click('#both');
   await page.click('#prev');
   await wait(7, 3);
+  assert.doesNotMatch(await page.locator('#fine').textContent(), /四束胸大肌/);
   await page.click('#stages button:last-child');
   await wait(7, 4);
   assert.match(await page.locator('#live').getAttribute('href'), /mode=mistake/);

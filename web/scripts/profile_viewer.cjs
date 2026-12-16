@@ -1,5 +1,6 @@
 // Run against a production build with Playwright available to Node.
 const { chromium } = require('playwright');
+const { createHash } = require('node:crypto');
 const { createServer } = require('node:http');
 const { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync } = require('node:fs');
 const path = require('node:path');
@@ -241,6 +242,39 @@ async function serve(root) {
   return server;
 }
 
+// Keep the browser's navigation events separate from the timed drag and
+// atlas tests. A fresh context prevents reuse of the previous page's cache.
+async function navigationSamples(browser, url) {
+  const samples = {};
+  for (const [name, width, height] of layouts) {
+    const rows = samples[name] = [];
+    for (let i = 0; i < 9; i++) {
+      const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, hasTouch: name !== 'desktop' });
+      try {
+        const errors = [];
+        page.on('pageerror', e => errors.push(e.message));
+        await page.addInitScript(instrument, legacyCount);
+        await page.goto(url);
+        await page.waitForFunction(() => viewerProfile.surface > 0 && viewerProfile.steps > 0 &&
+          performance.getEntriesByName('first-contentful-paint').length > 0);
+        rows.push(await page.evaluate(() => {
+          const nav = performance.getEntriesByType('navigation')[0];
+          return {
+            fcp: Math.round(performance.getEntriesByName('first-contentful-paint')[0].startTime),
+            loadedDom: Math.round(nav.domContentLoadedEventEnd),
+            load: Math.round(nav.loadEventEnd),
+            modules: performance.getEntriesByType('resource').filter(r => r.name.includes('Stage3D-')).length,
+            steps: Math.round(viewerProfile.steps),
+            total: Math.round(viewerProfile.surface),
+          };
+        }));
+        if (errors.length) throw Error(errors.join('\n'));
+      } finally { await page.close(); }
+    }
+  }
+  console.log(JSON.stringify(samples));
+}
+
 // A single first switch per round is sensitive to display refresh timing.
 // Pair the same click on both builds, alternating which one runs first.
 async function compareMuscle(previous) {
@@ -250,7 +284,12 @@ async function compareMuscle(previous) {
   }
   const servers = [await serve(before), await serve(root)];
   const order = '01101001'.repeat(10);
-  const results = { order };
+  // Bind the separate timing file to the builds it compares. A timing run
+  // from an earlier anatomy revision cannot be used for a new release.
+  const results = { order, anatomySHA256: [before, root].map(dir => Object.fromEntries(
+    ['cage.bin', 'muscle.bin', 'skeleton.bin', 'muscle-mobile.bin', 'skeleton-mobile.bin'].map(file =>
+      [file, createHash('sha256').update(readFileSync(path.join(dir, 'anatomy', file))).digest('hex')])
+  )) };
   try {
     const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true });
     try {
@@ -281,6 +320,10 @@ async function main() {
   try {
     const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true });
     try {
+      if (process.env.PROFILE_NAVIGATION) {
+        await navigationSamples(browser, 'http://127.0.0.1:' + server.address().port + '/');
+        return;
+      }
       const results = [];
       for (const layout of layouts) {
         results.push(await profile(browser, 'http://127.0.0.1:' + server.address().port, exercises, layout));

@@ -1,4 +1,4 @@
-// Run against a local production preview. Optional directory stores the 240 review images.
+// Run against a local production preview. An optional directory stores each reviewed view.
 const { chromium } = require('playwright');
 const { mkdirSync, readFileSync } = require('node:fs');
 const path = require('node:path');
@@ -101,7 +101,8 @@ async function review(browser, name, width, height) {
     const commentView = name === 'comment';
     const exercises = commentView ? book.filter(e => e.slug === 'quadratus-lumborum-seated') : book;
     for (const exercise of exercises) {
-      for (const phase of commentView ? ['setup', 'stretch', 'resist', 'deepen', 'mistake'] : ['stretch', 'mistake']) {
+      const corner = exercise.slug === 'pectoralis-major-2';
+      for (const phase of commentView || corner ? ['setup', 'stretch', 'resist', 'deepen', 'mistake'] : ['stretch', 'mistake']) {
         const mistake = phase === 'mistake';
         await select(page, exercise, mistake ? 'stretch' : phase, mistake);
         const bundles = await difference(page, 'none');
@@ -112,6 +113,12 @@ async function review(browser, name, width, height) {
         await difference(page, 'none');
         console.log(JSON.stringify({ view: name, exercise: exercise.order, phase, total, each }));
         assert(total >= 12 && each.every(count => count > 0), name + ' ' + exercise.slug + '/' + phase + ': occluded target');
+        if (corner) {
+          // The two heads overlap closely at each insertion in the rear view.
+          // Require all four draws and a distinct contribution on each shoulder.
+          assert.equal(each.length, 4, name + ' ' + phase + ': missing pectoral bundle');
+          assert(total >= 40, name + ' ' + phase + ': corner stretch window too small');
+        }
         if (commentView) assert(each.length === 2 && Math.min(...each) >= 50, 'Both lumbar bundles must be distinguishable');
         if (captures) await page.locator('.viewport-wrap').screenshot({
           path: path.join(captures, name + '-' + exercise.order + '-' + phase + '.jpg'), type: 'jpeg', quality: 88,
