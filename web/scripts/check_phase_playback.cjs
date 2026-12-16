@@ -23,6 +23,14 @@ async function run() {
     });
     const pills = page.locator('#hud-mini-steps button'), cards = page.locator('.v-step-header');
     const play = page.locator('#btn-play-pause');
+    // The mesh can arrive before the selected chapter. During camera fitting
+    // the rig still holds a calibration pose. Synchronize on actual drawing,
+    // never on the joint values that the test is about to assert.
+    const waitForPausedSkin = () => page.waitForFunction(() =>
+      window.observedStage?.hasSurface && !window.observedStage.isPlaying &&
+      performance.getEntriesByName('stretch-skin-drawn', 'mark').length > 0 &&
+      document.getElementById('stage-column').dataset.stageState === 'ready'
+    );
     const sample = () => page.evaluate(() => {
       const s = window.observedStage, p = s.playback;
       return { phase:p.phase, part:p.part, effort:p.effort, t:p.time, playing:s.isPlaying,
@@ -33,7 +41,8 @@ async function run() {
         timer:document.querySelector('.v-step-card.active .v-step-timer')?.textContent };
     });
     await page.goto(url + '#stretch=pectoralis-minor-standing&phase=setup');
-    await page.waitForFunction(() => window.observedStage?.hasSurface && !window.observedStage.isPlaying);
+    await waitForPausedSkin();
+    assert.equal((await sample()).phase, 'setup');
     await page.waitForTimeout(900);
     await play.click();
     await page.waitForTimeout(850);
@@ -103,10 +112,11 @@ async function run() {
     await play.click();
     assert(!(await sample()).playing);
     await page.reload();
-    await page.waitForFunction(() => window.observedStage?.hasSurface && !observedStage.isPlaying);
+    await waitForPausedSkin();
     const shared = await sample();
     assert.equal(shared.phase, 'stretch');
     assert(Math.abs(shared.knee-arrived.knee) < 1e-6);
+    assert.deepEqual(shared.root, arrived.root);
     assert.deepEqual(errors, []);
     const video = page.video();
     await context.close();
